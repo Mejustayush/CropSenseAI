@@ -1,0 +1,184 @@
+\chapter{Conclusions}
+\label{ch:conclusions}
+
+%==============================================================================
+\section{Answers to the four questions}
+%==============================================================================
+
+\paragraph{Q1 - How well do frozen RSFM embeddings classify crops, and what does shift cost?}
+Well enough within a season and poorly across years. Under an identical probe on twelve backbones and
+two datasets, spatial holdout gives \pct{92.4} on DACIA5 and \pct{62.0} on Rabi, while temporal holdout
+on DACIA5 gives \pct{58.9}. \textbf{The collapse is $28$--$40$ accuracy points and is uniform across
+five architecturally unrelated models}, which rules out an architecture-specific cause and identifies
+the crop \emph{year}, not the location, as the dominant error source. Rabi's absolute numbers are a
+$+3.2$ point lift over always guessing Wheat, with $\kappa = 0.20$--$0.30$, and are reported that way
+throughout.
+
+\paragraph{Q2 - Are the models complementary, and does complementarity predict fusion benefit?}
+Complementary, yes: zero of 36 DACIA5 pairs and zero of 28 Rabi pairs exceed the CKA redundancy
+threshold. \textbf{Predictive of fusion benefit, no.} Every fusion method loses to using CROMA alone on
+DACIA5, two of them on every fold; on Rabi the accuracy gain of $+2$ points is statistically
+unconfirmed ($p = 0.11$--$0.32$) and comes with a \emph{fall} in $\kappa$. The reason is that CKA never
+sees labels, and model errors co-occur $2.15\times$ (DACIA5) and $1.65\times$ (Rabi) more than
+independence would require, because every model fails on the same intrinsically hard parcels.
+
+\paragraph{Q3 - Which parameter-efficient adaptation method works, and when?}
+The method ranking is stable and uninteresting ($\texttt{fisher\_dora} > \texttt{fisher\_lora} >
+\texttt{dora} > \texttt{lora}$, never inverting across datasets, protocols, ranks and shot counts). The
+\emph{regime} is what matters: the same code gives $+29.4$ points under genuine temporal shift and
+$-20.0$ points on a spatially-blocked, \pct{55}-majority dataset. \textbf{Twenty labels per class are
+the most effective intervention in this entire report - and only where there is something to adapt
+to.}
+
+\paragraph{Q4 - Can the shift be corrected with no target labels?}
+Partly, and not enough. Twelve methods across five families; eleven fail. The one that works - OpenMatch SOCR, $+2.18$ average and $+5.75$ on CROMA - works because its objective consumes no label
+estimate at all. The unsupervised ceiling is about \pct{67}; twenty labels per class reach \pct{75.3}.
+
+%==============================================================================
+\section{The principal contribution}
+%==============================================================================
+
+\begin{findingbox}
+\textbf{Ensemble gain over frozen remote-sensing foundation-model embeddings is governed by the
+competence spread of the fused set, not by their representational complementarity.}
+
+Fusing models within a narrow quality band yields consistent gains ($+8.5$ to $+13.2$ points, $5/5$
+folds). Introducing a single dominant backbone reverses the sign ($-5.21$ points, $0/5$ folds). The
+CKA/SVCCA diversity - verified genuine, checked against an independent implementation to
+$3\times10^{-15}$ - predicts neither outcome.
+
+The governing quantity is the \textbf{competence handicap}
+$H = \bar{E} - E_{\text{best}}$, the gap between mean and best individual error. On DACIA5 the sign
+flips between $H = 9.6$ and $H = 11.2$ points; the usable diversity among these backbones is worth
+about ten accuracy points. \textbf{Because $H$ is computable from individual model scores alone, it
+predicts whether fusion will pay before any ensemble is built}, and it decayed monotonically across
+eight rosters spanning two datasets.
+
+Two independent mechanisms explain why diversity does not deliver: errors are not independent
+($2.15\times$ overlap), and even a \emph{learned} combiner cannot recover, because its weights are
+fitted on the pre-shift distribution - stacking gave CROMA \pct{30} of the trust it deserved
+\pct{90} of.
+\end{findingbox}
+
+%==============================================================================
+\section{Six secondary findings worth carrying forward}
+%==============================================================================
+
+\begin{enumerate}[leftmargin=2.2em,itemsep=3pt]
+
+\item \textbf{Backbone dominance does not transfer across datasets.} CROMA leads DACIA5 by $13.7$
+      points and ranks seventh of eight on Rabi, below the majority-class floor on accuracy. Neither
+      does pairwise similarity: Prithvi--CROMA CKA is $0.674$ on DACIA5 and $0.281$ on Rabi.
+      \emph{Selecting a foundation model, or reusing a published similarity audit, on the strength of
+      another dataset is unsafe.} Both are cheap to re-measure on cached embeddings.
+
+\item \textbf{A benchmark of frozen embeddings is a benchmark of (embedding, probe, protocol).}
+      Switching from a linear probe to one hidden layer moved Prithvi by $19.5$ points and AgriFM by
+      $25.8$, and reordered the roster. On an imbalanced dataset it goes further: the head that
+      maximises accuracy and the head that maximises balanced accuracy are different heads, so
+      ``which probe is best'' has no metric-independent answer.
+
+\item \textbf{Fisher/EWC regularisation is damage limitation, not improvement.} Isolated by ablation,
+      the penalty is \emph{negative} under strong shift ($-1.20$) - anchoring to source weights that
+      no longer apply is a cost - and worth $+4.9$ to $+5.9$ points in the low-shot, low-shift regime
+      where unconstrained adaptation overfits. One mechanism, both signs, predicted by the regime.
+
+\item \textbf{Under covariate shift, uncertainty stops separating right from wrong answers.} The gap
+      between mean uncertainty on incorrect and correct predictions collapses by \pct{57}--\pct{82} and
+      \emph{inverts} on one backbone. This is a structural objection to confidence-gated
+      pseudo-labelling, measurable in an afternoon, and it correctly predicted the failure of four
+      methods before they were implemented.
+
+\item \textbf{Anything fitted on the source distribution fails to transfer.} Stacking weights,
+      probability calibration maps, graph Laplacians, optimal-transport couplings and group-sparsity
+      feature selections all failed for the same reason, at four different layers of the pipeline.
+      Sinkhorn OT was worst, and instructively so: it damaged performance \emph{most} where the shift
+      was \emph{smallest} ($-42.98$ on DACIA5 spatial), which is the signature of mis-specification
+      rather than mis-tuning.
+
+\item \textbf{Dataset geometry can masquerade as model capability.} DACIA5's $6{,}454$ patches come
+      from $\sim\!108$ distinct fields. That single fact produced a model declared ``mathematically
+      incapable'' (which is the best of eight on the other dataset) and another declared to be
+      memorising GPS coordinates (measured overlap: $0/1023$). Counting distinct input vectors is three
+      lines of code and retired two confident conclusions.
+
+\end{enumerate}
+
+%==============================================================================
+\section{What this report does not claim}
+%==============================================================================
+
+Repeated from Chapter~\ref{ch:intro} now that the evidence has been presented.
+
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Not} that fusing foundation models improves crop classification. It does not on DACIA5,
+      and on Rabi the gain is small, unconfirmed, and metric-dependent.
+\item \textbf{Not} that the handicap \emph{threshold} generalises numerically. Its direction replicates
+      on two datasets and eight rosters; the $\approx\!10$-point constant is located on DACIA5 only,
+      because Rabi's handicaps span $1.59$--$4.28$ points and never cross their own sign flip. Rabi
+      confirms the ``win'' side and nothing more.
+\item \textbf{Not} that any absolute accuracy here is comparable with published smallholder figures of
+      \pct{85}--\pct{97}, which are obtained under random cross-validation with fewer classes over
+      smaller areas.
+\item \textbf{Not} that Rabi \pct{60} is competent classification. Wheat is \pct{56.8} of that dataset.
+\item \textbf{Not} that AlphaEarth's Rabi win demonstrates a superior encoder. It is the only roster
+      member receiving a temporal trajectory rather than a single seasonal composite, so input form is
+      confounded with model identity.
+\item \textbf{Not} that the corrected PEFT grids will change the regime conclusion. They are executing
+      and will sharpen numbers, not directions - and the ablation that carries the argument is
+      complete.
+\item \textbf{Not} that the web application is a deployed system, or that any crop prediction it
+      currently produces means anything. The classification head is a fixed random projection.
+\end{itemize}
+
+%==============================================================================
+\section{Publication assessment}
+%==============================================================================
+
+One strand is ready and the others are not, and it is worth stating why in the terms a reviewer would
+use.
+
+\textbf{Ready: the frozen benchmark, complementarity, fusion and the handicap rule.} A pure negative
+result - ``we tried ensembling and it did not work'' - would be criticised as an incomplete
+experiment, and rightly. The reframed result is different in kind: \emph{we identify the variable that
+governs whether ensembling helps, and show it is not the one the literature's similarity metrics
+measure.} That has a mechanism, a controlled experiment demonstrating \emph{both} signs of the effect on
+the same data with the same code, a positive control proving the implementation produces gains when the
+conditions hold, and an actionable pre-flight test. It replicates on two datasets that share only one
+crop class.
+
+The honest risks are three: five folds per protocol is limited power, which is why win/loss counts and
+effect sizes lead and $p$-values follow with a stated warning; fusion among peers never exceeds the
+single best model, so the rule is the contribution and the ensembles are not; and the threshold constant
+rests on one dataset.
+
+\textbf{Substantially ready: the PEFT regime characterisation.} The ablation is clean, the direction is
+consistent across three backbones, four shot counts and both protocols, and the negative control is
+informative. Two gaps must close first: the $\lambda$ sweep, since a penalty whose sign flips between
+protocols at a single untuned $\lambda$ is the signature of a mis-set regularisation strength; and
+prior-matched support sampling on Rabi, since the current Rabi collapse measures a sampling artefact as
+much as a method.
+
+\textbf{Publishable as a survey, not as a result: the unsupervised adaptation work.} Eleven failures with
+an identified mechanism each is a useful contribution to a workshop or a survey section, particularly the
+structural argument that label-consuming objectives cannot survive a shift that breaks confidence
+calibration. It is not a methods paper.
+
+\textbf{Not publishable: the web application.} It is an engineering deliverable and a demonstration.
+
+%==============================================================================
+\section{Closing}
+%==============================================================================
+
+The project set out to show that combining remote-sensing foundation models improves crop classification
+under distribution shift. It does not. What replaced that claim is a rule that says in advance when it
+will - and a set of measurements of what the shift actually costs, which mechanism causes it, and which
+of a dozen proposed remedies survive contact with it.
+
+Nine of the report's findings are negative results with identified mechanisms. Eight of its own earlier
+conclusions were withdrawn, and \textbf{not one of the defects behind them produced an error message} - every one produced a plausible number in a correctly formatted table. If there is a single transferable
+lesson, it is that in a frozen-embedding pipeline the absence of a crash carries almost no information,
+and correctness has to be built rather than observed: controls in both directions, an audit of the data
+before the metric, and one factor per comparison.
+
+The strand that is ready for publication is ready because it has all three.

@@ -1,0 +1,381 @@
+\chapter{Datasets}
+\label{ch:datasets}
+
+Two datasets were used. They were chosen to be maximally dissimilar - different continents, crop
+calendars, sensor pipelines, class sets, parcel geometries and label provenances - because the
+central claim of Chapter~\ref{ch:handicap} is about a \emph{mechanism}, and a mechanism that only
+holds on one dataset is a coincidence.
+
+%==============================================================================
+\section{AI4AGRI DACIA5 (Romania, 2020--2024)}
+%==============================================================================
+
+\subsection{Provenance and structure}
+
+Published on Zenodo (record \texttt{14915950}). Sentinel-1 and Sentinel-2 patches over the
+Bra\c{s}ov region of Romania, supplied as $32\times32$ GeoTIFF tiles with a fixed train/test split
+by year.
+
+\begin{table}[h]
+\centering
+\caption{DACIA5 as used in this project.}
+\label{tab:dacia-summary}
+\small
+\begin{tabular}{ll}
+\toprule
+Property & Value \\
+\midrule
+Sensors & Sentinel-2 (12 bands, L2A) $+$ Sentinel-1 (VV, VH) \\
+Patch size & $32\times32$ pixels at 10~m \\
+Train years & 2020--2023 (5{,}431 patches) \\
+Test year & 2024 (1{,}023 patches) \\
+Total & 6{,}454 patches \\
+Raw classes & 12 \\
+Classes used & 8 (see below) \\
+After class filter & 4{,}950 patches \\
+Fold geometry (temporal) & 2020: 801 / 2021: 981 / 2022: 735 / 2023: 1{,}410 / 2024: 1{,}023 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The 12-to-8 class filter}
+
+The 2024 test split contains only 8 of the 12 training classes. Barley, Fallow, Grass\_mixtures and
+Sunflower are entirely absent from it.
+
+Retaining all 12 classes at prediction time is actively harmful to the reported macro-$F_1$: the
+head occasionally predicts a class that cannot occur in the evaluation set, and is penalised for
+it. Two options exist - mask the absent logits to $-\infty$ at evaluation, or filter the dataset.
+This project filters, via \texttt{FILTER\_TO\_PRESENT\_CLASSES} with
+\texttt{PRESENT\_CLASS\_INDICES = [0,2,3,4,7,8,9,11]}, and \emph{remaps labels to contiguous}
+$0..7$.
+
+The remap is not cosmetic. Several downstream routines index probability columns by class id, and
+the raw ids are non-contiguous. Chapter~\ref{ch:corrections} documents a critical bug of exactly
+this shape.
+
+\begin{table}[h]
+\centering
+\caption{DACIA5 class distribution after filtering (4{,}950 patches). Imbalance is moderate - $23\!:\!1$ between the largest and smallest class - which matters for the comparison with Rabi.}
+\label{tab:dacia-classes}
+\small
+\begin{tabular}{lrlr}
+\toprule
+Class & Count & Class & Count \\
+\midrule
+Alfalfa  & 1{,}640 & Rapeseed & 503 \\
+Soybean  & 1{,}235 & Pasture  & 231 \\
+Wheat    & 882     & Corn     & 225 \\
+Beans    & 164     & Clover   & 70 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A structural defect: 6{,}454 patches, $\sim$108 distinct fields}
+\label{sec:dacia-geometry}
+
+This is the single most consequential property of DACIA5 and it is not documented in the dataset
+release. It was discovered while investigating why two models appeared to be broken.
+
+DACIA5's patches are \textbf{dense sub-tiles of a small number of physical fields}. Computing
+centroids from the GeoTIFF bounds rather than trusting the filenames gives:
+
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item \textbf{116 distinct centroids} across all 6{,}454 patches (min 9, median 59, max 106 patches
+      per centroid);
+\item approximately \textbf{108 distinct field centroids} in the 5{,}431-patch training split,
+      giving $\approx$\textbf{373 distinct (centroid, year) pairs}.
+\end{itemize}
+
+The consequence is severe for any \emph{coordinate-keyed} model. AlphaEarth and Tessera return one
+embedding per (location, time) rather than per pixel patch, so they \emph{cannot} return more than
+$\sim\!373$ distinct vectors for 5{,}431 patches. Measured distinct-row fractions:
+
+\begin{table}[h]
+\centering
+\caption{Distinct embedding rows per model on DACIA5's 5{,}431 training patches. Pixel models are
+unaffected; coordinate-keyed models are degenerate by dataset construction, not by defect.}
+\label{tab:distinct-rows}
+\small
+\begin{tabular}{lrrl}
+\toprule
+Model & Distinct rows & Fraction & Reading \\
+\midrule
+croma, dofa, prithvi, terrafm, universat & 5{,}431 & \pct{100.0} & pixel model, unaffected \\
+terramind & 4{,}040 & \pct{74.4} & mild \\
+\midrule
+gse (AlphaEarth) & 330 & \pct{6.1} & coordinate-keyed; $\approx$ the 373 ceiling \\
+tessera & 373 & \pct{6.9} & coordinate-keyed; \emph{exactly} the ceiling \\
+agrifm & 715 & \pct{13.2} & \textbf{unexplained} (register~C2) \\
+scalemae & 1 & \pct{0.02} & \textbf{genuine extraction failure} (register~C1) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Median duplicate-group size is 16, and \pct{100} of duplicate groups are single-label. That last
+property is what turns degeneracy into leakage: bit-identical rows carrying the same label land in
+both the training and test folds of any split that does not group by centroid.
+
+\begin{retiredbox}
+Two confident conclusions were drawn from this geometry before it was understood, and both were
+wrong. AlphaEarth was declared ``mathematically incapable of 8-class crop classification'' because
+Google's 64-dimensional annual compression supposedly destroys phenology; and Tessera's
+\pct{99.35} spatial accuracy was attributed to the model memorising absolute GPS coordinates.
+Neither survives: exact train/test vector overlap for Tessera is $0/1023$ ($\pct{0.0}$), and on
+Rabi - where all centroids are distinct - AlphaEarth is the \emph{best of eight models on all
+three metrics}. Both were symptoms of $16\times$ row replication. See
+Chapter~\ref{ch:corrections}, register~A7 and~A8.
+\end{retiredbox}
+
+\subsection{The \texttt{patch\_id} group-key defect}
+\label{sec:patchid-defect}
+
+The spatial protocol in scripts 13--22 groups folds by \texttt{metadata\_patch\_ids.npy}, produced
+by parsing \texttt{parts[4]} of a filename such as \texttt{S2\_patch\_20200218\_101\_1.tif} and
+documented as ``patch\_id (geographic group)''.
+
+It is not a geographic group. \texttt{parts[3]} is the crop code - 101, 108, 131 and so on,
+exactly the keys of \texttt{CROP\_LEGEND} - and \texttt{parts[4]} is a running index within a
+(date, crop) group. Measured: \textbf{52 distinct \texttt{patch\_id} values against 116 distinct
+centroids}, with 89 of those 116 centroids appearing under more than one \texttt{patch\_id}
+(median 3).
+
+Simulating the exact \texttt{GroupKFold(n\_splits=5, groups=patch\_ids)} the scripts use, the share
+of test rows whose centroid also appears in the training fold is
+$\pct{76.8}/\pct{83.5}/\pct{92.2}/\pct{85.4}/\pct{83.5}$ - 5{,}439 of 6{,}454 rows overall.
+
+\subsection{The surprise: correcting the group key barely changes the result}
+\label{sec:spatial-easy}
+
+The natural inference - recorded in the project changelog - is that the DACIA5 spatial
+accuracies are inflated. \textbf{That inference is not supported by the experiment that tests it},
+which was run but never compared.
+
+\begin{table}[h]
+\centering
+\caption{DACIA5 spatial accuracy under the leaky \texttt{patch\_id} grouping (52 groups) against
+the corrected \texttt{centroid} grouping (116 groups). Identical models, probe, seed and fold
+count. Confirmed from the run logs, which record the group key explicitly.}
+\label{tab:groupkey-compare}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Model & \texttt{patch\_id} & \texttt{centroid} & $\Delta$ \\
+\midrule
+croma     & \pct{92.44} & \pct{92.49} & $+0.05$ \\
+universat & \pct{78.78} & \pct{78.40} & $-0.38$ \\
+prithvi   & \pct{72.38} & \pct{72.00} & $-0.38$ \\
+dofa      & \pct{67.57} & \pct{67.76} & $+0.19$ \\
+terrafm   & \pct{58.03} & \pct{58.69} & $+0.66$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Correcting the group key moves DACIA5 spatial accuracy by at most $0.66$ points and moves the
+headline model by $0.05$. The defensible reading is that \textbf{DACIA5 spatial holdout is
+genuinely easy}: within a single season, crop spectra are consistent enough across different fields
+that field-level generalisation is not the hard part. The hard part is the year.
+
+\begin{lessonbox}
+A measured defect does not automatically imply the consequence one expects from it. The overlap
+statistic ($\pct{77}$--$\pct{92}$) is alarming and correct; the inference that the accuracies were
+therefore inflated was an inference, and the direct test refutes it. \emph{Why} a protocol with
+that much field overlap is indistinguishable from one with none remains unexplained
+(register~A6) and is flagged as open rather than resolved in either direction.
+\end{lessonbox}
+
+%==============================================================================
+\section{UP Rabi 2023--24 (Uttar Pradesh, India)}
+%==============================================================================
+
+\subsection{Provenance and structure}
+
+An in-house ground-truth shapefile (\texttt{Rabi\_gt\_2024\_cleaned.shp}) of field polygons in
+Uttar Pradesh with crop labels for the Rabi season. Unlike DACIA5 there are no local raster
+patches: embeddings are fetched per polygon centroid from Google Earth Engine.
+
+\begin{table}[h]
+\centering
+\caption{UP Rabi as used in this project.}
+\label{tab:rabi-summary}
+\small
+\begin{tabular}{ll}
+\toprule
+Property & Value \\
+\midrule
+Season & November 2023 -- March 2024 (sowing to harvest) \\
+Temporal window & \texttt{2023-11-01} to \texttt{2024-03-31}; annual models use year 2024 \\
+Polygons & 24{,}695 fetched; 24{,}582 in the cross-model aligned core \\
+Raw classes & 45 \\
+Classes used & 10 (after a $\ge\!100$-sample filter) \\
+After filter & 23{,}910 rows (\pct{97.3}) \\
+Distinct centroids & all 24{,}582 distinct - \emph{no} DACIA5-style degeneracy \\
+Temporal protocol & \textbf{none} - single season \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Extreme class imbalance}
+
+\begin{table}[h]
+\centering
+\caption{Rabi class distribution after the $\ge\!100$ filter. Wheat alone is \pct{55}, and the
+largest-to-smallest ratio is $131\!:\!1$ against DACIA5's $23\!:\!1$.}
+\label{tab:rabi-classes}
+\small
+\begin{tabular}{lrlr}
+\toprule
+Class & Count & Class & Count \\
+\midrule
+Wheat     & 13{,}590 & Pigeon pea       & 381 \\
+Mustard   & 5{,}381  & Chickpea/Lentil  & 231 \\
+Sugarcane & 2{,}326  & Vegetable        & 137 \\
+Potato    & 1{,}151  & Mango Orchard    & 129 \\
+Pea       & 480      & Fallow           & 104 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Approximately 30 further classes fall below 100 samples, several with 1--3. Classes below that
+threshold cannot appear in every cross-validation fold, which breaks stratification and makes
+per-class metrics meaningless; the filter keeps 10 classes and \pct{97.3} of rows. Raw label arrays
+retain all 45 on disk, so nothing is lost irreversibly.
+
+\begin{findingbox}
+The imbalance forces a reporting discipline that the DACIA5 numbers did not. Always guessing
+``Wheat'' achieves \pct{56.84} accuracy, \pct{10.00} balanced accuracy, \pct{7.25} macro-$F_1$ and
+$\kappa=0.000$. The best model reaches \pct{60.04}. \textbf{The honest headline is a $+3.2$ point
+lift over the majority baseline}, with $\kappa=0.20$--$0.30$, not ``\pct{60} accuracy''. Every Rabi
+result in this report is stated against that baseline.
+\end{findingbox}
+
+\subsection{No temporal protocol exists}
+
+Rabi covers one season, so there is no second year to hold out and leave-one-year-out
+cross-validation is \emph{undefined}, not merely unavailable. This is recorded in configuration as
+\texttt{RABI\_HAS\_TEMPORAL\_SPLIT = False}, and the cross-validation scripts announce the skip and
+emit \texttt{NO DATA} rather than silently averaging an empty set.
+
+The consequence for the report is that DACIA5's headline finding - the temporal collapse - has
+no Rabi counterpart. Rabi tests the handicap rule spatially and provides an independent measurement
+of every backbone, but cannot replicate the temporal-shift result.
+
+\subsection{Spatial protocol: KMeans blocks, not a grid}
+
+All 24{,}582 centroids are distinct and the shapefile carries only the crop name - no district,
+no parcel id - so \texttt{GroupKFold} has no natural key. The chosen key is
+\textbf{KMeans over lon/lat into 20 compact blocks}, held out whole. Measured partition (seed 42,
+cached so re-runs reproduce identical folds): 20 blocks of 304--2{,}164 rows, typical extent
+$\sim\!100\times110$~km.
+
+A fixed $0.1^{\circ}$ grid (1{,}068 cells) was considered and \textbf{rejected}: a grid border can
+place two fields 200~m apart into different folds, which is precisely the near-neighbour leakage the
+spatial protocol exists to exclude. This is the DACIA5 defect of Section~\ref{sec:patchid-defect}
+being avoided at design time rather than retrofitted.
+
+That the blocking works is visible in the spread: absolute accuracy ranges \pct{57.5}--\pct{71.8}
+across blocks. Held-out regions genuinely differ - a contrast with DACIA5's \texttt{patch\_id}
+folds, which all looked uniformly easy.
+
+\subsection{Cross-model row alignment - a correctness prerequisite}
+
+Google Earth Engine skips a polygon whenever imagery is missing or quota trips, and it fails on
+\emph{different} polygons for each model. Raw per-model row counts: agrifm 24{,}682, dofa 24{,}682,
+gse 24{,}691, prithvi 24{,}588, satmae 24{,}686, scalemae 24{,}691, terrafm 24{,}689,
+terramind 24{,}687.
+
+Any code indexing row $i$ as ``the same field in every model'' - which is every fusion method,
+the CKA audit, and every probability average in this report - would have been comparing
+\emph{different fields}. Nothing raised an error, because each model's own arrays were internally
+consistent.
+
+\texttt{build\_aligned\_index.py} re-indexes every model onto one shared, coordinate-keyed sample
+order, joining on the (lon, lat) centroid at 6 decimal places ($\approx\!11$~cm, the precision the
+extractor writes). Validation: labels agree on \textbf{\pct{100} of shared coordinates across all
+eight models, zero disagreements}. Two indices are maintained deliberately:
+
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item \textbf{core} - 24{,}582 samples present in all models. Main experiments.
+\item \textbf{all\_clean} - 20{,}874 samples finite in \emph{every} model including AlphaEarth.
+      Used only when a NaN-bearing model must be in the roster, so that one weak model does not
+      cost the others \pct{15} of their data.
+\end{itemize}
+
+AlphaEarth has 3{,}708 all-NaN rows (\pct{15.1}) where Google's annual layer has no coverage. This
+is a \emph{coverage} gap, not a quality problem - those fields are fine and every other model
+embeds them successfully.
+
+\subsection{Pipeline validation by label permutation}
+
+Because \pct{60} accuracy against a \pct{56.8} majority baseline invites the suspicion of leakage,
+the pipeline was validated rather than argued for (\file{02b\_embedding\_sanity\_checks.py}).
+
+\begin{table}[h]
+\centering
+\caption{Rabi pipeline sanity checks under the identical 5-fold blocked spatial CV.}
+\label{tab:rabi-sanity}
+\small
+\begin{tabular}{llc}
+\toprule
+Check & Result & Verdict \\
+\midrule
+\textbf{Label permutation} & \pct{56.70} vs \pct{56.84} majority; excess $\mathbf{-0.14}$ pt & \textbf{PASS - no leakage} \\
+Distinct rows & \pct{100.0} (23{,}910 / 23{,}910) & PASS \\
+Constant dims / non-finite rows & 0 / 0 & PASS \\
+Majority baseline & \pct{56.84} acc, \pct{10.00} bal.\ acc, $\kappa=0.000$ & reference \\
+Stratified-random baseline & \pct{38.23} & reference \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Shuffling the training labels collapses the pipeline exactly to the majority baseline, which is
+what a leak-free pipeline must do. Anything more than $\sim\!2$ points above it would indicate the
+fold structure leaks.
+
+%==============================================================================
+\section{Why \pct{60} is the expected order of magnitude}
+%==============================================================================
+
+Published smallholder crop-mapping accuracies of \pct{85}--\pct{97} are obtained under random
+cross-validation, over small areas, with 4--6 classes. The methods literature notes that random CV
+can yield estimates up to \pct{40} more optimistic than spatial cross-validation. This work sits at
+the hard end of every axis simultaneously: 10 classes, \pct{55} majority, geographically blocked
+folds, a single-composite input, and a frozen backbone.
+
+DACIA5 demonstrates the same point internally. Its \pct{92.4} spatial figure is obtained on a
+dataset of $\sim\!108$ distinct fields with moderate class balance and no temporal shift within the
+protocol; its temporal figure for the same model and probe is \pct{58.9}.
+
+\begin{table}[h]
+\centering
+\caption{The two datasets contrasted. They agree on almost nothing, which is what makes the
+Chapter~\ref{ch:handicap} replication meaningful.}
+\label{tab:dataset-contrast}
+\small
+\begin{tabular}{lll}
+\toprule
+& DACIA5 & UP Rabi \\
+\midrule
+Region & Bra\c{s}ov, Romania & Uttar Pradesh, India \\
+Samples (used) & 4{,}950 & 23{,}910 \\
+Classes & 8 & 10 \\
+Majority class & \pct{33} (Alfalfa) & \textbf{\pct{55} (Wheat)} \\
+Imbalance ratio & $23\!:\!1$ & $131\!:\!1$ \\
+Distinct fields & $\sim$\textbf{108} & \textbf{24{,}582} \\
+Input form & local $32\times32$ rasters & GEE fetch per centroid \\
+Protocols & temporal $+$ spatial & spatial only \\
+Spatial group key & patch\_id / centroid & KMeans blocks ($k=20$) \\
+Best backbone & \textbf{CROMA} (\pct{92.4} spatial) & \textbf{AlphaEarth} (\pct{62.0}) \\
+Roster spread & \textbf{34 pt} & \textbf{5.1 pt} \\
+Shared classes & \multicolumn{2}{c}{\emph{only Wheat}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The final row deserves emphasis. Because the two class sets share only Wheat, and chance level
+differs (\pct{12.5} against \pct{10}), \textbf{DACIA5's \pct{92.4} and Rabi's \pct{60.0} were never
+directly comparable and would not become so by trimming Rabi to eight classes}. A matched-count run
+was performed as a robustness check (\pct{1} of rows dropped; the fusion conclusion unchanged, Top-$K$
+$+2.86$ against $+1.95$) and is reported as a footnote rather than a headline. All cross-dataset
+comparison in this report is on the \emph{handicap-to-delta relationship}, which is computed within
+a dataset on the same folds and is therefore invariant to class count.

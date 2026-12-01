@@ -1,0 +1,32 @@
+2026-07-02 07:08:50,841 | INFO | ============================================================
+2026-07-02 07:08:50,841 | INFO | CKA + SVCCA Audit | Run ID: 20260702_070850
+2026-07-02 07:08:50,841 | INFO | Models : ['prithvi', 'dofa', 'croma', 'agrifm', 'scalemae', 'satmae', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-02 07:08:50,841 | INFO | Split  : train | Max samples: 2000
+2026-07-02 07:08:50,841 | INFO | ============================================================
+2026-07-02 07:08:50,908 | INFO | Loaded prithvi: (2000, 768)  (from v5 layout)
+2026-07-02 07:08:50,976 | INFO | Loaded dofa: (2000, 768)  (from v5 layout)
+2026-07-02 07:08:51,046 | INFO | Loaded croma: (2000, 768)  (from v5 layout)
+2026-07-02 07:08:51,141 | INFO | Loaded agrifm: (2000, 1024)  (from v5 layout)
+2026-07-02 07:08:51,231 | INFO | Loaded scalemae: (2000, 1024)  (from v5 layout)
+2026-07-02 07:08:51,331 | INFO | Loaded satmae: (2000, 1024)  (from v5 layout)
+2026-07-02 07:08:51,375 | INFO | Loaded terramind: (2000, 384)  (from v5 layout)
+2026-07-02 07:08:51,472 | INFO | Loaded terrafm: (2000, 768)  (from v5 layout)
+2026-07-02 07:08:51,505 | INFO | Loaded gse: (2000, 64)  (from v5 layout)
+2026-07-02 07:08:51,536 | INFO | Loaded tessera: (2000, 128)  (from v5 layout)
+2026-07-02 07:08:51,604 | INFO | Loaded universat: (2000, 768)  (from v5 layout)
+2026-07-02 07:08:51,605 | INFO | Computing pairwise CKA + SVCCA for 11 models (55 unique pairs)...
+2026-07-02 07:08:51,605 | INFO |   [1/55] CKA + SVCCA: prithvi ↔ dofa ...
+2026-07-02 07:08:52,782 | INFO |     CKA=0.4135  SVCCA=0.6919  (1.2s)
+2026-07-02 07:08:52,782 | INFO |   [2/55] CKA + SVCCA: prithvi ↔ croma ...
+2026-07-02 07:08:53,882 | INFO |     CKA=0.6537  SVCCA=0.4729  (1.1s)
+2026-07-02 07:08:53,882 | INFO |   [3/55] CKA + SVCCA: prithvi ↔ agrifm ...
+2026-07-02 07:08:56,242 | INFO |     CKA=0.2504  SVCCA=0.7378  (2.4s)
+2026-07-02 07:08:56,243 | INFO |   [4/55] CKA + SVCCA: prithvi ↔ scalemae ...
+2026-07-02 07:09:00,901 | INFO |     CKA=-0.0009  SVCCA=0.0000  (4.7s)
+2026-07-02 07:09:00,901 | INFO |   [5/55] CKA + SVCCA: prithvi ↔ satmae ...
+2026-07-02 07:09:02,145 | INFO |     CKA=0.0046  SVCCA=0.3723  (1.2s)
+2026-07-02 07:09:02,146 | INFO |   [6/55] CKA + SVCCA: prithvi ↔ terramind ...
+2026-07-02 07:09:02,918 | INFO |     CKA=0.2467  SVCCA=0.3702  (0.8s)
+2026-07-02 07:09:02,918 | INFO |   [7/55] CKA + SVCCA: prithvi ↔ terrafm ...
+2026-07-02 07:09:03,999 | INFO |     CKA=0.1264  SVCCA=0.6918  (1.1s)
+2026-07-02 07:09:03,999 | INFO |   [8/55] CKA + SVCCA: prithvi ↔ gse ...

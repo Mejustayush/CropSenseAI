@@ -1,0 +1,70 @@
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\markboth{Abstract}{Abstract}
+
+Satellite crop-type mapping underpins food-security monitoring, and remote-sensing foundation
+models (RSFMs) are increasingly combined in ensembles on the assumption that representationally
+diverse backbones contribute complementary information. This report documents a two-month
+investigation of that assumption, and of parameter-efficient adaptation as the alternative, under
+realistic distribution shift.
+
+Twelve open-weight RSFMs were benchmarked on two independent datasets: AI4AGRI DACIA5
+(Sentinel-1/2, Romania, 2020--2024; 6{,}454 patches; 8 crop classes) and an in-house Uttar Pradesh
+Rabi ground-truth set (2023--24; 24{,}582 field polygons; 10 classes after a
+$\ge\!100$-sample filter). Frozen embeddings were probed with an identical head under leave-one-year-out
+temporal cross-validation and blocked spatial cross-validation. Representational similarity was
+quantified with CKA and SVCCA; fusion was evaluated with Top-$K$ averaging, score-weighted fusion,
+SVD-compressed early fusion (SVE) and stacking, with model selection and weighting taken from
+training data only.
+
+Four results are reported. First, accuracy falls 28--40 points from spatial to temporal holdout
+on DACIA5 (CROMA \pct{92.4} to \pct{58.9}), identifying crop year rather than location as the
+dominant error source. Second, no model pair is redundant by CKA on either dataset (maximum
+$0.674$ and $0.584$; $0$ of $36$ and $0$ of $28$ pairs above the conventional $0.70$ threshold),
+yet every fusion strategy loses to the best single model on DACIA5 in all five folds of both
+protocols. Restricting fusion to models of comparable accuracy reverses the sign: the identical
+algorithm then gains $+8.5$ to $+13.2$ points and wins $5$ of $5$ folds. Two mechanisms account
+for this. Errors are not independent, co-occurring $2.15\times$ (DACIA5) and $1.65\times$ (Rabi)
+more than chance because all backbones fail on the same spectrally ambiguous fields - something
+CKA cannot detect, since it never uses labels. And the Krogh--Vedelsby decomposition requires
+fusion to overcome a \emph{competence handicap} equal to mean minus best individual error; the
+observed sign flips between handicaps of $9.6$ and $11.2$ points, decays monotonically across
+eight rosters, and is computable from individual scores before any ensemble is built. Third, in
+the few-shot regime, adaptation helps only where genuine shift exists: PEFT gains up to $+29$
+points under temporal shift and \emph{costs} up to $24$ points where it does not - mildly ($-1.6$)
+where target classes are balanced, catastrophically ($-20.0$ mean, $-24.4$ for unregularised LoRA)
+where one class is \pct{55} of the data. Fourth, backbone dominance does not transfer - CROMA leads DACIA5 by 34 points and
+ranks seventh of eight on Rabi, where a 64-dimensional model (AlphaEarth) wins on all three metrics.
+That win is confounded with input form and is reported as such: AlphaEarth is the only roster member
+receiving a temporal trajectory rather than a single seasonal composite.
+
+Twelve unsupervised domain-adaptation methods were implemented and are reported as systematic
+negative results with identified mechanisms, including Sinkhorn optimal transport (severe negative
+transfer, $-43$ points spatially) and two pseudo-label frameworks defeated by confidently wrong
+teachers under shift. The single method giving consistent positive unsupervised transfer was
+OpenMatch SOCR ($+5.75$ points on CROMA temporal).
+
+An equally substantial part of this work was methodological. Eight quantitative conclusions drawn
+during the internship were subsequently withdrawn after the defect producing them was located,
+including a test-set model-selection leak quantified at $+1.47$ points by controlled experiment,
+two conclusions about model capability that were actually artefacts of a dataset containing only
+$\sim\!108$ distinct field centroids, and a Fisher-regularisation gain of $+7.97$ points that a
+later ablation attributed to trainable capacity rather than to the penalty. Each is recorded with
+its cause, because the discipline of retiring one's own numbers proved to be the most transferable
+outcome of the project. A companion register accompanies this report listing every result that is
+known-wrong, superseded, unexplained, or resting on an unchecked assumption.
+
+\vspace{0.8em}
+\noindent\textbf{Keywords:} remote-sensing foundation models, crop-type classification, domain
+shift, ensemble fusion, centered kernel alignment, parameter-efficient fine-tuning, LoRA, DoRA,
+elastic weight consolidation, negative results.
+
+\vspace{1.2em}
+\begin{pendingbox}
+Three corrected PEFT runs were executing at the time of writing, all confirmed resident on the GPU:
+the DACIA grid in two model groups, and the Rabi grid over all eight backbones on a single sample
+index. Each covers the full nine-method roster including IA\textsuperscript{3}, at rank 4 with five
+shot counts and three runs. Chapter~\ref{ch:peft} reports the validated rank-8 ablation, which
+carries the chapter's argument and is complete, and marks the grid tables as pending. No number in
+this report depends on those runs completing.
+\end{pendingbox}

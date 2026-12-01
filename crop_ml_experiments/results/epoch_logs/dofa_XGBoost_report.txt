@@ -1,0 +1,23 @@
+=== XGBoost on dofa ===
+Accuracy: 0.2708
+F1 (macro): 0.1787
+Kappa: 0.1616
+
+                precision    recall  f1-score   support
+
+       Alfalfa       0.12      0.46      0.19        72
+        Barley       0.00      0.00      0.00         0
+         Beans       0.34      0.62      0.44        48
+        Clover       0.00      0.00      0.00        52
+          Corn       0.07      0.12      0.09        16
+        Fallow       0.00      0.00      0.00         0
+Grass_mixtures       0.00      0.00      0.00         0
+       Pasture       0.65      0.56      0.60        71
+      Rapeseed       0.57      0.05      0.10       303
+       Soybean       0.32      0.20      0.24       329
+     Sunflower       0.00      0.00      0.00         0
+         Wheat       0.37      0.69      0.48       132
+
+      accuracy                           0.27      1023
+     macro avg       0.20      0.23      0.18      1023
+  weighted avg       0.39      0.27      0.25      1023

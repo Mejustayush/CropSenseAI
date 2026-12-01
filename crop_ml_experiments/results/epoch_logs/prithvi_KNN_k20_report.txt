@@ -1,0 +1,25 @@
+=== KNN_k20 on prithvi ===
+Params: {'weights': 'distance', 'p': 2}
+
+Accuracy: 0.1544
+F1 macro: 0.1273
+Kappa: 0.0543
+
+                precision    recall  f1-score   support
+
+       Alfalfa       0.10      0.46      0.17        72
+        Barley       0.00      0.00      0.00         0
+         Beans       0.48      0.29      0.36        48
+        Clover       0.33      0.02      0.04        52
+          Corn       0.00      0.00      0.00        16
+        Fallow       0.00      0.00      0.00         0
+Grass_mixtures       0.00      0.00      0.00         0
+       Pasture       0.48      0.32      0.39        71
+      Rapeseed       0.00      0.00      0.00       303
+       Soybean       0.18      0.09      0.12       329
+     Sunflower       0.00      0.00      0.00         0
+         Wheat       0.26      0.44      0.33       132
+
+      accuracy                           0.15      1023
+     macro avg       0.15      0.14      0.12      1023
+  weighted avg       0.17      0.15      0.14      1023

@@ -1,0 +1,2208 @@
+{
+  "run_id": "20260804_093907",
+  "dataset": "rabi",
+  "embeddings_dir": "/home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi",
+  "has_temporal_protocol": false,
+  "spatial_group_key": "kmeans_blocks",
+  "n_spatial_blocks": 20,
+  "rabi_clean_index": true,
+  "n_samples": 20318,
+  "models_requested": [
+    "agrifm",
+    "dofa",
+    "prithvi",
+    "satmae",
+    "scalemae",
+    "terrafm",
+    "terramind",
+    "gse"
+  ],
+  "models_used": [
+    "agrifm",
+    "dofa",
+    "prithvi",
+    "satmae",
+    "scalemae",
+    "terrafm",
+    "terramind",
+    "gse"
+  ],
+  "reference_model": "agrifm",
+  "n_classes": 10,
+  "class_names": [
+    "Chickpea/Lentil",
+    "Fallow",
+    "Mango Orchard",
+    "Mustard",
+    "Pea",
+    "Pigeon pea",
+    "Potato",
+    "Sugarcane",
+    "Vegetable",
+    "Wheat"
+  ],
+  "seed": 42,
+  "top_k": 3,
+  "sve_dim": 128,
+  "weight_temp": 0.02,
+  "probe": "mlp",
+  "discard_threshold": 0.6,
+  "inner_cv_folds": 5,
+  "temporal": {},
+  "temporal_agg": {
+    "agrifm": {
+      "accuracy": null,
+      "f1_macro": null,
+      "f1_weighted": null,
+      "kappa": null,
+      "accuracy_std": null,
+      "f1_macro_std": null,
+      "f1_weighted_std": null,
+      "kappa_std": null,
+      "n_folds": 0
+    },
+    "dofa": {
+      "accuracy": null,
+      "f1_macro": null,
+      "f1_weighted": null,
+      "kappa": null,
+      "accuracy_std": null,
+      "f1_macro_std": null,
+      "f1_weighted_std": null,
+      "kappa_std": null,
+      "n_folds": 0
+    },
+    "prithvi": {
+      "accuracy": null,
+      "f1_macro": null,
+      "f1_weighted": null,
+      "kappa": null,
+      "accuracy_std": null,
+      "f1_macro_std": null,
+      "f1_weighted_std": null,
+      "kappa_std": null,
+      "n_folds": 0
+    },
+    "satmae": {
+      "accuracy": null,
+      "f1_macro": null,
+      "f1_weighted": null,
+      "kappa": null,
+      "accuracy_std": null,
+      "f1_macro_std": null,
+      "f1_weighted_std": null,
+      "kappa_std": null,
+      "n_folds": 0
+    },
+    "scalemae": {
+      "accuracy": null,
+      "f1_macro": null,
+      "f1_weighted": null,
+      "kappa": null,
+      "accuracy_std": null,
+      "f1_macro_std": null,
+      "f1_weighted_std": null,
+      "kappa_std": null,
+      "n_folds": 0
+    },
+    "terrafm": {
+      "accuracy": null,
+      "f1_macro": null,
+      "f1_weighted": null,
+      "kappa": null,
+      "accuracy_std": null,
+      "f1_macro_std": null,
+      "f1_weighted_std": null,
+      "kappa_std": null,
+      "n_folds": 0
+    },
+    "terramind": {
+      "accuracy": null,
+      "f1_macro": null,
+      "f1_weighted": null,
+      "kappa": null,
+      "accuracy_std": null,
+      "f1_macro_std": null,
+      "f1_weighted_std": null,
+      "kappa_std": null,
+      "n_folds": 0
+    },
+    "gse": {
+      "accuracy": null,
+      "f1_macro": null,
+      "f1_weighted": null,
+      "kappa": null,
+      "accuracy_std": null,
+      "f1_macro_std": null,
+      "f1_weighted_std": null,
+      "kappa_std": null,
+      "n_folds": 0
+    },
+    "Best_Single": {
+      "accuracy": null,
+      "f1_macro": null,
+      "f1_weighted": null,
+      "kappa": null,
+      "accuracy_std": null,
+      "f1_macro_std": null,
+      "f1_weighted_std": null,
+      "kappa_std": null,
+      "n_folds": 0
+    },
+    "Oracle_Single": {
+      "accuracy": null,
+      "f1_macro": null,
+      "f1_weighted": null,
+      "kappa": null,
+      "accuracy_std": null,
+      "f1_macro_std": null,
+      "f1_weighted_std": null,
+      "kappa_std": null,
+      "n_folds": 0
+    },
+    "TopK": {
+      "accuracy": null,
+      "f1_macro": null,
+      "f1_weighted": null,
+      "kappa": null,
+      "accuracy_std": null,
+      "f1_macro_std": null,
+      "f1_weighted_std": null,
+      "kappa_std": null,
+      "n_folds": 0
+    },
+    "Weighted": {
+      "accuracy": null,
+      "f1_macro": null,
+      "f1_weighted": null,
+      "kappa": null,
+      "accuracy_std": null,
+      "f1_macro_std": null,
+      "f1_weighted_std": null,
+      "kappa_std": null,
+      "n_folds": 0
+    },
+    "SVE": {
+      "accuracy": null,
+      "f1_macro": null,
+      "f1_weighted": null,
+      "kappa": null,
+      "accuracy_std": null,
+      "f1_macro_std": null,
+      "f1_weighted_std": null,
+      "kappa_std": null,
+      "n_folds": 0
+    },
+    "Stacking": {
+      "accuracy": null,
+      "f1_macro": null,
+      "f1_weighted": null,
+      "kappa": null,
+      "accuracy_std": null,
+      "f1_macro_std": null,
+      "f1_weighted_std": null,
+      "kappa_std": null,
+      "n_folds": 0
+    }
+  },
+  "temporal_fusion_stats": {
+    "TopK": {
+      "n_folds": 0
+    },
+    "Weighted": {
+      "n_folds": 0
+    },
+    "SVE": {
+      "n_folds": 0
+    },
+    "Stacking": {
+      "n_folds": 0
+    }
+  },
+  "temporal_per_class": {
+    "agrifm": {},
+    "dofa": {},
+    "prithvi": {},
+    "satmae": {},
+    "scalemae": {},
+    "terrafm": {},
+    "terramind": {},
+    "gse": {},
+    "Best_Single": {},
+    "Oracle_Single": {},
+    "TopK": {},
+    "Weighted": {},
+    "SVE": {},
+    "Stacking": {}
+  },
+  "spatial": {
+    "Fold_0": {
+      "Best_Single": {
+        "accuracy": 0.6339048539000242,
+        "f1_macro": 0.2271697845621902,
+        "f1_weighted": 0.5768517386203781,
+        "kappa": 0.2664995526151044
+      },
+      "Oracle_Single": {
+        "accuracy": 0.6339048539000242,
+        "f1_macro": 0.2271697845621902,
+        "f1_weighted": 0.5768517386203781,
+        "kappa": 0.2664995526151044
+      },
+      "TopK": {
+        "accuracy": 0.6387346051678339,
+        "f1_macro": 0.228118594742994,
+        "f1_weighted": 0.5588135977565695,
+        "kappa": 0.24345724194756013
+      },
+      "Weighted": {
+        "accuracy": 0.6377686549142719,
+        "f1_macro": 0.22351893456541325,
+        "f1_weighted": 0.5530384884839699,
+        "kappa": 0.23192168828596182
+      },
+      "SVE": {
+        "accuracy": 0.5013281815986477,
+        "f1_macro": 0.26682452199310264,
+        "f1_weighted": 0.5250432487309077,
+        "kappa": 0.2674406123053724
+      },
+      "Stacking": {
+        "accuracy": 0.5752233759961362,
+        "f1_macro": 0.2547285732753882,
+        "f1_weighted": 0.5812085378094856,
+        "kappa": 0.3339954654389443
+      },
+      "stacking_influence": {
+        "agrifm": 0.1511430425693279,
+        "dofa": 0.10878960344185579,
+        "prithvi": 0.1575294287044095,
+        "satmae": 0.0891577393430494,
+        "scalemae": 0.0999667790751192,
+        "terrafm": 0.09676803450658004,
+        "terramind": 0.11807973688455604,
+        "gse": 0.17856563547510207
+      },
+      "probe": "mlp",
+      "source_scores": {
+        "agrifm": 0.6281138581988182,
+        "dofa": 0.5640723468399363,
+        "prithvi": 0.6121658391014534,
+        "satmae": 0.5616615624456701,
+        "scalemae": 0.580824075365431,
+        "terrafm": 0.6113614418930771,
+        "terramind": 0.6164315859257236,
+        "gse": 0.638931495176941
+      },
+      "best_single_model": "gse",
+      "oracle_single_model": "gse",
+      "selection_regret": 0.0,
+      "top_k_models": [
+        "gse",
+        "agrifm",
+        "terramind"
+      ],
+      "top_k_effective": 3,
+      "weights": {
+        "agrifm": 0.23099536070399582,
+        "dofa": 0.009396356980053606,
+        "prithvi": 0.10406301945472213,
+        "satmae": 0.008329328487053884,
+        "scalemae": 0.02171294193097463,
+        "terrafm": 0.09996067028740858,
+        "terramind": 0.12880298812545046,
+        "gse": 0.39673933403034095
+      },
+      "sve_dim_used": 128,
+      "sve_explained_variance": 0.888583779335022,
+      "usable_models": [
+        "agrifm",
+        "dofa",
+        "prithvi",
+        "satmae",
+        "scalemae",
+        "terrafm",
+        "terramind",
+        "gse"
+      ],
+      "agrifm": {
+        "accuracy": 0.6160347742091282,
+        "f1_macro": 0.21303204221307084,
+        "f1_weighted": 0.5559577184235149,
+        "kappa": 0.23718513216625858
+      },
+      "dofa": {
+        "accuracy": 0.5846413909683651,
+        "f1_macro": 0.1578791972805466,
+        "f1_weighted": 0.49728274766986597,
+        "kappa": 0.1184253716527488
+      },
+      "prithvi": {
+        "accuracy": 0.6051678338565564,
+        "f1_macro": 0.20010149243944042,
+        "f1_weighted": 0.5563918606878245,
+        "kappa": 0.2559124732075474
+      },
+      "satmae": {
+        "accuracy": 0.569186186911374,
+        "f1_macro": 0.10241398437889604,
+        "f1_weighted": 0.42872639685938524,
+        "kappa": 0.002584152368320214
+      },
+      "scalemae": {
+        "accuracy": 0.5839169282781936,
+        "f1_macro": 0.21833585834074629,
+        "f1_weighted": 0.5317823463063194,
+        "kappa": 0.1801891910959218
+      },
+      "terrafm": {
+        "accuracy": 0.5952668437575465,
+        "f1_macro": 0.22090743550955644,
+        "f1_weighted": 0.5451174795207536,
+        "kappa": 0.19544013854492814
+      },
+      "terramind": {
+        "accuracy": 0.6078241970538517,
+        "f1_macro": 0.21335129993482732,
+        "f1_weighted": 0.550267233549913,
+        "kappa": 0.21672223390185652
+      },
+      "gse": {
+        "accuracy": 0.6339048539000242,
+        "f1_macro": 0.2271697845621902,
+        "f1_weighted": 0.5768517386203781,
+        "kappa": 0.2664995526151044
+      }
+    },
+    "Fold_1": {
+      "Best_Single": {
+        "accuracy": 0.6317609286243517,
+        "f1_macro": 0.2542766363289558,
+        "f1_weighted": 0.6076663373639839,
+        "kappa": 0.3209424825794259
+      },
+      "Oracle_Single": {
+        "accuracy": 0.6317609286243517,
+        "f1_macro": 0.2542766363289558,
+        "f1_weighted": 0.6076663373639839,
+        "kappa": 0.3209424825794259
+      },
+      "TopK": {
+        "accuracy": 0.6426278093356385,
+        "f1_macro": 0.2771709763307194,
+        "f1_weighted": 0.6093590658331558,
+        "kappa": 0.30569979071105957
+      },
+      "Weighted": {
+        "accuracy": 0.6544825882934058,
+        "f1_macro": 0.26900499814951323,
+        "f1_weighted": 0.6167597313984353,
+        "kappa": 0.3248652930966446
+      },
+      "SVE": {
+        "accuracy": 0.4114596196591751,
+        "f1_macro": 0.2266088513329126,
+        "f1_weighted": 0.46042936168370874,
+        "kappa": 0.2298787905780033
+      },
+      "Stacking": {
+        "accuracy": 0.504816003951593,
+        "f1_macro": 0.26651596739495764,
+        "f1_weighted": 0.5488731580092742,
+        "kappa": 0.2976775438869077
+      },
+      "stacking_influence": {
+        "agrifm": 0.15401334298896352,
+        "dofa": 0.10648290267622477,
+        "prithvi": 0.14263638398484307,
+        "satmae": 0.10092290477991764,
+        "scalemae": 0.10010742857965799,
+        "terrafm": 0.10975923735661208,
+        "terramind": 0.11551428408883528,
+        "gse": 0.1705635155449457
+      },
+      "probe": "mlp",
+      "source_scores": {
+        "agrifm": 0.6217344454960113,
+        "dofa": 0.5597143651238864,
+        "prithvi": 0.5994224800482029,
+        "satmae": 0.5508020869015807,
+        "scalemae": 0.5696112576145966,
+        "terrafm": 0.5954271325546784,
+        "terramind": 0.6035404886529969,
+        "gse": 0.6363018506296774
+      },
+      "best_single_model": "gse",
+      "oracle_single_model": "gse",
+      "selection_regret": 0.0,
+      "top_k_models": [
+        "gse",
+        "agrifm",
+        "terramind"
+      ],
+      "top_k_effective": 3,
+      "weights": {
+        "agrifm": 0.23707434165452795,
+        "dofa": 0.010669292451968784,
+        "prithvi": 0.07769380289916042,
+        "satmae": 0.0068329455022288375,
+        "scalemae": 0.01750023616086506,
+        "terrafm": 0.06362510484634888,
+        "terramind": 0.09545700413870009,
+        "gse": 0.4911472723461999
+      },
+      "sve_dim_used": 128,
+      "sve_explained_variance": 0.8895493149757385,
+      "usable_models": [
+        "agrifm",
+        "dofa",
+        "prithvi",
+        "satmae",
+        "scalemae",
+        "terrafm",
+        "terramind",
+        "gse"
+      ],
+      "agrifm": {
+        "accuracy": 0.6226228698444061,
+        "f1_macro": 0.2165188433579857,
+        "f1_weighted": 0.5912189441568989,
+        "kappa": 0.2518089317262433
+      },
+      "dofa": {
+        "accuracy": 0.5677945171647321,
+        "f1_macro": 0.20400170035552825,
+        "f1_weighted": 0.5453821691389241,
+        "kappa": 0.19288248963644372
+      },
+      "prithvi": {
+        "accuracy": 0.5915040750802667,
+        "f1_macro": 0.2630215953059948,
+        "f1_weighted": 0.5844750006725945,
+        "kappa": 0.28313293056178046
+      },
+      "satmae": {
+        "accuracy": 0.6102741417633983,
+        "f1_macro": 0.08821481425351932,
+        "f1_weighted": 0.4891127211354491,
+        "kappa": 0.02226847684022415
+      },
+      "scalemae": {
+        "accuracy": 0.5705112373425537,
+        "f1_macro": 0.15032047370297028,
+        "f1_weighted": 0.5182851608732585,
+        "kappa": 0.09575106918035459
+      },
+      "terrafm": {
+        "accuracy": 0.5971844899975303,
+        "f1_macro": 0.24848292150626441,
+        "f1_weighted": 0.5793080868442662,
+        "kappa": 0.23894424460659636
+      },
+      "terramind": {
+        "accuracy": 0.5991602864904915,
+        "f1_macro": 0.2350673827196414,
+        "f1_weighted": 0.5838170663100561,
+        "kappa": 0.26880495414736594
+      },
+      "gse": {
+        "accuracy": 0.6317609286243517,
+        "f1_macro": 0.2542766363289558,
+        "f1_weighted": 0.6076663373639839,
+        "kappa": 0.3209424825794259
+      }
+    },
+    "Fold_2": {
+      "Best_Single": {
+        "accuracy": 0.6406937613253948,
+        "f1_macro": 0.26627803525152177,
+        "f1_weighted": 0.6064810368138668,
+        "kappa": 0.3313159155308457
+      },
+      "Oracle_Single": {
+        "accuracy": 0.6406937613253948,
+        "f1_macro": 0.26627803525152177,
+        "f1_weighted": 0.6064810368138668,
+        "kappa": 0.3313159155308457
+      },
+      "TopK": {
+        "accuracy": 0.6104064198809216,
+        "f1_macro": 0.20037273548839346,
+        "f1_weighted": 0.5462059416173908,
+        "kappa": 0.22360313560001055
+      },
+      "Weighted": {
+        "accuracy": 0.6256795236862542,
+        "f1_macro": 0.2355089862114966,
+        "f1_weighted": 0.5637930688270054,
+        "kappa": 0.2507067509657086
+      },
+      "SVE": {
+        "accuracy": 0.28578824747605486,
+        "f1_macro": 0.17820542436133952,
+        "f1_weighted": 0.33201938562537947,
+        "kappa": 0.1522185303193151
+      },
+      "Stacking": {
+        "accuracy": 0.41392699974113384,
+        "f1_macro": 0.24529834179086044,
+        "f1_weighted": 0.499856016987131,
+        "kappa": 0.24769469821879309
+      },
+      "stacking_influence": {
+        "agrifm": 0.13305204601730236,
+        "dofa": 0.10123844220525106,
+        "prithvi": 0.12125542667627232,
+        "satmae": 0.10361131580678766,
+        "scalemae": 0.11576136916679836,
+        "terrafm": 0.10898039845232531,
+        "terramind": 0.13016336206965412,
+        "gse": 0.1859376396056088
+      },
+      "probe": "mlp",
+      "source_scores": {
+        "agrifm": 0.6227894257064722,
+        "dofa": 0.5744150714068672,
+        "prithvi": 0.6136736554238833,
+        "satmae": 0.5650562139167427,
+        "scalemae": 0.586934062594956,
+        "terrafm": 0.6001823154056518,
+        "terramind": 0.6127013065937406,
+        "gse": 0.6350653296870252
+      },
+      "best_single_model": "gse",
+      "oracle_single_model": "gse",
+      "selection_regret": 0.0,
+      "top_k_models": [
+        "gse",
+        "agrifm",
+        "prithvi"
+      ],
+      "top_k_effective": 3,
+      "weights": {
+        "agrifm": 0.21188880734197427,
+        "dofa": 0.018865671134513342,
+        "prithvi": 0.13432646316490315,
+        "satmae": 0.011815367963604372,
+        "scalemae": 0.035279197625244806,
+        "terrafm": 0.06842280177540164,
+        "terramind": 0.12795206323146827,
+        "gse": 0.3914496277628902
+      },
+      "sve_dim_used": 128,
+      "sve_explained_variance": 0.8899985551834106,
+      "usable_models": [
+        "agrifm",
+        "dofa",
+        "prithvi",
+        "satmae",
+        "scalemae",
+        "terrafm",
+        "terramind",
+        "gse"
+      ],
+      "agrifm": {
+        "accuracy": 0.5058244887393217,
+        "f1_macro": 0.15450345841117458,
+        "f1_weighted": 0.4869552399162428,
+        "kappa": 0.1394523954417437
+      },
+      "dofa": {
+        "accuracy": 0.53300543618949,
+        "f1_macro": 0.18791936808999704,
+        "f1_weighted": 0.5000314061107856,
+        "kappa": 0.14311237196672377
+      },
+      "prithvi": {
+        "accuracy": 0.5477608076624385,
+        "f1_macro": 0.21276690593032052,
+        "f1_weighted": 0.5028328831410825,
+        "kappa": 0.15388134586389046
+      },
+      "satmae": {
+        "accuracy": 0.5402536888428683,
+        "f1_macro": 0.08618310545302045,
+        "f1_weighted": 0.3955606329054717,
+        "kappa": -0.005668115895292036
+      },
+      "scalemae": {
+        "accuracy": 0.5456898783329018,
+        "f1_macro": 0.14560403423880636,
+        "f1_weighted": 0.4746036379738151,
+        "kappa": 0.10413121117735424
+      },
+      "terrafm": {
+        "accuracy": 0.5710587626197257,
+        "f1_macro": 0.22465191309013488,
+        "f1_weighted": 0.5504864171489957,
+        "kappa": 0.23791774690975886
+      },
+      "terramind": {
+        "accuracy": 0.5710587626197257,
+        "f1_macro": 0.22205590513568157,
+        "f1_weighted": 0.537274460446289,
+        "kappa": 0.21188745278982501
+      },
+      "gse": {
+        "accuracy": 0.6406937613253948,
+        "f1_macro": 0.26627803525152177,
+        "f1_weighted": 0.6064810368138668,
+        "kappa": 0.3313159155308457
+      }
+    },
+    "Fold_3": {
+      "Best_Single": {
+        "accuracy": 0.5144857556735877,
+        "f1_macro": 0.2599448982215834,
+        "f1_weighted": 0.4915300732366998,
+        "kappa": 0.27003755867392587
+      },
+      "Oracle_Single": {
+        "accuracy": 0.524142926122646,
+        "f1_macro": 0.25122407971199756,
+        "f1_weighted": 0.4897509357816413,
+        "kappa": 0.26768769676019777
+      },
+      "TopK": {
+        "accuracy": 0.5296957991308546,
+        "f1_macro": 0.23110337732743907,
+        "f1_weighted": 0.4871365761208946,
+        "kappa": 0.264736251558375
+      },
+      "Weighted": {
+        "accuracy": 0.5383872525350072,
+        "f1_macro": 0.24746038597900766,
+        "f1_weighted": 0.4979983322354318,
+        "kappa": 0.2784212763887024
+      },
+      "SVE": {
+        "accuracy": 0.3829068083051666,
+        "f1_macro": 0.2880186203869273,
+        "f1_weighted": 0.40829928901565743,
+        "kappa": 0.2511721574827386
+      },
+      "Stacking": {
+        "accuracy": 0.4483341380975374,
+        "f1_macro": 0.3282818659482979,
+        "f1_weighted": 0.4694894541044324,
+        "kappa": 0.31088320159531646
+      },
+      "stacking_influence": {
+        "agrifm": 0.12573677732980265,
+        "dofa": 0.09297254728742538,
+        "prithvi": 0.11624962158658508,
+        "satmae": 0.09407640332516652,
+        "scalemae": 0.1244840747897852,
+        "terrafm": 0.13655045790397277,
+        "terramind": 0.10820227262368665,
+        "gse": 0.20172784515357578
+      },
+      "probe": "mlp",
+      "source_scores": {
+        "agrifm": 0.6411357926571817,
+        "dofa": 0.5921113134119059,
+        "prithvi": 0.6217232334077792,
+        "satmae": 0.5853733404913426,
+        "scalemae": 0.5879080972750529,
+        "terrafm": 0.6212294071907424,
+        "terramind": 0.6310589141096207,
+        "gse": 0.6602994518773535
+      },
+      "best_single_model": "gse",
+      "oracle_single_model": "terrafm",
+      "selection_regret": 0.009657170449058339,
+      "top_k_models": [
+        "gse",
+        "agrifm",
+        "terramind"
+      ],
+      "top_k_effective": 3,
+      "weights": {
+        "agrifm": 0.19315514273763484,
+        "dofa": 0.01664766143337001,
+        "prithvi": 0.07317587220182432,
+        "satmae": 0.011886117305140217,
+        "scalemae": 0.013492162283662628,
+        "terrafm": 0.07139118776364736,
+        "terramind": 0.11670504711605134,
+        "gse": 0.5035468091586691
+      },
+      "sve_dim_used": 128,
+      "sve_explained_variance": 0.8895178437232971,
+      "usable_models": [
+        "agrifm",
+        "dofa",
+        "prithvi",
+        "satmae",
+        "scalemae",
+        "terrafm",
+        "terramind",
+        "gse"
+      ],
+      "agrifm": {
+        "accuracy": 0.4975857073877354,
+        "f1_macro": 0.16474874064233438,
+        "f1_weighted": 0.44790629659098946,
+        "kappa": 0.20253172871966652
+      },
+      "dofa": {
+        "accuracy": 0.48358281023660066,
+        "f1_macro": 0.21014183694744096,
+        "f1_weighted": 0.41771507980298295,
+        "kappa": 0.1491309306295513
+      },
+      "prithvi": {
+        "accuracy": 0.5234186383389667,
+        "f1_macro": 0.2747777631311241,
+        "f1_weighted": 0.465011260537402,
+        "kappa": 0.24435268251161946
+      },
+      "satmae": {
+        "accuracy": 0.4686141960405601,
+        "f1_macro": 0.09613937300314288,
+        "f1_weighted": 0.31307504583262846,
+        "kappa": 0.012288455296250334
+      },
+      "scalemae": {
+        "accuracy": 0.481651376146789,
+        "f1_macro": 0.15935527429371715,
+        "f1_weighted": 0.40282832390201484,
+        "kappa": 0.11764456080143171
+      },
+      "terrafm": {
+        "accuracy": 0.524142926122646,
+        "f1_macro": 0.25122407971199756,
+        "f1_weighted": 0.4897509357816413,
+        "kappa": 0.26768769676019777
+      },
+      "terramind": {
+        "accuracy": 0.5106228874939642,
+        "f1_macro": 0.2567569596716158,
+        "f1_weighted": 0.48254483693762357,
+        "kappa": 0.2548899259143953
+      },
+      "gse": {
+        "accuracy": 0.5144857556735877,
+        "f1_macro": 0.2599448982215834,
+        "f1_weighted": 0.4915300732366998,
+        "kappa": 0.27003755867392587
+      }
+    },
+    "Fold_4": {
+      "Best_Single": {
+        "accuracy": 0.6446762066456464,
+        "f1_macro": 0.19345654774426813,
+        "f1_weighted": 0.5985641640250423,
+        "kappa": 0.25523963309159403
+      },
+      "Oracle_Single": {
+        "accuracy": 0.6446762066456464,
+        "f1_macro": 0.19345654774426813,
+        "f1_weighted": 0.5985641640250423,
+        "kappa": 0.25523963309159403
+      },
+      "TopK": {
+        "accuracy": 0.6483143342226534,
+        "f1_macro": 0.14503771335957497,
+        "f1_weighted": 0.5579493074955432,
+        "kappa": 0.1507193176603956
+      },
+      "Weighted": {
+        "accuracy": 0.6502546689303905,
+        "f1_macro": 0.17026241814053944,
+        "f1_weighted": 0.5715702468056303,
+        "kappa": 0.18594299788399304
+      },
+      "SVE": {
+        "accuracy": 0.4450642735871938,
+        "f1_macro": 0.19220458905121057,
+        "f1_weighted": 0.5130627476171977,
+        "kappa": 0.20760397199951341
+      },
+      "Stacking": {
+        "accuracy": 0.5440213436817851,
+        "f1_macro": 0.30110634571770983,
+        "f1_weighted": 0.5958473926823447,
+        "kappa": 0.29970769506254546
+      },
+      "stacking_influence": {
+        "agrifm": 0.14614482817533042,
+        "dofa": 0.10710954949663165,
+        "prithvi": 0.11700005474495884,
+        "satmae": 0.09608284406500515,
+        "scalemae": 0.12204860420172778,
+        "terrafm": 0.10589853819407577,
+        "terramind": 0.1320200211717006,
+        "gse": 0.17369555995056976
+      },
+      "probe": "mlp",
+      "source_scores": {
+        "agrifm": 0.6143871565297931,
+        "dofa": 0.5577029947514666,
+        "prithvi": 0.6056807656684161,
+        "satmae": 0.5502933004013585,
+        "scalemae": 0.5764742204384069,
+        "terrafm": 0.6019141710404445,
+        "terramind": 0.6099413399197283,
+        "gse": 0.6397036122259957
+      },
+      "best_single_model": "gse",
+      "oracle_single_model": "gse",
+      "selection_regret": 0.0,
+      "top_k_models": [
+        "gse",
+        "agrifm",
+        "terramind"
+      ],
+      "top_k_effective": 3,
+      "weights": {
+        "agrifm": 0.1475080303271459,
+        "dofa": 0.008668315907578614,
+        "prithvi": 0.09544623208570571,
+        "satmae": 0.005984601841740994,
+        "scalemae": 0.022158824459699668,
+        "terrafm": 0.0790620781081729,
+        "terramind": 0.11810709371087992,
+        "gse": 0.5230648235590764
+      },
+      "sve_dim_used": 128,
+      "sve_explained_variance": 0.8890896439552307,
+      "usable_models": [
+        "agrifm",
+        "dofa",
+        "prithvi",
+        "satmae",
+        "scalemae",
+        "terrafm",
+        "terramind",
+        "gse"
+      ],
+      "agrifm": {
+        "accuracy": 0.6276982779529469,
+        "f1_macro": 0.11625214382666842,
+        "f1_weighted": 0.5173658195609825,
+        "kappa": 0.07072542180953778
+      },
+      "dofa": {
+        "accuracy": 0.6048993451370361,
+        "f1_macro": 0.14571304205564592,
+        "f1_weighted": 0.5340778403449656,
+        "kappa": 0.10062307506896273
+      },
+      "prithvi": {
+        "accuracy": 0.613630851321853,
+        "f1_macro": 0.15673084766197856,
+        "f1_weighted": 0.5564021495987482,
+        "kappa": 0.1505429565673545
+      },
+      "satmae": {
+        "accuracy": 0.6090225563909775,
+        "f1_macro": 0.08575482870040883,
+        "f1_weighted": 0.4907733745465189,
+        "kappa": 0.015798546504697253
+      },
+      "scalemae": {
+        "accuracy": 0.5879214164443366,
+        "f1_macro": 0.1975149864628363,
+        "f1_weighted": 0.5613788693158852,
+        "kappa": 0.18005395391454992
+      },
+      "terrafm": {
+        "accuracy": 0.6269706524375455,
+        "f1_macro": 0.175348682772359,
+        "f1_weighted": 0.5789826462926019,
+        "kappa": 0.19119019710132357
+      },
+      "terramind": {
+        "accuracy": 0.6344894494300267,
+        "f1_macro": 0.15961980168899198,
+        "f1_weighted": 0.5784417346978838,
+        "kappa": 0.18968139492422853
+      },
+      "gse": {
+        "accuracy": 0.6446762066456464,
+        "f1_macro": 0.19345654774426813,
+        "f1_weighted": 0.5985641640250423,
+        "kappa": 0.25523963309159403
+      }
+    }
+  },
+  "spatial_agg": {
+    "agrifm": {
+      "accuracy": 0.5739532236267076,
+      "f1_macro": 0.17301104569024678,
+      "f1_weighted": 0.5198808037297257,
+      "kappa": 0.18034072197268997,
+      "accuracy_std": 0.05916357710749504,
+      "f1_macro_std": 0.037754411749975285,
+      "f1_weighted_std": 0.050321807656519627,
+      "kappa_std": 0.06711006188707648,
+      "n_folds": 5
+    },
+    "dofa": {
+      "accuracy": 0.5547846999392447,
+      "f1_macro": 0.18113102894583175,
+      "f1_weighted": 0.49889784861350484,
+      "kappa": 0.14083484779088606,
+      "accuracy_std": 0.042699415531031175,
+      "f1_macro_std": 0.02532136493602539,
+      "f1_weighted_std": 0.04470561335746552,
+      "kappa_std": 0.03131178824259747,
+      "n_folds": 5
+    },
+    "prithvi": {
+      "accuracy": 0.5762964412520163,
+      "f1_macro": 0.2214797208937717,
+      "f1_weighted": 0.5330226309275303,
+      "kappa": 0.21756447774243845,
+      "accuracy_std": 0.03483972456295347,
+      "f1_macro_std": 0.0431086233072578,
+      "f1_weighted_std": 0.04307443910028916,
+      "kappa_std": 0.05483579900494316,
+      "n_folds": 5
+    },
+    "satmae": {
+      "accuracy": 0.5594701539898356,
+      "f1_macro": 0.09174122115779751,
+      "f1_weighted": 0.42344963425589077,
+      "kappa": 0.009454303022839982,
+      "accuracy_std": 0.052449908828859845,
+      "f1_macro_std": 0.0065179245918383965,
+      "f1_weighted_std": 0.06607922120420949,
+      "kappa_std": 0.009883030092429903,
+      "n_folds": 5
+    },
+    "scalemae": {
+      "accuracy": 0.553938167308955,
+      "f1_macro": 0.1742261254078153,
+      "f1_weighted": 0.4977756676742587,
+      "kappa": 0.13555399723392245,
+      "accuracy_std": 0.03904271616817101,
+      "f1_macro_std": 0.028635244325245994,
+      "f1_weighted_std": 0.05508974825096293,
+      "kappa_std": 0.03705390439400353,
+      "n_folds": 5
+    },
+    "terrafm": {
+      "accuracy": 0.5829247349869987,
+      "f1_macro": 0.22412300651806247,
+      "f1_weighted": 0.5487291131176517,
+      "kappa": 0.22623600478456093,
+      "accuracy_std": 0.0343272878611491,
+      "f1_macro_std": 0.0272669320695192,
+      "f1_weighted_std": 0.03269528198476196,
+      "kappa_std": 0.02895789785090375,
+      "n_folds": 5
+    },
+    "terramind": {
+      "accuracy": 0.584631116617612,
+      "f1_macro": 0.21737026983015162,
+      "f1_weighted": 0.546469066388353,
+      "kappa": 0.22839719233553427,
+      "accuracy_std": 0.04218126569749341,
+      "f1_macro_std": 0.03236579369967649,
+      "f1_weighted_std": 0.036338405523823725,
+      "kappa_std": 0.029128821708441145,
+      "n_folds": 5
+    },
+    "gse": {
+      "accuracy": 0.613104301233801,
+      "f1_macro": 0.24022518042170385,
+      "f1_weighted": 0.5762186700119942,
+      "kappa": 0.2888070284981792,
+      "accuracy_std": 0.04952638445253641,
+      "f1_macro_std": 0.026917690434245706,
+      "f1_weighted_std": 0.04376447629905098,
+      "kappa_std": 0.031036686027678523,
+      "n_folds": 5
+    },
+    "Best_Single": {
+      "accuracy": 0.613104301233801,
+      "f1_macro": 0.24022518042170385,
+      "f1_weighted": 0.5762186700119942,
+      "kappa": 0.2888070284981792,
+      "accuracy_std": 0.04952638445253641,
+      "f1_macro_std": 0.026917690434245706,
+      "f1_weighted_std": 0.04376447629905098,
+      "kappa_std": 0.031036686027678523,
+      "n_folds": 5
+    },
+    "Oracle_Single": {
+      "accuracy": 0.6150357353236127,
+      "f1_macro": 0.2384810167197867,
+      "f1_weighted": 0.5758628425209824,
+      "kappa": 0.2883370561154336,
+      "accuracy_std": 0.04568187896691975,
+      "f1_macro_std": 0.02584456721233739,
+      "f1_weighted_std": 0.04445340144870066,
+      "kappa_std": 0.03133371412161703,
+      "n_folds": 5
+    },
+    "TopK": {
+      "accuracy": 0.6139557935475803,
+      "f1_macro": 0.2163606794498242,
+      "f1_weighted": 0.5518928977647107,
+      "kappa": 0.23764314749548016,
+      "accuracy_std": 0.044111059893218466,
+      "f1_macro_std": 0.04334989680153643,
+      "f1_weighted_std": 0.03901963434665865,
+      "kappa_std": 0.05128824581725698,
+      "n_folds": 5
+    },
+    "Weighted": {
+      "accuracy": 0.621314537671866,
+      "f1_macro": 0.229151144609194,
+      "f1_weighted": 0.5606319735500946,
+      "kappa": 0.25437160132420206,
+      "accuracy_std": 0.04267171540164792,
+      "f1_macro_std": 0.03305626720145081,
+      "f1_weighted_std": 0.038106685990854004,
+      "kappa_std": 0.046363026093576475,
+      "n_folds": 5
+    },
+    "SVE": {
+      "accuracy": 0.4053094261252476,
+      "f1_macro": 0.23037240142509852,
+      "f1_weighted": 0.4477708065345702,
+      "kappa": 0.22166281253698855,
+      "accuracy_std": 0.07158919417170838,
+      "f1_macro_std": 0.042057540016446245,
+      "f1_weighted_std": 0.07120491422581714,
+      "kappa_std": 0.04013494740476927,
+      "n_folds": 5
+    },
+    "Stacking": {
+      "accuracy": 0.49726437229363707,
+      "f1_macro": 0.2791862188254428,
+      "f1_weighted": 0.5390549119185335,
+      "kappa": 0.2979917208405014,
+      "accuracy_std": 0.05943085605107112,
+      "f1_macro_std": 0.0309773286016073,
+      "f1_weighted_std": 0.04790536147048504,
+      "kappa_std": 0.0282676269271377,
+      "n_folds": 5
+    }
+  },
+  "spatial_fusion_stats": {
+    "TopK": {
+      "n_folds": 5,
+      "per_fold_delta": {
+        "Fold_0": 0.004829751267809712,
+        "Fold_1": 0.01086688071128672,
+        "Fold_2": -0.030287341444473204,
+        "Fold_3": 0.015210043457266953,
+        "Fold_4": 0.0036381275770069887
+      },
+      "mean_delta": 0.0008514923137794339,
+      "std_delta": 0.018025640376369088,
+      "wins": 4,
+      "ties": 0,
+      "losses": 1,
+      "t_stat": 0.10562702107523782,
+      "p_value_paired_t": 0.9209633352285242
+    },
+    "Weighted": {
+      "n_folds": 5,
+      "per_fold_delta": {
+        "Fold_0": 0.0038638010142477697,
+        "Fold_1": 0.02272165966905404,
+        "Fold_2": -0.01501423763914056,
+        "Fold_3": 0.023901496861419513,
+        "Fold_4": 0.005578462284744123
+      },
+      "mean_delta": 0.008210236438064978,
+      "std_delta": 0.015984296904405226,
+      "wins": 4,
+      "ties": 0,
+      "losses": 1,
+      "t_stat": 1.1485426538717158,
+      "p_value_paired_t": 0.314757319324945
+    },
+    "SVE": {
+      "n_folds": 5,
+      "per_fold_delta": {
+        "Fold_0": -0.13257667230137649,
+        "Fold_1": -0.22030130896517663,
+        "Fold_2": -0.35490551384933994,
+        "Fold_3": -0.13157894736842107,
+        "Fold_4": -0.1996119330584526
+      },
+      "mean_delta": -0.20779487510855335,
+      "std_delta": 0.09128466072396595,
+      "wins": 0,
+      "ties": 0,
+      "losses": 5,
+      "t_stat": -5.090049767768008,
+      "p_value_paired_t": 0.007031212115007525
+    },
+    "Stacking": {
+      "n_folds": 5,
+      "per_fold_delta": {
+        "Fold_0": -0.058681477903888,
+        "Fold_1": -0.12694492467275875,
+        "Fold_2": -0.22676676158426096,
+        "Fold_3": -0.06615161757605026,
+        "Fold_4": -0.10065486296386128
+      },
+      "mean_delta": -0.11583992894016384,
+      "std_delta": 0.06781350560629604,
+      "wins": 0,
+      "ties": 0,
+      "losses": 5,
+      "t_stat": -3.8196809515021246,
+      "p_value_paired_t": 0.018783431435861114
+    }
+  },
+  "spatial_per_class": {
+    "agrifm": {
+      "Chickpea/Lentil": {
+        "precision": 0.1111111111111111,
+        "recall": 0.02127659574468085,
+        "f1-score": 0.03571428571428571,
+        "support": 188.0
+      },
+      "Fallow": {
+        "precision": 0.21428571428571427,
+        "recall": 0.03488372093023256,
+        "f1-score": 0.06,
+        "support": 86.0
+      },
+      "Mango Orchard": {
+        "precision": 0.2702702702702703,
+        "recall": 0.09009009009009009,
+        "f1-score": 0.13513513513513514,
+        "support": 111.0
+      },
+      "Mustard": {
+        "precision": 0.3714180749448935,
+        "recall": 0.21992603872090494,
+        "f1-score": 0.27626724962426563,
+        "support": 4597.0
+      },
+      "Pea": {
+        "precision": 0.024615384615384615,
+        "recall": 0.02,
+        "f1-score": 0.022068965517241378,
+        "support": 400.0
+      },
+      "Pigeon pea": {
+        "precision": 0.25,
+        "recall": 0.02735562310030395,
+        "f1-score": 0.049315068493150684,
+        "support": 329.0
+      },
+      "Potato": {
+        "precision": 0.20476190476190476,
+        "recall": 0.0882051282051282,
+        "f1-score": 0.12329749103942653,
+        "support": 975.0
+      },
+      "Sugarcane": {
+        "precision": 0.5573905862923204,
+        "recall": 0.3424657534246575,
+        "f1-score": 0.42426147077309867,
+        "support": 1971.0
+      },
+      "Vegetable": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 116.0
+      },
+      "Wheat": {
+        "precision": 0.6361761103590537,
+        "recall": 0.8548289302728453,
+        "f1-score": 0.7294700273486584,
+        "support": 11545.0
+      },
+      "accuracy": 0.5746136430751058,
+      "macro avg": {
+        "precision": 0.2640029156640653,
+        "recall": 0.16990318804888432,
+        "f1-score": 0.18555296936452623,
+        "support": 20318.0
+      },
+      "weighted avg": {
+        "precision": 0.5173607343983456,
+        "recall": 0.5746136430751058,
+        "f1-score": 0.5266312114566226,
+        "support": 20318.0
+      }
+    },
+    "dofa": {
+      "Chickpea/Lentil": {
+        "precision": 0.20588235294117646,
+        "recall": 0.03723404255319149,
+        "f1-score": 0.06306306306306306,
+        "support": 188.0
+      },
+      "Fallow": {
+        "precision": 0.43478260869565216,
+        "recall": 0.11627906976744186,
+        "f1-score": 0.1834862385321101,
+        "support": 86.0
+      },
+      "Mango Orchard": {
+        "precision": 0.5,
+        "recall": 0.1891891891891892,
+        "f1-score": 0.27450980392156865,
+        "support": 111.0
+      },
+      "Mustard": {
+        "precision": 0.3564582382473756,
+        "recall": 0.16989340874483358,
+        "f1-score": 0.23011196228638775,
+        "support": 4597.0
+      },
+      "Pea": {
+        "precision": 0.20967741935483872,
+        "recall": 0.0325,
+        "f1-score": 0.05627705627705628,
+        "support": 400.0
+      },
+      "Pigeon pea": {
+        "precision": 0.07692307692307693,
+        "recall": 0.00911854103343465,
+        "f1-score": 0.016304347826086956,
+        "support": 329.0
+      },
+      "Potato": {
+        "precision": 0.291044776119403,
+        "recall": 0.16,
+        "f1-score": 0.20648577101257445,
+        "support": 975.0
+      },
+      "Sugarcane": {
+        "precision": 0.43588082901554404,
+        "recall": 0.34145104008117705,
+        "f1-score": 0.3829302987197724,
+        "support": 1971.0
+      },
+      "Vegetable": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 116.0
+      },
+      "Wheat": {
+        "precision": 0.6068564934654965,
+        "recall": 0.8325682113469034,
+        "f1-score": 0.7020157756354075,
+        "support": 11545.0
+      },
+      "accuracy": 0.5549758834530958,
+      "macro avg": {
+        "precision": 0.31175057947625634,
+        "recall": 0.1888233502716171,
+        "f1-score": 0.21151843172740273,
+        "support": 20318.0
+      },
+      "weighted avg": {
+        "precision": 0.4935752709783834,
+        "recall": 0.5549758834530958,
+        "f1-score": 0.5022471345312409,
+        "support": 20318.0
+      }
+    },
+    "prithvi": {
+      "Chickpea/Lentil": {
+        "precision": 0.3090909090909091,
+        "recall": 0.09042553191489362,
+        "f1-score": 0.13991769547325103,
+        "support": 188.0
+      },
+      "Fallow": {
+        "precision": 0.30434782608695654,
+        "recall": 0.08139534883720931,
+        "f1-score": 0.12844036697247707,
+        "support": 86.0
+      },
+      "Mango Orchard": {
+        "precision": 0.29069767441860467,
+        "recall": 0.22522522522522523,
+        "f1-score": 0.25380710659898476,
+        "support": 111.0
+      },
+      "Mustard": {
+        "precision": 0.4122171945701357,
+        "recall": 0.19817272134000435,
+        "f1-score": 0.2676656383135008,
+        "support": 4597.0
+      },
+      "Pea": {
+        "precision": 0.3262411347517731,
+        "recall": 0.115,
+        "f1-score": 0.17005545286506468,
+        "support": 400.0
+      },
+      "Pigeon pea": {
+        "precision": 0.3877551020408163,
+        "recall": 0.17325227963525835,
+        "f1-score": 0.23949579831932774,
+        "support": 329.0
+      },
+      "Potato": {
+        "precision": 0.24336283185840707,
+        "recall": 0.11282051282051282,
+        "f1-score": 0.15416958654519972,
+        "support": 975.0
+      },
+      "Sugarcane": {
+        "precision": 0.46326276463262767,
+        "recall": 0.5662100456621004,
+        "f1-score": 0.5095890410958904,
+        "support": 1971.0
+      },
+      "Vegetable": {
+        "precision": 0.06666666666666667,
+        "recall": 0.008620689655172414,
+        "f1-score": 0.015267175572519083,
+        "support": 116.0
+      },
+      "Wheat": {
+        "precision": 0.6376860622462788,
+        "recall": 0.8163707232568211,
+        "f1-score": 0.7160493827160493,
+        "support": 11545.0
+      },
+      "accuracy": 0.576582340781573,
+      "macro avg": {
+        "precision": 0.34413281663631756,
+        "recall": 0.23874930783471973,
+        "f1-score": 0.25944572444722647,
+        "support": 20318.0
+      },
+      "weighted avg": {
+        "precision": 0.5310448549977145,
+        "recall": 0.576582340781573,
+        "f1-score": 0.5348004079124968,
+        "support": 20318.0
+      }
+    },
+    "satmae": {
+      "Chickpea/Lentil": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 188.0
+      },
+      "Fallow": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 86.0
+      },
+      "Mango Orchard": {
+        "precision": 0.4375,
+        "recall": 0.12612612612612611,
+        "f1-score": 0.1958041958041958,
+        "support": 111.0
+      },
+      "Mustard": {
+        "precision": 0.2676348547717842,
+        "recall": 0.028061779421361756,
+        "f1-score": 0.050797401063201415,
+        "support": 4597.0
+      },
+      "Pea": {
+        "precision": 0.3333333333333333,
+        "recall": 0.0025,
+        "f1-score": 0.004962779156327543,
+        "support": 400.0
+      },
+      "Pigeon pea": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 329.0
+      },
+      "Potato": {
+        "precision": 0.057692307692307696,
+        "recall": 0.003076923076923077,
+        "f1-score": 0.005842259006815969,
+        "support": 975.0
+      },
+      "Sugarcane": {
+        "precision": 0.22727272727272727,
+        "recall": 0.0076103500761035,
+        "f1-score": 0.014727540500736377,
+        "support": 1971.0
+      },
+      "Vegetable": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 116.0
+      },
+      "Wheat": {
+        "precision": 0.5699389623601221,
+        "recall": 0.9705500216543959,
+        "f1-score": 0.7181541419644287,
+        "support": 11545.0
+      },
+      "accuracy": 0.5594546707353086,
+      "macro avg": {
+        "precision": 0.18933721854302746,
+        "recall": 0.11379252003549103,
+        "f1-score": 0.09902883174957058,
+        "support": 20318.0
+      },
+      "weighted avg": {
+        "precision": 0.418169265017294,
+        "recall": 0.5594546707353086,
+        "f1-score": 0.42243571138509,
+        "support": 20318.0
+      }
+    },
+    "scalemae": {
+      "Chickpea/Lentil": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 188.0
+      },
+      "Fallow": {
+        "precision": 0.09090909090909091,
+        "recall": 0.05813953488372093,
+        "f1-score": 0.07092198581560284,
+        "support": 86.0
+      },
+      "Mango Orchard": {
+        "precision": 0.463768115942029,
+        "recall": 0.2882882882882883,
+        "f1-score": 0.35555555555555557,
+        "support": 111.0
+      },
+      "Mustard": {
+        "precision": 0.37809315866084425,
+        "recall": 0.2260169675875571,
+        "f1-score": 0.2829135466303608,
+        "support": 4597.0
+      },
+      "Pea": {
+        "precision": 0.23076923076923078,
+        "recall": 0.03,
+        "f1-score": 0.05309734513274336,
+        "support": 400.0
+      },
+      "Pigeon pea": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 329.0
+      },
+      "Potato": {
+        "precision": 0.2,
+        "recall": 0.07897435897435898,
+        "f1-score": 0.11323529411764706,
+        "support": 975.0
+      },
+      "Sugarcane": {
+        "precision": 0.4074803149606299,
+        "recall": 0.2100456621004566,
+        "f1-score": 0.2772012052226314,
+        "support": 1971.0
+      },
+      "Vegetable": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 116.0
+      },
+      "Wheat": {
+        "precision": 0.6059998747416546,
+        "recall": 0.8381117366825466,
+        "f1-score": 0.7034021517883106,
+        "support": 11545.0
+      },
+      "accuracy": 0.5539423171572005,
+      "macro avg": {
+        "precision": 0.237701978598348,
+        "recall": 0.17295765485169284,
+        "f1-score": 0.18563270842628515,
+        "support": 20318.0
+      },
+      "weighted avg": {
+        "precision": 0.4864706486878208,
+        "recall": 0.5539423171572005,
+        "f1-score": 0.4993062456449568,
+        "support": 20318.0
+      }
+    },
+    "terrafm": {
+      "Chickpea/Lentil": {
+        "precision": 0.25925925925925924,
+        "recall": 0.03723404255319149,
+        "f1-score": 0.06511627906976744,
+        "support": 188.0
+      },
+      "Fallow": {
+        "precision": 0.22580645161290322,
+        "recall": 0.08139534883720931,
+        "f1-score": 0.11965811965811966,
+        "support": 86.0
+      },
+      "Mango Orchard": {
+        "precision": 0.17777777777777778,
+        "recall": 0.14414414414414414,
+        "f1-score": 0.15920398009950248,
+        "support": 111.0
+      },
+      "Mustard": {
+        "precision": 0.42408376963350786,
+        "recall": 0.28192299325647163,
+        "f1-score": 0.3386907095256762,
+        "support": 4597.0
+      },
+      "Pea": {
+        "precision": 0.2857142857142857,
+        "recall": 0.145,
+        "f1-score": 0.19237147595356552,
+        "support": 400.0
+      },
+      "Pigeon pea": {
+        "precision": 0.2781065088757396,
+        "recall": 0.14285714285714285,
+        "f1-score": 0.18875502008032127,
+        "support": 329.0
+      },
+      "Potato": {
+        "precision": 0.3562386980108499,
+        "recall": 0.20205128205128206,
+        "f1-score": 0.25785340314136124,
+        "support": 975.0
+      },
+      "Sugarcane": {
+        "precision": 0.4860117111255693,
+        "recall": 0.3789954337899543,
+        "f1-score": 0.4258836944127708,
+        "support": 1971.0
+      },
+      "Vegetable": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 116.0
+      },
+      "Wheat": {
+        "precision": 0.6473885698660103,
+        "recall": 0.8202685145084452,
+        "f1-score": 0.7236465059412371,
+        "support": 11545.0
+      },
+      "accuracy": 0.5829806083275912,
+      "macro avg": {
+        "precision": 0.3140387031875903,
+        "recall": 0.2233868901997841,
+        "f1-score": 0.24711791878823214,
+        "support": 20318.0
+      },
+      "weighted avg": {
+        "precision": 0.5425018272426428,
+        "recall": 0.5829806083275912,
+        "f1-score": 0.5503266574006361,
+        "support": 20318.0
+      }
+    },
+    "terramind": {
+      "Chickpea/Lentil": {
+        "precision": 0.17391304347826086,
+        "recall": 0.06382978723404255,
+        "f1-score": 0.0933852140077821,
+        "support": 188.0
+      },
+      "Fallow": {
+        "precision": 0.2,
+        "recall": 0.03488372093023256,
+        "f1-score": 0.0594059405940594,
+        "support": 86.0
+      },
+      "Mango Orchard": {
+        "precision": 0.5106382978723404,
+        "recall": 0.21621621621621623,
+        "f1-score": 0.3037974683544304,
+        "support": 111.0
+      },
+      "Mustard": {
+        "precision": 0.40297542043984474,
+        "recall": 0.27104633456602134,
+        "f1-score": 0.3240993627259722,
+        "support": 4597.0
+      },
+      "Pea": {
+        "precision": 0.3333333333333333,
+        "recall": 0.1175,
+        "f1-score": 0.17375231053604437,
+        "support": 400.0
+      },
+      "Pigeon pea": {
+        "precision": 0.26605504587155965,
+        "recall": 0.08814589665653495,
+        "f1-score": 0.1324200913242009,
+        "support": 329.0
+      },
+      "Potato": {
+        "precision": 0.4028776978417266,
+        "recall": 0.1723076923076923,
+        "f1-score": 0.2413793103448276,
+        "support": 975.0
+      },
+      "Sugarcane": {
+        "precision": 0.4762954796030871,
+        "recall": 0.4383561643835616,
+        "f1-score": 0.4565389696169089,
+        "support": 1971.0
+      },
+      "Vegetable": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 116.0
+      },
+      "Wheat": {
+        "precision": 0.6491720268235938,
+        "recall": 0.8217410134257255,
+        "f1-score": 0.7253335372147254,
+        "support": 11545.0
+      },
+      "accuracy": 0.58470321882075,
+      "macro avg": {
+        "precision": 0.34152603452637464,
+        "recall": 0.22240268257200269,
+        "f1-score": 0.2510112204718951,
+        "support": 20318.0
+      },
+      "weighted avg": {
+        "precision": 0.5416967787083642,
+        "recall": 0.58470321882075,
+        "f1-score": 0.5496848891952164,
+        "support": 20318.0
+      }
+    },
+    "gse": {
+      "Chickpea/Lentil": {
+        "precision": 0.358974358974359,
+        "recall": 0.22340425531914893,
+        "f1-score": 0.2754098360655738,
+        "support": 188.0
+      },
+      "Fallow": {
+        "precision": 0.2857142857142857,
+        "recall": 0.023255813953488372,
+        "f1-score": 0.043010752688172046,
+        "support": 86.0
+      },
+      "Mango Orchard": {
+        "precision": 0.3013698630136986,
+        "recall": 0.1981981981981982,
+        "f1-score": 0.2391304347826087,
+        "support": 111.0
+      },
+      "Mustard": {
+        "precision": 0.4404107077374404,
+        "recall": 0.26125734174461607,
+        "f1-score": 0.3279628618241398,
+        "support": 4597.0
+      },
+      "Pea": {
+        "precision": 0.4583333333333333,
+        "recall": 0.165,
+        "f1-score": 0.2426470588235294,
+        "support": 400.0
+      },
+      "Pigeon pea": {
+        "precision": 0.07692307692307693,
+        "recall": 0.00303951367781155,
+        "f1-score": 0.005847953216374269,
+        "support": 329.0
+      },
+      "Potato": {
+        "precision": 0.5366906474820143,
+        "recall": 0.38256410256410256,
+        "f1-score": 0.4467065868263473,
+        "support": 975.0
+      },
+      "Sugarcane": {
+        "precision": 0.4913920314805706,
+        "recall": 0.5068493150684932,
+        "f1-score": 0.499000999000999,
+        "support": 1971.0
+      },
+      "Vegetable": {
+        "precision": 1.0,
+        "recall": 0.008620689655172414,
+        "f1-score": 0.017094017094017096,
+        "support": 116.0
+      },
+      "Wheat": {
+        "precision": 0.6713537358698649,
+        "recall": 0.8436552620181897,
+        "f1-score": 0.7477065980885119,
+        "support": 11545.0
+      },
+      "accuracy": 0.6126095088099223,
+      "macro avg": {
+        "precision": 0.46211620405286435,
+        "recall": 0.2615844492199221,
+        "f1-score": 0.28445170984102736,
+        "support": 20318.0
+      },
+      "weighted avg": {
+        "precision": 0.5766958198604157,
+        "recall": 0.6126095088099223,
+        "f1-score": 0.5779098828731658,
+        "support": 20318.0
+      }
+    },
+    "Best_Single": {
+      "Chickpea/Lentil": {
+        "precision": 0.358974358974359,
+        "recall": 0.22340425531914893,
+        "f1-score": 0.2754098360655738,
+        "support": 188.0
+      },
+      "Fallow": {
+        "precision": 0.2857142857142857,
+        "recall": 0.023255813953488372,
+        "f1-score": 0.043010752688172046,
+        "support": 86.0
+      },
+      "Mango Orchard": {
+        "precision": 0.3013698630136986,
+        "recall": 0.1981981981981982,
+        "f1-score": 0.2391304347826087,
+        "support": 111.0
+      },
+      "Mustard": {
+        "precision": 0.4404107077374404,
+        "recall": 0.26125734174461607,
+        "f1-score": 0.3279628618241398,
+        "support": 4597.0
+      },
+      "Pea": {
+        "precision": 0.4583333333333333,
+        "recall": 0.165,
+        "f1-score": 0.2426470588235294,
+        "support": 400.0
+      },
+      "Pigeon pea": {
+        "precision": 0.07692307692307693,
+        "recall": 0.00303951367781155,
+        "f1-score": 0.005847953216374269,
+        "support": 329.0
+      },
+      "Potato": {
+        "precision": 0.5366906474820143,
+        "recall": 0.38256410256410256,
+        "f1-score": 0.4467065868263473,
+        "support": 975.0
+      },
+      "Sugarcane": {
+        "precision": 0.4913920314805706,
+        "recall": 0.5068493150684932,
+        "f1-score": 0.499000999000999,
+        "support": 1971.0
+      },
+      "Vegetable": {
+        "precision": 1.0,
+        "recall": 0.008620689655172414,
+        "f1-score": 0.017094017094017096,
+        "support": 116.0
+      },
+      "Wheat": {
+        "precision": 0.6713537358698649,
+        "recall": 0.8436552620181897,
+        "f1-score": 0.7477065980885119,
+        "support": 11545.0
+      },
+      "accuracy": 0.6126095088099223,
+      "macro avg": {
+        "precision": 0.46211620405286435,
+        "recall": 0.2615844492199221,
+        "f1-score": 0.28445170984102736,
+        "support": 20318.0
+      },
+      "weighted avg": {
+        "precision": 0.5766958198604157,
+        "recall": 0.6126095088099223,
+        "f1-score": 0.5779098828731658,
+        "support": 20318.0
+      }
+    },
+    "Oracle_Single": {
+      "Chickpea/Lentil": {
+        "precision": 0.34782608695652173,
+        "recall": 0.0425531914893617,
+        "f1-score": 0.07582938388625593,
+        "support": 188.0
+      },
+      "Fallow": {
+        "precision": 0.38461538461538464,
+        "recall": 0.05813953488372093,
+        "f1-score": 0.10101010101010101,
+        "support": 86.0
+      },
+      "Mango Orchard": {
+        "precision": 0.2638888888888889,
+        "recall": 0.17117117117117117,
+        "f1-score": 0.20765027322404372,
+        "support": 111.0
+      },
+      "Mustard": {
+        "precision": 0.47818930041152263,
+        "recall": 0.2527735479660648,
+        "f1-score": 0.3307243489398036,
+        "support": 4597.0
+      },
+      "Pea": {
+        "precision": 0.4383561643835616,
+        "recall": 0.16,
+        "f1-score": 0.23443223443223443,
+        "support": 400.0
+      },
+      "Pigeon pea": {
+        "precision": 0.23809523809523808,
+        "recall": 0.030395136778115502,
+        "f1-score": 0.05390835579514825,
+        "support": 329.0
+      },
+      "Potato": {
+        "precision": 0.5102599179206566,
+        "recall": 0.38256410256410256,
+        "f1-score": 0.4372801875732708,
+        "support": 975.0
+      },
+      "Sugarcane": {
+        "precision": 0.4873749404478323,
+        "recall": 0.5190258751902588,
+        "f1-score": 0.5027027027027027,
+        "support": 1971.0
+      },
+      "Vegetable": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 116.0
+      },
+      "Wheat": {
+        "precision": 0.6655149051490515,
+        "recall": 0.8508445214378518,
+        "f1-score": 0.7468542102261927,
+        "support": 11545.0
+      },
+      "accuracy": 0.6145782065163894,
+      "macro avg": {
+        "precision": 0.38141208268686577,
+        "recall": 0.2467467081480647,
+        "f1-score": 0.26903917977897535,
+        "support": 20318.0
+      },
+      "weighted avg": {
+        "precision": 0.5768855652481082,
+        "recall": 0.6145782065163894,
+        "f1-score": 0.5767028061356181,
+        "support": 20318.0
+      }
+    },
+    "TopK": {
+      "Chickpea/Lentil": {
+        "precision": 0.4444444444444444,
+        "recall": 0.0425531914893617,
+        "f1-score": 0.07766990291262135,
+        "support": 188.0
+      },
+      "Fallow": {
+        "precision": 0.8333333333333334,
+        "recall": 0.05813953488372093,
+        "f1-score": 0.10869565217391304,
+        "support": 86.0
+      },
+      "Mango Orchard": {
+        "precision": 0.59375,
+        "recall": 0.17117117117117117,
+        "f1-score": 0.26573426573426573,
+        "support": 111.0
+      },
+      "Mustard": {
+        "precision": 0.4654919236417034,
+        "recall": 0.20687404829236458,
+        "f1-score": 0.2864457831325301,
+        "support": 4597.0
+      },
+      "Pea": {
+        "precision": 0.4025974025974026,
+        "recall": 0.0775,
+        "f1-score": 0.129979035639413,
+        "support": 400.0
+      },
+      "Pigeon pea": {
+        "precision": 0.625,
+        "recall": 0.015197568389057751,
+        "f1-score": 0.02967359050445104,
+        "support": 329.0
+      },
+      "Potato": {
+        "precision": 0.5359281437125748,
+        "recall": 0.1835897435897436,
+        "f1-score": 0.2734912146676853,
+        "support": 975.0
+      },
+      "Sugarcane": {
+        "precision": 0.5313451004260499,
+        "recall": 0.4429223744292237,
+        "f1-score": 0.4831211953514112,
+        "support": 1971.0
+      },
+      "Vegetable": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 116.0
+      },
+      "Wheat": {
+        "precision": 0.6437457448783809,
+        "recall": 0.9009094846253789,
+        "f1-score": 0.7509205111544293,
+        "support": 11545.0
+      },
+      "accuracy": 0.6138399448764642,
+      "macro avg": {
+        "precision": 0.5075636093033891,
+        "recall": 0.20988571168700224,
+        "f1-score": 0.24057311512707197,
+        "support": 20318.0
+      },
+      "weighted avg": {
+        "precision": 0.5772967104991882,
+        "recall": 0.6138399448764642,
+        "f1-score": 0.5571539951540266,
+        "support": 20318.0
+      }
+    },
+    "Weighted": {
+      "Chickpea/Lentil": {
+        "precision": 0.4791666666666667,
+        "recall": 0.12234042553191489,
+        "f1-score": 0.19491525423728814,
+        "support": 188.0
+      },
+      "Fallow": {
+        "precision": 0.6666666666666666,
+        "recall": 0.046511627906976744,
+        "f1-score": 0.08695652173913043,
+        "support": 86.0
+      },
+      "Mango Orchard": {
+        "precision": 0.4864864864864865,
+        "recall": 0.16216216216216217,
+        "f1-score": 0.24324324324324326,
+        "support": 111.0
+      },
+      "Mustard": {
+        "precision": 0.49781897491821153,
+        "recall": 0.19860778768762236,
+        "f1-score": 0.2839371792878246,
+        "support": 4597.0
+      },
+      "Pea": {
+        "precision": 0.5853658536585366,
+        "recall": 0.12,
+        "f1-score": 0.1991701244813278,
+        "support": 400.0
+      },
+      "Pigeon pea": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 329.0
+      },
+      "Potato": {
+        "precision": 0.582089552238806,
+        "recall": 0.24,
+        "f1-score": 0.33986928104575165,
+        "support": 975.0
+      },
+      "Sugarcane": {
+        "precision": 0.5376093294460641,
+        "recall": 0.46778285134449515,
+        "f1-score": 0.5002712967986978,
+        "support": 1971.0
+      },
+      "Vegetable": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 116.0
+      },
+      "Wheat": {
+        "precision": 0.6458925262507721,
+        "recall": 0.9057600692940667,
+        "f1-score": 0.7540652605011718,
+        "support": 11545.0
+      },
+      "accuracy": 0.6210749089477311,
+      "macro avg": {
+        "precision": 0.448109605633221,
+        "recall": 0.2263164923927238,
+        "f1-score": 0.2602428161334436,
+        "support": 20318.0
+      },
+      "weighted avg": {
+        "precision": 0.5811611060717241,
+        "recall": 0.6210749089477311,
+        "f1-score": 0.5649739294783298,
+        "support": 20318.0
+      }
+    },
+    "SVE": {
+      "Chickpea/Lentil": {
+        "precision": 0.06796116504854369,
+        "recall": 0.2978723404255319,
+        "f1-score": 0.11067193675889328,
+        "support": 188.0
+      },
+      "Fallow": {
+        "precision": 0.03617571059431524,
+        "recall": 0.32558139534883723,
+        "f1-score": 0.06511627906976744,
+        "support": 86.0
+      },
+      "Mango Orchard": {
+        "precision": 0.1414141414141414,
+        "recall": 0.3783783783783784,
+        "f1-score": 0.20588235294117646,
+        "support": 111.0
+      },
+      "Mustard": {
+        "precision": 0.38794958499846294,
+        "recall": 0.2745268653469654,
+        "f1-score": 0.32152866242038214,
+        "support": 4597.0
+      },
+      "Pea": {
+        "precision": 0.1928020565552699,
+        "recall": 0.375,
+        "f1-score": 0.2546689303904924,
+        "support": 400.0
+      },
+      "Pigeon pea": {
+        "precision": 0.11944965603502189,
+        "recall": 0.5805471124620061,
+        "f1-score": 0.19813278008298754,
+        "support": 329.0
+      },
+      "Potato": {
+        "precision": 0.2594594594594595,
+        "recall": 0.49230769230769234,
+        "f1-score": 0.3398230088495575,
+        "support": 975.0
+      },
+      "Sugarcane": {
+        "precision": 0.40089820359281436,
+        "recall": 0.6793505834601725,
+        "f1-score": 0.5042364903031444,
+        "support": 1971.0
+      },
+      "Vegetable": {
+        "precision": 0.008766803039158387,
+        "recall": 0.12931034482758622,
+        "f1-score": 0.016420361247947456,
+        "support": 116.0
+      },
+      "Wheat": {
+        "precision": 0.7983706720977597,
+        "recall": 0.4074491121697705,
+        "f1-score": 0.539542352468888,
+        "support": 11545.0
+      },
+      "accuracy": 0.40688059848410274,
+      "macro avg": {
+        "precision": 0.24132474528349465,
+        "recall": 0.39403238247269406,
+        "f1-score": 0.25560231545332374,
+        "support": 20318.0
+      },
+      "weighted avg": {
+        "precision": 0.6000963909985412,
+        "recall": 0.40688059848410274,
+        "f1-score": 0.4552848981401235,
+        "support": 20318.0
+      }
+    },
+    "Stacking": {
+      "Chickpea/Lentil": {
+        "precision": 0.12548262548262548,
+        "recall": 0.34574468085106386,
+        "f1-score": 0.18413597733711048,
+        "support": 188.0
+      },
+      "Fallow": {
+        "precision": 0.0440251572327044,
+        "recall": 0.32558139534883723,
+        "f1-score": 0.07756232686980609,
+        "support": 86.0
+      },
+      "Mango Orchard": {
+        "precision": 0.11623246492985972,
+        "recall": 0.5225225225225225,
+        "f1-score": 0.1901639344262295,
+        "support": 111.0
+      },
+      "Mustard": {
+        "precision": 0.4714379514116875,
+        "recall": 0.3123776375897324,
+        "f1-score": 0.3757686772209865,
+        "support": 4597.0
+      },
+      "Pea": {
+        "precision": 0.31608133086876156,
+        "recall": 0.4275,
+        "f1-score": 0.36344314558979807,
+        "support": 400.0
+      },
+      "Pigeon pea": {
+        "precision": 0.17813267813267813,
+        "recall": 0.44072948328267475,
+        "f1-score": 0.2537182852143482,
+        "support": 329.0
+      },
+      "Potato": {
+        "precision": 0.3631805157593123,
+        "recall": 0.52,
+        "f1-score": 0.4276676507802615,
+        "support": 975.0
+      },
+      "Sugarcane": {
+        "precision": 0.4496274700356333,
+        "recall": 0.7042110603754439,
+        "f1-score": 0.5488335310399367,
+        "support": 1971.0
+      },
+      "Vegetable": {
+        "precision": 0.011083123425692695,
+        "recall": 0.1896551724137931,
+        "f1-score": 0.020942408376963352,
+        "support": 116.0
+      },
+      "Wheat": {
+        "precision": 0.8087480759363777,
+        "recall": 0.5461238631442182,
+        "f1-score": 0.6519828343932579,
+        "support": 11545.0
+      },
+      "accuracy": 0.4983266069495029,
+      "macro avg": {
+        "precision": 0.2884031393215333,
+        "recall": 0.4334445815528286,
+        "f1-score": 0.3094218771248698,
+        "support": 20318.0
+      },
+      "weighted avg": {
+        "precision": 0.6384051615376053,
+        "recall": 0.4983266069495029,
+        "f1-score": 0.5437027904055599,
+        "support": 20318.0
+      }
+    }
+  }
+}

@@ -1,0 +1,255 @@
+2026-06-22 07:39:55,983 | INFO | ============================================================
+2026-06-22 07:39:55,983 | INFO | Step 10: GTCR + L2,1 Group Sparse Projection
+2026-06-22 07:39:55,983 | INFO |   lambda_gtcr=0.01  lambda_l21=0.01
+2026-06-22 07:39:55,983 | INFO | ============================================================
+2026-06-22 07:39:55,983 | INFO | Auto-detected: ['prithvi', 'dofa', 'satmae', 'scalemae', 'croma']
+2026-06-22 07:39:55,983 | INFO | 
+============================================================
+2026-06-22 07:39:55,983 | INFO | Group Sparse Projection -- PRITHVI
+2026-06-22 07:39:55,983 | INFO | ============================================================
+2026-06-22 07:39:56,128 | INFO |   Train: (3927, 768), Test: (1023, 768), Classes: 8
+2026-06-22 07:39:56,167 | INFO | 
+  Training Baseline MLP...
+2026-06-22 07:39:57,328 | INFO |     [Baseline-prithvi] ep 001 | ce=1.3308 | val_acc=0.6565
+2026-06-22 07:39:58,622 | INFO |     [Baseline-prithvi] ep 020 | ce=0.2820 | val_acc=0.8651
+2026-06-22 07:39:59,990 | INFO |     [Baseline-prithvi] ep 040 | ce=0.1355 | val_acc=0.9122
+2026-06-22 07:40:01,353 | INFO |     [Baseline-prithvi] ep 060 | ce=0.0542 | val_acc=0.9288
+2026-06-22 07:40:02,718 | INFO |     [Baseline-prithvi] ep 080 | ce=0.0359 | val_acc=0.9377
+2026-06-22 07:40:03,061 | INFO |     [Baseline-prithvi] Early stop at epoch 85
+2026-06-22 07:40:03,061 | INFO |     [Baseline-prithvi] Best val acc: 0.9415
+2026-06-22 07:40:03,083 | INFO |   Baseline 2024: Acc=0.3939
+2026-06-22 07:40:03,083 | INFO | 
+  Training GTCR-only MLP (lambda_gtcr=0.01)...
+2026-06-22 07:40:03,363 | INFO |     [GTCR-prithvi] ep 001 | ce=1.3335 gtcr=2.9732 | val_acc=0.6590
+2026-06-22 07:40:05,159 | INFO |     [GTCR-prithvi] ep 020 | ce=0.2640 gtcr=3.9633 | val_acc=0.8753
+2026-06-22 07:40:07,049 | INFO |     [GTCR-prithvi] ep 040 | ce=0.1351 gtcr=3.8059 | val_acc=0.9173
+2026-06-22 07:40:08,934 | INFO |     [GTCR-prithvi] ep 060 | ce=0.0572 gtcr=3.1529 | val_acc=0.9313
+2026-06-22 07:40:10,821 | INFO |     [GTCR-prithvi] ep 080 | ce=0.0260 gtcr=2.5412 | val_acc=0.9364
+2026-06-22 07:40:11,763 | INFO |     [GTCR-prithvi] Early stop at epoch 90
+2026-06-22 07:40:11,764 | INFO |     [GTCR-prithvi] Best val acc: 0.9440
+2026-06-22 07:40:11,784 | INFO |   GTCR 2024: Acc=0.3715
+2026-06-22 07:40:11,784 | INFO | 
+  Training GTCR+L2,1 MLP (lambda_gtcr=0.01, lambda_l21=0.01)...
+2026-06-22 07:40:12,078 | INFO |     [GTCR+L21-prithvi] ep 001 | ce=1.5625 gtcr=0.7434 l21=255.11 | val_acc=0.5814
+2026-06-22 07:40:14,244 | INFO |     [GTCR+L21-prithvi] ep 020 | ce=0.3528 gtcr=0.3763 l21=220.62 | val_acc=0.8651
+2026-06-22 07:40:16,522 | INFO |     [GTCR+L21-prithvi] ep 040 | ce=0.1729 gtcr=0.2777 l21=191.04 | val_acc=0.9097
+2026-06-22 07:40:18,794 | INFO |     [GTCR+L21-prithvi] ep 060 | ce=0.0831 gtcr=0.2206 l21=171.97 | val_acc=0.9198
+2026-06-22 07:40:20,610 | INFO |     [GTCR+L21-prithvi] Early stop at epoch 76
+2026-06-22 07:40:20,610 | INFO |     [GTCR+L21-prithvi] Best val acc: 0.9338
+2026-06-22 07:40:20,630 | INFO |   GTCR+L2,1 2024: Acc=0.3812
+2026-06-22 07:40:20,631 | INFO |   Feature sparsity analysis:
+2026-06-22 07:40:20,631 | INFO |     Baseline: mean col norm = 0.5266, std = 0.1350
+2026-06-22 07:40:20,631 | INFO |     GTCR+L21: mean col norm = 0.2272, std = 0.0107
+2026-06-22 07:40:20,631 | INFO |     Zeroed features: 0/768 (0.0%)
+2026-06-22 07:40:21,055 | INFO |   Sparsity plot: /home/priyanka/crop_ml_experiments/results/plots/group_sparse_weights_prithvi.png
+2026-06-22 07:40:21,055 | INFO |   Delta GTCR vs Baseline: -0.0224
+2026-06-22 07:40:21,055 | INFO |   Delta GTCR+L2,1 vs Baseline: -0.0127
+2026-06-22 07:40:21,055 | INFO |   Per-class F1 (Baseline -> GTCR+L2,1):
+2026-06-22 07:40:21,055 | INFO |     Alfalfa        : 0.335 -> 0.355 (+0.021) ▲
+2026-06-22 07:40:21,055 | INFO |     Beans          : 0.252 -> 0.270 (+0.018) ▲
+2026-06-22 07:40:21,055 | INFO |     Clover         : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 07:40:21,055 | INFO |     Corn           : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 07:40:21,055 | INFO |     Pasture        : 0.683 -> 0.672 (-0.010) ▼
+2026-06-22 07:40:21,055 | INFO |     Rapeseed       : 0.068 -> 0.067 (-0.001) ─
+2026-06-22 07:40:21,055 | INFO |     Soybean        : 0.616 -> 0.594 (-0.023) ▼
+2026-06-22 07:40:21,055 | INFO |     Wheat          : 0.480 -> 0.456 (-0.024) ▼
+2026-06-22 07:40:21,386 | INFO |   Comparison plot: /home/priyanka/crop_ml_experiments/results/plots/group_sparse_comparison_prithvi.png
+2026-06-22 07:40:21,386 | INFO | 
+============================================================
+2026-06-22 07:40:21,386 | INFO | Group Sparse Projection -- DOFA
+2026-06-22 07:40:21,386 | INFO | ============================================================
+2026-06-22 07:40:21,396 | INFO |   Train: (3927, 768), Test: (1023, 768), Classes: 8
+2026-06-22 07:40:21,429 | INFO | 
+  Training Baseline MLP...
+2026-06-22 07:40:21,501 | INFO |     [Baseline-dofa] ep 001 | ce=1.1949 | val_acc=0.6743
+2026-06-22 07:40:22,784 | INFO |     [Baseline-dofa] ep 020 | ce=0.1130 | val_acc=0.9364
+2026-06-22 07:40:24,135 | INFO |     [Baseline-dofa] ep 040 | ce=0.0357 | val_acc=0.9453
+2026-06-22 07:40:25,483 | INFO |     [Baseline-dofa] ep 060 | ce=0.0198 | val_acc=0.9542
+2026-06-22 07:40:26,090 | INFO |     [Baseline-dofa] Early stop at epoch 69
+2026-06-22 07:40:26,090 | INFO |     [Baseline-dofa] Best val acc: 0.9618
+2026-06-22 07:40:26,110 | INFO |   Baseline 2024: Acc=0.2542
+2026-06-22 07:40:26,110 | INFO | 
+  Training GTCR-only MLP (lambda_gtcr=0.01)...
+2026-06-22 07:40:26,211 | INFO |     [GTCR-dofa] ep 001 | ce=1.2048 gtcr=2.0363 | val_acc=0.6641
+2026-06-22 07:40:28,002 | INFO |     [GTCR-dofa] ep 020 | ce=0.1084 gtcr=2.3279 | val_acc=0.9300
+2026-06-22 07:40:29,881 | INFO |     [GTCR-dofa] ep 040 | ce=0.0431 gtcr=2.2316 | val_acc=0.9415
+2026-06-22 07:40:31,759 | INFO |     [GTCR-dofa] ep 060 | ce=0.0152 gtcr=1.8060 | val_acc=0.9529
+2026-06-22 07:40:33,542 | INFO |     [GTCR-dofa] Early stop at epoch 79
+2026-06-22 07:40:33,542 | INFO |     [GTCR-dofa] Best val acc: 0.9567
+2026-06-22 07:40:33,562 | INFO |   GTCR 2024: Acc=0.2669
+2026-06-22 07:40:33,562 | INFO | 
+  Training GTCR+L2,1 MLP (lambda_gtcr=0.01, lambda_l21=0.01)...
+2026-06-22 07:40:33,683 | INFO |     [GTCR+L21-dofa] ep 001 | ce=1.6207 gtcr=0.8442 l21=255.19 | val_acc=0.5280
+2026-06-22 07:40:35,849 | INFO |     [GTCR+L21-dofa] ep 020 | ce=0.2507 gtcr=0.4777 l21=220.50 | val_acc=0.8868
+2026-06-22 07:40:38,130 | INFO |     [GTCR+L21-dofa] ep 040 | ce=0.0841 gtcr=0.3155 l21=190.59 | val_acc=0.9313
+2026-06-22 07:40:40,406 | INFO |     [GTCR+L21-dofa] ep 060 | ce=0.0429 gtcr=0.2472 l21=171.27 | val_acc=0.9478
+2026-06-22 07:40:42,680 | INFO |     [GTCR+L21-dofa] ep 080 | ce=0.0190 gtcr=0.2136 l21=162.75 | val_acc=0.9529
+2026-06-22 07:40:44,956 | INFO |     [GTCR+L21-dofa] ep 100 | ce=0.0133 gtcr=0.2097 l21=161.31 | val_acc=0.9529
+2026-06-22 07:40:44,957 | INFO |     [GTCR+L21-dofa] Best val acc: 0.9542
+2026-06-22 07:40:44,975 | INFO |   GTCR+L2,1 2024: Acc=0.2473
+2026-06-22 07:40:44,976 | INFO |   Feature sparsity analysis:
+2026-06-22 07:40:44,977 | INFO |     Baseline: mean col norm = 0.5155, std = 0.0895
+2026-06-22 07:40:44,977 | INFO |     GTCR+L21: mean col norm = 0.2111, std = 0.0101
+2026-06-22 07:40:44,977 | INFO |     Zeroed features: 0/768 (0.0%)
+2026-06-22 07:40:45,386 | INFO |   Sparsity plot: /home/priyanka/crop_ml_experiments/results/plots/group_sparse_weights_dofa.png
+2026-06-22 07:40:45,387 | INFO |   Delta GTCR vs Baseline: +0.0127
+2026-06-22 07:40:45,387 | INFO |   Delta GTCR+L2,1 vs Baseline: -0.0069
+2026-06-22 07:40:45,387 | INFO |   Per-class F1 (Baseline -> GTCR+L2,1):
+2026-06-22 07:40:45,387 | INFO |     Alfalfa        : 0.151 -> 0.156 (+0.006) ─
+2026-06-22 07:40:45,387 | INFO |     Beans          : 0.149 -> 0.161 (+0.011) ▲
+2026-06-22 07:40:45,387 | INFO |     Clover         : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 07:40:45,387 | INFO |     Corn           : 0.086 -> 0.075 (-0.011) ▼
+2026-06-22 07:40:45,387 | INFO |     Pasture        : 0.692 -> 0.694 (+0.002) ─
+2026-06-22 07:40:45,387 | INFO |     Rapeseed       : 0.045 -> 0.013 (-0.032) ▼
+2026-06-22 07:40:45,387 | INFO |     Soybean        : 0.357 -> 0.339 (-0.019) ▼
+2026-06-22 07:40:45,387 | INFO |     Wheat          : 0.318 -> 0.342 (+0.023) ▲
+2026-06-22 07:40:45,714 | INFO |   Comparison plot: /home/priyanka/crop_ml_experiments/results/plots/group_sparse_comparison_dofa.png
+2026-06-22 07:40:45,714 | INFO | 
+============================================================
+2026-06-22 07:40:45,714 | INFO | Group Sparse Projection -- SATMAE
+2026-06-22 07:40:45,714 | INFO | ============================================================
+2026-06-22 07:40:45,725 | INFO |   Train: (3927, 1024), Test: (1023, 1024), Classes: 8
+2026-06-22 07:40:45,770 | INFO | 
+  Training Baseline MLP...
+2026-06-22 07:40:45,850 | INFO |     [Baseline-satmae] ep 001 | ce=1.7572 | val_acc=0.3893
+2026-06-22 07:40:47,176 | INFO |     [Baseline-satmae] ep 020 | ce=0.0285 | val_acc=0.3397
+2026-06-22 07:40:47,246 | INFO |     [Baseline-satmae] Early stop at epoch 21
+2026-06-22 07:40:47,246 | INFO |     [Baseline-satmae] Best val acc: 0.3893
+2026-06-22 07:40:47,419 | INFO |   Baseline 2024: Acc=0.0978
+2026-06-22 07:40:47,419 | INFO | 
+  Training GTCR-only MLP (lambda_gtcr=0.01)...
+2026-06-22 07:40:47,523 | INFO |     [GTCR-satmae] ep 001 | ce=1.7369 gtcr=2.0192 | val_acc=0.3728
+2026-06-22 07:40:49,359 | INFO |     [GTCR-satmae] ep 020 | ce=0.0268 gtcr=1.8478 | val_acc=0.3257
+2026-06-22 07:40:49,552 | INFO |     [GTCR-satmae] Early stop at epoch 22
+2026-06-22 07:40:49,553 | INFO |     [GTCR-satmae] Best val acc: 0.3830
+2026-06-22 07:40:49,572 | INFO |   GTCR 2024: Acc=0.0929
+2026-06-22 07:40:49,572 | INFO | 
+  Training GTCR+L2,1 MLP (lambda_gtcr=0.01, lambda_l21=0.01)...
+2026-06-22 07:40:49,694 | INFO |     [GTCR+L21-satmae] ep 001 | ce=1.7867 gtcr=1.1798 l21=295.02 | val_acc=0.3842
+2026-06-22 07:40:51,878 | INFO |     [GTCR+L21-satmae] ep 020 | ce=0.8340 gtcr=0.7807 l21=248.35 | val_acc=0.3384
+2026-06-22 07:40:52,109 | INFO |     [GTCR+L21-satmae] Early stop at epoch 22
+2026-06-22 07:40:52,109 | INFO |     [GTCR+L21-satmae] Best val acc: 0.3855
+2026-06-22 07:40:52,129 | INFO |   GTCR+L2,1 2024: Acc=0.0929
+2026-06-22 07:40:52,129 | INFO |   Feature sparsity analysis:
+2026-06-22 07:40:52,130 | INFO |     Baseline: mean col norm = 0.3039, std = 0.0099
+2026-06-22 07:40:52,130 | INFO |     GTCR+L21: mean col norm = 0.2846, std = 0.0081
+2026-06-22 07:40:52,130 | INFO |     Zeroed features: 0/1024 (0.0%)
+2026-06-22 07:40:52,541 | INFO |   Sparsity plot: /home/priyanka/crop_ml_experiments/results/plots/group_sparse_weights_satmae.png
+2026-06-22 07:40:52,542 | INFO |   Delta GTCR vs Baseline: -0.0049
+2026-06-22 07:40:52,542 | INFO |   Delta GTCR+L2,1 vs Baseline: -0.0049
+2026-06-22 07:40:52,542 | INFO |   Per-class F1 (Baseline -> GTCR+L2,1):
+2026-06-22 07:40:52,542 | INFO |     Alfalfa        : 0.135 -> 0.129 (-0.006) ─
+2026-06-22 07:40:52,542 | INFO |     Beans          : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 07:40:52,542 | INFO |     Clover         : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 07:40:52,542 | INFO |     Corn           : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 07:40:52,542 | INFO |     Pasture        : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 07:40:52,542 | INFO |     Rapeseed       : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 07:40:52,542 | INFO |     Soybean        : 0.139 -> 0.137 (-0.002) ─
+2026-06-22 07:40:52,542 | INFO |     Wheat          : 0.062 -> 0.039 (-0.023) ▼
+2026-06-22 07:40:52,867 | INFO |   Comparison plot: /home/priyanka/crop_ml_experiments/results/plots/group_sparse_comparison_satmae.png
+2026-06-22 07:40:52,868 | INFO | 
+============================================================
+2026-06-22 07:40:52,868 | INFO | Group Sparse Projection -- SCALEMAE
+2026-06-22 07:40:52,868 | INFO | ============================================================
+2026-06-22 07:40:52,878 | INFO |   Train: (3927, 1024), Test: (1023, 1024), Classes: 8
+2026-06-22 07:40:52,915 | INFO | 
+  Training Baseline MLP...
+2026-06-22 07:40:52,995 | INFO |     [Baseline-scalemae] ep 001 | ce=1.6786 | val_acc=0.3995
+2026-06-22 07:40:54,319 | INFO |     [Baseline-scalemae] ep 020 | ce=1.5959 | val_acc=0.3995
+2026-06-22 07:40:54,389 | INFO |     [Baseline-scalemae] Early stop at epoch 21
+2026-06-22 07:40:54,390 | INFO |     [Baseline-scalemae] Best val acc: 0.3995
+2026-06-22 07:40:54,409 | INFO |   Baseline 2024: Acc=0.0704
+2026-06-22 07:40:54,409 | INFO | 
+  Training GTCR-only MLP (lambda_gtcr=0.01)...
+2026-06-22 07:40:54,520 | INFO |     [GTCR-scalemae] ep 001 | ce=1.7209 gtcr=0.0000 | val_acc=0.3995
+2026-06-22 07:40:56,335 | INFO |     [GTCR-scalemae] ep 020 | ce=1.5949 gtcr=-0.0000 | val_acc=0.3995
+2026-06-22 07:40:56,431 | INFO |     [GTCR-scalemae] Early stop at epoch 21
+2026-06-22 07:40:56,431 | INFO |     [GTCR-scalemae] Best val acc: 0.3995
+2026-06-22 07:40:56,453 | INFO |   GTCR 2024: Acc=0.0704
+2026-06-22 07:40:56,453 | INFO | 
+  Training GTCR+L2,1 MLP (lambda_gtcr=0.01, lambda_l21=0.01)...
+2026-06-22 07:40:56,574 | INFO |     [GTCR+L21-scalemae] ep 001 | ce=1.7242 gtcr=0.0000 l21=294.98 | val_acc=0.3995
+2026-06-22 07:40:58,741 | INFO |     [GTCR+L21-scalemae] ep 020 | ce=1.5927 gtcr=0.0000 l21=247.97 | val_acc=0.3995
+2026-06-22 07:40:58,856 | INFO |     [GTCR+L21-scalemae] Early stop at epoch 21
+2026-06-22 07:40:58,856 | INFO |     [GTCR+L21-scalemae] Best val acc: 0.3995
+2026-06-22 07:40:58,875 | INFO |   GTCR+L2,1 2024: Acc=0.0704
+2026-06-22 07:40:58,876 | INFO |   Feature sparsity analysis:
+2026-06-22 07:40:58,877 | INFO |     Baseline: mean col norm = 0.2888, std = 0.0085
+2026-06-22 07:40:58,877 | INFO |     GTCR+L21: mean col norm = 0.2870, std = 0.0085
+2026-06-22 07:40:58,877 | INFO |     Zeroed features: 0/1024 (0.0%)
+2026-06-22 07:40:59,296 | INFO |   Sparsity plot: /home/priyanka/crop_ml_experiments/results/plots/group_sparse_weights_scalemae.png
+2026-06-22 07:40:59,296 | INFO |   Delta GTCR vs Baseline: +0.0000
+2026-06-22 07:40:59,296 | INFO |   Delta GTCR+L2,1 vs Baseline: +0.0000
+2026-06-22 07:40:59,296 | INFO |   Per-class F1 (Baseline -> GTCR+L2,1):
+2026-06-22 07:40:59,296 | INFO |     Alfalfa        : 0.132 -> 0.132 (+0.000) ─
+2026-06-22 07:40:59,296 | INFO |     Beans          : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 07:40:59,296 | INFO |     Clover         : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 07:40:59,296 | INFO |     Corn           : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 07:40:59,296 | INFO |     Pasture        : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 07:40:59,296 | INFO |     Rapeseed       : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 07:40:59,296 | INFO |     Soybean        : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 07:40:59,296 | INFO |     Wheat          : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 07:40:59,619 | INFO |   Comparison plot: /home/priyanka/crop_ml_experiments/results/plots/group_sparse_comparison_scalemae.png
+2026-06-22 07:40:59,619 | INFO | 
+============================================================
+2026-06-22 07:40:59,619 | INFO | Group Sparse Projection -- CROMA
+2026-06-22 07:40:59,619 | INFO | ============================================================
+2026-06-22 07:40:59,627 | INFO |   Train: (3927, 768), Test: (1023, 768), Classes: 8
+2026-06-22 07:40:59,654 | INFO | 
+  Training Baseline MLP...
+2026-06-22 07:40:59,730 | INFO |     [Baseline-croma] ep 001 | ce=1.0891 | val_acc=0.7494
+2026-06-22 07:41:01,024 | INFO |     [Baseline-croma] ep 020 | ce=0.0089 | val_acc=0.9606
+2026-06-22 07:41:02,379 | INFO |     [Baseline-croma] ep 040 | ce=0.0019 | val_acc=0.9644
+2026-06-22 07:41:02,786 | INFO |     [Baseline-croma] Early stop at epoch 46
+2026-06-22 07:41:02,786 | INFO |     [Baseline-croma] Best val acc: 0.9746
+2026-06-22 07:41:02,806 | INFO |   Baseline 2024: Acc=0.4477
+2026-06-22 07:41:02,806 | INFO | 
+  Training GTCR-only MLP (lambda_gtcr=0.01)...
+2026-06-22 07:41:02,908 | INFO |     [GTCR-croma] ep 001 | ce=1.0569 gtcr=1.7423 | val_acc=0.7723
+2026-06-22 07:41:04,708 | INFO |     [GTCR-croma] ep 020 | ce=0.0138 gtcr=1.4439 | val_acc=0.9593
+2026-06-22 07:41:06,602 | INFO |     [GTCR-croma] ep 040 | ce=0.0013 gtcr=0.7409 | val_acc=0.9656
+2026-06-22 07:41:08,209 | INFO |     [GTCR-croma] Early stop at epoch 57
+2026-06-22 07:41:08,210 | INFO |     [GTCR-croma] Best val acc: 0.9720
+2026-06-22 07:41:08,229 | INFO |   GTCR 2024: Acc=0.4242
+2026-06-22 07:41:08,229 | INFO | 
+  Training GTCR+L2,1 MLP (lambda_gtcr=0.01, lambda_l21=0.01)...
+2026-06-22 07:41:08,348 | INFO |     [GTCR+L21-croma] ep 001 | ce=1.5874 gtcr=0.9582 l21=255.64 | val_acc=0.5687
+2026-06-22 07:41:10,520 | INFO |     [GTCR+L21-croma] ep 020 | ce=0.1248 gtcr=0.6145 l21=220.62 | val_acc=0.9300
+2026-06-22 07:41:12,798 | INFO |     [GTCR+L21-croma] ep 040 | ce=0.0280 gtcr=0.4173 l21=189.79 | val_acc=0.9517
+2026-06-22 07:41:15,072 | INFO |     [GTCR+L21-croma] ep 060 | ce=0.0133 gtcr=0.3263 l21=169.92 | val_acc=0.9580
+2026-06-22 07:41:17,344 | INFO |     [GTCR+L21-croma] ep 080 | ce=0.0071 gtcr=0.2896 l21=161.28 | val_acc=0.9529
+2026-06-22 07:41:17,344 | INFO |     [GTCR+L21-croma] Early stop at epoch 80
+2026-06-22 07:41:17,345 | INFO |     [GTCR+L21-croma] Best val acc: 0.9580
+2026-06-22 07:41:17,363 | INFO |   GTCR+L2,1 2024: Acc=0.4399
+2026-06-22 07:41:17,364 | INFO |   Feature sparsity analysis:
+2026-06-22 07:41:17,364 | INFO |     Baseline: mean col norm = 0.4159, std = 0.0381
+2026-06-22 07:41:17,364 | INFO |     GTCR+L21: mean col norm = 0.2208, std = 0.0098
+2026-06-22 07:41:17,364 | INFO |     Zeroed features: 0/768 (0.0%)
+2026-06-22 07:41:17,770 | INFO |   Sparsity plot: /home/priyanka/crop_ml_experiments/results/plots/group_sparse_weights_croma.png
+2026-06-22 07:41:17,770 | INFO |   Delta GTCR vs Baseline: -0.0235
+2026-06-22 07:41:17,770 | INFO |   Delta GTCR+L2,1 vs Baseline: -0.0078
+2026-06-22 07:41:17,770 | INFO |   Per-class F1 (Baseline -> GTCR+L2,1):
+2026-06-22 07:41:17,770 | INFO |     Alfalfa        : 0.478 -> 0.444 (-0.034) ▼
+2026-06-22 07:41:17,770 | INFO |     Beans          : 0.402 -> 0.447 (+0.045) ▲
+2026-06-22 07:41:17,770 | INFO |     Clover         : 0.000 -> 0.038 (+0.038) ▲
+2026-06-22 07:41:17,770 | INFO |     Corn           : 0.059 -> 0.022 (-0.038) ▼
+2026-06-22 07:41:17,770 | INFO |     Pasture        : 0.544 -> 0.564 (+0.020) ▲
+2026-06-22 07:41:17,770 | INFO |     Rapeseed       : 0.208 -> 0.161 (-0.047) ▼
+2026-06-22 07:41:17,770 | INFO |     Soybean        : 0.700 -> 0.695 (-0.005) ─
+2026-06-22 07:41:17,770 | INFO |     Wheat          : 0.420 -> 0.413 (-0.007) ─
+2026-06-22 07:41:18,098 | INFO |   Comparison plot: /home/priyanka/crop_ml_experiments/results/plots/group_sparse_comparison_croma.png
+2026-06-22 07:41:18,099 | INFO | 
+Results saved: /home/priyanka/crop_ml_experiments/results/group_sparse_results.json
+==============================================================================================================
+GTCR + L2,1 GROUP SPARSE SUMMARY (2024 Test)
+==============================================================================================================
+Model         Base Acc   Base F1  GTCR Acc   GTCR F1   L21 Acc    L21 F1   Best Δ   Zeroed  60% Check    Best
+--------------------------------------------------------------------------------------------------------------
+prithvi         0.3939    0.3041    0.3715    0.2936    0.3812    0.3017  +0.0000     0.0%  ✗            Baseline
+dofa            0.2542    0.2247    0.2669    0.2309    0.2473    0.2224  +0.0127     0.0%  ✗            GTCR
+satmae          0.0978    0.0420    0.0929    0.0452    0.0929    0.0381  +0.0000     0.0%  ✗            Baseline
+scalemae        0.0704    0.0164    0.0704    0.0164    0.0704    0.0164  +0.0000     0.0%  ✗            Baseline
+croma           0.4477    0.3514    0.4242    0.3268    0.4399    0.3479  +0.0000     0.0%  ✗            Baseline
+==============================================================================================================
+60% threshold: techniques below 60% accuracy are marked ✗ DISCARD
+(web_ui) priyanka@amgpus:~/crop_ml_experiments$ 

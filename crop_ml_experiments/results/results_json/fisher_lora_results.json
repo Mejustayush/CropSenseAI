@@ -1,0 +1,375 @@
+{
+  "experiment": "FisherLoRA_Adaptation",
+  "results": {
+    "prithvi": {
+      "model_id": "prithvi",
+      "n_classes": 8,
+      "class_names": [
+        "Alfalfa",
+        "Beans",
+        "Clover",
+        "Corn",
+        "Pasture",
+        "Rapeseed",
+        "Soybean",
+        "Wheat"
+      ],
+      "lora_r": 8,
+      "lambda_ewc": 1000.0,
+      "frozen_2024": {
+        "accuracy": 0.3842,
+        "f1_macro": 0.3017,
+        "kappa": 0.2735
+      },
+      "shot_results": {
+        "5": {
+          "Frozen": {
+            "accuracy": 0.3835,
+            "f1_macro": 0.3001,
+            "kappa": 0.272
+          },
+          "NaiveFT": {
+            "accuracy": 0.6429,
+            "f1_macro": 0.5034,
+            "kappa": 0.5427
+          },
+          "FisherLoRA": {
+            "accuracy": 0.5792,
+            "f1_macro": 0.4321,
+            "kappa": 0.4689
+          }
+        },
+        "10": {
+          "Frozen": {
+            "accuracy": 0.3851,
+            "f1_macro": 0.3014,
+            "kappa": 0.2731
+          },
+          "NaiveFT": {
+            "accuracy": 0.7198,
+            "f1_macro": 0.624,
+            "kappa": 0.6487
+          },
+          "FisherLoRA": {
+            "accuracy": 0.667,
+            "f1_macro": 0.5594,
+            "kappa": 0.582
+          }
+        },
+        "20": {
+          "Frozen": {
+            "accuracy": 0.3782,
+            "f1_macro": 0.2958,
+            "kappa": 0.2645
+          },
+          "NaiveFT": {
+            "accuracy": 0.8077,
+            "f1_macro": 0.7341,
+            "kappa": 0.7553
+          },
+          "FisherLoRA": {
+            "accuracy": 0.6938,
+            "f1_macro": 0.5851,
+            "kappa": 0.6129
+          }
+        }
+      }
+    },
+    "dofa": {
+      "model_id": "dofa",
+      "n_classes": 8,
+      "class_names": [
+        "Alfalfa",
+        "Beans",
+        "Clover",
+        "Corn",
+        "Pasture",
+        "Rapeseed",
+        "Soybean",
+        "Wheat"
+      ],
+      "lora_r": 8,
+      "lambda_ewc": 1000.0,
+      "frozen_2024": {
+        "accuracy": 0.2542,
+        "f1_macro": 0.2216,
+        "kappa": 0.142
+      },
+      "shot_results": {
+        "5": {
+          "Frozen": {
+            "accuracy": 0.2535,
+            "f1_macro": 0.2208,
+            "kappa": 0.1411
+          },
+          "NaiveFT": {
+            "accuracy": 0.5371,
+            "f1_macro": 0.4019,
+            "kappa": 0.4226
+          },
+          "FisherLoRA": {
+            "accuracy": 0.4539,
+            "f1_macro": 0.3362,
+            "kappa": 0.3315
+          }
+        },
+        "10": {
+          "Frozen": {
+            "accuracy": 0.2508,
+            "f1_macro": 0.2195,
+            "kappa": 0.1388
+          },
+          "NaiveFT": {
+            "accuracy": 0.6485,
+            "f1_macro": 0.5255,
+            "kappa": 0.5608
+          },
+          "FisherLoRA": {
+            "accuracy": 0.5269,
+            "f1_macro": 0.3925,
+            "kappa": 0.4201
+          }
+        },
+        "20": {
+          "Frozen": {
+            "accuracy": 0.2484,
+            "f1_macro": 0.2161,
+            "kappa": 0.1358
+          },
+          "NaiveFT": {
+            "accuracy": 0.7209,
+            "f1_macro": 0.6163,
+            "kappa": 0.6463
+          },
+          "FisherLoRA": {
+            "accuracy": 0.5828,
+            "f1_macro": 0.4445,
+            "kappa": 0.4792
+          }
+        }
+      }
+    },
+    "satmae": {
+      "model_id": "satmae",
+      "n_classes": 8,
+      "class_names": [
+        "Alfalfa",
+        "Beans",
+        "Clover",
+        "Corn",
+        "Pasture",
+        "Rapeseed",
+        "Soybean",
+        "Wheat"
+      ],
+      "lora_r": 8,
+      "lambda_ewc": 1000.0,
+      "frozen_2024": {
+        "accuracy": 0.1339,
+        "f1_macro": 0.0834,
+        "kappa": 0.0048
+      },
+      "shot_results": {
+        "5": {
+          "Frozen": {
+            "accuracy": 0.1346,
+            "f1_macro": 0.0843,
+            "kappa": 0.0064
+          },
+          "NaiveFT": {
+            "accuracy": 0.1413,
+            "f1_macro": 0.0986,
+            "kappa": 0.0024
+          },
+          "FisherLoRA": {
+            "accuracy": 0.1386,
+            "f1_macro": 0.0899,
+            "kappa": 0.0022
+          }
+        },
+        "10": {
+          "Frozen": {
+            "accuracy": 0.136,
+            "f1_macro": 0.0846,
+            "kappa": 0.0085
+          },
+          "NaiveFT": {
+            "accuracy": 0.1408,
+            "f1_macro": 0.094,
+            "kappa": -0.0118
+          },
+          "FisherLoRA": {
+            "accuracy": 0.1425,
+            "f1_macro": 0.0907,
+            "kappa": 0.0054
+          }
+        },
+        "20": {
+          "Frozen": {
+            "accuracy": 0.1363,
+            "f1_macro": 0.083,
+            "kappa": 0.0091
+          },
+          "NaiveFT": {
+            "accuracy": 0.1555,
+            "f1_macro": 0.1031,
+            "kappa": -0.0096
+          },
+          "FisherLoRA": {
+            "accuracy": 0.1428,
+            "f1_macro": 0.0924,
+            "kappa": 0.0007
+          }
+        }
+      }
+    },
+    "scalemae": {
+      "model_id": "scalemae",
+      "n_classes": 8,
+      "class_names": [
+        "Alfalfa",
+        "Beans",
+        "Clover",
+        "Corn",
+        "Pasture",
+        "Rapeseed",
+        "Soybean",
+        "Wheat"
+      ],
+      "lora_r": 8,
+      "lambda_ewc": 1000.0,
+      "frozen_2024": {
+        "accuracy": 0.0704,
+        "f1_macro": 0.0164,
+        "kappa": 0.0
+      },
+      "shot_results": {
+        "5": {
+          "Frozen": {
+            "accuracy": 0.0691,
+            "f1_macro": 0.0162,
+            "kappa": 0.0
+          },
+          "NaiveFT": {
+            "accuracy": 0.3246,
+            "f1_macro": 0.0613,
+            "kappa": 0.0
+          },
+          "FisherLoRA": {
+            "accuracy": 0.0691,
+            "f1_macro": 0.0162,
+            "kappa": 0.0
+          }
+        },
+        "10": {
+          "Frozen": {
+            "accuracy": 0.0678,
+            "f1_macro": 0.0159,
+            "kappa": 0.0
+          },
+          "NaiveFT": {
+            "accuracy": 0.3279,
+            "f1_macro": 0.0617,
+            "kappa": 0.0
+          },
+          "FisherLoRA": {
+            "accuracy": 0.1254,
+            "f1_macro": 0.0279,
+            "kappa": 0.0
+          }
+        },
+        "20": {
+          "Frozen": {
+            "accuracy": 0.0662,
+            "f1_macro": 0.0155,
+            "kappa": 0.0
+          },
+          "NaiveFT": {
+            "accuracy": 0.3351,
+            "f1_macro": 0.0628,
+            "kappa": 0.0
+          },
+          "FisherLoRA": {
+            "accuracy": 0.3351,
+            "f1_macro": 0.0628,
+            "kappa": 0.0
+          }
+        }
+      }
+    },
+    "croma": {
+      "model_id": "croma",
+      "n_classes": 8,
+      "class_names": [
+        "Alfalfa",
+        "Beans",
+        "Clover",
+        "Corn",
+        "Pasture",
+        "Rapeseed",
+        "Soybean",
+        "Wheat"
+      ],
+      "lora_r": 8,
+      "lambda_ewc": 1000.0,
+      "frozen_2024": {
+        "accuracy": 0.4448,
+        "f1_macro": 0.3511,
+        "kappa": 0.3496
+      },
+      "shot_results": {
+        "5": {
+          "Frozen": {
+            "accuracy": 0.4429,
+            "f1_macro": 0.3483,
+            "kappa": 0.3468
+          },
+          "NaiveFT": {
+            "accuracy": 0.6423,
+            "f1_macro": 0.4973,
+            "kappa": 0.5553
+          },
+          "FisherLoRA": {
+            "accuracy": 0.6273,
+            "f1_macro": 0.473,
+            "kappa": 0.538
+          }
+        },
+        "10": {
+          "Frozen": {
+            "accuracy": 0.4405,
+            "f1_macro": 0.3469,
+            "kappa": 0.3439
+          },
+          "NaiveFT": {
+            "accuracy": 0.7506,
+            "f1_macro": 0.6134,
+            "kappa": 0.6834
+          },
+          "FisherLoRA": {
+            "accuracy": 0.6996,
+            "f1_macro": 0.546,
+            "kappa": 0.6219
+          }
+        },
+        "20": {
+          "Frozen": {
+            "accuracy": 0.4407,
+            "f1_macro": 0.3435,
+            "kappa": 0.3425
+          },
+          "NaiveFT": {
+            "accuracy": 0.8366,
+            "f1_macro": 0.7186,
+            "kappa": 0.7891
+          },
+          "FisherLoRA": {
+            "accuracy": 0.7842,
+            "f1_macro": 0.649,
+            "kappa": 0.7234
+          }
+        }
+      }
+    }
+  }
+}

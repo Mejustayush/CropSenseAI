@@ -1,0 +1,152 @@
+2026-08-05 13:01:23 | INFO | Run ID: 20260805_130123 | Log: /home/priyanka/crop_ml_experiments/results/logs/23_peft_comparison_rabi_smoke_v2_20260805_130123.log
+2026-08-05 13:01:23 | INFO | Dataset: rabi | device: cuda | embeddings: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi
+2026-08-05 13:01:23 | INFO | Models: ['prithvi', 'croma']
+2026-08-05 13:01:23 | INFO | Methods: ['lora', 'unfrozen_lora', 'fisher_lora'] | ranks [8] | shots [0, 20] | runs 1
+2026-08-05 13:01:23 | INFO | Scaler: fitted on the SOURCE split of each fold only | adapt_steps: 200 | source loss: class-balanced | lambda_ewc: 1000.0
+2026-08-05 13:01:23 | INFO |    lora         layer=lora  base_trainable=False ewc=False
+2026-08-05 13:01:23 | INFO |    unfrozen_lora layer=lora  base_trainable=True ewc=False
+2026-08-05 13:01:23 | INFO |    fisher_lora  layer=lora  base_trainable=True ewc=True
+2026-08-05 13:01:23 | INFO | Samples: 23908 | classes: 10 | ['Chickpea/Lentil', 'Fallow', 'Mango Orchard', 'Mustard', 'Pea', 'Pigeon pea', 'Potato', 'Sugarcane', 'Vegetable', 'Wheat']
+2026-08-05 13:01:23 | INFO | Class distribution: [231, 104, 129, 5381, 480, 381, 1151, 2326, 137, 13588]
+2026-08-05 13:01:23 | INFO | 
+##############################################################################
+## MODEL: PRITHVI
+##############################################################################
+2026-08-05 13:01:23 | INFO | Temporal CV skipped: dataset has a single season (undefined, not failed).
+2026-08-05 13:01:23 | INFO | 
+================================================================
+Fold: prithvi/spatial/Fold_0 | source 19233 | target 4675
+================================================================
+2026-08-05 13:02:10 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-05 13:02:10 | INFO |   [rank 8]  0-shot lora         acc 0.5161
+2026-08-05 13:02:10 | INFO |   [rank 8]  0-shot unfrozen_lora acc 0.5161
+2026-08-05 13:02:10 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.5161
+2026-08-05 13:02:13 | INFO |   [rank 8] 20-shot lora         acc 0.3193
+2026-08-05 13:02:13 | INFO |   [rank 8] 20-shot unfrozen_lora acc 0.3566
+2026-08-05 13:02:13 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.3524
+2026-08-05 13:02:13 | INFO | 
+================================================================
+Fold: prithvi/spatial/Fold_1 | source 19049 | target 4859
+================================================================
+2026-08-05 13:03:01 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-05 13:03:01 | INFO |   [rank 8]  0-shot lora         acc 0.4746
+2026-08-05 13:03:01 | INFO |   [rank 8]  0-shot unfrozen_lora acc 0.4746
+2026-08-05 13:03:01 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.4746
+2026-08-05 13:03:03 | INFO |   [rank 8] 20-shot lora         acc 0.3146
+2026-08-05 13:03:03 | INFO |   [rank 8] 20-shot unfrozen_lora acc 0.4064
+2026-08-05 13:03:03 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.3860
+2026-08-05 13:03:03 | INFO | 
+================================================================
+Fold: prithvi/spatial/Fold_2 | source 19139 | target 4769
+================================================================
+2026-08-05 13:03:52 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-05 13:03:52 | INFO |   [rank 8]  0-shot lora         acc 0.5005
+2026-08-05 13:03:52 | INFO |   [rank 8]  0-shot unfrozen_lora acc 0.5005
+2026-08-05 13:03:52 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.5005
+2026-08-05 13:03:55 | INFO |   [rank 8] 20-shot lora         acc 0.3187
+2026-08-05 13:03:55 | INFO |   [rank 8] 20-shot unfrozen_lora acc 0.3536
+2026-08-05 13:03:55 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.3541
+2026-08-05 13:03:55 | INFO | 
+================================================================
+Fold: prithvi/spatial/Fold_3 | source 19105 | target 4803
+================================================================
+2026-08-05 13:04:44 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-05 13:04:45 | INFO |   [rank 8]  0-shot lora         acc 0.4512
+2026-08-05 13:04:45 | INFO |   [rank 8]  0-shot unfrozen_lora acc 0.4512
+2026-08-05 13:04:45 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.4512
+2026-08-05 13:04:47 | INFO |   [rank 8] 20-shot lora         acc 0.3205
+2026-08-05 13:04:47 | INFO |   [rank 8] 20-shot unfrozen_lora acc 0.3151
+2026-08-05 13:04:47 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.3285
+2026-08-05 13:04:47 | INFO | 
+================================================================
+Fold: prithvi/spatial/Fold_4 | source 19106 | target 4802
+================================================================
+2026-08-05 13:05:35 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-05 13:05:36 | INFO |   [rank 8]  0-shot lora         acc 0.5229
+2026-08-05 13:05:36 | INFO |   [rank 8]  0-shot unfrozen_lora acc 0.5229
+2026-08-05 13:05:36 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.5229
+2026-08-05 13:05:37 | INFO |   [rank 8] 20-shot lora         acc 0.4078
+2026-08-05 13:05:37 | INFO |   [rank 8] 20-shot unfrozen_lora acc 0.4565
+2026-08-05 13:05:37 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.4552
+2026-08-05 13:05:37 | INFO | 
+====================================================================================================
+SPATIAL — PRITHVI
+====================================================================================================
+2026-08-05 13:05:37 | INFO | | Rank | Shots | lora         | unfrozen_lora | fisher_lora  |
+2026-08-05 13:05:37 | INFO | |------------------------------------------------------------|
+2026-08-05 13:05:37 | INFO | |    8 |     0 | 0.4931 ±0.027 | 0.4931 ±0.027 | 0.4931 ±0.027 |
+2026-08-05 13:05:37 | INFO | |    8 |    20 | 0.3362 ±0.036 | 0.3776 ±0.049 | 0.3752 ±0.044 |
+2026-08-05 13:05:37 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/peft_spatial_prithvi_20260805_130123.png
+2026-08-05 13:05:37 | INFO |   [checkpoint] results written to /home/priyanka/crop_ml_experiments/results/results_json/peft_comparison_rabi_smoke_v2_20260805_130123.json
+2026-08-05 13:05:37 | INFO | 
+##############################################################################
+## MODEL: CROMA
+##############################################################################
+2026-08-05 13:05:37 | INFO | Temporal CV skipped: dataset has a single season (undefined, not failed).
+2026-08-05 13:05:37 | INFO | 
+================================================================
+Fold: croma/spatial/Fold_0 | source 19233 | target 4675
+================================================================
+2026-08-05 13:06:25 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-05 13:06:25 | INFO |   [rank 8]  0-shot lora         acc 0.3810
+2026-08-05 13:06:25 | INFO |   [rank 8]  0-shot unfrozen_lora acc 0.3810
+2026-08-05 13:06:25 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.3810
+2026-08-05 13:06:28 | INFO |   [rank 8] 20-shot lora         acc 0.2740
+2026-08-05 13:06:28 | INFO |   [rank 8] 20-shot unfrozen_lora acc 0.3098
+2026-08-05 13:06:28 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.3246
+2026-08-05 13:06:28 | INFO | 
+================================================================
+Fold: croma/spatial/Fold_1 | source 19049 | target 4859
+================================================================
+2026-08-05 13:07:16 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-05 13:07:16 | INFO |   [rank 8]  0-shot lora         acc 0.4067
+2026-08-05 13:07:16 | INFO |   [rank 8]  0-shot unfrozen_lora acc 0.4067
+2026-08-05 13:07:16 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.4067
+2026-08-05 13:07:19 | INFO |   [rank 8] 20-shot lora         acc 0.2559
+2026-08-05 13:07:19 | INFO |   [rank 8] 20-shot unfrozen_lora acc 0.3011
+2026-08-05 13:07:19 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.2921
+2026-08-05 13:07:19 | INFO | 
+================================================================
+Fold: croma/spatial/Fold_2 | source 19139 | target 4769
+================================================================
+2026-08-05 13:07:58 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-05 13:07:58 | INFO |   [rank 8]  0-shot lora         acc 0.3619
+2026-08-05 13:07:58 | INFO |   [rank 8]  0-shot unfrozen_lora acc 0.3619
+2026-08-05 13:07:58 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.3619
+2026-08-05 13:08:00 | INFO |   [rank 8] 20-shot lora         acc 0.2342
+2026-08-05 13:08:00 | INFO |   [rank 8] 20-shot unfrozen_lora acc 0.2312
+2026-08-05 13:08:00 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.2556
+2026-08-05 13:08:01 | INFO | 
+================================================================
+Fold: croma/spatial/Fold_3 | source 19105 | target 4803
+================================================================
+2026-08-05 13:08:50 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-05 13:08:50 | INFO |   [rank 8]  0-shot lora         acc 0.4083
+2026-08-05 13:08:50 | INFO |   [rank 8]  0-shot unfrozen_lora acc 0.4083
+2026-08-05 13:08:50 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.4083
+2026-08-05 13:08:53 | INFO |   [rank 8] 20-shot lora         acc 0.2770
+2026-08-05 13:08:53 | INFO |   [rank 8] 20-shot unfrozen_lora acc 0.3032
+2026-08-05 13:08:53 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.3153
+2026-08-05 13:08:53 | INFO | 
+================================================================
+Fold: croma/spatial/Fold_4 | source 19106 | target 4802
+================================================================
+2026-08-05 13:09:43 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-05 13:09:43 | INFO |   [rank 8]  0-shot lora         acc 0.4644
+2026-08-05 13:09:43 | INFO |   [rank 8]  0-shot unfrozen_lora acc 0.4644
+2026-08-05 13:09:43 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.4644
+2026-08-05 13:09:45 | INFO |   [rank 8] 20-shot lora         acc 0.4226
+2026-08-05 13:09:45 | INFO |   [rank 8] 20-shot unfrozen_lora acc 0.4367
+2026-08-05 13:09:45 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.4434
+2026-08-05 13:09:45 | INFO | 
+====================================================================================================
+SPATIAL — CROMA
+====================================================================================================
+2026-08-05 13:09:45 | INFO | | Rank | Shots | lora         | unfrozen_lora | fisher_lora  |
+2026-08-05 13:09:45 | INFO | |------------------------------------------------------------|
+2026-08-05 13:09:45 | INFO | |    8 |     0 | 0.4044 ±0.035 | 0.4044 ±0.035 | 0.4044 ±0.035 |
+2026-08-05 13:09:45 | INFO | |    8 |    20 | 0.2927 ±0.067 | 0.3164 ±0.067 | 0.3262 ±0.063 |
+2026-08-05 13:09:46 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/peft_spatial_croma_20260805_130123.png
+2026-08-05 13:09:46 | INFO |   [checkpoint] results written to /home/priyanka/crop_ml_experiments/results/results_json/peft_comparison_rabi_smoke_v2_20260805_130123.json
+2026-08-05 13:09:46 | INFO | Saved markdown to /home/priyanka/crop_ml_experiments/results_tables/peft_comparison_rabi_smoke_v2_20260805_130123.md
+2026-08-05 13:09:46 | INFO | Total time 8.4 min

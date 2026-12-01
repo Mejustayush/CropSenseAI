@@ -1,0 +1,38 @@
+2026-06-20 09:19:54,572 | INFO | ============================================================
+2026-06-20 09:19:54,572 | INFO | Step 8: EDL Uncertainty Quantification (Post-hoc Diagnosis 2)
+2026-06-20 09:19:54,572 | INFO |   Question: Is the model OOD-confused or confidently-wrong on 2024?
+2026-06-20 09:19:54,572 | INFO | ============================================================
+2026-06-20 09:19:54,572 | INFO | 
+============================================================
+2026-06-20 09:19:54,573 | INFO | EDL Uncertainty -- PRITHVI
+2026-06-20 09:19:54,573 | INFO | ============================================================
+2026-06-20 09:19:54,588 | INFO |   Train: (3927, 768), Test: (1023, 768), Classes: 8
+2026-06-20 09:19:54,764 | INFO |   Training EDL head on cuda | layers=[512, 256, 128]
+2026-06-20 09:19:56,097 | INFO |     ep 001 | loss=0.8864 | val_acc=0.5460
+2026-06-20 09:19:59,671 | INFO |     ep 020 | loss=0.6113 | val_acc=0.7206
+2026-06-20 09:20:03,534 | INFO |     ep 040 | loss=0.5179 | val_acc=0.7841
+2026-06-20 09:20:07,389 | INFO |     ep 060 | loss=0.4478 | val_acc=0.7905
+2026-06-20 09:20:11,221 | INFO |     ep 080 | loss=0.3956 | val_acc=0.8095
+2026-06-20 09:20:15,060 | INFO |     ep 100 | loss=0.3928 | val_acc=0.8254
+2026-06-20 09:20:15,070 | INFO |   Best val acc: 0.8286 | Saved: EDL_prithvi_best.pt
+2026-06-20 09:20:15,087 | INFO |   Internal (2020-23): Acc=0.8486 u_mean=0.5378 (correct=0.4706, wrong=0.9143)
+2026-06-20 09:20:15,102 | INFO |   2024 Test:          Acc=0.4428 u_mean=0.6985 (correct=0.6187, wrong=0.7619)
+2026-06-20 09:20:15,102 | INFO |   Uncertainty ratio (2024/internal): 1.30x
+2026-06-20 09:20:15,569 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/edl_uncertainty_prithvi.png
+2026-06-20 09:20:15,569 | INFO | 
+  *******************************************************
+2026-06-20 09:20:15,569 | INFO |   VERDICT: Genuine OOD. 2024 uncertainty (0.699) is 1.3x higher than internal (0.538). Model knows it doesn't know. Proceed to Fisher-LoRA adaptation (script 09).
+2026-06-20 09:20:15,569 | INFO |   *******************************************************
+2026-06-20 09:20:15,571 | INFO | 
+Results saved: /home/priyanka/crop_ml_experiments/results/edl_uncertainty_results.json
+======================================================================
+EDL UNCERTAINTY SUMMARY
+======================================================================
+Model         Int Acc   Int u  T24 Acc   T24 u  u Ratio Verdict
+----------------------------------------------------------------------
+prithvi        0.8486  0.5378   0.4428  0.6985     1.30x  OOD_CONFUSED
+======================================================================
+OOD_CONFUSED  : 2024 u >> internal u -> genuine OOD, adapt model
+CONFIDENTLY_WRONG : u similar -> check data pipeline
+======================================================================
+(web_ui) priyanka@amgpus:~/crop_ml_experiments$ 

@@ -1,0 +1,64 @@
+2026-08-04 17:00:00 | INFO | Run ID: 20260804_170000 | Log: /home/priyanka/crop_ml_experiments/results/logs/02c_probe_sweep_gsefusion_20260804_170000.log
+2026-08-04 17:00:00 | INFO | Using all-clean index (20872 rows) - gse is in the run.
+2026-08-04 17:00:00 | INFO | Fusion partner 'gse': (20316, 64)
+2026-08-04 17:00:00 | INFO | Heads: ['mlp', 'xgb', 'logreg_bal'] | transforms: ['standard'] | models: ['agrifm', 'prithvi', 'croma', 'universat', 'terramind']
+2026-08-04 17:00:00 | INFO | agrifm+gse: concatenated -> (20316, 1088)
+2026-08-04 17:01:21 | INFO |   agrifm+gse       | standard   | mlp        | acc 0.6128 | bal 0.2598 | macroF1 0.2856 | kappa 0.303 | 81s
+2026-08-04 17:23:48 | INFO |   agrifm+gse       | standard   | xgb        | acc 0.5840 | bal 0.2699 | macroF1 0.2889 | kappa 0.312 | 1347s
+2026-08-04 17:26:22 | INFO |   agrifm+gse       | standard   | logreg_bal | acc 0.4621 | bal 0.4177 | macroF1 0.2863 | kappa 0.283 | 154s
+2026-08-04 17:26:23 | INFO | prithvi+gse: concatenated -> (20316, 832)
+2026-08-04 17:27:02 | INFO |   prithvi+gse      | standard   | mlp        | acc 0.6096 | bal 0.2895 | macroF1 0.3113 | kappa 0.313 | 40s
+2026-08-04 17:44:54 | INFO |   prithvi+gse      | standard   | xgb        | acc 0.6076 | bal 0.2959 | macroF1 0.3128 | kappa 0.335 | 1072s
+2026-08-04 17:46:28 | INFO |   prithvi+gse      | standard   | logreg_bal | acc 0.5289 | bal 0.4034 | macroF1 0.3177 | kappa 0.332 | 94s
+2026-08-04 17:46:28 | INFO | croma+gse: concatenated -> (20316, 832)
+2026-08-04 17:47:03 | INFO |   croma+gse        | standard   | mlp        | acc 0.6105 | bal 0.2988 | macroF1 0.3282 | kappa 0.311 | 35s
+2026-08-04 18:03:25 | INFO |   croma+gse        | standard   | xgb        | acc 0.5998 | bal 0.3048 | macroF1 0.3187 | kappa 0.329 | 982s
+2026-08-04 18:05:23 | INFO |   croma+gse        | standard   | logreg_bal | acc 0.4928 | bal 0.4310 | macroF1 0.3060 | kappa 0.303 | 118s
+2026-08-04 18:05:23 | INFO | universat+gse: concatenated -> (20316, 832)
+2026-08-04 18:06:00 | INFO |   universat+gse    | standard   | mlp        | acc 0.6199 | bal 0.3150 | macroF1 0.3374 | kappa 0.333 | 36s
+2026-08-04 18:24:14 | INFO |   universat+gse    | standard   | xgb        | acc 0.5997 | bal 0.3057 | macroF1 0.3197 | kappa 0.336 | 1094s
+2026-08-04 18:26:22 | INFO |   universat+gse    | standard   | logreg_bal | acc 0.5006 | bal 0.4171 | macroF1 0.3035 | kappa 0.314 | 128s
+2026-08-04 18:26:22 | INFO | terramind+gse: concatenated -> (20316, 448)
+2026-08-04 18:26:40 | INFO |   terramind+gse    | standard   | mlp        | acc 0.6079 | bal 0.2943 | macroF1 0.3230 | kappa 0.316 | 18s
+2026-08-04 18:34:37 | INFO |   terramind+gse    | standard   | xgb        | acc 0.6041 | bal 0.3039 | macroF1 0.3209 | kappa 0.332 | 476s
+2026-08-04 18:35:17 | INFO |   terramind+gse    | standard   | logreg_bal | acc 0.4813 | bal 0.4049 | macroF1 0.2979 | kappa 0.289 | 40s
+2026-08-04 18:35:17 | INFO | 
+====================================================================================================
+2026-08-04 18:35:17 | INFO | TOP 15 BY ACCURACY   (majority-class floor = 56.84%)
+2026-08-04 18:35:17 | INFO | ====================================================================================================
+2026-08-04 18:35:17 | INFO |   0.6199  acc | kappa 0.333 | universat+gse    standard   mlp
+2026-08-04 18:35:17 | INFO |   0.6128  acc | kappa 0.303 | agrifm+gse       standard   mlp
+2026-08-04 18:35:17 | INFO |   0.6105  acc | kappa 0.311 | croma+gse        standard   mlp
+2026-08-04 18:35:17 | INFO |   0.6096  acc | kappa 0.313 | prithvi+gse      standard   mlp
+2026-08-04 18:35:17 | INFO |   0.6079  acc | kappa 0.316 | terramind+gse    standard   mlp
+2026-08-04 18:35:17 | INFO |   0.6076  acc | kappa 0.335 | prithvi+gse      standard   xgb
+2026-08-04 18:35:17 | INFO |   0.6041  acc | kappa 0.332 | terramind+gse    standard   xgb
+2026-08-04 18:35:17 | INFO |   0.5998  acc | kappa 0.329 | croma+gse        standard   xgb
+2026-08-04 18:35:17 | INFO |   0.5997  acc | kappa 0.336 | universat+gse    standard   xgb
+2026-08-04 18:35:17 | INFO |   0.5840  acc | kappa 0.312 | agrifm+gse       standard   xgb
+2026-08-04 18:35:17 | INFO |   0.5289  acc | kappa 0.332 | prithvi+gse      standard   logreg_bal
+2026-08-04 18:35:17 | INFO |   0.5006  acc | kappa 0.314 | universat+gse    standard   logreg_bal
+2026-08-04 18:35:17 | INFO |   0.4928  acc | kappa 0.303 | croma+gse        standard   logreg_bal
+2026-08-04 18:35:17 | INFO |   0.4813  acc | kappa 0.289 | terramind+gse    standard   logreg_bal
+2026-08-04 18:35:17 | INFO |   0.4621  acc | kappa 0.283 | agrifm+gse       standard   logreg_bal
+2026-08-04 18:35:17 | INFO | 
+TOP 15 BY KAPPA   (majority-class floor = 0.000)
+2026-08-04 18:35:17 | INFO | ====================================================================================================
+2026-08-04 18:35:17 | INFO |   kappa 0.336 | acc 0.5997 | universat+gse    standard   xgb
+2026-08-04 18:35:17 | INFO |   kappa 0.335 | acc 0.6076 | prithvi+gse      standard   xgb
+2026-08-04 18:35:17 | INFO |   kappa 0.333 | acc 0.6199 | universat+gse    standard   mlp
+2026-08-04 18:35:17 | INFO |   kappa 0.332 | acc 0.6041 | terramind+gse    standard   xgb
+2026-08-04 18:35:17 | INFO |   kappa 0.332 | acc 0.5289 | prithvi+gse      standard   logreg_bal
+2026-08-04 18:35:17 | INFO |   kappa 0.329 | acc 0.5998 | croma+gse        standard   xgb
+2026-08-04 18:35:17 | INFO |   kappa 0.316 | acc 0.6079 | terramind+gse    standard   mlp
+2026-08-04 18:35:17 | INFO |   kappa 0.314 | acc 0.5006 | universat+gse    standard   logreg_bal
+2026-08-04 18:35:17 | INFO |   kappa 0.313 | acc 0.6096 | prithvi+gse      standard   mlp
+2026-08-04 18:35:17 | INFO |   kappa 0.312 | acc 0.5840 | agrifm+gse       standard   xgb
+2026-08-04 18:35:17 | INFO |   kappa 0.311 | acc 0.6105 | croma+gse        standard   mlp
+2026-08-04 18:35:17 | INFO |   kappa 0.303 | acc 0.6128 | agrifm+gse       standard   mlp
+2026-08-04 18:35:17 | INFO |   kappa 0.303 | acc 0.4928 | croma+gse        standard   logreg_bal
+2026-08-04 18:35:17 | INFO |   kappa 0.289 | acc 0.4813 | terramind+gse    standard   logreg_bal
+2026-08-04 18:35:17 | INFO |   kappa 0.283 | acc 0.4621 | agrifm+gse       standard   logreg_bal
+2026-08-04 18:35:17 | INFO | 
+Saved to /home/priyanka/crop_ml_experiments/results/results_json/probe_sweep_gsefusion_20260804_170000.json
+2026-08-04 18:35:17 | INFO | Saved markdown to /home/priyanka/crop_ml_experiments/results_tables/probe_sweep_gsefusion_20260804_170000.md

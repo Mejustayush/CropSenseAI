@@ -1,0 +1,265 @@
+2026-08-04 15:35:34 | INFO | Run ID: 20260804_153534 | Log: /home/priyanka/crop_ml_experiments/results/logs/18_ensemble_fusion_rabi_full8_20260804_153534.log
+2026-08-04 15:35:34 | INFO | Starting Ensemble CV: rabi_full8_20260804_153534
+2026-08-04 15:35:34 | INFO | Dataset: rabi | Embeddings dir: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi
+2026-08-04 15:35:34 | INFO | Models requested: ['agrifm', 'dofa', 'prithvi', 'terrafm', 'terramind', 'gse', 'croma', 'universat']
+2026-08-04 15:35:34 | INFO | Probe: mlp | Top-K: 3 | SVE dims: 128 | Weight temp: 0.02 | Seed: 42 | Inner CV folds: 5
+2026-08-04 15:35:34 | INFO | Spatial group key: kmeans_blocks (k=20) | clean index: True | top-N classes: all (10)
+2026-08-04 15:35:34 | INFO | Temporal CV is UNDEFINED on Rabi (single season Nov 2023 - Mar 2024) and will be skipped -- see RABI_HAS_TEMPORAL_SPLIT in config_v4.py.
+2026-08-04 15:35:34 | INFO | Restricting to the all-clean index (20872 rows) from metadata_index_all_clean.npy -- required because a NaN-bearing model is in the roster.
+2026-08-04 15:35:34 | INFO | Loading agrifm...
+2026-08-04 15:35:34 | INFO |   Reference model 'agrifm': 20316 rows, dim=1024.
+2026-08-04 15:35:34 | INFO | Loading dofa...
+2026-08-04 15:35:34 | INFO | Loading prithvi...
+2026-08-04 15:35:34 | INFO | Loading terrafm...
+2026-08-04 15:35:34 | INFO | Loading terramind...
+2026-08-04 15:35:34 | INFO | Loading gse...
+2026-08-04 15:35:34 | INFO | Loading croma...
+2026-08-04 15:35:34 | INFO | Loading universat...
+2026-08-04 15:35:49 | INFO | Spatial grouping: KMeans over lon/lat centroids, 20 blocks requested 20.
+2026-08-04 15:35:49 | INFO |   block  0 | n=   920 | centre (82.973, 25.049) | extent (127.3, 164.5) km
+2026-08-04 15:35:49 | INFO |   block  1 | n=  1279 | centre (79.724, 26.646) | extent (123.4, 101.3) km
+2026-08-04 15:35:49 | INFO |   block  2 | n=  1997 | centre (78.582, 28.832) | extent (105.6, 144.6) km
+2026-08-04 15:35:49 | INFO |   block  3 | n=  1170 | centre (81.761, 27.434) | extent (118.5, 127.1) km
+2026-08-04 15:35:49 | INFO |   block  4 | n=   897 | centre (80.416, 25.976) | extent (104.2, 164.4) km
+2026-08-04 15:35:49 | INFO |   block  5 | n=  1139 | centre (77.516, 28.967) | extent (83.0, 73.7) km
+2026-08-04 15:35:49 | INFO |   block  6 | n=  1230 | centre (83.036, 26.818) | extent (102.1, 122.7) km
+2026-08-04 15:35:49 | INFO |   block  7 | n=   836 | centre (77.941, 27.375) | extent (108.4, 103.2) km
+2026-08-04 15:35:49 | INFO |   block  8 | n=  1006 | centre (82.215, 25.975) | extent (107.3, 136.6) km
+2026-08-04 15:35:49 | INFO |   block  9 | n=  1000 | centre (79.733, 28.4) | extent (122.1, 123.8) km
+2026-08-04 15:35:49 | INFO |   block 10 | n=   961 | centre (80.337, 27.491) | extent (107.8, 160.1) km
+2026-08-04 15:35:49 | INFO |   block 11 | n=  1070 | centre (79.092, 27.127) | extent (105.5, 115.9) km
+2026-08-04 15:35:49 | INFO |   block 12 | n=   889 | centre (77.81, 28.229) | extent (61.1, 96.7) km
+2026-08-04 15:35:49 | INFO |   block 13 | n=  1086 | centre (77.599, 29.633) | extent (111.1, 95.8) km
+2026-08-04 15:35:49 | INFO |   block 14 | n=   259 | centre (78.534, 24.92) | extent (44.4, 114.6) km
+2026-08-04 15:35:49 | INFO |   block 15 | n=   758 | centre (79.443, 25.657) | extent (126.3, 119.4) km
+2026-08-04 15:35:49 | INFO |   block 16 | n=   811 | centre (81.38, 25.487) | extent (143.0, 99.3) km
+2026-08-04 15:35:49 | INFO |   block 17 | n=   540 | centre (81.262, 26.379) | extent (115.1, 134.3) km
+2026-08-04 15:35:49 | INFO |   block 18 | n=  1624 | centre (79.054, 28.121) | extent (101.2, 117.7) km
+2026-08-04 15:35:49 | INFO |   block 19 | n=   844 | centre (82.503, 27.191) | extent (99.2, 108.8) km
+2026-08-04 15:35:49 | INFO | Models used: ['agrifm', 'dofa', 'prithvi', 'terrafm', 'terramind', 'gse', 'croma', 'universat']
+2026-08-04 15:35:49 | INFO | Total samples: 20316 | Classes: 10 | Class names: ['Chickpea/Lentil', 'Fallow', 'Mango Orchard', 'Mustard', 'Pea', 'Pigeon pea', 'Potato', 'Sugarcane', 'Vegetable', 'Wheat']
+2026-08-04 15:35:49 | INFO | Class distribution: {'Chickpea/Lentil': 188, 'Fallow': 86, 'Mango Orchard': 111, 'Mustard': 4597, 'Pea': 400, 'Pigeon pea': 329, 'Potato': 975, 'Sugarcane': 1971, 'Vegetable': 116, 'Wheat': 11543}
+2026-08-04 15:35:49 | INFO | Embedding dims: {'agrifm': 1024, 'dofa': 768, 'prithvi': 768, 'terrafm': 768, 'terramind': 384, 'gse': 64, 'croma': 768, 'universat': 768}
+2026-08-04 15:35:49 | INFO | 
+##################################################
+## TEMPORAL CV SKIPPED
+##################################################
+2026-08-04 15:35:49 | INFO | Dataset 'rabi' has a single season, so leave-one-year-out CV is undefined -- there is no second year to hold out. All temporal rows in the tables below will read NO DATA. Spatial CV is the only protocol here.
+2026-08-04 15:35:49 | INFO | 
+==============================================================================================================
+2026-08-04 15:35:49 | INFO | TEMPORAL MASTER SUMMARY TABLE (mean +/- std across folds)
+2026-08-04 15:35:49 | INFO | ==============================================================================================================
+2026-08-04 15:35:49 | INFO | | Method        | Folds | Target Acc       | Macro F1         | Weighted F1 | Kappa  | Verdict |
+2026-08-04 15:35:49 | INFO | |---------------|-------|------------------|------------------|-------------|--------|---------|
+2026-08-04 15:35:49 | INFO | | agrifm        |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 15:35:49 | INFO | | dofa          |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 15:35:49 | INFO | | prithvi       |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 15:35:49 | INFO | | terrafm       |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 15:35:49 | INFO | | terramind     |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 15:35:49 | INFO | | gse           |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 15:35:49 | INFO | | croma         |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 15:35:49 | INFO | | universat     |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 15:35:49 | INFO | | Best_Single   |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 15:35:49 | INFO | | Oracle_Single |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 15:35:49 | INFO | | TopK          |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 15:35:49 | INFO | | Weighted      |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 15:35:49 | INFO | | SVE           |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 15:35:49 | INFO | | Stacking      |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 15:35:49 | INFO | ==============================================================================================================
+2026-08-04 15:35:49 | INFO | 
+TEMPORAL FUSION vs BEST_SINGLE (paired, per fold, accuracy)
+2026-08-04 15:35:49 | INFO | ----------------------------------------------------------------------------------------------------
+2026-08-04 15:35:49 | INFO | | Method   | Folds | Mean Delta | Std Delta | Win/Tie/Loss | Paired t p-value |
+2026-08-04 15:35:49 | INFO | |----------|-------|------------|-----------|--------------|------------------|
+2026-08-04 15:35:49 | INFO | | TopK     |     0 |        N/A |       N/A |          N/A |              N/A |
+2026-08-04 15:35:49 | INFO | | Weighted |     0 |        N/A |       N/A |          N/A |              N/A |
+2026-08-04 15:35:49 | INFO | | SVE      |     0 |        N/A |       N/A |          N/A |              N/A |
+2026-08-04 15:35:49 | INFO | | Stacking |     0 |        N/A |       N/A |          N/A |              N/A |
+2026-08-04 15:35:49 | INFO | ----------------------------------------------------------------------------------------------------
+2026-08-04 15:35:49 | INFO | NOTE: with ~5 folds these tests are underpowered; read win/loss and mean delta, not the p-value, as the primary evidence.
+2026-08-04 15:35:49 | INFO | 
+##################################################
+## STARTING SPATIAL CV
+##################################################
+2026-08-04 15:35:49 | INFO | Spatial CV: 20316 rows with a known kmeans block, 20 unique groups.
+2026-08-04 15:35:50 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_0
+========================================
+2026-08-04 15:35:50 | INFO |   Train samples: 16216 | Test samples: 4100 | Models: ['agrifm', 'dofa', 'prithvi', 'terrafm', 'terramind', 'gse', 'croma', 'universat']
+2026-08-04 15:35:50 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] | in test: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-08-04 16:02:48 | INFO |   [Source CV] scores: {'agrifm': 0.6249, 'dofa': 0.5663, 'prithvi': 0.6096, 'terrafm': 0.6058, 'terramind': 0.61, 'gse': 0.6379, 'croma': 0.5905, 'universat': 0.6076}
+2026-08-04 16:03:00 | INFO |   [Baseline] agrifm     | Target Acc: 0.5944 | Source CV Acc: 0.6249
+2026-08-04 16:03:05 | INFO |   [Baseline] dofa       | Target Acc: 0.5590 | Source CV Acc: 0.5663
+2026-08-04 16:03:12 | INFO |   [Baseline] prithvi    | Target Acc: 0.5468 | Source CV Acc: 0.6096
+2026-08-04 16:03:15 | INFO |   [Baseline] terrafm    | Target Acc: 0.5732 | Source CV Acc: 0.6058
+2026-08-04 16:03:18 | INFO |   [Baseline] terramind  | Target Acc: 0.5780 | Source CV Acc: 0.6100
+2026-08-04 16:03:21 | INFO |   [Baseline] gse        | Target Acc: 0.6380 | Source CV Acc: 0.6379
+2026-08-04 16:03:27 | INFO |   [Baseline] croma      | Target Acc: 0.5737 | Source CV Acc: 0.5905
+2026-08-04 16:03:33 | INFO |   [Baseline] universat  | Target Acc: 0.6139 | Source CV Acc: 0.6076
+2026-08-04 16:03:33 | INFO |   --> Best Single (honest, source CV): gse | Target Acc: 0.6380
+2026-08-04 16:03:33 | INFO |   --> Oracle Single (cheating): gse | Target Acc: 0.6380 | selection regret: +0.0000
+2026-08-04 16:03:33 | INFO |   [Ensemble] Top-3 Models: ['gse', 'agrifm', 'terramind']
+2026-08-04 16:03:33 | INFO |   --> Top-3 Target Acc: 0.6395
+2026-08-04 16:03:33 | INFO |   --> Weighted Target Acc: 0.6534 (T=0.02, weights: {'agrifm': np.float64(0.204), 'dofa': np.float64(0.011), 'prithvi': np.float64(0.095), 'terrafm': np.float64(0.079), 'terramind': np.float64(0.097), 'gse': np.float64(0.392), 'croma': np.float64(0.036), 'universat': np.float64(0.086)})
+2026-08-04 16:03:43 | INFO |   --> SVE Target Acc: 0.4583 (dims: 128/5312, explained var: 0.894)
+2026-08-04 16:03:43 | INFO |   --> Stacking Target Acc: 0.5163 (meta-weight share: {'agrifm': 0.145, 'dofa': 0.096, 'prithvi': 0.126, 'terrafm': 0.104, 'terramind': 0.135, 'gse': 0.18, 'croma': 0.105, 'universat': 0.109})
+2026-08-04 16:03:44 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_1
+========================================
+2026-08-04 16:03:44 | INFO |   Train samples: 16257 | Test samples: 4059 | Models: ['agrifm', 'dofa', 'prithvi', 'terrafm', 'terramind', 'gse', 'croma', 'universat']
+2026-08-04 16:03:44 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] | in test: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-08-04 16:06:27 | INFO |   [Source CV] scores: {'agrifm': 0.6128, 'dofa': 0.5516, 'prithvi': 0.6069, 'terrafm': 0.598, 'terramind': 0.6027, 'gse': 0.634, 'croma': 0.5857, 'universat': 0.6055}
+2026-08-04 16:06:44 | INFO |   [Baseline] agrifm     | Target Acc: 0.6440 | Source CV Acc: 0.6128
+2026-08-04 16:06:48 | INFO |   [Baseline] dofa       | Target Acc: 0.6056 | Source CV Acc: 0.5516
+2026-08-04 16:06:52 | INFO |   [Baseline] prithvi    | Target Acc: 0.6275 | Source CV Acc: 0.6069
+2026-08-04 16:06:57 | INFO |   [Baseline] terrafm    | Target Acc: 0.6199 | Source CV Acc: 0.5980
+2026-08-04 16:06:59 | INFO |   [Baseline] terramind  | Target Acc: 0.6240 | Source CV Acc: 0.6027
+2026-08-04 16:07:01 | INFO |   [Baseline] gse        | Target Acc: 0.6297 | Source CV Acc: 0.6340
+2026-08-04 16:07:05 | INFO |   [Baseline] croma      | Target Acc: 0.5735 | Source CV Acc: 0.5857
+2026-08-04 16:07:11 | INFO |   [Baseline] universat  | Target Acc: 0.6337 | Source CV Acc: 0.6055
+2026-08-04 16:07:11 | INFO |   --> Best Single (honest, source CV): gse | Target Acc: 0.6297
+2026-08-04 16:07:11 | INFO |   --> Oracle Single (cheating): agrifm | Target Acc: 0.6440 | selection regret: +0.0143
+2026-08-04 16:07:11 | INFO |   [Ensemble] Top-3 Models: ['gse', 'agrifm', 'prithvi']
+2026-08-04 16:07:11 | INFO |   --> Top-3 Target Acc: 0.6578
+2026-08-04 16:07:11 | INFO |   --> Weighted Target Acc: 0.6600 (T=0.02, weights: {'agrifm': np.float64(0.149), 'dofa': np.float64(0.007), 'prithvi': np.float64(0.111), 'terrafm': np.float64(0.071), 'terramind': np.float64(0.09), 'gse': np.float64(0.43), 'croma': np.float64(0.038), 'universat': np.float64(0.103)})
+2026-08-04 16:07:21 | INFO |   --> SVE Target Acc: 0.4491 (dims: 128/5312, explained var: 0.894)
+2026-08-04 16:07:22 | INFO |   --> Stacking Target Acc: 0.5418 (meta-weight share: {'agrifm': 0.117, 'dofa': 0.117, 'prithvi': 0.14, 'terrafm': 0.101, 'terramind': 0.092, 'gse': 0.194, 'croma': 0.131, 'universat': 0.108})
+2026-08-04 16:07:22 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_2
+========================================
+2026-08-04 16:07:22 | INFO |   Train samples: 16259 | Test samples: 4057 | Models: ['agrifm', 'dofa', 'prithvi', 'terrafm', 'terramind', 'gse', 'croma', 'universat']
+2026-08-04 16:07:22 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] | in test: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-08-04 16:10:27 | INFO |   [Source CV] scores: {'agrifm': 0.6258, 'dofa': 0.5812, 'prithvi': 0.6118, 'terrafm': 0.6096, 'terramind': 0.6187, 'gse': 0.6439, 'croma': 0.6004, 'universat': 0.611}
+2026-08-04 16:10:36 | INFO |   [Baseline] agrifm     | Target Acc: 0.5669 | Source CV Acc: 0.6258
+2026-08-04 16:10:40 | INFO |   [Baseline] dofa       | Target Acc: 0.5083 | Source CV Acc: 0.5812
+2026-08-04 16:10:46 | INFO |   [Baseline] prithvi    | Target Acc: 0.5499 | Source CV Acc: 0.6118
+2026-08-04 16:10:50 | INFO |   [Baseline] terrafm    | Target Acc: 0.5482 | Source CV Acc: 0.6096
+2026-08-04 16:10:54 | INFO |   [Baseline] terramind  | Target Acc: 0.5499 | Source CV Acc: 0.6187
+2026-08-04 16:10:57 | INFO |   [Baseline] gse        | Target Acc: 0.6170 | Source CV Acc: 0.6439
+2026-08-04 16:11:03 | INFO |   [Baseline] croma      | Target Acc: 0.5433 | Source CV Acc: 0.6004
+2026-08-04 16:11:07 | INFO |   [Baseline] universat  | Target Acc: 0.5726 | Source CV Acc: 0.6110
+2026-08-04 16:11:07 | INFO |   --> Best Single (honest, source CV): gse | Target Acc: 0.6170
+2026-08-04 16:11:07 | INFO |   --> Oracle Single (cheating): gse | Target Acc: 0.6170 | selection regret: +0.0000
+2026-08-04 16:11:07 | INFO |   [Ensemble] Top-3 Models: ['gse', 'agrifm', 'terramind']
+2026-08-04 16:11:07 | INFO |   --> Top-3 Target Acc: 0.6098
+2026-08-04 16:11:07 | INFO |   --> Weighted Target Acc: 0.6110 (T=0.02, weights: {'agrifm': np.float64(0.167), 'dofa': np.float64(0.018), 'prithvi': np.float64(0.083), 'terrafm': np.float64(0.074), 'terramind': np.float64(0.117), 'gse': np.float64(0.413), 'croma': np.float64(0.047), 'universat': np.float64(0.08)})
+2026-08-04 16:11:17 | INFO |   --> SVE Target Acc: 0.3618 (dims: 128/5312, explained var: 0.896)
+2026-08-04 16:11:18 | INFO |   --> Stacking Target Acc: 0.4597 (meta-weight share: {'agrifm': 0.14, 'dofa': 0.114, 'prithvi': 0.149, 'terrafm': 0.11, 'terramind': 0.119, 'gse': 0.168, 'croma': 0.103, 'universat': 0.096})
+2026-08-04 16:11:18 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_3
+========================================
+2026-08-04 16:11:18 | INFO |   Train samples: 16244 | Test samples: 4072 | Models: ['agrifm', 'dofa', 'prithvi', 'terrafm', 'terramind', 'gse', 'croma', 'universat']
+2026-08-04 16:11:18 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] | in test: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-08-04 16:14:18 | INFO |   [Source CV] scores: {'agrifm': 0.618, 'dofa': 0.5555, 'prithvi': 0.6073, 'terrafm': 0.5952, 'terramind': 0.605, 'gse': 0.6333, 'croma': 0.5842, 'universat': 0.6011}
+2026-08-04 16:14:27 | INFO |   [Baseline] agrifm     | Target Acc: 0.6154 | Source CV Acc: 0.6180
+2026-08-04 16:14:33 | INFO |   [Baseline] dofa       | Target Acc: 0.5975 | Source CV Acc: 0.5555
+2026-08-04 16:14:38 | INFO |   [Baseline] prithvi    | Target Acc: 0.6228 | Source CV Acc: 0.6073
+2026-08-04 16:14:42 | INFO |   [Baseline] terrafm    | Target Acc: 0.6331 | Source CV Acc: 0.5952
+2026-08-04 16:14:44 | INFO |   [Baseline] terramind  | Target Acc: 0.6370 | Source CV Acc: 0.6050
+2026-08-04 16:14:47 | INFO |   [Baseline] gse        | Target Acc: 0.6596 | Source CV Acc: 0.6333
+2026-08-04 16:14:53 | INFO |   [Baseline] croma      | Target Acc: 0.6211 | Source CV Acc: 0.5842
+2026-08-04 16:15:00 | INFO |   [Baseline] universat  | Target Acc: 0.6181 | Source CV Acc: 0.6011
+2026-08-04 16:15:00 | INFO |   --> Best Single (honest, source CV): gse | Target Acc: 0.6596
+2026-08-04 16:15:00 | INFO |   --> Oracle Single (cheating): gse | Target Acc: 0.6596 | selection regret: +0.0000
+2026-08-04 16:15:00 | INFO |   [Ensemble] Top-3 Models: ['gse', 'agrifm', 'prithvi']
+2026-08-04 16:15:00 | INFO |   --> Top-3 Target Acc: 0.6663
+2026-08-04 16:15:00 | INFO |   --> Weighted Target Acc: 0.6675 (T=0.02, weights: {'agrifm': np.float64(0.191), 'dofa': np.float64(0.008), 'prithvi': np.float64(0.112), 'terrafm': np.float64(0.061), 'terramind': np.float64(0.1), 'gse': np.float64(0.41), 'croma': np.float64(0.035), 'universat': np.float64(0.082)})
+2026-08-04 16:15:09 | INFO |   --> SVE Target Acc: 0.4921 (dims: 128/5312, explained var: 0.894)
+2026-08-04 16:15:10 | INFO |   --> Stacking Target Acc: 0.5791 (meta-weight share: {'agrifm': 0.153, 'dofa': 0.097, 'prithvi': 0.126, 'terrafm': 0.104, 'terramind': 0.131, 'gse': 0.169, 'croma': 0.119, 'universat': 0.101})
+2026-08-04 16:15:10 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_4
+========================================
+2026-08-04 16:15:10 | INFO |   Train samples: 16288 | Test samples: 4028 | Models: ['agrifm', 'dofa', 'prithvi', 'terrafm', 'terramind', 'gse', 'croma', 'universat']
+2026-08-04 16:15:10 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] | in test: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-08-04 16:18:13 | INFO |   [Source CV] scores: {'agrifm': 0.6434, 'dofa': 0.5913, 'prithvi': 0.6315, 'terrafm': 0.6216, 'terramind': 0.6287, 'gse': 0.6615, 'croma': 0.6106, 'universat': 0.6277}
+2026-08-04 16:18:24 | INFO |   [Baseline] agrifm     | Target Acc: 0.5179 | Source CV Acc: 0.6434
+2026-08-04 16:18:28 | INFO |   [Baseline] dofa       | Target Acc: 0.4811 | Source CV Acc: 0.5913
+2026-08-04 16:18:35 | INFO |   [Baseline] prithvi    | Target Acc: 0.5191 | Source CV Acc: 0.6315
+2026-08-04 16:18:41 | INFO |   [Baseline] terrafm    | Target Acc: 0.5020 | Source CV Acc: 0.6216
+2026-08-04 16:18:45 | INFO |   [Baseline] terramind  | Target Acc: 0.5112 | Source CV Acc: 0.6287
+2026-08-04 16:18:47 | INFO |   [Baseline] gse        | Target Acc: 0.5564 | Source CV Acc: 0.6615
+2026-08-04 16:18:51 | INFO |   [Baseline] croma      | Target Acc: 0.5022 | Source CV Acc: 0.6106
+2026-08-04 16:18:56 | INFO |   [Baseline] universat  | Target Acc: 0.5241 | Source CV Acc: 0.6277
+2026-08-04 16:18:56 | INFO |   --> Best Single (honest, source CV): gse | Target Acc: 0.5564
+2026-08-04 16:18:56 | INFO |   --> Oracle Single (cheating): gse | Target Acc: 0.5564 | selection regret: +0.0000
+2026-08-04 16:18:56 | INFO |   [Ensemble] Top-3 Models: ['gse', 'agrifm', 'prithvi']
+2026-08-04 16:18:56 | INFO |   --> Top-3 Target Acc: 0.5608
+2026-08-04 16:18:56 | INFO |   --> Weighted Target Acc: 0.5650 (T=0.02, weights: {'agrifm': np.float64(0.18), 'dofa': np.float64(0.013), 'prithvi': np.float64(0.099), 'terrafm': np.float64(0.06), 'terramind': np.float64(0.086), 'gse': np.float64(0.445), 'croma': np.float64(0.035), 'universat': np.float64(0.082)})
+2026-08-04 16:19:05 | INFO |   --> SVE Target Acc: 0.4024 (dims: 128/5312, explained var: 0.895)
+2026-08-04 16:19:06 | INFO |   --> Stacking Target Acc: 0.4620 (meta-weight share: {'agrifm': 0.149, 'dofa': 0.102, 'prithvi': 0.132, 'terrafm': 0.116, 'terramind': 0.103, 'gse': 0.198, 'croma': 0.106, 'universat': 0.096})
+2026-08-04 16:19:06 | INFO | 
+==============================================================================================================
+2026-08-04 16:19:06 | INFO | SPATIAL MASTER SUMMARY TABLE (mean +/- std across folds)
+2026-08-04 16:19:06 | INFO | ==============================================================================================================
+2026-08-04 16:19:06 | INFO | | Method        | Folds | Target Acc       | Macro F1         | Weighted F1 | Kappa  | Verdict |
+2026-08-04 16:19:06 | INFO | |---------------|-------|------------------|------------------|-------------|--------|---------|
+2026-08-04 16:19:06 | INFO | | agrifm        |     5 | 58.77% +/- 4.31% | 19.37% +/- 2.96% |      53.80% |  0.212 | FAILED  |
+2026-08-04 16:19:06 | INFO | | dofa          |     5 | 55.03% +/- 4.88% | 18.37% +/- 2.00% |      49.37% |  0.126 | FAILED  |
+2026-08-04 16:19:06 | INFO | | prithvi       |     5 | 57.32% +/- 4.37% | 22.62% +/- 2.24% |      53.95% |  0.234 | FAILED  |
+2026-08-04 16:19:06 | INFO | | terrafm       |     5 | 57.53% +/- 4.78% | 22.49% +/- 2.02% |      53.32% |  0.194 | FAILED  |
+2026-08-04 16:19:06 | INFO | | terramind     |     5 | 58.00% +/- 4.66% | 22.10% +/- 1.53% |      54.24% |  0.214 | FAILED  |
+2026-08-04 16:19:06 | INFO | | gse           |     5 | 62.01% +/- 3.48% | 26.39% +/- 5.53% |      58.53% |  0.301 | SUCCESS |
+2026-08-04 16:19:06 | INFO | | croma         |     5 | 56.28% +/- 3.92% | 19.64% +/- 1.78% |      50.85% |  0.162 | FAILED  |
+2026-08-04 16:19:06 | INFO | | universat     |     5 | 59.25% +/- 3.97% | 21.49% +/- 0.61% |      54.79% |  0.222 | FAILED  |
+2026-08-04 16:19:06 | INFO | | Best_Single   |     5 | 62.01% +/- 3.48% | 26.39% +/- 5.53% |      58.53% |  0.301 | SUCCESS |
+2026-08-04 16:19:06 | INFO | | Oracle_Single |     5 | 62.30% +/- 3.60% | 26.38% +/- 5.56% |      58.07% |  0.290 | SUCCESS |
+2026-08-04 16:19:06 | INFO | | TopK          |     5 | 62.68% +/- 3.83% | 22.88% +/- 3.06% |      56.67% |  0.262 | SUCCESS |
+2026-08-04 16:19:06 | INFO | | Weighted      |     5 | 63.14% +/- 3.85% | 23.70% +/- 3.94% |      57.24% |  0.269 | SUCCESS |
+2026-08-04 16:19:06 | INFO | | SVE           |     5 | 43.28% +/- 4.56% | 24.21% +/- 1.48% |      47.17% |  0.242 | FAILED  |
+2026-08-04 16:19:06 | INFO | | Stacking      |     5 | 51.18% +/- 4.61% | 28.43% +/- 2.50% |      55.16% |  0.307 | FAILED  |
+2026-08-04 16:19:06 | INFO | ==============================================================================================================
+2026-08-04 16:19:06 | INFO | 
+SPATIAL FUSION vs BEST_SINGLE (paired, per fold, accuracy)
+2026-08-04 16:19:06 | INFO | ----------------------------------------------------------------------------------------------------
+2026-08-04 16:19:06 | INFO | | Method   | Folds | Mean Delta | Std Delta | Win/Tie/Loss | Paired t p-value |
+2026-08-04 16:19:06 | INFO | |----------|-------|------------|-----------|--------------|------------------|
+2026-08-04 16:19:06 | INFO | | TopK     |     5 |     +0.67% |     1.31% |        4/0/1 |           0.3150 |
+2026-08-04 16:19:06 | INFO | | Weighted |     5 |     +1.13% |     1.32% |        4/0/1 |           0.1282 |
+2026-08-04 16:19:06 | INFO | | SVE      |     5 |    -18.74% |     3.94% |        0/0/5 |           0.0004 |
+2026-08-04 16:19:06 | INFO | | Stacking |     5 |    -10.84% |     3.14% |        0/0/5 |           0.0015 |
+2026-08-04 16:19:06 | INFO | ----------------------------------------------------------------------------------------------------
+2026-08-04 16:19:06 | INFO | NOTE: with ~5 folds these tests are underpowered; read win/loss and mean delta, not the p-value, as the primary evidence.
+2026-08-04 16:19:06 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_agrifm_Spatial_20260804_153534.png
+2026-08-04 16:19:07 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_dofa_Spatial_20260804_153534.png
+2026-08-04 16:19:07 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_prithvi_Spatial_20260804_153534.png
+2026-08-04 16:19:08 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_terrafm_Spatial_20260804_153534.png
+2026-08-04 16:19:08 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_terramind_Spatial_20260804_153534.png
+2026-08-04 16:19:08 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_gse_Spatial_20260804_153534.png
+2026-08-04 16:19:09 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_croma_Spatial_20260804_153534.png
+2026-08-04 16:19:09 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_universat_Spatial_20260804_153534.png
+2026-08-04 16:19:10 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_Best_Single_Spatial_20260804_153534.png
+2026-08-04 16:19:10 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_Oracle_Single_Spatial_20260804_153534.png
+2026-08-04 16:19:11 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_TopK_Spatial_20260804_153534.png
+2026-08-04 16:19:11 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_Weighted_Spatial_20260804_153534.png
+2026-08-04 16:19:11 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_SVE_Spatial_20260804_153534.png
+2026-08-04 16:19:12 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_Stacking_Spatial_20260804_153534.png
+2026-08-04 16:19:12 | INFO | 
+SPATIAL PER-CLASS F1 SCORE SUMMARY
+2026-08-04 16:19:12 | INFO | -----------------------------------------------------------------------------------------------
+2026-08-04 16:19:12 | INFO | | Method        | Chickpe |  Fallow | Mango O | Mustard |     Pea | Pigeon  |  Potato | Sugarca | Vegetab |   Wheat |
+2026-08-04 16:19:12 | INFO | ---------------------------------------------------------------------------------------------------------------------
+2026-08-04 16:19:12 | INFO | | agrifm        |   0.89% |   7.77% |  15.38% |  29.09% |  16.02% |   3.60% |  23.97% |  46.10% |   1.64% |  73.44% | 
+2026-08-04 16:19:12 | INFO | | dofa          |  12.20% |  12.39% |  24.49% |  21.08% |   7.87% |   4.77% |  15.05% |  35.94% |   0.00% |  70.15% | 
+2026-08-04 16:19:12 | INFO | | prithvi       |   5.26% |  14.75% |  20.94% |  31.43% |  32.72% |  22.59% |  12.03% |  52.35% |   0.00% |  71.03% | 
+2026-08-04 16:19:12 | INFO | | terrafm       |   7.21% |  10.17% |  20.13% |  31.42% |  28.21% |  20.96% |  19.36% |  39.36% |   1.55% |  71.66% | 
+2026-08-04 16:19:12 | INFO | | terramind     |   5.41% |   4.04% |  30.30% |  31.21% |  38.46% |  14.15% |  23.69% |  41.53% |   0.00% |  72.32% | 
+2026-08-04 16:19:12 | INFO | | gse           |   8.22% |   4.00% |  23.12% |  34.98% |  50.00% |   2.28% |  44.39% |  51.19% |   1.71% |  75.07% | 
+2026-08-04 16:19:12 | INFO | | croma         |  18.31% |   3.74% |  21.05% |  24.59% |  14.69% |  10.82% |  11.21% |  41.39% |   0.00% |  71.03% | 
+2026-08-04 16:19:12 | INFO | | universat     |   7.02% |   1.87% |  27.85% |  30.62% |  26.26% |   4.06% |  38.10% |  35.01% |   0.00% |  73.71% | 
+2026-08-04 16:19:12 | INFO | | Best_Single   |   8.22% |   4.00% |  23.12% |  34.98% |  50.00% |   2.28% |  44.39% |  51.19% |   1.71% |  75.07% | 
+2026-08-04 16:19:12 | INFO | | Oracle_Single |   8.18% |   5.94% |  24.14% |  33.15% |  49.81% |   4.93% |  42.89% |  51.05% |   3.28% |  75.42% | 
+2026-08-04 16:19:12 | INFO | | TopK          |   6.19% |   8.08% |  22.86% |  28.80% |  38.95% |   5.78% |  29.98% |  53.22% |   0.00% |  75.67% | 
+2026-08-04 16:19:12 | INFO | | Weighted      |   3.12% |   6.52% |  23.94% |  29.26% |  49.70% |   0.60% |  34.21% |  51.76% |   0.00% |  75.89% | 
+2026-08-04 16:19:12 | INFO | | SVE           |  10.83% |   6.74% |  17.80% |  33.58% |  37.19% |  23.98% |  38.66% |  49.86% |   3.10% |  55.96% | 
+2026-08-04 16:19:12 | INFO | | Stacking      |  14.04% |   4.14% |  26.33% |  38.85% |  48.97% |  25.63% |  49.95% |  55.33% |   2.33% |  65.76% | 
+2026-08-04 16:19:12 | INFO | ---------------------------------------------------------------------------------------------------------------------
+2026-08-04 16:19:12 | INFO | 
+Saved ensemble results to /home/priyanka/crop_ml_experiments/results/results_json/ensemble_results_rabi_full8_20260804_153534.json
+2026-08-04 16:19:12 | INFO | Saved pooled predictions (14 method/CV series) to /home/priyanka/crop_ml_experiments/results/results_json/ensemble_preds_rabi_full8_20260804_153534.npz
+2026-08-04 16:19:12 | INFO | Saved markdown summary to /home/priyanka/crop_ml_experiments/results_tables/ensemble_table_rabi_full8_20260804_153534.md
+2026-08-04 16:19:12 | INFO | Ensemble completed in 2618.6s (43.6 min)

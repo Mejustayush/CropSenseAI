@@ -1,0 +1,103 @@
+2026-08-10 09:54:51 | INFO | Run ID: 20260810_095451 | Log: /home/priyanka/crop_ml_experiments/results/logs/24_shift_diagnostics_shift_dacia_20260810_095451.log
+2026-08-10 09:54:53 | INFO | spatial key = KMeans blocks (k=20) over 116 field centroids
+2026-08-10 09:54:53 | INFO | Dataset: dacia | models ['prithvi', 'croma', 'dofa', 'terrafm', 'terramind', 'agrifm'] | 4950 rows | 8 classes
+2026-08-10 09:54:53 | INFO | 
+========================================================================
+TEMPORAL
+========================================================================
+2026-08-10 09:56:22 | INFO |   prithvi    Year_2020    AUC 0.924 | symKL    0.532 | max share 0.499 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 09:58:00 | INFO |   prithvi    Year_2021    AUC 0.892 | symKL    0.331 | max share 0.446 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 09:59:56 | INFO |   prithvi    Year_2022    AUC 0.844 | symKL    0.086 | max share 0.347 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:01:32 | INFO |   prithvi    Year_2023    AUC 0.897 | symKL    0.119 | max share 0.679 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:03:01 | INFO |   prithvi    Year_2024    AUC 0.931 | symKL    0.198 | max share 0.322 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:03:01 | INFO |   prithvi    MEAN AUC 0.897 | majority verdict ADAPT_HARD {'ADAPT_HARD': 5}
+2026-08-10 10:03:53 | INFO |   croma      Year_2020    AUC 0.992 | symKL    0.379 | max share 0.499 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:05:02 | INFO |   croma      Year_2021    AUC 0.965 | symKL    0.745 | max share 0.446 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:06:16 | INFO |   croma      Year_2022    AUC 0.962 | symKL    0.108 | max share 0.347 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:07:27 | INFO |   croma      Year_2023    AUC 0.968 | symKL    0.233 | max share 0.679 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:08:35 | INFO |   croma      Year_2024    AUC 0.979 | symKL    0.619 | max share 0.322 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:08:35 | INFO |   croma      MEAN AUC 0.973 | majority verdict ADAPT_HARD {'ADAPT_HARD': 5}
+2026-08-10 10:09:26 | INFO |   dofa       Year_2020    AUC 0.976 | symKL    0.202 | max share 0.499 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:10:31 | INFO |   dofa       Year_2021    AUC 0.942 | symKL    0.069 | max share 0.446 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:11:40 | INFO |   dofa       Year_2022    AUC 0.928 | symKL    0.039 | max share 0.347 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:12:55 | INFO |   dofa       Year_2023    AUC 0.957 | symKL    0.037 | max share 0.679 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:14:11 | INFO |   dofa       Year_2024    AUC 0.958 | symKL    0.058 | max share 0.322 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:14:11 | INFO |   dofa       MEAN AUC 0.952 | majority verdict ADAPT_HARD {'ADAPT_HARD': 5}
+2026-08-10 10:15:14 | INFO |   terrafm    Year_2020    AUC 0.836 | symKL    0.050 | max share 0.499 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:16:21 | INFO |   terrafm    Year_2021    AUC 0.818 | symKL    0.017 | max share 0.446 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:17:29 | INFO |   terrafm    Year_2022    AUC 0.750 | symKL    0.022 | max share 0.347 | MLLS dAcc +nan | ADAPT_REGULARISED
+2026-08-10 10:18:37 | INFO |   terrafm    Year_2023    AUC 0.808 | symKL    0.026 | max share 0.679 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:19:43 | INFO |   terrafm    Year_2024    AUC 0.821 | symKL    0.014 | max share 0.322 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:19:43 | INFO |   terrafm    MEAN AUC 0.807 | majority verdict ADAPT_HARD {'ADAPT_HARD': 4, 'ADAPT_REGULARISED': 1}
+2026-08-10 10:20:05 | INFO |   terramind  Year_2020    AUC 0.997 | symKL    0.311 | max share 0.499 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:20:32 | INFO |   terramind  Year_2021    AUC 0.993 | symKL    0.261 | max share 0.446 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:21:12 | INFO |   terramind  Year_2022    AUC 0.977 | symKL    0.128 | max share 0.347 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:21:34 | INFO |   terramind  Year_2023    AUC 0.989 | symKL    0.226 | max share 0.679 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:22:04 | INFO |   terramind  Year_2024    AUC 0.990 | symKL    0.277 | max share 0.322 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:22:04 | INFO |   terramind  MEAN AUC 0.989 | majority verdict ADAPT_HARD {'ADAPT_HARD': 5}
+2026-08-10 10:24:08 | INFO |   agrifm     Year_2020    AUC 0.959 | symKL    0.955 | max share 0.499 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:26:08 | INFO |   agrifm     Year_2021    AUC 0.934 | symKL    0.693 | max share 0.446 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:28:30 | INFO |   agrifm     Year_2022    AUC 0.907 | symKL    0.152 | max share 0.347 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:30:33 | INFO |   agrifm     Year_2023    AUC 0.944 | symKL    0.179 | max share 0.679 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:32:41 | INFO |   agrifm     Year_2024    AUC 0.955 | symKL    0.509 | max share 0.322 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:32:41 | INFO |   agrifm     MEAN AUC 0.940 | majority verdict ADAPT_HARD {'ADAPT_HARD': 5}
+2026-08-10 10:32:41 | INFO | 
+========================================================================
+SPATIAL
+========================================================================
+2026-08-10 10:34:29 | INFO |   prithvi    Fold_0       AUC 0.939 | symKL    0.091 | max share 0.496 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:36:28 | INFO |   prithvi    Fold_1       AUC 0.919 | symKL    0.072 | max share 0.354 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:38:23 | INFO |   prithvi    Fold_2       AUC 0.928 | symKL    0.053 | max share 0.379 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:40:11 | INFO |   prithvi    Fold_3       AUC 0.947 | symKL    0.184 | max share 0.409 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:42:01 | INFO |   prithvi    Fold_4       AUC 0.906 | symKL    0.054 | max share 0.316 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:42:01 | INFO |   prithvi    MEAN AUC 0.928 | majority verdict ADAPT_HARD {'ADAPT_HARD': 5}
+2026-08-10 10:43:42 | INFO |   croma      Fold_0       AUC 0.910 | symKL    0.210 | max share 0.496 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:45:30 | INFO |   croma      Fold_1       AUC 0.931 | symKL    0.114 | max share 0.354 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:47:13 | INFO |   croma      Fold_2       AUC 0.917 | symKL    0.112 | max share 0.379 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:48:46 | INFO |   croma      Fold_3       AUC 0.958 | symKL    0.152 | max share 0.409 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:50:39 | INFO |   croma      Fold_4       AUC 0.914 | symKL    0.109 | max share 0.316 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:50:39 | INFO |   croma      MEAN AUC 0.926 | majority verdict ADAPT_HARD {'ADAPT_HARD': 5}
+2026-08-10 10:51:46 | INFO |   dofa       Fold_0       AUC 0.961 | symKL    0.062 | max share 0.496 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:52:53 | INFO |   dofa       Fold_1       AUC 0.973 | symKL    0.097 | max share 0.354 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:54:01 | INFO |   dofa       Fold_2       AUC 0.957 | symKL    0.070 | max share 0.379 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:54:52 | INFO |   dofa       Fold_3       AUC 0.973 | symKL    0.110 | max share 0.409 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:56:11 | INFO |   dofa       Fold_4       AUC 0.955 | symKL    0.086 | max share 0.316 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 10:56:11 | INFO |   dofa       MEAN AUC 0.964 | majority verdict ADAPT_HARD {'ADAPT_HARD': 5}
+2026-08-10 10:57:19 | INFO |   terrafm    Fold_0       AUC 0.726 | symKL    0.010 | max share 0.496 | MLLS dAcc +nan | DO_NOT_ADAPT
+2026-08-10 10:58:20 | INFO |   terrafm    Fold_1       AUC 0.772 | symKL    0.016 | max share 0.354 | MLLS dAcc +nan | ADAPT_REGULARISED
+2026-08-10 10:59:22 | INFO |   terrafm    Fold_2       AUC 0.753 | symKL    0.010 | max share 0.379 | MLLS dAcc +nan | ADAPT_REGULARISED
+2026-08-10 11:00:22 | INFO |   terrafm    Fold_3       AUC 0.809 | symKL    0.035 | max share 0.409 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 11:01:19 | INFO |   terrafm    Fold_4       AUC 0.764 | symKL    0.023 | max share 0.316 | MLLS dAcc +nan | ADAPT_REGULARISED
+2026-08-10 11:01:19 | INFO |   terrafm    MEAN AUC 0.765 | majority verdict ADAPT_REGULARISED {'DO_NOT_ADAPT': 1, 'ADAPT_REGULARISED': 3, 'ADAPT_HARD': 1}
+2026-08-10 11:02:04 | INFO |   terramind  Fold_0       AUC 0.939 | symKL    0.094 | max share 0.496 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 11:02:39 | INFO |   terramind  Fold_1       AUC 0.968 | symKL    0.076 | max share 0.354 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 11:02:41 | INFO |   terramind  Fold_2       AUC 0.941 | symKL    0.075 | max share 0.379 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 11:02:43 | INFO |   terramind  Fold_3       AUC 0.974 | symKL    0.070 | max share 0.409 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 11:03:09 | INFO |   terramind  Fold_4       AUC 0.940 | symKL    0.061 | max share 0.316 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 11:03:09 | INFO |   terramind  MEAN AUC 0.952 | majority verdict ADAPT_HARD {'ADAPT_HARD': 5}
+2026-08-10 11:05:37 | INFO |   agrifm     Fold_0       AUC 0.829 | symKL    0.114 | max share 0.496 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 11:08:30 | INFO |   agrifm     Fold_1       AUC 0.851 | symKL    0.075 | max share 0.354 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 11:11:11 | INFO |   agrifm     Fold_2       AUC 0.836 | symKL    0.057 | max share 0.379 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 11:13:33 | INFO |   agrifm     Fold_3       AUC 0.881 | symKL    0.077 | max share 0.409 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 11:16:08 | INFO |   agrifm     Fold_4       AUC 0.841 | symKL    0.071 | max share 0.316 | MLLS dAcc +nan | ADAPT_HARD
+2026-08-10 11:16:08 | INFO |   agrifm     MEAN AUC 0.847 | majority verdict ADAPT_HARD {'ADAPT_HARD': 5}
+2026-08-10 11:16:08 | INFO | 
+Wrote /home/priyanka/crop_ml_experiments/results/results_json/shift_diagnostics_shift_dacia_20260810_095451.json
+2026-08-10 11:16:08 | INFO | 
+========================================================================
+2026-08-10 11:16:08 | INFO | SUMMARY - the rule, applied
+2026-08-10 11:16:08 | INFO | ========================================================================
+2026-08-10 11:16:08 | INFO |   temporal  prithvi    AUC 0.897 | max share 0.459 -> ADAPT_HARD
+2026-08-10 11:16:08 | INFO |   temporal  croma      AUC 0.973 | max share 0.459 -> ADAPT_HARD
+2026-08-10 11:16:08 | INFO |   temporal  dofa       AUC 0.952 | max share 0.459 -> ADAPT_HARD
+2026-08-10 11:16:08 | INFO |   temporal  terrafm    AUC 0.807 | max share 0.459 -> ADAPT_HARD
+2026-08-10 11:16:08 | INFO |   temporal  terramind  AUC 0.989 | max share 0.459 -> ADAPT_HARD
+2026-08-10 11:16:08 | INFO |   temporal  agrifm     AUC 0.940 | max share 0.459 -> ADAPT_HARD
+2026-08-10 11:16:08 | INFO |   spatial   prithvi    AUC 0.928 | max share 0.391 -> ADAPT_HARD
+2026-08-10 11:16:08 | INFO |   spatial   croma      AUC 0.926 | max share 0.391 -> ADAPT_HARD
+2026-08-10 11:16:08 | INFO |   spatial   dofa       AUC 0.964 | max share 0.391 -> ADAPT_HARD
+2026-08-10 11:16:08 | INFO |   spatial   terrafm    AUC 0.765 | max share 0.391 -> ADAPT_REGULARISED
+2026-08-10 11:16:08 | INFO |   spatial   terramind  AUC 0.952 | max share 0.391 -> ADAPT_HARD
+2026-08-10 11:16:08 | INFO |   spatial   agrifm     AUC 0.847 | max share 0.391 -> ADAPT_HARD
+2026-08-10 11:16:08 | INFO | 
+Thresholds were read off DACIA and Rabi and are NOT derived; the raw scores above are the primary output and the verdict is a convenience.

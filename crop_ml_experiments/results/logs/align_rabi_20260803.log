@@ -1,0 +1,66 @@
+Models: ['agrifm', 'dofa', 'gse', 'prithvi', 'satmae', 'scalemae', 'terrafm', 'terramind']
+
+  agrifm      24682 rows, dropped 1 duplicate coord row(s) at [21500]
+  dofa        24682 rows, no duplicates
+  gse         24691 rows, no duplicates
+  prithvi     24588 rows, no duplicates
+  satmae      24686 rows, no duplicates
+  scalemae    24691 rows, no duplicates
+  terrafm     24689 rows, no duplicates
+  terramind   24687 rows, no duplicates
+
+Core index: 24582 samples present in all 8 models
+  agrifm      contributes 24681, 99 rows outside the core index
+  dofa        contributes 24682, 100 rows outside the core index
+  gse         contributes 24691, 109 rows outside the core index
+  prithvi     contributes 24588, 6 rows outside the core index
+  satmae      contributes 24686, 104 rows outside the core index
+  scalemae    contributes 24691, 109 rows outside the core index
+  terrafm     contributes 24689, 107 rows outside the core index
+  terramind   contributes 24687, 105 rows outside the core index
+
+Label consistency on the core index (vs agrifm):
+  dofa        disagreements: 0
+  gse         disagreements: 0
+  prithvi     disagreements: 0
+  satmae      disagreements: 0
+  scalemae    disagreements: 0
+  terrafm     disagreements: 0
+  terramind   disagreements: 0
+
+Validity on the core index:
+  agrifm      finite  24582 / 24582  non-finite 0
+  dofa        finite  24582 / 24582  non-finite 0
+  gse         finite  20874 / 24582  non-finite 3708  <-- NaN-bearing
+  prithvi     finite  24582 / 24582  non-finite 0
+  satmae      finite  24582 / 24582  non-finite 0
+  scalemae    finite  24582 / 24582  non-finite 0
+  terrafm     finite  24582 / 24582  non-finite 0
+  terramind   finite  24582 / 24582  non-finite 0
+
+  all_clean index (every model finite): 20874 samples
+
+Writing full (unaligned) copies...
+  agrifm      agrifm_full_X.npy (24681, 1024)
+  dofa        dofa_full_X.npy (24682, 768)
+  gse         gse_full_X.npy (24691, 64)
+  prithvi     prithvi_full_X.npy (24588, 768)
+  satmae      satmae_full_X.npy (24686, 1024)
+  scalemae    scalemae_full_X.npy (24691, 1024)
+  terrafm     terrafm_full_X.npy (24689, 768)
+  terramind   terramind_full_X.npy (24687, 384)
+
+Writing aligned arrays (these become the primary {model}_train_* files)...
+  agrifm      agrifm_train_X.npy (24582, 1024)
+  dofa        dofa_train_X.npy (24582, 768)
+  gse         gse_train_X.npy (24582, 64)
+  prithvi     prithvi_train_X.npy (24582, 768)
+  satmae      satmae_train_X.npy (24582, 1024)
+  scalemae    scalemae_train_X.npy (24582, 1024)
+  terrafm     terrafm_train_X.npy (24582, 768)
+  terramind   terramind_train_X.npy (24582, 384)
+
+Writing shared metadata...
+
+Done. core=24582  all_clean=20874
+Manifest: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/metadata_rabi_aligned.json

@@ -1,0 +1,126 @@
+===============================================================================
+AGU26 SUBMISSION - COPY/PASTE FIELDS
+Deadline: 5 August 2026, 23:59 EDT / 03:59 UTC
+Submit at: https://agu.confex.com/agu/agu26/prelim.cgi/Home/0
+===============================================================================
+
+AGU's Confex submission is a WEB FORM. It takes PLAIN TEXT, not LaTeX and not
+Markdown. Copy the blocks below exactly as they appear, between the ----- lines.
+Do not paste the ----- lines themselves.
+
+Watch the live character counter on the form. AGU26 states the limit as 2,000
+characters EXCLUDING spaces. If your form instead counts spaces and rejects
+FIELD 3, use FIELD 3-ALT further down - same findings, shorter wording.
+
+
+===============================================================================
+FIELD 1 - TITLE            (147 characters / limit 300)
+===============================================================================
+-------------------------------------------------------------------------------
+When Does Fusing Remote Sensing Foundation Models Help? Representational Diversity Fails to Predict Ensemble Gain in Multi-Year Crop Classification
+-------------------------------------------------------------------------------
+
+
+===============================================================================
+FIELD 2 - AUTHORS
+===============================================================================
+  1. Krishnkant Sahu  (FIRST AUTHOR + PRESENTING AUTHOR)
+     Indian Institute of Technology Kharagpur, Kharagpur, India
+     krishnkantsahu102@gmail.com
+     >>> must be a current 2026 AGU member, or request a membership waiver
+
+  2. Priyanka Goyal
+     Indian Institute of Technology Kharagpur, Kharagpur, India
+     [ADD EMAIL BEFORE SUBMITTING]
+
+  3. Adway Mitra
+     Indian Institute of Technology Kharagpur, Kharagpur, India
+     [ADD EMAIL BEFORE SUBMITTING]
+
+
+===============================================================================
+FIELD 3 - ABSTRACT BODY    (1,853 excluding spaces / 2,152 including spaces)
+===============================================================================
+-------------------------------------------------------------------------------
+Satellite crop-type mapping underpins food-security monitoring, and remote sensing foundation models (RSFMs) are increasingly combined in ensembles on the assumption that representationally diverse backbones contribute complementary information. Whether that assumption predicts real accuracy gains has not been tested under realistic distribution shift. We benchmark seven open-weight RSFMs on AI4AGRI DACIA5 (Sentinel-2, Romania, 2020-2024; 6,454 patches; 8 crop classes), probing frozen embeddings with an identical MLP head under 5-fold spatial GroupKFold and leave-one-year-out temporal cross-validation. We quantify representational similarity using CKA and SVCCA, then evaluate four fusion strategies (Top-K averaging, score-weighted fusion, SVD-compressed early fusion, and stacking), selecting and weighting models from training data only. Accuracy falls 28-40 points from spatial to temporal holdout (CROMA 92.4% to 58.9%), identifying crop year as the dominant error source. CKA finds no redundant pair (maximum 0.674) and Prithvi is near-orthogonal to every other model (SVCCA 0.011-0.057). Despite this diversity, every fusion strategy loses to the best single model in all five folds of both protocols (Top-K -5.2, stacking -2.7, SVD fusion -15.8 points spatially). Restricting fusion to models of comparable accuracy reverses the result: the identical algorithm gains +8.5 to +13.2 points, winning 5 of 5 folds. Two mechanisms explain this. Errors are not independent, co-occurring 2.15 times more than chance because all backbones fail on the same spectrally ambiguous fields; CKA cannot detect this because it never uses labels. Second, ambiguity decomposition requires fusion to overcome a handicap equal to mean minus best individual error, and the sign flips between handicaps of 9.6 and 11.2 points. Stacking does not rescue this: its weights are fitted before the shift and give the strongest backbone only 30% influence. Ensemble benefit is therefore governed by the competence handicap, computable from individual scores alone, rather than by representational similarity, providing a pre-flight test for foundation model fusion.
+-------------------------------------------------------------------------------
+
+
+===============================================================================
+FIELD 3-ALT - SHORTER BODY  (1,711 excluding / 1,988 including spaces)
+Use ONLY if the form rejects FIELD 3 above.
+===============================================================================
+-------------------------------------------------------------------------------
+Satellite crop-type mapping underpins food-security monitoring, and remote sensing foundation models (RSFMs) are increasingly ensembled on the assumption that representationally diverse backbones contribute complementary information. That assumption is untested under realistic distribution shift. We benchmark seven open-weight RSFMs on AI4AGRI DACIA5 (Sentinel-2, Romania, 2020-2024; 6,454 patches; 8 crop classes), probing frozen embeddings with an identical MLP head under 5-fold spatial GroupKFold and leave-one-year-out temporal CV. We quantify similarity using CKA and SVCCA, then evaluate four fusion strategies (Top-K averaging, score-weighted fusion, SVD early fusion, stacking), selecting and weighting models from training data only. Accuracy falls 28-40 points from spatial to temporal holdout (CROMA 92.4% to 58.9%), identifying crop year as the dominant error source. CKA finds no redundant pair (maximum 0.674) and Prithvi is near-orthogonal to all others (SVCCA 0.011-0.057). Despite this diversity, every fusion strategy loses to the best single model in all five folds of both protocols (Top-K -5.2, stacking -2.7, SVD fusion -15.8 points spatially). Restricting fusion to models of comparable accuracy reverses the result: the identical algorithm gains +8.5 to +13.2 points, winning 5 of 5 folds. Two mechanisms explain this. Errors are not independent, co-occurring 2.15x more than chance because all backbones fail on the same ambiguous fields; CKA cannot detect this, never using labels. Second, ambiguity decomposition requires fusion to overcome a handicap equal to mean minus best individual error, and the sign flips between handicaps of 9.6 and 11.2 points. Stacking does not rescue this: its weights are fitted before the shift and give the strongest backbone only 30% influence. Ensemble benefit is therefore governed by the competence handicap, computable from individual scores alone, not by representational similarity, giving a pre-flight test for FM fusion.
+-------------------------------------------------------------------------------
+
+
+===============================================================================
+FIELD 4 - PLAIN-LANGUAGE SUMMARY   (optional, 769 characters)
+===============================================================================
+-------------------------------------------------------------------------------
+Satellites can identify which crop is growing in a field, which matters for tracking food supplies. Large "foundation model" AI systems do this well, and researchers often combine several of them expecting better accuracy. We tested seven such models on five years of European farm data and found that combining them made results worse, not better. The reason is simple but easily missed: combining works only when the models are roughly equally accurate. One model was far better than the rest, so averaging it with weaker models pulled the answer away from the correct one. We show that a simple calculation using each model's individual score predicts in advance whether combining will help, and that the popular similarity measures used to justify combining do not.
+-------------------------------------------------------------------------------
+
+
+===============================================================================
+FIELD 5 - SECTION AND SESSION
+===============================================================================
+  PRIMARY RECOMMENDATION
+    Section: ESSI - Earth and Space Science Informatics
+    Reason:  this is a methods contribution (benchmark + negative result +
+             predictive rule). This audience values that most and is least
+             likely to penalise a negative finding.
+
+  OPTIONAL SECOND SUBMISSION
+    Section: GC - Global Environmental Change
+    AGU allows two contributed abstracts per first author IF they go to
+    DIFFERENT sections. Each carries its own fee.
+    >>> Do NOT paste this identical text into both. Ask for a reworded GC
+        version with the food-security framing carried throughout.
+
+  Use AGU's Session Finder to pick the session within the section.
+  Note some sessions are POSTER ONLY.
+
+
+===============================================================================
+FIELD 6 - FIGURE (optional, one JPG/PNG)
+===============================================================================
+  Not yet produced. The strongest single visual would be the handicap plot:
+  x-axis = handicap (2.4, 5.9, 9.6, 11.2, 18.6 points)
+  y-axis = Top-K delta (+8.5, +13.2, +13.2, -5.2, -5.2 %)
+  showing the sign flip between 9.6 and 11.2. Ask if you want it generated.
+
+
+===============================================================================
+BEFORE YOU CLICK SUBMIT
+===============================================================================
+  [ ] SUPERVISOR APPROVAL of the negative-result framing  <-- BLOCKING
+      Send crop_ml_experiments/results_tables/ensemble_supervisor_report.md
+      to Prof. Priyanka Goyal and Prof. Adway Mitra first.
+  [ ] First author is a current 2026 AGU member (or waiver requested)
+  [ ] Co-author emails filled in above
+  [ ] Character counter on the form accepted FIELD 3 (else use FIELD 3-ALT)
+  [ ] Session selected within the chosen section
+  [ ] Processing fee paid - $45 student / $80 regular, non-refundable.
+      SUBMISSION IS NOT COMPLETE UNTIL YOU PAY AND CLICK SUBMIT.
+  [ ] Abstract is editable up to the deadline, so submit early
+
+
+===============================================================================
+NUMBERS IN THE ABSTRACT - WHERE EACH COMES FROM
+===============================================================================
+  CROMA 92.4% / 58.9%          results/results_json/ensemble_results_top5mlp_20260803_121555.json
+  28-40 point drop             same file, five models
+  CKA max 0.674                results_tables/cka_svcca_audit_table.md
+  SVCCA 0.011-0.057            same
+  Top-K -5.2 / stack -2.7      top5mlp JSON, spatial_fusion_stats
+  SVD fusion -15.8             same
+  5 of 5 folds                 same, wins/losses fields
+  Peer gains +8.5 to +13.2     ensemble_results_mlp_pair / mlp_trio / mlp_quad JSONs
+  Errors 2.15x                 scratchpad why_contradiction.py, 10 pairs, 5 spatial folds
+  Handicap 9.6 / 11.2 flip     same script, ambiguity decomposition
+  Stacking 30% influence       top5mlp JSON, stacking_influence
+
+  Full write-up: crop_ml_experiments/results_tables/ensemble_supervisor_report.md
+===============================================================================

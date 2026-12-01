@@ -1,0 +1,41 @@
+2026-06-29 06:18:06,585 | INFO | Run ID: 20260629_061806 | Log: /home/priyanka/crop_ml_experiments/results/logs/01_embeddings_v5_20260629_061806.log
+2026-06-29 06:18:06,587 | INFO | ============================================================
+2026-06-29 06:18:06,587 | INFO | DACIA5 FM Embedding Generation v5 | Run ID: 20260629_061806
+2026-06-29 06:18:06,587 | INFO | Models : ['universat']
+2026-06-29 06:18:06,587 | INFO | Resume : True
+2026-06-29 06:18:06,587 | INFO | NAS dir: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_dacia
+2026-06-29 06:18:06,587 | INFO | ============================================================
+2026-06-29 06:18:06,587 | INFO |   OK Train S2: /home/priyanka/crop_ml_experiments/data/DACIA5/Dataset_DACIA5/32x32_patches/32x32_SAR+MSI_patches/problem1/training_2020-2023/sentinel2_patches_tiff
+2026-06-29 06:18:06,587 | INFO |   OK Test S2: /home/priyanka/crop_ml_experiments/data/DACIA5/Dataset_DACIA5/32x32_patches/32x32_SAR+MSI_patches/problem1/test_2024/sentinel2_patches_tiff
+2026-06-29 06:18:06,587 | INFO |   OK Train CSV: /home/priyanka/crop_ml_experiments/data/DACIA5/Dataset_DACIA5/32x32_patches/32x32_SAR+MSI_patches/problem1/training_2020-2023/train.csv
+2026-06-29 06:18:06,587 | INFO |   OK Test CSV: /home/priyanka/crop_ml_experiments/data/DACIA5/Dataset_DACIA5/32x32_patches/32x32_SAR+MSI_patches/problem1/test_2024/test.csv
+2026-06-29 06:18:06,604 | INFO | Device : cuda
+2026-06-29 06:18:06,604 | INFO | Building global class name list from CSVs...
+2026-06-29 06:18:06,812 | INFO | Global class names (12): ['Alfalfa', 'Barley', 'Beans', 'Clover', 'Corn', 'Fallow', 'Grass_mixtures', 'Pasture', 'Rapeseed', 'Soybean', 'Sunflower', 'Wheat']
+2026-06-29 06:18:06,812 | INFO | 
+=======================================================
+2026-06-29 06:18:06,812 | INFO |   [1/1] UNIVERSAT | route=torch_hub | dim=768
+2026-06-29 06:18:06,812 | INFO | =======================================================
+2026-06-29 06:18:06,812 | INFO | Loading fused 14-band TRAIN patches (S1-first)...
+2026-06-29 06:18:24,515 | INFO | Loading gastruc/UniverSat/from_pretrained via torch.hub...
+2026-06-29 06:18:26,736 | INFO | HTTP Request: HEAD https://huggingface.co/g-astruc/UniverSat/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-06-29 06:18:26,805 | INFO | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/g-astruc/UniverSat/b6456ee87a162128ea5600cf45d2767a6e48f2f9/config.json "HTTP/1.1 200 OK"
+2026-06-29 06:18:29,541 | INFO | HTTP Request: HEAD https://huggingface.co/g-astruc/UniverSat/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+2026-06-29 06:18:29,542 | WARNING | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-06-29 06:18:29,942 | INFO | ✅ UniverSat loaded.
+2026-06-29 06:18:57,584 | INFO | Saved universat_train_X.npy (5431, 768)
+2026-06-29 06:18:57,584 | INFO | Loading fused 14-band TEST patches...
+2026-06-29 06:19:00,799 | INFO | Loading gastruc/UniverSat/from_pretrained via torch.hub...
+2026-06-29 06:19:01,362 | INFO | HTTP Request: HEAD https://huggingface.co/g-astruc/UniverSat/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-06-29 06:19:01,432 | INFO | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/g-astruc/UniverSat/b6456ee87a162128ea5600cf45d2767a6e48f2f9/config.json "HTTP/1.1 200 OK"
+2026-06-29 06:19:03,402 | INFO | HTTP Request: HEAD https://huggingface.co/g-astruc/UniverSat/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+2026-06-29 06:19:03,617 | INFO | ✅ UniverSat loaded.
+2026-06-29 06:19:08,690 | INFO | Saved universat_test_X.npy (1023, 768)
+2026-06-29 06:19:08,690 | INFO | ✅ UNIVERSAT done in 61.9s (11.4 ms/sample)
+2026-06-29 06:19:08,690 | INFO | 
+============================================================
+2026-06-29 06:19:08,691 | INFO | Done. Total time: 62.1s
+2026-06-29 06:19:08,691 | INFO | Embeddings: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_dacia
+2026-06-29 06:19:08,691 | INFO | Models summary:
+2026-06-29 06:19:08,691 | INFO |   ✅ universat        dim=768  train=5431  test=1023  61.9s
+2026-06-29 06:19:08,691 | INFO | ============================================================

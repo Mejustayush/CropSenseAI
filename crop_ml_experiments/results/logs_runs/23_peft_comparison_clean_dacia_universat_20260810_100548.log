@@ -1,0 +1,1548 @@
+2026-08-10 10:05:48 | INFO | Run ID: 20260810_100548 | Log: /home/priyanka/crop_ml_experiments/results/logs/23_peft_comparison_clean_dacia_universat_20260810_100548.log
+2026-08-10 10:05:48 | INFO | Dataset: dacia | device: cuda | embeddings: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_dacia
+2026-08-10 10:05:48 | INFO | Models: ['universat']
+2026-08-10 10:05:48 | INFO | Methods: ['lora', 'unfrozen_lora', 'fisher_lora', 'dora', 'unfrozen_dora', 'fisher_dora', 'ia3', 'unfrozen_ia3', 'fisher_ia3'] | ranks [4, 8, 16] | shots [0, 1, 5, 10, 20] | runs 3
+2026-08-10 10:05:48 | INFO | Scaler: fitted on the SOURCE split of each fold only | adapt_steps: 200 | source loss: unweighted | lambda_ewc: 1000.0
+2026-08-10 10:05:48 | INFO |    lora         layer=lora  base_trainable=False ewc=False
+2026-08-10 10:05:48 | INFO |    unfrozen_lora layer=lora  base_trainable=True ewc=False
+2026-08-10 10:05:48 | INFO |    fisher_lora  layer=lora  base_trainable=True ewc=True
+2026-08-10 10:05:48 | INFO |    dora         layer=dora  base_trainable=False ewc=False
+2026-08-10 10:05:48 | INFO |    unfrozen_dora layer=dora  base_trainable=True ewc=False
+2026-08-10 10:05:48 | INFO |    fisher_dora  layer=dora  base_trainable=True ewc=True
+2026-08-10 10:05:48 | INFO |    ia3          layer=ia3   base_trainable=False ewc=False
+2026-08-10 10:05:48 | INFO |    unfrozen_ia3 layer=ia3   base_trainable=True ewc=False
+2026-08-10 10:05:48 | INFO |    fisher_ia3   layer=ia3   base_trainable=True ewc=True
+2026-08-10 10:05:49 | INFO | spatial key = KMeans blocks (k=20) over 116 field centroids
+2026-08-10 10:05:49 | INFO | Samples: 4950 | classes: 8 | ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-08-10 10:05:49 | INFO | Class distribution: [1640, 164, 70, 225, 231, 503, 1235, 882]
+2026-08-10 10:05:49 | INFO | 
+##############################################################################
+## MODEL: UNIVERSAT
+##############################################################################
+2026-08-10 10:05:49 | INFO | 
+================================================================
+Fold: universat/temporal/Year_2020 | source 4149 | target 801
+================================================================
+2026-08-10 10:06:02 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-10 10:06:17 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-10 10:06:27 | INFO |   [rank 4] source model + Fisher ready (ia3)
+2026-08-10 10:06:28 | INFO |   [rank 4]  0-shot lora         acc 0.1523
+2026-08-10 10:06:28 | INFO |   [rank 4]  0-shot unfrozen_lora acc 0.1523
+2026-08-10 10:06:28 | INFO |   [rank 4]  0-shot fisher_lora  acc 0.1523
+2026-08-10 10:06:28 | INFO |   [rank 4]  0-shot dora         acc 0.1248
+2026-08-10 10:06:28 | INFO |   [rank 4]  0-shot unfrozen_dora acc 0.1248
+2026-08-10 10:06:28 | INFO |   [rank 4]  0-shot fisher_dora  acc 0.1248
+2026-08-10 10:06:28 | INFO |   [rank 4]  0-shot ia3          acc 0.1361
+2026-08-10 10:06:28 | INFO |   [rank 4]  0-shot unfrozen_ia3 acc 0.1361
+2026-08-10 10:06:28 | INFO |   [rank 4]  0-shot fisher_ia3   acc 0.1361
+2026-08-10 10:06:44 | INFO |   [rank 4]  1-shot lora         acc 0.2706
+2026-08-10 10:06:44 | INFO |   [rank 4]  1-shot unfrozen_lora acc 0.2597
+2026-08-10 10:06:44 | INFO |   [rank 4]  1-shot fisher_lora  acc 0.2643
+2026-08-10 10:06:44 | INFO |   [rank 4]  1-shot dora         acc 0.2760
+2026-08-10 10:06:44 | INFO |   [rank 4]  1-shot unfrozen_dora acc 0.2581
+2026-08-10 10:06:44 | INFO |   [rank 4]  1-shot fisher_dora  acc 0.2488
+2026-08-10 10:06:44 | INFO |   [rank 4]  1-shot ia3          acc 0.1644
+2026-08-10 10:06:44 | INFO |   [rank 4]  1-shot unfrozen_ia3 acc 0.2409
+2026-08-10 10:06:44 | INFO |   [rank 4]  1-shot fisher_ia3   acc 0.2413
+2026-08-10 10:07:00 | INFO |   [rank 4]  5-shot lora         acc 0.4942
+2026-08-10 10:07:00 | INFO |   [rank 4]  5-shot unfrozen_lora acc 0.5113
+2026-08-10 10:07:00 | INFO |   [rank 4]  5-shot fisher_lora  acc 0.4959
+2026-08-10 10:07:00 | INFO |   [rank 4]  5-shot dora         acc 0.5408
+2026-08-10 10:07:00 | INFO |   [rank 4]  5-shot unfrozen_dora acc 0.5309
+2026-08-10 10:07:00 | INFO |   [rank 4]  5-shot fisher_dora  acc 0.5386
+2026-08-10 10:07:00 | INFO |   [rank 4]  5-shot ia3          acc 0.1758
+2026-08-10 10:07:00 | INFO |   [rank 4]  5-shot unfrozen_ia3 acc 0.5134
+2026-08-10 10:07:00 | INFO |   [rank 4]  5-shot fisher_ia3   acc 0.4742
+2026-08-10 10:07:16 | INFO |   [rank 4] 10-shot lora         acc 0.4976
+2026-08-10 10:07:16 | INFO |   [rank 4] 10-shot unfrozen_lora acc 0.5804
+2026-08-10 10:07:16 | INFO |   [rank 4] 10-shot fisher_lora  acc 0.5813
+2026-08-10 10:07:16 | INFO |   [rank 4] 10-shot dora         acc 0.5142
+2026-08-10 10:07:16 | INFO |   [rank 4] 10-shot unfrozen_dora acc 0.6106
+2026-08-10 10:07:16 | INFO |   [rank 4] 10-shot fisher_dora  acc 0.5983
+2026-08-10 10:07:16 | INFO |   [rank 4] 10-shot ia3          acc 0.1678
+2026-08-10 10:07:16 | INFO |   [rank 4] 10-shot unfrozen_ia3 acc 0.5738
+2026-08-10 10:07:16 | INFO |   [rank 4] 10-shot fisher_ia3   acc 0.5532
+2026-08-10 10:07:33 | INFO |   [rank 4] 20-shot lora         acc 0.5488
+2026-08-10 10:07:33 | INFO |   [rank 4] 20-shot unfrozen_lora acc 0.6815
+2026-08-10 10:07:33 | INFO |   [rank 4] 20-shot fisher_lora  acc 0.6782
+2026-08-10 10:07:33 | INFO |   [rank 4] 20-shot dora         acc 0.5552
+2026-08-10 10:07:33 | INFO |   [rank 4] 20-shot unfrozen_dora acc 0.7074
+2026-08-10 10:07:33 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.7087
+2026-08-10 10:07:33 | INFO |   [rank 4] 20-shot ia3          acc 0.1720
+2026-08-10 10:07:33 | INFO |   [rank 4] 20-shot unfrozen_ia3 acc 0.6741
+2026-08-10 10:07:33 | INFO |   [rank 4] 20-shot fisher_ia3   acc 0.6505
+2026-08-10 10:07:42 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-10 10:07:56 | INFO |   [rank 8] source model + Fisher ready (dora)
+2026-08-10 10:08:06 | INFO |   [rank 8] source model + Fisher ready (ia3)
+2026-08-10 10:08:08 | INFO |   [rank 8]  0-shot lora         acc 0.1423
+2026-08-10 10:08:08 | INFO |   [rank 8]  0-shot unfrozen_lora acc 0.1423
+2026-08-10 10:08:08 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.1423
+2026-08-10 10:08:08 | INFO |   [rank 8]  0-shot dora         acc 0.1323
+2026-08-10 10:08:08 | INFO |   [rank 8]  0-shot unfrozen_dora acc 0.1323
+2026-08-10 10:08:08 | INFO |   [rank 8]  0-shot fisher_dora  acc 0.1323
+2026-08-10 10:08:08 | INFO |   [rank 8]  0-shot ia3          acc 0.1361
+2026-08-10 10:08:08 | INFO |   [rank 8]  0-shot unfrozen_ia3 acc 0.1361
+2026-08-10 10:08:08 | INFO |   [rank 8]  0-shot fisher_ia3   acc 0.1361
+2026-08-10 10:08:23 | INFO |   [rank 8]  1-shot lora         acc 0.3091
+2026-08-10 10:08:23 | INFO |   [rank 8]  1-shot unfrozen_lora acc 0.2752
+2026-08-10 10:08:23 | INFO |   [rank 8]  1-shot fisher_lora  acc 0.3099
+2026-08-10 10:08:23 | INFO |   [rank 8]  1-shot dora         acc 0.2652
+2026-08-10 10:08:23 | INFO |   [rank 8]  1-shot unfrozen_dora acc 0.2593
+2026-08-10 10:08:23 | INFO |   [rank 8]  1-shot fisher_dora  acc 0.2656
+2026-08-10 10:08:23 | INFO |   [rank 8]  1-shot ia3          acc 0.1644
+2026-08-10 10:08:23 | INFO |   [rank 8]  1-shot unfrozen_ia3 acc 0.2409
+2026-08-10 10:08:23 | INFO |   [rank 8]  1-shot fisher_ia3   acc 0.2413
+2026-08-10 10:08:40 | INFO |   [rank 8]  5-shot lora         acc 0.5130
+2026-08-10 10:08:40 | INFO |   [rank 8]  5-shot unfrozen_lora acc 0.4968
+2026-08-10 10:08:40 | INFO |   [rank 8]  5-shot fisher_lora  acc 0.5173
+2026-08-10 10:08:40 | INFO |   [rank 8]  5-shot dora         acc 0.5463
+2026-08-10 10:08:40 | INFO |   [rank 8]  5-shot unfrozen_dora acc 0.5335
+2026-08-10 10:08:40 | INFO |   [rank 8]  5-shot fisher_dora  acc 0.5322
+2026-08-10 10:08:40 | INFO |   [rank 8]  5-shot ia3          acc 0.1758
+2026-08-10 10:08:40 | INFO |   [rank 8]  5-shot unfrozen_ia3 acc 0.5134
+2026-08-10 10:08:40 | INFO |   [rank 8]  5-shot fisher_ia3   acc 0.4742
+2026-08-10 10:08:55 | INFO |   [rank 8] 10-shot lora         acc 0.4993
+2026-08-10 10:08:55 | INFO |   [rank 8] 10-shot unfrozen_lora acc 0.5878
+2026-08-10 10:08:55 | INFO |   [rank 8] 10-shot fisher_lora  acc 0.5769
+2026-08-10 10:08:55 | INFO |   [rank 8] 10-shot dora         acc 0.4906
+2026-08-10 10:08:55 | INFO |   [rank 8] 10-shot unfrozen_dora acc 0.6036
+2026-08-10 10:08:55 | INFO |   [rank 8] 10-shot fisher_dora  acc 0.5905
+2026-08-10 10:08:55 | INFO |   [rank 8] 10-shot ia3          acc 0.1678
+2026-08-10 10:08:55 | INFO |   [rank 8] 10-shot unfrozen_ia3 acc 0.5738
+2026-08-10 10:08:55 | INFO |   [rank 8] 10-shot fisher_ia3   acc 0.5532
+2026-08-10 10:09:13 | INFO |   [rank 8] 20-shot lora         acc 0.5437
+2026-08-10 10:09:13 | INFO |   [rank 8] 20-shot unfrozen_lora acc 0.6805
+2026-08-10 10:09:13 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.6782
+2026-08-10 10:09:13 | INFO |   [rank 8] 20-shot dora         acc 0.5368
+2026-08-10 10:09:13 | INFO |   [rank 8] 20-shot unfrozen_dora acc 0.7078
+2026-08-10 10:09:13 | INFO |   [rank 8] 20-shot fisher_dora  acc 0.7069
+2026-08-10 10:09:13 | INFO |   [rank 8] 20-shot ia3          acc 0.1720
+2026-08-10 10:09:13 | INFO |   [rank 8] 20-shot unfrozen_ia3 acc 0.6741
+2026-08-10 10:09:13 | INFO |   [rank 8] 20-shot fisher_ia3   acc 0.6505
+2026-08-10 10:09:24 | INFO |   [rank 16] source model + Fisher ready (lora)
+2026-08-10 10:09:38 | INFO |   [rank 16] source model + Fisher ready (dora)
+2026-08-10 10:09:49 | INFO |   [rank 16] source model + Fisher ready (ia3)
+2026-08-10 10:09:50 | INFO |   [rank 16]  0-shot lora         acc 0.1561
+2026-08-10 10:09:50 | INFO |   [rank 16]  0-shot unfrozen_lora acc 0.1561
+2026-08-10 10:09:50 | INFO |   [rank 16]  0-shot fisher_lora  acc 0.1561
+2026-08-10 10:09:50 | INFO |   [rank 16]  0-shot dora         acc 0.1336
+2026-08-10 10:09:50 | INFO |   [rank 16]  0-shot unfrozen_dora acc 0.1336
+2026-08-10 10:09:50 | INFO |   [rank 16]  0-shot fisher_dora  acc 0.1336
+2026-08-10 10:09:50 | INFO |   [rank 16]  0-shot ia3          acc 0.1361
+2026-08-10 10:09:50 | INFO |   [rank 16]  0-shot unfrozen_ia3 acc 0.1361
+2026-08-10 10:09:50 | INFO |   [rank 16]  0-shot fisher_ia3   acc 0.1361
+2026-08-10 10:10:06 | INFO |   [rank 16]  1-shot lora         acc 0.3049
+2026-08-10 10:10:06 | INFO |   [rank 16]  1-shot unfrozen_lora acc 0.2635
+2026-08-10 10:10:06 | INFO |   [rank 16]  1-shot fisher_lora  acc 0.2915
+2026-08-10 10:10:06 | INFO |   [rank 16]  1-shot dora         acc 0.2806
+2026-08-10 10:10:06 | INFO |   [rank 16]  1-shot unfrozen_dora acc 0.2551
+2026-08-10 10:10:06 | INFO |   [rank 16]  1-shot fisher_dora  acc 0.2677
+2026-08-10 10:10:06 | INFO |   [rank 16]  1-shot ia3          acc 0.1644
+2026-08-10 10:10:06 | INFO |   [rank 16]  1-shot unfrozen_ia3 acc 0.2409
+2026-08-10 10:10:06 | INFO |   [rank 16]  1-shot fisher_ia3   acc 0.2413
+2026-08-10 10:10:22 | INFO |   [rank 16]  5-shot lora         acc 0.4857
+2026-08-10 10:10:22 | INFO |   [rank 16]  5-shot unfrozen_lora acc 0.4994
+2026-08-10 10:10:22 | INFO |   [rank 16]  5-shot fisher_lora  acc 0.4998
+2026-08-10 10:10:22 | INFO |   [rank 16]  5-shot dora         acc 0.5233
+2026-08-10 10:10:22 | INFO |   [rank 16]  5-shot unfrozen_dora acc 0.5348
+2026-08-10 10:10:22 | INFO |   [rank 16]  5-shot fisher_dora  acc 0.5408
+2026-08-10 10:10:22 | INFO |   [rank 16]  5-shot ia3          acc 0.1758
+2026-08-10 10:10:22 | INFO |   [rank 16]  5-shot unfrozen_ia3 acc 0.5134
+2026-08-10 10:10:22 | INFO |   [rank 16]  5-shot fisher_ia3   acc 0.4742
+2026-08-10 10:10:39 | INFO |   [rank 16] 10-shot lora         acc 0.5077
+2026-08-10 10:10:39 | INFO |   [rank 16] 10-shot unfrozen_lora acc 0.5918
+2026-08-10 10:10:39 | INFO |   [rank 16] 10-shot fisher_lora  acc 0.5874
+2026-08-10 10:10:39 | INFO |   [rank 16] 10-shot dora         acc 0.5278
+2026-08-10 10:10:39 | INFO |   [rank 16] 10-shot unfrozen_dora acc 0.6163
+2026-08-10 10:10:39 | INFO |   [rank 16] 10-shot fisher_dora  acc 0.6097
+2026-08-10 10:10:39 | INFO |   [rank 16] 10-shot ia3          acc 0.1678
+2026-08-10 10:10:39 | INFO |   [rank 16] 10-shot unfrozen_ia3 acc 0.5738
+2026-08-10 10:10:39 | INFO |   [rank 16] 10-shot fisher_ia3   acc 0.5532
+2026-08-10 10:10:56 | INFO |   [rank 16] 20-shot lora         acc 0.5539
+2026-08-10 10:10:56 | INFO |   [rank 16] 20-shot unfrozen_lora acc 0.6782
+2026-08-10 10:10:56 | INFO |   [rank 16] 20-shot fisher_lora  acc 0.6648
+2026-08-10 10:10:56 | INFO |   [rank 16] 20-shot dora         acc 0.5515
+2026-08-10 10:10:56 | INFO |   [rank 16] 20-shot unfrozen_dora acc 0.7032
+2026-08-10 10:10:56 | INFO |   [rank 16] 20-shot fisher_dora  acc 0.6990
+2026-08-10 10:10:56 | INFO |   [rank 16] 20-shot ia3          acc 0.1720
+2026-08-10 10:10:56 | INFO |   [rank 16] 20-shot unfrozen_ia3 acc 0.6741
+2026-08-10 10:10:56 | INFO |   [rank 16] 20-shot fisher_ia3   acc 0.6505
+2026-08-10 10:10:56 | INFO | 
+================================================================
+Fold: universat/temporal/Year_2021 | source 3969 | target 981
+================================================================
+2026-08-10 10:11:07 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-10 10:11:20 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-10 10:11:30 | INFO |   [rank 4] source model + Fisher ready (ia3)
+2026-08-10 10:11:31 | INFO |   [rank 4]  0-shot lora         acc 0.3160
+2026-08-10 10:11:31 | INFO |   [rank 4]  0-shot unfrozen_lora acc 0.3160
+2026-08-10 10:11:31 | INFO |   [rank 4]  0-shot fisher_lora  acc 0.3160
+2026-08-10 10:11:31 | INFO |   [rank 4]  0-shot dora         acc 0.3099
+2026-08-10 10:11:31 | INFO |   [rank 4]  0-shot unfrozen_dora acc 0.3099
+2026-08-10 10:11:31 | INFO |   [rank 4]  0-shot fisher_dora  acc 0.3099
+2026-08-10 10:11:31 | INFO |   [rank 4]  0-shot ia3          acc 0.3078
+2026-08-10 10:11:31 | INFO |   [rank 4]  0-shot unfrozen_ia3 acc 0.3078
+2026-08-10 10:11:31 | INFO |   [rank 4]  0-shot fisher_ia3   acc 0.3078
+2026-08-10 10:11:46 | INFO |   [rank 4]  1-shot lora         acc 0.3241
+2026-08-10 10:11:46 | INFO |   [rank 4]  1-shot unfrozen_lora acc 0.3084
+2026-08-10 10:11:46 | INFO |   [rank 4]  1-shot fisher_lora  acc 0.3204
+2026-08-10 10:11:46 | INFO |   [rank 4]  1-shot dora         acc 0.3299
+2026-08-10 10:11:46 | INFO |   [rank 4]  1-shot unfrozen_dora acc 0.2869
+2026-08-10 10:11:46 | INFO |   [rank 4]  1-shot fisher_dora  acc 0.3111
+2026-08-10 10:11:46 | INFO |   [rank 4]  1-shot ia3          acc 0.3176
+2026-08-10 10:11:46 | INFO |   [rank 4]  1-shot unfrozen_ia3 acc 0.3227
+2026-08-10 10:11:46 | INFO |   [rank 4]  1-shot fisher_ia3   acc 0.4013
+2026-08-10 10:12:04 | INFO |   [rank 4]  5-shot lora         acc 0.4997
+2026-08-10 10:12:04 | INFO |   [rank 4]  5-shot unfrozen_lora acc 0.5129
+2026-08-10 10:12:04 | INFO |   [rank 4]  5-shot fisher_lora  acc 0.5258
+2026-08-10 10:12:04 | INFO |   [rank 4]  5-shot dora         acc 0.5366
+2026-08-10 10:12:04 | INFO |   [rank 4]  5-shot unfrozen_dora acc 0.5352
+2026-08-10 10:12:04 | INFO |   [rank 4]  5-shot fisher_dora  acc 0.5638
+2026-08-10 10:12:04 | INFO |   [rank 4]  5-shot ia3          acc 0.3239
+2026-08-10 10:12:04 | INFO |   [rank 4]  5-shot unfrozen_ia3 acc 0.5725
+2026-08-10 10:12:04 | INFO |   [rank 4]  5-shot fisher_ia3   acc 0.6360
+2026-08-10 10:12:21 | INFO |   [rank 4] 10-shot lora         acc 0.5016
+2026-08-10 10:12:21 | INFO |   [rank 4] 10-shot unfrozen_lora acc 0.6373
+2026-08-10 10:12:21 | INFO |   [rank 4] 10-shot fisher_lora  acc 0.6162
+2026-08-10 10:12:21 | INFO |   [rank 4] 10-shot dora         acc 0.5797
+2026-08-10 10:12:21 | INFO |   [rank 4] 10-shot unfrozen_dora acc 0.6599
+2026-08-10 10:12:21 | INFO |   [rank 4] 10-shot fisher_dora  acc 0.6556
+2026-08-10 10:12:21 | INFO |   [rank 4] 10-shot ia3          acc 0.3136
+2026-08-10 10:12:21 | INFO |   [rank 4] 10-shot unfrozen_ia3 acc 0.6824
+2026-08-10 10:12:21 | INFO |   [rank 4] 10-shot fisher_ia3   acc 0.6774
+2026-08-10 10:12:39 | INFO |   [rank 4] 20-shot lora         acc 0.5696
+2026-08-10 10:12:39 | INFO |   [rank 4] 20-shot unfrozen_lora acc 0.7186
+2026-08-10 10:12:39 | INFO |   [rank 4] 20-shot fisher_lora  acc 0.7050
+2026-08-10 10:12:39 | INFO |   [rank 4] 20-shot dora         acc 0.6441
+2026-08-10 10:12:39 | INFO |   [rank 4] 20-shot unfrozen_dora acc 0.7483
+2026-08-10 10:12:39 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.7291
+2026-08-10 10:12:39 | INFO |   [rank 4] 20-shot ia3          acc 0.3141
+2026-08-10 10:12:39 | INFO |   [rank 4] 20-shot unfrozen_ia3 acc 0.7570
+2026-08-10 10:12:39 | INFO |   [rank 4] 20-shot fisher_ia3   acc 0.7532
+2026-08-10 10:12:50 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-10 10:13:03 | INFO |   [rank 8] source model + Fisher ready (dora)
+2026-08-10 10:13:13 | INFO |   [rank 8] source model + Fisher ready (ia3)
+2026-08-10 10:13:14 | INFO |   [rank 8]  0-shot lora         acc 0.3017
+2026-08-10 10:13:14 | INFO |   [rank 8]  0-shot unfrozen_lora acc 0.3017
+2026-08-10 10:13:14 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.3017
+2026-08-10 10:13:14 | INFO |   [rank 8]  0-shot dora         acc 0.3048
+2026-08-10 10:13:14 | INFO |   [rank 8]  0-shot unfrozen_dora acc 0.3048
+2026-08-10 10:13:14 | INFO |   [rank 8]  0-shot fisher_dora  acc 0.3048
+2026-08-10 10:13:14 | INFO |   [rank 8]  0-shot ia3          acc 0.3078
+2026-08-10 10:13:14 | INFO |   [rank 8]  0-shot unfrozen_ia3 acc 0.3078
+2026-08-10 10:13:14 | INFO |   [rank 8]  0-shot fisher_ia3   acc 0.3078
+2026-08-10 10:13:30 | INFO |   [rank 8]  1-shot lora         acc 0.3275
+2026-08-10 10:13:30 | INFO |   [rank 8]  1-shot unfrozen_lora acc 0.3005
+2026-08-10 10:13:30 | INFO |   [rank 8]  1-shot fisher_lora  acc 0.3190
+2026-08-10 10:13:30 | INFO |   [rank 8]  1-shot dora         acc 0.3180
+2026-08-10 10:13:30 | INFO |   [rank 8]  1-shot unfrozen_dora acc 0.2876
+2026-08-10 10:13:30 | INFO |   [rank 8]  1-shot fisher_dora  acc 0.3145
+2026-08-10 10:13:30 | INFO |   [rank 8]  1-shot ia3          acc 0.3176
+2026-08-10 10:13:30 | INFO |   [rank 8]  1-shot unfrozen_ia3 acc 0.3227
+2026-08-10 10:13:30 | INFO |   [rank 8]  1-shot fisher_ia3   acc 0.4013
+2026-08-10 10:13:47 | INFO |   [rank 8]  5-shot lora         acc 0.5112
+2026-08-10 10:13:47 | INFO |   [rank 8]  5-shot unfrozen_lora acc 0.5181
+2026-08-10 10:13:47 | INFO |   [rank 8]  5-shot fisher_lora  acc 0.5366
+2026-08-10 10:13:47 | INFO |   [rank 8]  5-shot dora         acc 0.5349
+2026-08-10 10:13:47 | INFO |   [rank 8]  5-shot unfrozen_dora acc 0.5317
+2026-08-10 10:13:47 | INFO |   [rank 8]  5-shot fisher_dora  acc 0.5662
+2026-08-10 10:13:47 | INFO |   [rank 8]  5-shot ia3          acc 0.3239
+2026-08-10 10:13:47 | INFO |   [rank 8]  5-shot unfrozen_ia3 acc 0.5725
+2026-08-10 10:13:47 | INFO |   [rank 8]  5-shot fisher_ia3   acc 0.6360
+2026-08-10 10:14:05 | INFO |   [rank 8] 10-shot lora         acc 0.5696
+2026-08-10 10:14:05 | INFO |   [rank 8] 10-shot unfrozen_lora acc 0.6488
+2026-08-10 10:14:05 | INFO |   [rank 8] 10-shot fisher_lora  acc 0.6416
+2026-08-10 10:14:05 | INFO |   [rank 8] 10-shot dora         acc 0.6269
+2026-08-10 10:14:05 | INFO |   [rank 8] 10-shot unfrozen_dora acc 0.6756
+2026-08-10 10:14:05 | INFO |   [rank 8] 10-shot fisher_dora  acc 0.6634
+2026-08-10 10:14:05 | INFO |   [rank 8] 10-shot ia3          acc 0.3136
+2026-08-10 10:14:05 | INFO |   [rank 8] 10-shot unfrozen_ia3 acc 0.6824
+2026-08-10 10:14:05 | INFO |   [rank 8] 10-shot fisher_ia3   acc 0.6774
+2026-08-10 10:14:24 | INFO |   [rank 8] 20-shot lora         acc 0.6159
+2026-08-10 10:14:24 | INFO |   [rank 8] 20-shot unfrozen_lora acc 0.7438
+2026-08-10 10:14:24 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.7340
+2026-08-10 10:14:24 | INFO |   [rank 8] 20-shot dora         acc 0.6712
+2026-08-10 10:14:24 | INFO |   [rank 8] 20-shot unfrozen_dora acc 0.7502
+2026-08-10 10:14:24 | INFO |   [rank 8] 20-shot fisher_dora  acc 0.7393
+2026-08-10 10:14:24 | INFO |   [rank 8] 20-shot ia3          acc 0.3141
+2026-08-10 10:14:24 | INFO |   [rank 8] 20-shot unfrozen_ia3 acc 0.7570
+2026-08-10 10:14:24 | INFO |   [rank 8] 20-shot fisher_ia3   acc 0.7532
+2026-08-10 10:14:35 | INFO |   [rank 16] source model + Fisher ready (lora)
+2026-08-10 10:14:49 | INFO |   [rank 16] source model + Fisher ready (dora)
+2026-08-10 10:14:59 | INFO |   [rank 16] source model + Fisher ready (ia3)
+2026-08-10 10:15:00 | INFO |   [rank 16]  0-shot lora         acc 0.3160
+2026-08-10 10:15:00 | INFO |   [rank 16]  0-shot unfrozen_lora acc 0.3160
+2026-08-10 10:15:00 | INFO |   [rank 16]  0-shot fisher_lora  acc 0.3160
+2026-08-10 10:15:00 | INFO |   [rank 16]  0-shot dora         acc 0.3119
+2026-08-10 10:15:00 | INFO |   [rank 16]  0-shot unfrozen_dora acc 0.3119
+2026-08-10 10:15:00 | INFO |   [rank 16]  0-shot fisher_dora  acc 0.3119
+2026-08-10 10:15:00 | INFO |   [rank 16]  0-shot ia3          acc 0.3078
+2026-08-10 10:15:00 | INFO |   [rank 16]  0-shot unfrozen_ia3 acc 0.3078
+2026-08-10 10:15:00 | INFO |   [rank 16]  0-shot fisher_ia3   acc 0.3078
+2026-08-10 10:15:17 | INFO |   [rank 16]  1-shot lora         acc 0.3350
+2026-08-10 10:15:17 | INFO |   [rank 16]  1-shot unfrozen_lora acc 0.2947
+2026-08-10 10:15:17 | INFO |   [rank 16]  1-shot fisher_lora  acc 0.3207
+2026-08-10 10:15:17 | INFO |   [rank 16]  1-shot dora         acc 0.3299
+2026-08-10 10:15:17 | INFO |   [rank 16]  1-shot unfrozen_dora acc 0.2869
+2026-08-10 10:15:17 | INFO |   [rank 16]  1-shot fisher_dora  acc 0.3132
+2026-08-10 10:15:17 | INFO |   [rank 16]  1-shot ia3          acc 0.3176
+2026-08-10 10:15:17 | INFO |   [rank 16]  1-shot unfrozen_ia3 acc 0.3227
+2026-08-10 10:15:17 | INFO |   [rank 16]  1-shot fisher_ia3   acc 0.4013
+2026-08-10 10:15:33 | INFO |   [rank 16]  5-shot lora         acc 0.5185
+2026-08-10 10:15:33 | INFO |   [rank 16]  5-shot unfrozen_lora acc 0.5199
+2026-08-10 10:15:33 | INFO |   [rank 16]  5-shot fisher_lora  acc 0.5356
+2026-08-10 10:15:33 | INFO |   [rank 16]  5-shot dora         acc 0.5453
+2026-08-10 10:15:33 | INFO |   [rank 16]  5-shot unfrozen_dora acc 0.5345
+2026-08-10 10:15:33 | INFO |   [rank 16]  5-shot fisher_dora  acc 0.5718
+2026-08-10 10:15:33 | INFO |   [rank 16]  5-shot ia3          acc 0.3239
+2026-08-10 10:15:33 | INFO |   [rank 16]  5-shot unfrozen_ia3 acc 0.5725
+2026-08-10 10:15:33 | INFO |   [rank 16]  5-shot fisher_ia3   acc 0.6360
+2026-08-10 10:15:51 | INFO |   [rank 16] 10-shot lora         acc 0.5632
+2026-08-10 10:15:51 | INFO |   [rank 16] 10-shot unfrozen_lora acc 0.6438
+2026-08-10 10:15:51 | INFO |   [rank 16] 10-shot fisher_lora  acc 0.6323
+2026-08-10 10:15:51 | INFO |   [rank 16] 10-shot dora         acc 0.6037
+2026-08-10 10:15:51 | INFO |   [rank 16] 10-shot unfrozen_dora acc 0.6584
+2026-08-10 10:15:51 | INFO |   [rank 16] 10-shot fisher_dora  acc 0.6527
+2026-08-10 10:15:51 | INFO |   [rank 16] 10-shot ia3          acc 0.3136
+2026-08-10 10:15:51 | INFO |   [rank 16] 10-shot unfrozen_ia3 acc 0.6824
+2026-08-10 10:15:51 | INFO |   [rank 16] 10-shot fisher_ia3   acc 0.6774
+2026-08-10 10:16:08 | INFO |   [rank 16] 20-shot lora         acc 0.6257
+2026-08-10 10:16:08 | INFO |   [rank 16] 20-shot unfrozen_lora acc 0.7355
+2026-08-10 10:16:08 | INFO |   [rank 16] 20-shot fisher_lora  acc 0.7370
+2026-08-10 10:16:08 | INFO |   [rank 16] 20-shot dora         acc 0.6516
+2026-08-10 10:16:08 | INFO |   [rank 16] 20-shot unfrozen_dora acc 0.7524
+2026-08-10 10:16:08 | INFO |   [rank 16] 20-shot fisher_dora  acc 0.7397
+2026-08-10 10:16:08 | INFO |   [rank 16] 20-shot ia3          acc 0.3141
+2026-08-10 10:16:08 | INFO |   [rank 16] 20-shot unfrozen_ia3 acc 0.7570
+2026-08-10 10:16:08 | INFO |   [rank 16] 20-shot fisher_ia3   acc 0.7532
+2026-08-10 10:16:09 | INFO | 
+================================================================
+Fold: universat/temporal/Year_2022 | source 4215 | target 735
+================================================================
+2026-08-10 10:16:20 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-10 10:16:34 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-10 10:16:43 | INFO |   [rank 4] source model + Fisher ready (ia3)
+2026-08-10 10:16:45 | INFO |   [rank 4]  0-shot lora         acc 0.5810
+2026-08-10 10:16:45 | INFO |   [rank 4]  0-shot unfrozen_lora acc 0.5810
+2026-08-10 10:16:45 | INFO |   [rank 4]  0-shot fisher_lora  acc 0.5810
+2026-08-10 10:16:45 | INFO |   [rank 4]  0-shot dora         acc 0.6027
+2026-08-10 10:16:45 | INFO |   [rank 4]  0-shot unfrozen_dora acc 0.6027
+2026-08-10 10:16:45 | INFO |   [rank 4]  0-shot fisher_dora  acc 0.6027
+2026-08-10 10:16:45 | INFO |   [rank 4]  0-shot ia3          acc 0.5823
+2026-08-10 10:16:45 | INFO |   [rank 4]  0-shot unfrozen_ia3 acc 0.5823
+2026-08-10 10:16:45 | INFO |   [rank 4]  0-shot fisher_ia3   acc 0.5823
+2026-08-10 10:17:01 | INFO |   [rank 4]  1-shot lora         acc 0.4515
+2026-08-10 10:17:01 | INFO |   [rank 4]  1-shot unfrozen_lora acc 0.3723
+2026-08-10 10:17:01 | INFO |   [rank 4]  1-shot fisher_lora  acc 0.4712
+2026-08-10 10:17:01 | INFO |   [rank 4]  1-shot dora         acc 0.4084
+2026-08-10 10:17:01 | INFO |   [rank 4]  1-shot unfrozen_dora acc 0.3397
+2026-08-10 10:17:01 | INFO |   [rank 4]  1-shot fisher_dora  acc 0.4400
+2026-08-10 10:17:01 | INFO |   [rank 4]  1-shot ia3          acc 0.5957
+2026-08-10 10:17:01 | INFO |   [rank 4]  1-shot unfrozen_ia3 acc 0.4112
+2026-08-10 10:17:01 | INFO |   [rank 4]  1-shot fisher_ia3   acc 0.6016
+2026-08-10 10:17:17 | INFO |   [rank 4]  5-shot lora         acc 0.5829
+2026-08-10 10:17:17 | INFO |   [rank 4]  5-shot unfrozen_lora acc 0.6210
+2026-08-10 10:17:17 | INFO |   [rank 4]  5-shot fisher_lora  acc 0.6267
+2026-08-10 10:17:17 | INFO |   [rank 4]  5-shot dora         acc 0.5757
+2026-08-10 10:17:17 | INFO |   [rank 4]  5-shot unfrozen_dora acc 0.6219
+2026-08-10 10:17:17 | INFO |   [rank 4]  5-shot fisher_dora  acc 0.6310
+2026-08-10 10:17:17 | INFO |   [rank 4]  5-shot ia3          acc 0.5971
+2026-08-10 10:17:17 | INFO |   [rank 4]  5-shot unfrozen_ia3 acc 0.6500
+2026-08-10 10:17:17 | INFO |   [rank 4]  5-shot fisher_ia3   acc 0.6733
+2026-08-10 10:17:34 | INFO |   [rank 4] 10-shot lora         acc 0.6439
+2026-08-10 10:17:34 | INFO |   [rank 4] 10-shot unfrozen_lora acc 0.7251
+2026-08-10 10:17:34 | INFO |   [rank 4] 10-shot fisher_lora  acc 0.7142
+2026-08-10 10:17:34 | INFO |   [rank 4] 10-shot dora         acc 0.6647
+2026-08-10 10:17:34 | INFO |   [rank 4] 10-shot unfrozen_dora acc 0.7420
+2026-08-10 10:17:34 | INFO |   [rank 4] 10-shot fisher_dora  acc 0.7345
+2026-08-10 10:17:34 | INFO |   [rank 4] 10-shot ia3          acc 0.6067
+2026-08-10 10:17:34 | INFO |   [rank 4] 10-shot unfrozen_ia3 acc 0.7469
+2026-08-10 10:17:34 | INFO |   [rank 4] 10-shot fisher_ia3   acc 0.7301
+2026-08-10 10:17:53 | INFO |   [rank 4] 20-shot lora         acc 0.7325
+2026-08-10 10:17:53 | INFO |   [rank 4] 20-shot unfrozen_lora acc 0.8143
+2026-08-10 10:17:53 | INFO |   [rank 4] 20-shot fisher_lora  acc 0.8095
+2026-08-10 10:17:53 | INFO |   [rank 4] 20-shot dora         acc 0.7437
+2026-08-10 10:17:53 | INFO |   [rank 4] 20-shot unfrozen_dora acc 0.8411
+2026-08-10 10:17:53 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.8309
+2026-08-10 10:17:53 | INFO |   [rank 4] 20-shot ia3          acc 0.6105
+2026-08-10 10:17:53 | INFO |   [rank 4] 20-shot unfrozen_ia3 acc 0.8486
+2026-08-10 10:17:53 | INFO |   [rank 4] 20-shot fisher_ia3   acc 0.8261
+2026-08-10 10:18:03 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-10 10:18:17 | INFO |   [rank 8] source model + Fisher ready (dora)
+2026-08-10 10:18:27 | INFO |   [rank 8] source model + Fisher ready (ia3)
+2026-08-10 10:18:28 | INFO |   [rank 8]  0-shot lora         acc 0.5524
+2026-08-10 10:18:28 | INFO |   [rank 8]  0-shot unfrozen_lora acc 0.5524
+2026-08-10 10:18:28 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.5524
+2026-08-10 10:18:28 | INFO |   [rank 8]  0-shot dora         acc 0.6068
+2026-08-10 10:18:28 | INFO |   [rank 8]  0-shot unfrozen_dora acc 0.6068
+2026-08-10 10:18:28 | INFO |   [rank 8]  0-shot fisher_dora  acc 0.6068
+2026-08-10 10:18:28 | INFO |   [rank 8]  0-shot ia3          acc 0.5823
+2026-08-10 10:18:28 | INFO |   [rank 8]  0-shot unfrozen_ia3 acc 0.5823
+2026-08-10 10:18:28 | INFO |   [rank 8]  0-shot fisher_ia3   acc 0.5823
+2026-08-10 10:18:44 | INFO |   [rank 8]  1-shot lora         acc 0.4721
+2026-08-10 10:18:44 | INFO |   [rank 8]  1-shot unfrozen_lora acc 0.3782
+2026-08-10 10:18:44 | INFO |   [rank 8]  1-shot fisher_lora  acc 0.4744
+2026-08-10 10:18:44 | INFO |   [rank 8]  1-shot dora         acc 0.4721
+2026-08-10 10:18:44 | INFO |   [rank 8]  1-shot unfrozen_dora acc 0.3503
+2026-08-10 10:18:44 | INFO |   [rank 8]  1-shot fisher_dora  acc 0.4712
+2026-08-10 10:18:44 | INFO |   [rank 8]  1-shot ia3          acc 0.5957
+2026-08-10 10:18:44 | INFO |   [rank 8]  1-shot unfrozen_ia3 acc 0.4112
+2026-08-10 10:18:44 | INFO |   [rank 8]  1-shot fisher_ia3   acc 0.6016
+2026-08-10 10:18:59 | INFO |   [rank 8]  5-shot lora         acc 0.6005
+2026-08-10 10:18:59 | INFO |   [rank 8]  5-shot unfrozen_lora acc 0.6295
+2026-08-10 10:18:59 | INFO |   [rank 8]  5-shot fisher_lora  acc 0.6395
+2026-08-10 10:18:59 | INFO |   [rank 8]  5-shot dora         acc 0.6038
+2026-08-10 10:18:59 | INFO |   [rank 8]  5-shot unfrozen_dora acc 0.6329
+2026-08-10 10:18:59 | INFO |   [rank 8]  5-shot fisher_dora  acc 0.6448
+2026-08-10 10:18:59 | INFO |   [rank 8]  5-shot ia3          acc 0.5971
+2026-08-10 10:18:59 | INFO |   [rank 8]  5-shot unfrozen_ia3 acc 0.6500
+2026-08-10 10:18:59 | INFO |   [rank 8]  5-shot fisher_ia3   acc 0.6733
+2026-08-10 10:19:16 | INFO |   [rank 8] 10-shot lora         acc 0.6474
+2026-08-10 10:19:16 | INFO |   [rank 8] 10-shot unfrozen_lora acc 0.7177
+2026-08-10 10:19:16 | INFO |   [rank 8] 10-shot fisher_lora  acc 0.7078
+2026-08-10 10:19:16 | INFO |   [rank 8] 10-shot dora         acc 0.6850
+2026-08-10 10:19:16 | INFO |   [rank 8] 10-shot unfrozen_dora acc 0.7390
+2026-08-10 10:19:16 | INFO |   [rank 8] 10-shot fisher_dora  acc 0.7330
+2026-08-10 10:19:16 | INFO |   [rank 8] 10-shot ia3          acc 0.6067
+2026-08-10 10:19:16 | INFO |   [rank 8] 10-shot unfrozen_ia3 acc 0.7469
+2026-08-10 10:19:16 | INFO |   [rank 8] 10-shot fisher_ia3   acc 0.7301
+2026-08-10 10:19:34 | INFO |   [rank 8] 20-shot lora         acc 0.7405
+2026-08-10 10:19:34 | INFO |   [rank 8] 20-shot unfrozen_lora acc 0.8277
+2026-08-10 10:19:34 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.8170
+2026-08-10 10:19:34 | INFO |   [rank 8] 20-shot dora         acc 0.7753
+2026-08-10 10:19:34 | INFO |   [rank 8] 20-shot unfrozen_dora acc 0.8427
+2026-08-10 10:19:34 | INFO |   [rank 8] 20-shot fisher_dora  acc 0.8470
+2026-08-10 10:19:34 | INFO |   [rank 8] 20-shot ia3          acc 0.6105
+2026-08-10 10:19:34 | INFO |   [rank 8] 20-shot unfrozen_ia3 acc 0.8486
+2026-08-10 10:19:34 | INFO |   [rank 8] 20-shot fisher_ia3   acc 0.8261
+2026-08-10 10:19:45 | INFO |   [rank 16] source model + Fisher ready (lora)
+2026-08-10 10:19:58 | INFO |   [rank 16] source model + Fisher ready (dora)
+2026-08-10 10:20:07 | INFO |   [rank 16] source model + Fisher ready (ia3)
+2026-08-10 10:20:08 | INFO |   [rank 16]  0-shot lora         acc 0.5918
+2026-08-10 10:20:08 | INFO |   [rank 16]  0-shot unfrozen_lora acc 0.5918
+2026-08-10 10:20:08 | INFO |   [rank 16]  0-shot fisher_lora  acc 0.5918
+2026-08-10 10:20:08 | INFO |   [rank 16]  0-shot dora         acc 0.6014
+2026-08-10 10:20:08 | INFO |   [rank 16]  0-shot unfrozen_dora acc 0.6014
+2026-08-10 10:20:08 | INFO |   [rank 16]  0-shot fisher_dora  acc 0.6014
+2026-08-10 10:20:08 | INFO |   [rank 16]  0-shot ia3          acc 0.5823
+2026-08-10 10:20:08 | INFO |   [rank 16]  0-shot unfrozen_ia3 acc 0.5823
+2026-08-10 10:20:08 | INFO |   [rank 16]  0-shot fisher_ia3   acc 0.5823
+2026-08-10 10:20:23 | INFO |   [rank 16]  1-shot lora         acc 0.4831
+2026-08-10 10:20:23 | INFO |   [rank 16]  1-shot unfrozen_lora acc 0.3883
+2026-08-10 10:20:23 | INFO |   [rank 16]  1-shot fisher_lora  acc 0.5169
+2026-08-10 10:20:23 | INFO |   [rank 16]  1-shot dora         acc 0.4418
+2026-08-10 10:20:23 | INFO |   [rank 16]  1-shot unfrozen_dora acc 0.3439
+2026-08-10 10:20:23 | INFO |   [rank 16]  1-shot fisher_dora  acc 0.4574
+2026-08-10 10:20:23 | INFO |   [rank 16]  1-shot ia3          acc 0.5957
+2026-08-10 10:20:23 | INFO |   [rank 16]  1-shot unfrozen_ia3 acc 0.4112
+2026-08-10 10:20:23 | INFO |   [rank 16]  1-shot fisher_ia3   acc 0.6016
+2026-08-10 10:20:40 | INFO |   [rank 16]  5-shot lora         acc 0.6110
+2026-08-10 10:20:40 | INFO |   [rank 16]  5-shot unfrozen_lora acc 0.6500
+2026-08-10 10:20:40 | INFO |   [rank 16]  5-shot fisher_lora  acc 0.6424
+2026-08-10 10:20:40 | INFO |   [rank 16]  5-shot dora         acc 0.5971
+2026-08-10 10:20:40 | INFO |   [rank 16]  5-shot unfrozen_dora acc 0.6343
+2026-08-10 10:20:40 | INFO |   [rank 16]  5-shot fisher_dora  acc 0.6486
+2026-08-10 10:20:40 | INFO |   [rank 16]  5-shot ia3          acc 0.5971
+2026-08-10 10:20:40 | INFO |   [rank 16]  5-shot unfrozen_ia3 acc 0.6500
+2026-08-10 10:20:40 | INFO |   [rank 16]  5-shot fisher_ia3   acc 0.6733
+2026-08-10 10:20:58 | INFO |   [rank 16] 10-shot lora         acc 0.6587
+2026-08-10 10:20:58 | INFO |   [rank 16] 10-shot unfrozen_lora acc 0.7301
+2026-08-10 10:20:58 | INFO |   [rank 16] 10-shot fisher_lora  acc 0.7241
+2026-08-10 10:20:58 | INFO |   [rank 16] 10-shot dora         acc 0.6835
+2026-08-10 10:20:58 | INFO |   [rank 16] 10-shot unfrozen_dora acc 0.7365
+2026-08-10 10:20:58 | INFO |   [rank 16] 10-shot fisher_dora  acc 0.7306
+2026-08-10 10:20:58 | INFO |   [rank 16] 10-shot ia3          acc 0.6067
+2026-08-10 10:20:58 | INFO |   [rank 16] 10-shot unfrozen_ia3 acc 0.7469
+2026-08-10 10:20:58 | INFO |   [rank 16] 10-shot fisher_ia3   acc 0.7301
+2026-08-10 10:21:15 | INFO |   [rank 16] 20-shot lora         acc 0.7352
+2026-08-10 10:21:15 | INFO |   [rank 16] 20-shot unfrozen_lora acc 0.8218
+2026-08-10 10:21:15 | INFO |   [rank 16] 20-shot fisher_lora  acc 0.8090
+2026-08-10 10:21:15 | INFO |   [rank 16] 20-shot dora         acc 0.7587
+2026-08-10 10:21:15 | INFO |   [rank 16] 20-shot unfrozen_dora acc 0.8336
+2026-08-10 10:21:15 | INFO |   [rank 16] 20-shot fisher_dora  acc 0.8341
+2026-08-10 10:21:15 | INFO |   [rank 16] 20-shot ia3          acc 0.6105
+2026-08-10 10:21:15 | INFO |   [rank 16] 20-shot unfrozen_ia3 acc 0.8486
+2026-08-10 10:21:15 | INFO |   [rank 16] 20-shot fisher_ia3   acc 0.8261
+2026-08-10 10:21:15 | INFO | 
+================================================================
+Fold: universat/temporal/Year_2023 | source 3540 | target 1410
+================================================================
+2026-08-10 10:21:24 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-10 10:21:36 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-10 10:21:43 | INFO |   [rank 4] source model + Fisher ready (ia3)
+2026-08-10 10:21:45 | INFO |   [rank 4]  0-shot lora         acc 0.4979
+2026-08-10 10:21:45 | INFO |   [rank 4]  0-shot unfrozen_lora acc 0.4979
+2026-08-10 10:21:45 | INFO |   [rank 4]  0-shot fisher_lora  acc 0.4979
+2026-08-10 10:21:45 | INFO |   [rank 4]  0-shot dora         acc 0.5106
+2026-08-10 10:21:45 | INFO |   [rank 4]  0-shot unfrozen_dora acc 0.5106
+2026-08-10 10:21:45 | INFO |   [rank 4]  0-shot fisher_dora  acc 0.5106
+2026-08-10 10:21:45 | INFO |   [rank 4]  0-shot ia3          acc 0.5404
+2026-08-10 10:21:45 | INFO |   [rank 4]  0-shot unfrozen_ia3 acc 0.5404
+2026-08-10 10:21:45 | INFO |   [rank 4]  0-shot fisher_ia3   acc 0.5404
+2026-08-10 10:22:01 | INFO |   [rank 4]  1-shot lora         acc 0.3880
+2026-08-10 10:22:01 | INFO |   [rank 4]  1-shot unfrozen_lora acc 0.4037
+2026-08-10 10:22:01 | INFO |   [rank 4]  1-shot fisher_lora  acc 0.3915
+2026-08-10 10:22:01 | INFO |   [rank 4]  1-shot dora         acc 0.4379
+2026-08-10 10:22:01 | INFO |   [rank 4]  1-shot unfrozen_dora acc 0.3972
+2026-08-10 10:22:01 | INFO |   [rank 4]  1-shot fisher_dora  acc 0.4269
+2026-08-10 10:22:01 | INFO |   [rank 4]  1-shot ia3          acc 0.5396
+2026-08-10 10:22:01 | INFO |   [rank 4]  1-shot unfrozen_ia3 acc 0.4809
+2026-08-10 10:22:01 | INFO |   [rank 4]  1-shot fisher_ia3   acc 0.5476
+2026-08-10 10:22:18 | INFO |   [rank 4]  5-shot lora         acc 0.4238
+2026-08-10 10:22:18 | INFO |   [rank 4]  5-shot unfrozen_lora acc 0.5222
+2026-08-10 10:22:18 | INFO |   [rank 4]  5-shot fisher_lora  acc 0.4892
+2026-08-10 10:22:18 | INFO |   [rank 4]  5-shot dora         acc 0.4725
+2026-08-10 10:22:18 | INFO |   [rank 4]  5-shot unfrozen_dora acc 0.5505
+2026-08-10 10:22:18 | INFO |   [rank 4]  5-shot fisher_dora  acc 0.5648
+2026-08-10 10:22:18 | INFO |   [rank 4]  5-shot ia3          acc 0.5542
+2026-08-10 10:22:18 | INFO |   [rank 4]  5-shot unfrozen_ia3 acc 0.5714
+2026-08-10 10:22:18 | INFO |   [rank 4]  5-shot fisher_ia3   acc 0.5886
+2026-08-10 10:22:36 | INFO |   [rank 4] 10-shot lora         acc 0.5371
+2026-08-10 10:22:36 | INFO |   [rank 4] 10-shot unfrozen_lora acc 0.6104
+2026-08-10 10:22:36 | INFO |   [rank 4] 10-shot fisher_lora  acc 0.5808
+2026-08-10 10:22:36 | INFO |   [rank 4] 10-shot dora         acc 0.5587
+2026-08-10 10:22:36 | INFO |   [rank 4] 10-shot unfrozen_dora acc 0.6174
+2026-08-10 10:22:36 | INFO |   [rank 4] 10-shot fisher_dora  acc 0.5955
+2026-08-10 10:22:36 | INFO |   [rank 4] 10-shot ia3          acc 0.5687
+2026-08-10 10:22:36 | INFO |   [rank 4] 10-shot unfrozen_ia3 acc 0.6629
+2026-08-10 10:22:36 | INFO |   [rank 4] 10-shot fisher_ia3   acc 0.6316
+2026-08-10 10:22:55 | INFO |   [rank 4] 20-shot lora         acc 0.5540
+2026-08-10 10:22:55 | INFO |   [rank 4] 20-shot unfrozen_lora acc 0.6948
+2026-08-10 10:22:55 | INFO |   [rank 4] 20-shot fisher_lora  acc 0.6833
+2026-08-10 10:22:55 | INFO |   [rank 4] 20-shot dora         acc 0.5935
+2026-08-10 10:22:55 | INFO |   [rank 4] 20-shot unfrozen_dora acc 0.7179
+2026-08-10 10:22:55 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.7138
+2026-08-10 10:22:55 | INFO |   [rank 4] 20-shot ia3          acc 0.5693
+2026-08-10 10:22:55 | INFO |   [rank 4] 20-shot unfrozen_ia3 acc 0.7570
+2026-08-10 10:22:55 | INFO |   [rank 4] 20-shot fisher_ia3   acc 0.7270
+2026-08-10 10:23:05 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-10 10:23:17 | INFO |   [rank 8] source model + Fisher ready (dora)
+2026-08-10 10:23:25 | INFO |   [rank 8] source model + Fisher ready (ia3)
+2026-08-10 10:23:27 | INFO |   [rank 8]  0-shot lora         acc 0.5099
+2026-08-10 10:23:27 | INFO |   [rank 8]  0-shot unfrozen_lora acc 0.5099
+2026-08-10 10:23:27 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.5099
+2026-08-10 10:23:27 | INFO |   [rank 8]  0-shot dora         acc 0.5404
+2026-08-10 10:23:27 | INFO |   [rank 8]  0-shot unfrozen_dora acc 0.5404
+2026-08-10 10:23:27 | INFO |   [rank 8]  0-shot fisher_dora  acc 0.5404
+2026-08-10 10:23:27 | INFO |   [rank 8]  0-shot ia3          acc 0.5404
+2026-08-10 10:23:27 | INFO |   [rank 8]  0-shot unfrozen_ia3 acc 0.5404
+2026-08-10 10:23:27 | INFO |   [rank 8]  0-shot fisher_ia3   acc 0.5404
+2026-08-10 10:23:43 | INFO |   [rank 8]  1-shot lora         acc 0.4003
+2026-08-10 10:23:43 | INFO |   [rank 8]  1-shot unfrozen_lora acc 0.4075
+2026-08-10 10:23:43 | INFO |   [rank 8]  1-shot fisher_lora  acc 0.4110
+2026-08-10 10:23:43 | INFO |   [rank 8]  1-shot dora         acc 0.4536
+2026-08-10 10:23:43 | INFO |   [rank 8]  1-shot unfrozen_dora acc 0.4094
+2026-08-10 10:23:43 | INFO |   [rank 8]  1-shot fisher_dora  acc 0.4721
+2026-08-10 10:23:43 | INFO |   [rank 8]  1-shot ia3          acc 0.5396
+2026-08-10 10:23:43 | INFO |   [rank 8]  1-shot unfrozen_ia3 acc 0.4809
+2026-08-10 10:23:43 | INFO |   [rank 8]  1-shot fisher_ia3   acc 0.5476
+2026-08-10 10:24:00 | INFO |   [rank 8]  5-shot lora         acc 0.4352
+2026-08-10 10:24:00 | INFO |   [rank 8]  5-shot unfrozen_lora acc 0.5275
+2026-08-10 10:24:00 | INFO |   [rank 8]  5-shot fisher_lora  acc 0.5239
+2026-08-10 10:24:00 | INFO |   [rank 8]  5-shot dora         acc 0.5212
+2026-08-10 10:24:00 | INFO |   [rank 8]  5-shot unfrozen_dora acc 0.5629
+2026-08-10 10:24:00 | INFO |   [rank 8]  5-shot fisher_dora  acc 0.6080
+2026-08-10 10:24:00 | INFO |   [rank 8]  5-shot ia3          acc 0.5542
+2026-08-10 10:24:00 | INFO |   [rank 8]  5-shot unfrozen_ia3 acc 0.5714
+2026-08-10 10:24:00 | INFO |   [rank 8]  5-shot fisher_ia3   acc 0.5886
+2026-08-10 10:24:19 | INFO |   [rank 8] 10-shot lora         acc 0.5398
+2026-08-10 10:24:19 | INFO |   [rank 8] 10-shot unfrozen_lora acc 0.6259
+2026-08-10 10:24:19 | INFO |   [rank 8] 10-shot fisher_lora  acc 0.6052
+2026-08-10 10:24:19 | INFO |   [rank 8] 10-shot dora         acc 0.5776
+2026-08-10 10:24:19 | INFO |   [rank 8] 10-shot unfrozen_dora acc 0.6388
+2026-08-10 10:24:19 | INFO |   [rank 8] 10-shot fisher_dora  acc 0.6428
+2026-08-10 10:24:19 | INFO |   [rank 8] 10-shot ia3          acc 0.5687
+2026-08-10 10:24:19 | INFO |   [rank 8] 10-shot unfrozen_ia3 acc 0.6629
+2026-08-10 10:24:19 | INFO |   [rank 8] 10-shot fisher_ia3   acc 0.6316
+2026-08-10 10:24:38 | INFO |   [rank 8] 20-shot lora         acc 0.5967
+2026-08-10 10:24:38 | INFO |   [rank 8] 20-shot unfrozen_lora acc 0.7112
+2026-08-10 10:24:38 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.7018
+2026-08-10 10:24:38 | INFO |   [rank 8] 20-shot dora         acc 0.6391
+2026-08-10 10:24:38 | INFO |   [rank 8] 20-shot unfrozen_dora acc 0.7442
+2026-08-10 10:24:38 | INFO |   [rank 8] 20-shot fisher_dora  acc 0.7429
+2026-08-10 10:24:38 | INFO |   [rank 8] 20-shot ia3          acc 0.5693
+2026-08-10 10:24:38 | INFO |   [rank 8] 20-shot unfrozen_ia3 acc 0.7570
+2026-08-10 10:24:38 | INFO |   [rank 8] 20-shot fisher_ia3   acc 0.7270
+2026-08-10 10:24:48 | INFO |   [rank 16] source model + Fisher ready (lora)
+2026-08-10 10:25:00 | INFO |   [rank 16] source model + Fisher ready (dora)
+2026-08-10 10:25:07 | INFO |   [rank 16] source model + Fisher ready (ia3)
+2026-08-10 10:25:09 | INFO |   [rank 16]  0-shot lora         acc 0.5163
+2026-08-10 10:25:09 | INFO |   [rank 16]  0-shot unfrozen_lora acc 0.5163
+2026-08-10 10:25:09 | INFO |   [rank 16]  0-shot fisher_lora  acc 0.5163
+2026-08-10 10:25:09 | INFO |   [rank 16]  0-shot dora         acc 0.5284
+2026-08-10 10:25:09 | INFO |   [rank 16]  0-shot unfrozen_dora acc 0.5284
+2026-08-10 10:25:09 | INFO |   [rank 16]  0-shot fisher_dora  acc 0.5284
+2026-08-10 10:25:09 | INFO |   [rank 16]  0-shot ia3          acc 0.5404
+2026-08-10 10:25:09 | INFO |   [rank 16]  0-shot unfrozen_ia3 acc 0.5404
+2026-08-10 10:25:09 | INFO |   [rank 16]  0-shot fisher_ia3   acc 0.5404
+2026-08-10 10:25:27 | INFO |   [rank 16]  1-shot lora         acc 0.4048
+2026-08-10 10:25:27 | INFO |   [rank 16]  1-shot unfrozen_lora acc 0.3987
+2026-08-10 10:25:27 | INFO |   [rank 16]  1-shot fisher_lora  acc 0.4193
+2026-08-10 10:25:27 | INFO |   [rank 16]  1-shot dora         acc 0.4362
+2026-08-10 10:25:27 | INFO |   [rank 16]  1-shot unfrozen_dora acc 0.4065
+2026-08-10 10:25:27 | INFO |   [rank 16]  1-shot fisher_dora  acc 0.4452
+2026-08-10 10:25:27 | INFO |   [rank 16]  1-shot ia3          acc 0.5396
+2026-08-10 10:25:27 | INFO |   [rank 16]  1-shot unfrozen_ia3 acc 0.4809
+2026-08-10 10:25:27 | INFO |   [rank 16]  1-shot fisher_ia3   acc 0.5476
+2026-08-10 10:25:44 | INFO |   [rank 16]  5-shot lora         acc 0.4419
+2026-08-10 10:25:44 | INFO |   [rank 16]  5-shot unfrozen_lora acc 0.5336
+2026-08-10 10:25:44 | INFO |   [rank 16]  5-shot fisher_lora  acc 0.5236
+2026-08-10 10:25:44 | INFO |   [rank 16]  5-shot dora         acc 0.5006
+2026-08-10 10:25:44 | INFO |   [rank 16]  5-shot unfrozen_dora acc 0.5680
+2026-08-10 10:25:44 | INFO |   [rank 16]  5-shot fisher_dora  acc 0.5937
+2026-08-10 10:25:44 | INFO |   [rank 16]  5-shot ia3          acc 0.5542
+2026-08-10 10:25:44 | INFO |   [rank 16]  5-shot unfrozen_ia3 acc 0.5714
+2026-08-10 10:25:44 | INFO |   [rank 16]  5-shot fisher_ia3   acc 0.5886
+2026-08-10 10:26:03 | INFO |   [rank 16] 10-shot lora         acc 0.5209
+2026-08-10 10:26:03 | INFO |   [rank 16] 10-shot unfrozen_lora acc 0.6157
+2026-08-10 10:26:03 | INFO |   [rank 16] 10-shot fisher_lora  acc 0.5933
+2026-08-10 10:26:03 | INFO |   [rank 16] 10-shot dora         acc 0.5816
+2026-08-10 10:26:03 | INFO |   [rank 16] 10-shot unfrozen_dora acc 0.6254
+2026-08-10 10:26:03 | INFO |   [rank 16] 10-shot fisher_dora  acc 0.6221
+2026-08-10 10:26:03 | INFO |   [rank 16] 10-shot ia3          acc 0.5687
+2026-08-10 10:26:03 | INFO |   [rank 16] 10-shot unfrozen_ia3 acc 0.6629
+2026-08-10 10:26:03 | INFO |   [rank 16] 10-shot fisher_ia3   acc 0.6316
+2026-08-10 10:26:21 | INFO |   [rank 16] 20-shot lora         acc 0.5743
+2026-08-10 10:26:21 | INFO |   [rank 16] 20-shot unfrozen_lora acc 0.7122
+2026-08-10 10:26:21 | INFO |   [rank 16] 20-shot fisher_lora  acc 0.6927
+2026-08-10 10:26:21 | INFO |   [rank 16] 20-shot dora         acc 0.6310
+2026-08-10 10:26:21 | INFO |   [rank 16] 20-shot unfrozen_dora acc 0.7132
+2026-08-10 10:26:21 | INFO |   [rank 16] 20-shot fisher_dora  acc 0.7093
+2026-08-10 10:26:21 | INFO |   [rank 16] 20-shot ia3          acc 0.5693
+2026-08-10 10:26:21 | INFO |   [rank 16] 20-shot unfrozen_ia3 acc 0.7570
+2026-08-10 10:26:21 | INFO |   [rank 16] 20-shot fisher_ia3   acc 0.7270
+2026-08-10 10:26:21 | INFO | 
+================================================================
+Fold: universat/temporal/Year_2024 | source 3927 | target 1023
+================================================================
+2026-08-10 10:26:31 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-10 10:26:44 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-10 10:26:54 | INFO |   [rank 4] source model + Fisher ready (ia3)
+2026-08-10 10:26:56 | INFO |   [rank 4]  0-shot lora         acc 0.4643
+2026-08-10 10:26:56 | INFO |   [rank 4]  0-shot unfrozen_lora acc 0.4643
+2026-08-10 10:26:56 | INFO |   [rank 4]  0-shot fisher_lora  acc 0.4643
+2026-08-10 10:26:56 | INFO |   [rank 4]  0-shot dora         acc 0.4614
+2026-08-10 10:26:56 | INFO |   [rank 4]  0-shot unfrozen_dora acc 0.4614
+2026-08-10 10:26:56 | INFO |   [rank 4]  0-shot fisher_dora  acc 0.4614
+2026-08-10 10:26:56 | INFO |   [rank 4]  0-shot ia3          acc 0.4389
+2026-08-10 10:26:56 | INFO |   [rank 4]  0-shot unfrozen_ia3 acc 0.4389
+2026-08-10 10:26:56 | INFO |   [rank 4]  0-shot fisher_ia3   acc 0.4389
+2026-08-10 10:27:13 | INFO |   [rank 4]  1-shot lora         acc 0.4920
+2026-08-10 10:27:13 | INFO |   [rank 4]  1-shot unfrozen_lora acc 0.4870
+2026-08-10 10:27:13 | INFO |   [rank 4]  1-shot fisher_lora  acc 0.4943
+2026-08-10 10:27:13 | INFO |   [rank 4]  1-shot dora         acc 0.5268
+2026-08-10 10:27:13 | INFO |   [rank 4]  1-shot unfrozen_dora acc 0.4729
+2026-08-10 10:27:13 | INFO |   [rank 4]  1-shot fisher_dora  acc 0.5169
+2026-08-10 10:27:13 | INFO |   [rank 4]  1-shot ia3          acc 0.4726
+2026-08-10 10:27:13 | INFO |   [rank 4]  1-shot unfrozen_ia3 acc 0.5281
+2026-08-10 10:27:13 | INFO |   [rank 4]  1-shot fisher_ia3   acc 0.5704
+2026-08-10 10:27:29 | INFO |   [rank 4]  5-shot lora         acc 0.6172
+2026-08-10 10:27:29 | INFO |   [rank 4]  5-shot unfrozen_lora acc 0.6507
+2026-08-10 10:27:29 | INFO |   [rank 4]  5-shot fisher_lora  acc 0.6626
+2026-08-10 10:27:29 | INFO |   [rank 4]  5-shot dora         acc 0.6487
+2026-08-10 10:27:29 | INFO |   [rank 4]  5-shot unfrozen_dora acc 0.6758
+2026-08-10 10:27:29 | INFO |   [rank 4]  5-shot fisher_dora  acc 0.6806
+2026-08-10 10:27:29 | INFO |   [rank 4]  5-shot ia3          acc 0.4771
+2026-08-10 10:27:29 | INFO |   [rank 4]  5-shot unfrozen_ia3 acc 0.6836
+2026-08-10 10:27:29 | INFO |   [rank 4]  5-shot fisher_ia3   acc 0.7057
+2026-08-10 10:27:46 | INFO |   [rank 4] 10-shot lora         acc 0.6486
+2026-08-10 10:27:46 | INFO |   [rank 4] 10-shot unfrozen_lora acc 0.7356
+2026-08-10 10:27:46 | INFO |   [rank 4] 10-shot fisher_lora  acc 0.7225
+2026-08-10 10:27:46 | INFO |   [rank 4] 10-shot dora         acc 0.7101
+2026-08-10 10:27:46 | INFO |   [rank 4] 10-shot unfrozen_dora acc 0.7632
+2026-08-10 10:27:46 | INFO |   [rank 4] 10-shot fisher_dora  acc 0.7593
+2026-08-10 10:27:46 | INFO |   [rank 4] 10-shot ia3          acc 0.4765
+2026-08-10 10:27:46 | INFO |   [rank 4] 10-shot unfrozen_ia3 acc 0.7929
+2026-08-10 10:27:46 | INFO |   [rank 4] 10-shot fisher_ia3   acc 0.7861
+2026-08-10 10:28:04 | INFO |   [rank 4] 20-shot lora         acc 0.6943
+2026-08-10 10:28:04 | INFO |   [rank 4] 20-shot unfrozen_lora acc 0.8216
+2026-08-10 10:28:04 | INFO |   [rank 4] 20-shot fisher_lora  acc 0.8089
+2026-08-10 10:28:04 | INFO |   [rank 4] 20-shot dora         acc 0.7293
+2026-08-10 10:28:04 | INFO |   [rank 4] 20-shot unfrozen_dora acc 0.8397
+2026-08-10 10:28:04 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.8370
+2026-08-10 10:28:04 | INFO |   [rank 4] 20-shot ia3          acc 0.4767
+2026-08-10 10:28:04 | INFO |   [rank 4] 20-shot unfrozen_ia3 acc 0.8501
+2026-08-10 10:28:04 | INFO |   [rank 4] 20-shot fisher_ia3   acc 0.8443
+2026-08-10 10:28:15 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-10 10:28:28 | INFO |   [rank 8] source model + Fisher ready (dora)
+2026-08-10 10:28:38 | INFO |   [rank 8] source model + Fisher ready (ia3)
+2026-08-10 10:28:39 | INFO |   [rank 8]  0-shot lora         acc 0.4536
+2026-08-10 10:28:39 | INFO |   [rank 8]  0-shot unfrozen_lora acc 0.4536
+2026-08-10 10:28:39 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.4536
+2026-08-10 10:28:39 | INFO |   [rank 8]  0-shot dora         acc 0.4096
+2026-08-10 10:28:39 | INFO |   [rank 8]  0-shot unfrozen_dora acc 0.4096
+2026-08-10 10:28:39 | INFO |   [rank 8]  0-shot fisher_dora  acc 0.4096
+2026-08-10 10:28:39 | INFO |   [rank 8]  0-shot ia3          acc 0.4389
+2026-08-10 10:28:39 | INFO |   [rank 8]  0-shot unfrozen_ia3 acc 0.4389
+2026-08-10 10:28:39 | INFO |   [rank 8]  0-shot fisher_ia3   acc 0.4389
+2026-08-10 10:28:56 | INFO |   [rank 8]  1-shot lora         acc 0.4854
+2026-08-10 10:28:56 | INFO |   [rank 8]  1-shot unfrozen_lora acc 0.5067
+2026-08-10 10:28:56 | INFO |   [rank 8]  1-shot fisher_lora  acc 0.5153
+2026-08-10 10:28:56 | INFO |   [rank 8]  1-shot dora         acc 0.5067
+2026-08-10 10:28:56 | INFO |   [rank 8]  1-shot unfrozen_dora acc 0.4906
+2026-08-10 10:28:56 | INFO |   [rank 8]  1-shot fisher_dora  acc 0.5317
+2026-08-10 10:28:56 | INFO |   [rank 8]  1-shot ia3          acc 0.4726
+2026-08-10 10:28:56 | INFO |   [rank 8]  1-shot unfrozen_ia3 acc 0.5281
+2026-08-10 10:28:56 | INFO |   [rank 8]  1-shot fisher_ia3   acc 0.5704
+2026-08-10 10:29:13 | INFO |   [rank 8]  5-shot lora         acc 0.6463
+2026-08-10 10:29:13 | INFO |   [rank 8]  5-shot unfrozen_lora acc 0.6524
+2026-08-10 10:29:13 | INFO |   [rank 8]  5-shot fisher_lora  acc 0.6697
+2026-08-10 10:29:13 | INFO |   [rank 8]  5-shot dora         acc 0.6626
+2026-08-10 10:29:13 | INFO |   [rank 8]  5-shot unfrozen_dora acc 0.6663
+2026-08-10 10:29:13 | INFO |   [rank 8]  5-shot fisher_dora  acc 0.6816
+2026-08-10 10:29:13 | INFO |   [rank 8]  5-shot ia3          acc 0.4771
+2026-08-10 10:29:13 | INFO |   [rank 8]  5-shot unfrozen_ia3 acc 0.6836
+2026-08-10 10:29:13 | INFO |   [rank 8]  5-shot fisher_ia3   acc 0.7057
+2026-08-10 10:29:31 | INFO |   [rank 8] 10-shot lora         acc 0.6709
+2026-08-10 10:29:31 | INFO |   [rank 8] 10-shot unfrozen_lora acc 0.7352
+2026-08-10 10:29:31 | INFO |   [rank 8] 10-shot fisher_lora  acc 0.7324
+2026-08-10 10:29:31 | INFO |   [rank 8] 10-shot dora         acc 0.7261
+2026-08-10 10:29:31 | INFO |   [rank 8] 10-shot unfrozen_dora acc 0.7582
+2026-08-10 10:29:31 | INFO |   [rank 8] 10-shot fisher_dora  acc 0.7603
+2026-08-10 10:29:31 | INFO |   [rank 8] 10-shot ia3          acc 0.4765
+2026-08-10 10:29:31 | INFO |   [rank 8] 10-shot unfrozen_ia3 acc 0.7929
+2026-08-10 10:29:31 | INFO |   [rank 8] 10-shot fisher_ia3   acc 0.7861
+2026-08-10 10:29:50 | INFO |   [rank 8] 20-shot lora         acc 0.6786
+2026-08-10 10:29:50 | INFO |   [rank 8] 20-shot unfrozen_lora acc 0.8181
+2026-08-10 10:29:50 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.8147
+2026-08-10 10:29:50 | INFO |   [rank 8] 20-shot dora         acc 0.7128
+2026-08-10 10:29:50 | INFO |   [rank 8] 20-shot unfrozen_dora acc 0.8397
+2026-08-10 10:29:50 | INFO |   [rank 8] 20-shot fisher_dora  acc 0.8343
+2026-08-10 10:29:50 | INFO |   [rank 8] 20-shot ia3          acc 0.4767
+2026-08-10 10:29:50 | INFO |   [rank 8] 20-shot unfrozen_ia3 acc 0.8501
+2026-08-10 10:29:50 | INFO |   [rank 8] 20-shot fisher_ia3   acc 0.8443
+2026-08-10 10:30:01 | INFO |   [rank 16] source model + Fisher ready (lora)
+2026-08-10 10:30:14 | INFO |   [rank 16] source model + Fisher ready (dora)
+2026-08-10 10:30:24 | INFO |   [rank 16] source model + Fisher ready (ia3)
+2026-08-10 10:30:25 | INFO |   [rank 16]  0-shot lora         acc 0.4536
+2026-08-10 10:30:25 | INFO |   [rank 16]  0-shot unfrozen_lora acc 0.4536
+2026-08-10 10:30:25 | INFO |   [rank 16]  0-shot fisher_lora  acc 0.4536
+2026-08-10 10:30:25 | INFO |   [rank 16]  0-shot dora         acc 0.4673
+2026-08-10 10:30:25 | INFO |   [rank 16]  0-shot unfrozen_dora acc 0.4673
+2026-08-10 10:30:25 | INFO |   [rank 16]  0-shot fisher_dora  acc 0.4673
+2026-08-10 10:30:25 | INFO |   [rank 16]  0-shot ia3          acc 0.4389
+2026-08-10 10:30:25 | INFO |   [rank 16]  0-shot unfrozen_ia3 acc 0.4389
+2026-08-10 10:30:25 | INFO |   [rank 16]  0-shot fisher_ia3   acc 0.4389
+2026-08-10 10:30:42 | INFO |   [rank 16]  1-shot lora         acc 0.4906
+2026-08-10 10:30:42 | INFO |   [rank 16]  1-shot unfrozen_lora acc 0.4877
+2026-08-10 10:30:42 | INFO |   [rank 16]  1-shot fisher_lora  acc 0.4966
+2026-08-10 10:30:42 | INFO |   [rank 16]  1-shot dora         acc 0.5212
+2026-08-10 10:30:42 | INFO |   [rank 16]  1-shot unfrozen_dora acc 0.4716
+2026-08-10 10:30:42 | INFO |   [rank 16]  1-shot fisher_dora  acc 0.5297
+2026-08-10 10:30:42 | INFO |   [rank 16]  1-shot ia3          acc 0.4726
+2026-08-10 10:30:42 | INFO |   [rank 16]  1-shot unfrozen_ia3 acc 0.5281
+2026-08-10 10:30:42 | INFO |   [rank 16]  1-shot fisher_ia3   acc 0.5704
+2026-08-10 10:30:58 | INFO |   [rank 16]  5-shot lora         acc 0.6534
+2026-08-10 10:30:58 | INFO |   [rank 16]  5-shot unfrozen_lora acc 0.6589
+2026-08-10 10:30:58 | INFO |   [rank 16]  5-shot fisher_lora  acc 0.6792
+2026-08-10 10:30:58 | INFO |   [rank 16]  5-shot dora         acc 0.6531
+2026-08-10 10:30:58 | INFO |   [rank 16]  5-shot unfrozen_dora acc 0.6718
+2026-08-10 10:30:58 | INFO |   [rank 16]  5-shot fisher_dora  acc 0.6850
+2026-08-10 10:30:58 | INFO |   [rank 16]  5-shot ia3          acc 0.4771
+2026-08-10 10:30:58 | INFO |   [rank 16]  5-shot unfrozen_ia3 acc 0.6836
+2026-08-10 10:30:58 | INFO |   [rank 16]  5-shot fisher_ia3   acc 0.7057
+2026-08-10 10:31:16 | INFO |   [rank 16] 10-shot lora         acc 0.6889
+2026-08-10 10:31:16 | INFO |   [rank 16] 10-shot unfrozen_lora acc 0.7437
+2026-08-10 10:31:16 | INFO |   [rank 16] 10-shot fisher_lora  acc 0.7416
+2026-08-10 10:31:16 | INFO |   [rank 16] 10-shot dora         acc 0.7388
+2026-08-10 10:31:16 | INFO |   [rank 16] 10-shot unfrozen_dora acc 0.7759
+2026-08-10 10:31:16 | INFO |   [rank 16] 10-shot fisher_dora  acc 0.7777
+2026-08-10 10:31:16 | INFO |   [rank 16] 10-shot ia3          acc 0.4765
+2026-08-10 10:31:16 | INFO |   [rank 16] 10-shot unfrozen_ia3 acc 0.7929
+2026-08-10 10:31:16 | INFO |   [rank 16] 10-shot fisher_ia3   acc 0.7861
+2026-08-10 10:31:34 | INFO |   [rank 16] 20-shot lora         acc 0.7140
+2026-08-10 10:31:34 | INFO |   [rank 16] 20-shot unfrozen_lora acc 0.8278
+2026-08-10 10:31:34 | INFO |   [rank 16] 20-shot fisher_lora  acc 0.8274
+2026-08-10 10:31:34 | INFO |   [rank 16] 20-shot dora         acc 0.7209
+2026-08-10 10:31:34 | INFO |   [rank 16] 20-shot unfrozen_dora acc 0.8412
+2026-08-10 10:31:34 | INFO |   [rank 16] 20-shot fisher_dora  acc 0.8393
+2026-08-10 10:31:34 | INFO |   [rank 16] 20-shot ia3          acc 0.4767
+2026-08-10 10:31:34 | INFO |   [rank 16] 20-shot unfrozen_ia3 acc 0.8501
+2026-08-10 10:31:34 | INFO |   [rank 16] 20-shot fisher_ia3   acc 0.8443
+2026-08-10 10:31:34 | INFO | 
+================================================================
+Fold: universat/spatial/Fold_0 | source 3968 | target 982
+================================================================
+2026-08-10 10:31:44 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-10 10:31:57 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-10 10:32:05 | INFO |   [rank 4] source model + Fisher ready (ia3)
+2026-08-10 10:32:07 | INFO |   [rank 4]  0-shot lora         acc 0.8065
+2026-08-10 10:32:07 | INFO |   [rank 4]  0-shot unfrozen_lora acc 0.8065
+2026-08-10 10:32:07 | INFO |   [rank 4]  0-shot fisher_lora  acc 0.8065
+2026-08-10 10:32:07 | INFO |   [rank 4]  0-shot dora         acc 0.8157
+2026-08-10 10:32:07 | INFO |   [rank 4]  0-shot unfrozen_dora acc 0.8157
+2026-08-10 10:32:07 | INFO |   [rank 4]  0-shot fisher_dora  acc 0.8157
+2026-08-10 10:32:07 | INFO |   [rank 4]  0-shot ia3          acc 0.7719
+2026-08-10 10:32:07 | INFO |   [rank 4]  0-shot unfrozen_ia3 acc 0.7719
+2026-08-10 10:32:07 | INFO |   [rank 4]  0-shot fisher_ia3   acc 0.7719
+2026-08-10 10:32:23 | INFO |   [rank 4]  1-shot lora         acc 0.5044
+2026-08-10 10:32:23 | INFO |   [rank 4]  1-shot unfrozen_lora acc 0.3726
+2026-08-10 10:32:23 | INFO |   [rank 4]  1-shot fisher_lora  acc 0.5301
+2026-08-10 10:32:23 | INFO |   [rank 4]  1-shot dora         acc 0.5171
+2026-08-10 10:32:23 | INFO |   [rank 4]  1-shot unfrozen_dora acc 0.3603
+2026-08-10 10:32:23 | INFO |   [rank 4]  1-shot fisher_dora  acc 0.5249
+2026-08-10 10:32:23 | INFO |   [rank 4]  1-shot ia3          acc 0.7602
+2026-08-10 10:32:23 | INFO |   [rank 4]  1-shot unfrozen_ia3 acc 0.4740
+2026-08-10 10:32:23 | INFO |   [rank 4]  1-shot fisher_ia3   acc 0.7254
+2026-08-10 10:32:40 | INFO |   [rank 4]  5-shot lora         acc 0.5585
+2026-08-10 10:32:40 | INFO |   [rank 4]  5-shot unfrozen_lora acc 0.5105
+2026-08-10 10:32:40 | INFO |   [rank 4]  5-shot fisher_lora  acc 0.5746
+2026-08-10 10:32:40 | INFO |   [rank 4]  5-shot dora         acc 0.5613
+2026-08-10 10:32:40 | INFO |   [rank 4]  5-shot unfrozen_dora acc 0.5042
+2026-08-10 10:32:40 | INFO |   [rank 4]  5-shot fisher_dora  acc 0.5508
+2026-08-10 10:32:40 | INFO |   [rank 4]  5-shot ia3          acc 0.7717
+2026-08-10 10:32:40 | INFO |   [rank 4]  5-shot unfrozen_ia3 acc 0.5784
+2026-08-10 10:32:40 | INFO |   [rank 4]  5-shot fisher_ia3   acc 0.7244
+2026-08-10 10:32:58 | INFO |   [rank 4] 10-shot lora         acc 0.6132
+2026-08-10 10:32:58 | INFO |   [rank 4] 10-shot unfrozen_lora acc 0.6208
+2026-08-10 10:32:58 | INFO |   [rank 4] 10-shot fisher_lora  acc 0.6616
+2026-08-10 10:32:58 | INFO |   [rank 4] 10-shot dora         acc 0.6450
+2026-08-10 10:32:58 | INFO |   [rank 4] 10-shot unfrozen_dora acc 0.6396
+2026-08-10 10:32:58 | INFO |   [rank 4] 10-shot fisher_dora  acc 0.6909
+2026-08-10 10:32:58 | INFO |   [rank 4] 10-shot ia3          acc 0.7838
+2026-08-10 10:32:58 | INFO |   [rank 4] 10-shot unfrozen_ia3 acc 0.6782
+2026-08-10 10:32:58 | INFO |   [rank 4] 10-shot fisher_ia3   acc 0.7491
+2026-08-10 10:33:15 | INFO |   [rank 4] 20-shot lora         acc 0.6897
+2026-08-10 10:33:15 | INFO |   [rank 4] 20-shot unfrozen_lora acc 0.6943
+2026-08-10 10:33:15 | INFO |   [rank 4] 20-shot fisher_lora  acc 0.7169
+2026-08-10 10:33:15 | INFO |   [rank 4] 20-shot dora         acc 0.7081
+2026-08-10 10:33:15 | INFO |   [rank 4] 20-shot unfrozen_dora acc 0.7062
+2026-08-10 10:33:15 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.7349
+2026-08-10 10:33:15 | INFO |   [rank 4] 20-shot ia3          acc 0.7886
+2026-08-10 10:33:15 | INFO |   [rank 4] 20-shot unfrozen_ia3 acc 0.7384
+2026-08-10 10:33:15 | INFO |   [rank 4] 20-shot fisher_ia3   acc 0.7787
+2026-08-10 10:33:26 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-10 10:33:39 | INFO |   [rank 8] source model + Fisher ready (dora)
+2026-08-10 10:33:47 | INFO |   [rank 8] source model + Fisher ready (ia3)
+2026-08-10 10:33:49 | INFO |   [rank 8]  0-shot lora         acc 0.7974
+2026-08-10 10:33:49 | INFO |   [rank 8]  0-shot unfrozen_lora acc 0.7974
+2026-08-10 10:33:49 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.7974
+2026-08-10 10:33:49 | INFO |   [rank 8]  0-shot dora         acc 0.8055
+2026-08-10 10:33:49 | INFO |   [rank 8]  0-shot unfrozen_dora acc 0.8055
+2026-08-10 10:33:49 | INFO |   [rank 8]  0-shot fisher_dora  acc 0.8055
+2026-08-10 10:33:49 | INFO |   [rank 8]  0-shot ia3          acc 0.7719
+2026-08-10 10:33:49 | INFO |   [rank 8]  0-shot unfrozen_ia3 acc 0.7719
+2026-08-10 10:33:49 | INFO |   [rank 8]  0-shot fisher_ia3   acc 0.7719
+2026-08-10 10:34:05 | INFO |   [rank 8]  1-shot lora         acc 0.5123
+2026-08-10 10:34:05 | INFO |   [rank 8]  1-shot unfrozen_lora acc 0.3723
+2026-08-10 10:34:05 | INFO |   [rank 8]  1-shot fisher_lora  acc 0.5505
+2026-08-10 10:34:05 | INFO |   [rank 8]  1-shot dora         acc 0.5642
+2026-08-10 10:34:05 | INFO |   [rank 8]  1-shot unfrozen_dora acc 0.3675
+2026-08-10 10:34:05 | INFO |   [rank 8]  1-shot fisher_dora  acc 0.5287
+2026-08-10 10:34:05 | INFO |   [rank 8]  1-shot ia3          acc 0.7602
+2026-08-10 10:34:05 | INFO |   [rank 8]  1-shot unfrozen_ia3 acc 0.4740
+2026-08-10 10:34:05 | INFO |   [rank 8]  1-shot fisher_ia3   acc 0.7254
+2026-08-10 10:34:22 | INFO |   [rank 8]  5-shot lora         acc 0.5777
+2026-08-10 10:34:22 | INFO |   [rank 8]  5-shot unfrozen_lora acc 0.5294
+2026-08-10 10:34:22 | INFO |   [rank 8]  5-shot fisher_lora  acc 0.6047
+2026-08-10 10:34:22 | INFO |   [rank 8]  5-shot dora         acc 0.5837
+2026-08-10 10:34:22 | INFO |   [rank 8]  5-shot unfrozen_dora acc 0.5266
+2026-08-10 10:34:22 | INFO |   [rank 8]  5-shot fisher_dora  acc 0.5865
+2026-08-10 10:34:22 | INFO |   [rank 8]  5-shot ia3          acc 0.7717
+2026-08-10 10:34:22 | INFO |   [rank 8]  5-shot unfrozen_ia3 acc 0.5784
+2026-08-10 10:34:22 | INFO |   [rank 8]  5-shot fisher_ia3   acc 0.7244
+2026-08-10 10:34:40 | INFO |   [rank 8] 10-shot lora         acc 0.6403
+2026-08-10 10:34:40 | INFO |   [rank 8] 10-shot unfrozen_lora acc 0.6367
+2026-08-10 10:34:40 | INFO |   [rank 8] 10-shot fisher_lora  acc 0.6717
+2026-08-10 10:34:40 | INFO |   [rank 8] 10-shot dora         acc 0.6746
+2026-08-10 10:34:40 | INFO |   [rank 8] 10-shot unfrozen_dora acc 0.6551
+2026-08-10 10:34:40 | INFO |   [rank 8] 10-shot fisher_dora  acc 0.7003
+2026-08-10 10:34:40 | INFO |   [rank 8] 10-shot ia3          acc 0.7838
+2026-08-10 10:34:40 | INFO |   [rank 8] 10-shot unfrozen_ia3 acc 0.6782
+2026-08-10 10:34:40 | INFO |   [rank 8] 10-shot fisher_ia3   acc 0.7491
+2026-08-10 10:34:57 | INFO |   [rank 8] 20-shot lora         acc 0.7127
+2026-08-10 10:34:57 | INFO |   [rank 8] 20-shot unfrozen_lora acc 0.6993
+2026-08-10 10:34:57 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.7223
+2026-08-10 10:34:57 | INFO |   [rank 8] 20-shot dora         acc 0.7269
+2026-08-10 10:34:57 | INFO |   [rank 8] 20-shot unfrozen_dora acc 0.7119
+2026-08-10 10:34:57 | INFO |   [rank 8] 20-shot fisher_dora  acc 0.7476
+2026-08-10 10:34:57 | INFO |   [rank 8] 20-shot ia3          acc 0.7886
+2026-08-10 10:34:57 | INFO |   [rank 8] 20-shot unfrozen_ia3 acc 0.7384
+2026-08-10 10:34:57 | INFO |   [rank 8] 20-shot fisher_ia3   acc 0.7787
+2026-08-10 10:35:09 | INFO |   [rank 16] source model + Fisher ready (lora)
+2026-08-10 10:35:22 | INFO |   [rank 16] source model + Fisher ready (dora)
+2026-08-10 10:35:31 | INFO |   [rank 16] source model + Fisher ready (ia3)
+2026-08-10 10:35:32 | INFO |   [rank 16]  0-shot lora         acc 0.7994
+2026-08-10 10:35:32 | INFO |   [rank 16]  0-shot unfrozen_lora acc 0.7994
+2026-08-10 10:35:32 | INFO |   [rank 16]  0-shot fisher_lora  acc 0.7994
+2026-08-10 10:35:32 | INFO |   [rank 16]  0-shot dora         acc 0.8086
+2026-08-10 10:35:32 | INFO |   [rank 16]  0-shot unfrozen_dora acc 0.8086
+2026-08-10 10:35:32 | INFO |   [rank 16]  0-shot fisher_dora  acc 0.8086
+2026-08-10 10:35:32 | INFO |   [rank 16]  0-shot ia3          acc 0.7719
+2026-08-10 10:35:32 | INFO |   [rank 16]  0-shot unfrozen_ia3 acc 0.7719
+2026-08-10 10:35:32 | INFO |   [rank 16]  0-shot fisher_ia3   acc 0.7719
+2026-08-10 10:35:48 | INFO |   [rank 16]  1-shot lora         acc 0.5311
+2026-08-10 10:35:48 | INFO |   [rank 16]  1-shot unfrozen_lora acc 0.4006
+2026-08-10 10:35:48 | INFO |   [rank 16]  1-shot fisher_lora  acc 0.5577
+2026-08-10 10:35:48 | INFO |   [rank 16]  1-shot dora         acc 0.5355
+2026-08-10 10:35:48 | INFO |   [rank 16]  1-shot unfrozen_dora acc 0.3654
+2026-08-10 10:35:48 | INFO |   [rank 16]  1-shot fisher_dora  acc 0.5242
+2026-08-10 10:35:48 | INFO |   [rank 16]  1-shot ia3          acc 0.7602
+2026-08-10 10:35:48 | INFO |   [rank 16]  1-shot unfrozen_ia3 acc 0.4740
+2026-08-10 10:35:48 | INFO |   [rank 16]  1-shot fisher_ia3   acc 0.7254
+2026-08-10 10:36:05 | INFO |   [rank 16]  5-shot lora         acc 0.5753
+2026-08-10 10:36:05 | INFO |   [rank 16]  5-shot unfrozen_lora acc 0.5357
+2026-08-10 10:36:05 | INFO |   [rank 16]  5-shot fisher_lora  acc 0.5994
+2026-08-10 10:36:05 | INFO |   [rank 16]  5-shot dora         acc 0.5872
+2026-08-10 10:36:05 | INFO |   [rank 16]  5-shot unfrozen_dora acc 0.5259
+2026-08-10 10:36:05 | INFO |   [rank 16]  5-shot fisher_dora  acc 0.5879
+2026-08-10 10:36:05 | INFO |   [rank 16]  5-shot ia3          acc 0.7717
+2026-08-10 10:36:05 | INFO |   [rank 16]  5-shot unfrozen_ia3 acc 0.5784
+2026-08-10 10:36:05 | INFO |   [rank 16]  5-shot fisher_ia3   acc 0.7244
+2026-08-10 10:36:22 | INFO |   [rank 16] 10-shot lora         acc 0.6280
+2026-08-10 10:36:22 | INFO |   [rank 16] 10-shot unfrozen_lora acc 0.6280
+2026-08-10 10:36:22 | INFO |   [rank 16] 10-shot fisher_lora  acc 0.6721
+2026-08-10 10:36:22 | INFO |   [rank 16] 10-shot dora         acc 0.6674
+2026-08-10 10:36:22 | INFO |   [rank 16] 10-shot unfrozen_dora acc 0.6410
+2026-08-10 10:36:22 | INFO |   [rank 16] 10-shot fisher_dora  acc 0.6945
+2026-08-10 10:36:22 | INFO |   [rank 16] 10-shot ia3          acc 0.7838
+2026-08-10 10:36:22 | INFO |   [rank 16] 10-shot unfrozen_ia3 acc 0.6782
+2026-08-10 10:36:22 | INFO |   [rank 16] 10-shot fisher_ia3   acc 0.7491
+2026-08-10 10:36:40 | INFO |   [rank 16] 20-shot lora         acc 0.7073
+2026-08-10 10:36:40 | INFO |   [rank 16] 20-shot unfrozen_lora acc 0.7089
+2026-08-10 10:36:40 | INFO |   [rank 16] 20-shot fisher_lora  acc 0.7288
+2026-08-10 10:36:40 | INFO |   [rank 16] 20-shot dora         acc 0.7319
+2026-08-10 10:36:40 | INFO |   [rank 16] 20-shot unfrozen_dora acc 0.7150
+2026-08-10 10:36:40 | INFO |   [rank 16] 20-shot fisher_dora  acc 0.7411
+2026-08-10 10:36:40 | INFO |   [rank 16] 20-shot ia3          acc 0.7886
+2026-08-10 10:36:40 | INFO |   [rank 16] 20-shot unfrozen_ia3 acc 0.7384
+2026-08-10 10:36:40 | INFO |   [rank 16] 20-shot fisher_ia3   acc 0.7787
+2026-08-10 10:36:40 | INFO | 
+================================================================
+Fold: universat/spatial/Fold_1 | source 3955 | target 995
+================================================================
+2026-08-10 10:36:53 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-10 10:37:05 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-10 10:37:14 | INFO |   [rank 4] source model + Fisher ready (ia3)
+2026-08-10 10:37:15 | INFO |   [rank 4]  0-shot lora         acc 0.8774
+2026-08-10 10:37:15 | INFO |   [rank 4]  0-shot unfrozen_lora acc 0.8774
+2026-08-10 10:37:15 | INFO |   [rank 4]  0-shot fisher_lora  acc 0.8774
+2026-08-10 10:37:15 | INFO |   [rank 4]  0-shot dora         acc 0.8754
+2026-08-10 10:37:15 | INFO |   [rank 4]  0-shot unfrozen_dora acc 0.8754
+2026-08-10 10:37:15 | INFO |   [rank 4]  0-shot fisher_dora  acc 0.8754
+2026-08-10 10:37:15 | INFO |   [rank 4]  0-shot ia3          acc 0.8744
+2026-08-10 10:37:15 | INFO |   [rank 4]  0-shot unfrozen_ia3 acc 0.8744
+2026-08-10 10:37:15 | INFO |   [rank 4]  0-shot fisher_ia3   acc 0.8744
+2026-08-10 10:37:31 | INFO |   [rank 4]  1-shot lora         acc 0.5485
+2026-08-10 10:37:31 | INFO |   [rank 4]  1-shot unfrozen_lora acc 0.4330
+2026-08-10 10:37:31 | INFO |   [rank 4]  1-shot fisher_lora  acc 0.5569
+2026-08-10 10:37:31 | INFO |   [rank 4]  1-shot dora         acc 0.5855
+2026-08-10 10:37:31 | INFO |   [rank 4]  1-shot unfrozen_dora acc 0.4327
+2026-08-10 10:37:31 | INFO |   [rank 4]  1-shot fisher_dora  acc 0.5643
+2026-08-10 10:37:31 | INFO |   [rank 4]  1-shot ia3          acc 0.8727
+2026-08-10 10:37:31 | INFO |   [rank 4]  1-shot unfrozen_ia3 acc 0.5492
+2026-08-10 10:37:31 | INFO |   [rank 4]  1-shot fisher_ia3   acc 0.8411
+2026-08-10 10:37:47 | INFO |   [rank 4]  5-shot lora         acc 0.7144
+2026-08-10 10:37:47 | INFO |   [rank 4]  5-shot unfrozen_lora acc 0.6584
+2026-08-10 10:37:47 | INFO |   [rank 4]  5-shot fisher_lora  acc 0.7096
+2026-08-10 10:37:47 | INFO |   [rank 4]  5-shot dora         acc 0.7021
+2026-08-10 10:37:47 | INFO |   [rank 4]  5-shot unfrozen_dora acc 0.6674
+2026-08-10 10:37:47 | INFO |   [rank 4]  5-shot fisher_dora  acc 0.6969
+2026-08-10 10:37:47 | INFO |   [rank 4]  5-shot ia3          acc 0.8794
+2026-08-10 10:37:47 | INFO |   [rank 4]  5-shot unfrozen_ia3 acc 0.7010
+2026-08-10 10:37:47 | INFO |   [rank 4]  5-shot fisher_ia3   acc 0.8395
+2026-08-10 10:38:05 | INFO |   [rank 4] 10-shot lora         acc 0.7940
+2026-08-10 10:38:05 | INFO |   [rank 4] 10-shot unfrozen_lora acc 0.7527
+2026-08-10 10:38:05 | INFO |   [rank 4] 10-shot fisher_lora  acc 0.8032
+2026-08-10 10:38:05 | INFO |   [rank 4] 10-shot dora         acc 0.8056
+2026-08-10 10:38:05 | INFO |   [rank 4] 10-shot unfrozen_dora acc 0.7690
+2026-08-10 10:38:05 | INFO |   [rank 4] 10-shot fisher_dora  acc 0.8032
+2026-08-10 10:38:05 | INFO |   [rank 4] 10-shot ia3          acc 0.8790
+2026-08-10 10:38:05 | INFO |   [rank 4] 10-shot unfrozen_ia3 acc 0.7908
+2026-08-10 10:38:05 | INFO |   [rank 4] 10-shot fisher_ia3   acc 0.8783
+2026-08-10 10:38:22 | INFO |   [rank 4] 20-shot lora         acc 0.8555
+2026-08-10 10:38:22 | INFO |   [rank 4] 20-shot unfrozen_lora acc 0.8734
+2026-08-10 10:38:22 | INFO |   [rank 4] 20-shot fisher_lora  acc 0.8816
+2026-08-10 10:38:22 | INFO |   [rank 4] 20-shot dora         acc 0.8778
+2026-08-10 10:38:22 | INFO |   [rank 4] 20-shot unfrozen_dora acc 0.8860
+2026-08-10 10:38:22 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.8957
+2026-08-10 10:38:22 | INFO |   [rank 4] 20-shot ia3          acc 0.8723
+2026-08-10 10:38:22 | INFO |   [rank 4] 20-shot unfrozen_ia3 acc 0.8931
+2026-08-10 10:38:22 | INFO |   [rank 4] 20-shot fisher_ia3   acc 0.9069
+2026-08-10 10:38:33 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-10 10:38:47 | INFO |   [rank 8] source model + Fisher ready (dora)
+2026-08-10 10:38:56 | INFO |   [rank 8] source model + Fisher ready (ia3)
+2026-08-10 10:38:58 | INFO |   [rank 8]  0-shot lora         acc 0.8754
+2026-08-10 10:38:58 | INFO |   [rank 8]  0-shot unfrozen_lora acc 0.8754
+2026-08-10 10:38:58 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.8754
+2026-08-10 10:38:58 | INFO |   [rank 8]  0-shot dora         acc 0.8714
+2026-08-10 10:38:58 | INFO |   [rank 8]  0-shot unfrozen_dora acc 0.8714
+2026-08-10 10:38:58 | INFO |   [rank 8]  0-shot fisher_dora  acc 0.8714
+2026-08-10 10:38:58 | INFO |   [rank 8]  0-shot ia3          acc 0.8744
+2026-08-10 10:38:58 | INFO |   [rank 8]  0-shot unfrozen_ia3 acc 0.8744
+2026-08-10 10:38:58 | INFO |   [rank 8]  0-shot fisher_ia3   acc 0.8744
+2026-08-10 10:39:14 | INFO |   [rank 8]  1-shot lora         acc 0.5842
+2026-08-10 10:39:14 | INFO |   [rank 8]  1-shot unfrozen_lora acc 0.4411
+2026-08-10 10:39:14 | INFO |   [rank 8]  1-shot fisher_lora  acc 0.5391
+2026-08-10 10:39:14 | INFO |   [rank 8]  1-shot dora         acc 0.6037
+2026-08-10 10:39:14 | INFO |   [rank 8]  1-shot unfrozen_dora acc 0.4572
+2026-08-10 10:39:14 | INFO |   [rank 8]  1-shot fisher_dora  acc 0.6205
+2026-08-10 10:39:14 | INFO |   [rank 8]  1-shot ia3          acc 0.8727
+2026-08-10 10:39:14 | INFO |   [rank 8]  1-shot unfrozen_ia3 acc 0.5492
+2026-08-10 10:39:14 | INFO |   [rank 8]  1-shot fisher_ia3   acc 0.8411
+2026-08-10 10:39:31 | INFO |   [rank 8]  5-shot lora         acc 0.7055
+2026-08-10 10:39:31 | INFO |   [rank 8]  5-shot unfrozen_lora acc 0.6667
+2026-08-10 10:39:31 | INFO |   [rank 8]  5-shot fisher_lora  acc 0.7027
+2026-08-10 10:39:31 | INFO |   [rank 8]  5-shot dora         acc 0.7206
+2026-08-10 10:39:31 | INFO |   [rank 8]  5-shot unfrozen_dora acc 0.6897
+2026-08-10 10:39:31 | INFO |   [rank 8]  5-shot fisher_dora  acc 0.7340
+2026-08-10 10:39:31 | INFO |   [rank 8]  5-shot ia3          acc 0.8794
+2026-08-10 10:39:31 | INFO |   [rank 8]  5-shot unfrozen_ia3 acc 0.7010
+2026-08-10 10:39:31 | INFO |   [rank 8]  5-shot fisher_ia3   acc 0.8395
+2026-08-10 10:39:49 | INFO |   [rank 8] 10-shot lora         acc 0.8071
+2026-08-10 10:39:49 | INFO |   [rank 8] 10-shot unfrozen_lora acc 0.7781
+2026-08-10 10:39:49 | INFO |   [rank 8] 10-shot fisher_lora  acc 0.8109
+2026-08-10 10:39:49 | INFO |   [rank 8] 10-shot dora         acc 0.8240
+2026-08-10 10:39:49 | INFO |   [rank 8] 10-shot unfrozen_dora acc 0.7855
+2026-08-10 10:39:49 | INFO |   [rank 8] 10-shot fisher_dora  acc 0.8265
+2026-08-10 10:39:49 | INFO |   [rank 8] 10-shot ia3          acc 0.8790
+2026-08-10 10:39:49 | INFO |   [rank 8] 10-shot unfrozen_ia3 acc 0.7908
+2026-08-10 10:39:49 | INFO |   [rank 8] 10-shot fisher_ia3   acc 0.8783
+2026-08-10 10:40:06 | INFO |   [rank 8] 20-shot lora         acc 0.8741
+2026-08-10 10:40:06 | INFO |   [rank 8] 20-shot unfrozen_lora acc 0.8868
+2026-08-10 10:40:06 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.8965
+2026-08-10 10:40:06 | INFO |   [rank 8] 20-shot dora         acc 0.9058
+2026-08-10 10:40:06 | INFO |   [rank 8] 20-shot unfrozen_dora acc 0.8946
+2026-08-10 10:40:06 | INFO |   [rank 8] 20-shot fisher_dora  acc 0.9128
+2026-08-10 10:40:06 | INFO |   [rank 8] 20-shot ia3          acc 0.8723
+2026-08-10 10:40:06 | INFO |   [rank 8] 20-shot unfrozen_ia3 acc 0.8931
+2026-08-10 10:40:06 | INFO |   [rank 8] 20-shot fisher_ia3   acc 0.9069
+2026-08-10 10:40:16 | INFO |   [rank 16] source model + Fisher ready (lora)
+2026-08-10 10:40:29 | INFO |   [rank 16] source model + Fisher ready (dora)
+2026-08-10 10:40:37 | INFO |   [rank 16] source model + Fisher ready (ia3)
+2026-08-10 10:40:39 | INFO |   [rank 16]  0-shot lora         acc 0.8734
+2026-08-10 10:40:39 | INFO |   [rank 16]  0-shot unfrozen_lora acc 0.8734
+2026-08-10 10:40:39 | INFO |   [rank 16]  0-shot fisher_lora  acc 0.8734
+2026-08-10 10:40:39 | INFO |   [rank 16]  0-shot dora         acc 0.8704
+2026-08-10 10:40:39 | INFO |   [rank 16]  0-shot unfrozen_dora acc 0.8704
+2026-08-10 10:40:39 | INFO |   [rank 16]  0-shot fisher_dora  acc 0.8704
+2026-08-10 10:40:39 | INFO |   [rank 16]  0-shot ia3          acc 0.8744
+2026-08-10 10:40:39 | INFO |   [rank 16]  0-shot unfrozen_ia3 acc 0.8744
+2026-08-10 10:40:39 | INFO |   [rank 16]  0-shot fisher_ia3   acc 0.8744
+2026-08-10 10:40:55 | INFO |   [rank 16]  1-shot lora         acc 0.6061
+2026-08-10 10:40:55 | INFO |   [rank 16]  1-shot unfrozen_lora acc 0.4492
+2026-08-10 10:40:55 | INFO |   [rank 16]  1-shot fisher_lora  acc 0.5795
+2026-08-10 10:40:55 | INFO |   [rank 16]  1-shot dora         acc 0.6131
+2026-08-10 10:40:55 | INFO |   [rank 16]  1-shot unfrozen_dora acc 0.4401
+2026-08-10 10:40:55 | INFO |   [rank 16]  1-shot fisher_dora  acc 0.6000
+2026-08-10 10:40:55 | INFO |   [rank 16]  1-shot ia3          acc 0.8727
+2026-08-10 10:40:55 | INFO |   [rank 16]  1-shot unfrozen_ia3 acc 0.5492
+2026-08-10 10:40:55 | INFO |   [rank 16]  1-shot fisher_ia3   acc 0.8411
+2026-08-10 10:41:11 | INFO |   [rank 16]  5-shot lora         acc 0.7144
+2026-08-10 10:41:11 | INFO |   [rank 16]  5-shot unfrozen_lora acc 0.6629
+2026-08-10 10:41:11 | INFO |   [rank 16]  5-shot fisher_lora  acc 0.7076
+2026-08-10 10:41:11 | INFO |   [rank 16]  5-shot dora         acc 0.7117
+2026-08-10 10:41:11 | INFO |   [rank 16]  5-shot unfrozen_dora acc 0.6797
+2026-08-10 10:41:11 | INFO |   [rank 16]  5-shot fisher_dora  acc 0.7089
+2026-08-10 10:41:11 | INFO |   [rank 16]  5-shot ia3          acc 0.8794
+2026-08-10 10:41:11 | INFO |   [rank 16]  5-shot unfrozen_ia3 acc 0.7010
+2026-08-10 10:41:11 | INFO |   [rank 16]  5-shot fisher_ia3   acc 0.8395
+2026-08-10 10:41:29 | INFO |   [rank 16] 10-shot lora         acc 0.8063
+2026-08-10 10:41:29 | INFO |   [rank 16] 10-shot unfrozen_lora acc 0.7799
+2026-08-10 10:41:29 | INFO |   [rank 16] 10-shot fisher_lora  acc 0.8194
+2026-08-10 10:41:29 | INFO |   [rank 16] 10-shot dora         acc 0.8166
+2026-08-10 10:41:29 | INFO |   [rank 16] 10-shot unfrozen_dora acc 0.7750
+2026-08-10 10:41:29 | INFO |   [rank 16] 10-shot fisher_dora  acc 0.8215
+2026-08-10 10:41:29 | INFO |   [rank 16] 10-shot ia3          acc 0.8790
+2026-08-10 10:41:29 | INFO |   [rank 16] 10-shot unfrozen_ia3 acc 0.7908
+2026-08-10 10:41:29 | INFO |   [rank 16] 10-shot fisher_ia3   acc 0.8783
+2026-08-10 10:41:48 | INFO |   [rank 16] 20-shot lora         acc 0.8756
+2026-08-10 10:41:48 | INFO |   [rank 16] 20-shot unfrozen_lora acc 0.8801
+2026-08-10 10:41:48 | INFO |   [rank 16] 20-shot fisher_lora  acc 0.8890
+2026-08-10 10:41:48 | INFO |   [rank 16] 20-shot dora         acc 0.8920
+2026-08-10 10:41:48 | INFO |   [rank 16] 20-shot unfrozen_dora acc 0.8864
+2026-08-10 10:41:48 | INFO |   [rank 16] 20-shot fisher_dora  acc 0.9073
+2026-08-10 10:41:48 | INFO |   [rank 16] 20-shot ia3          acc 0.8723
+2026-08-10 10:41:48 | INFO |   [rank 16] 20-shot unfrozen_ia3 acc 0.8931
+2026-08-10 10:41:48 | INFO |   [rank 16] 20-shot fisher_ia3   acc 0.9069
+2026-08-10 10:41:48 | INFO | 
+================================================================
+Fold: universat/spatial/Fold_2 | source 3977 | target 973
+================================================================
+2026-08-10 10:41:58 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-10 10:42:11 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-10 10:42:20 | INFO |   [rank 4] source model + Fisher ready (ia3)
+2026-08-10 10:42:22 | INFO |   [rank 4]  0-shot lora         acc 0.7369
+2026-08-10 10:42:22 | INFO |   [rank 4]  0-shot unfrozen_lora acc 0.7369
+2026-08-10 10:42:22 | INFO |   [rank 4]  0-shot fisher_lora  acc 0.7369
+2026-08-10 10:42:22 | INFO |   [rank 4]  0-shot dora         acc 0.7246
+2026-08-10 10:42:22 | INFO |   [rank 4]  0-shot unfrozen_dora acc 0.7246
+2026-08-10 10:42:22 | INFO |   [rank 4]  0-shot fisher_dora  acc 0.7246
+2026-08-10 10:42:22 | INFO |   [rank 4]  0-shot ia3          acc 0.7133
+2026-08-10 10:42:22 | INFO |   [rank 4]  0-shot unfrozen_ia3 acc 0.7133
+2026-08-10 10:42:22 | INFO |   [rank 4]  0-shot fisher_ia3   acc 0.7133
+2026-08-10 10:42:37 | INFO |   [rank 4]  1-shot lora         acc 0.4764
+2026-08-10 10:42:37 | INFO |   [rank 4]  1-shot unfrozen_lora acc 0.3940
+2026-08-10 10:42:37 | INFO |   [rank 4]  1-shot fisher_lora  acc 0.5074
+2026-08-10 10:42:37 | INFO |   [rank 4]  1-shot dora         acc 0.5088
+2026-08-10 10:42:37 | INFO |   [rank 4]  1-shot unfrozen_dora acc 0.3733
+2026-08-10 10:42:37 | INFO |   [rank 4]  1-shot fisher_dora  acc 0.5005
+2026-08-10 10:42:37 | INFO |   [rank 4]  1-shot ia3          acc 0.7325
+2026-08-10 10:42:37 | INFO |   [rank 4]  1-shot unfrozen_ia3 acc 0.4571
+2026-08-10 10:42:37 | INFO |   [rank 4]  1-shot fisher_ia3   acc 0.6905
+2026-08-10 10:42:55 | INFO |   [rank 4]  5-shot lora         acc 0.6317
+2026-08-10 10:42:55 | INFO |   [rank 4]  5-shot unfrozen_lora acc 0.5610
+2026-08-10 10:42:55 | INFO |   [rank 4]  5-shot fisher_lora  acc 0.6349
+2026-08-10 10:42:55 | INFO |   [rank 4]  5-shot dora         acc 0.6522
+2026-08-10 10:42:55 | INFO |   [rank 4]  5-shot unfrozen_dora acc 0.5670
+2026-08-10 10:42:55 | INFO |   [rank 4]  5-shot fisher_dora  acc 0.6225
+2026-08-10 10:42:55 | INFO |   [rank 4]  5-shot ia3          acc 0.7413
+2026-08-10 10:42:55 | INFO |   [rank 4]  5-shot unfrozen_ia3 acc 0.6182
+2026-08-10 10:42:55 | INFO |   [rank 4]  5-shot fisher_ia3   acc 0.7487
+2026-08-10 10:43:13 | INFO |   [rank 4] 10-shot lora         acc 0.6112
+2026-08-10 10:43:13 | INFO |   [rank 4] 10-shot unfrozen_lora acc 0.5823
+2026-08-10 10:43:13 | INFO |   [rank 4] 10-shot fisher_lora  acc 0.6302
+2026-08-10 10:43:13 | INFO |   [rank 4] 10-shot dora         acc 0.6473
+2026-08-10 10:43:13 | INFO |   [rank 4] 10-shot unfrozen_dora acc 0.5980
+2026-08-10 10:43:13 | INFO |   [rank 4] 10-shot fisher_dora  acc 0.6426
+2026-08-10 10:43:13 | INFO |   [rank 4] 10-shot ia3          acc 0.7437
+2026-08-10 10:43:13 | INFO |   [rank 4] 10-shot unfrozen_ia3 acc 0.6323
+2026-08-10 10:43:13 | INFO |   [rank 4] 10-shot fisher_ia3   acc 0.7430
+2026-08-10 10:43:30 | INFO |   [rank 4] 20-shot lora         acc 0.6905
+2026-08-10 10:43:30 | INFO |   [rank 4] 20-shot unfrozen_lora acc 0.7167
+2026-08-10 10:43:30 | INFO |   [rank 4] 20-shot fisher_lora  acc 0.7405
+2026-08-10 10:43:30 | INFO |   [rank 4] 20-shot dora         acc 0.7151
+2026-08-10 10:43:30 | INFO |   [rank 4] 20-shot unfrozen_dora acc 0.7319
+2026-08-10 10:43:30 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.7554
+2026-08-10 10:43:30 | INFO |   [rank 4] 20-shot ia3          acc 0.7468
+2026-08-10 10:43:30 | INFO |   [rank 4] 20-shot unfrozen_ia3 acc 0.7554
+2026-08-10 10:43:30 | INFO |   [rank 4] 20-shot fisher_ia3   acc 0.7859
+2026-08-10 10:43:41 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-10 10:43:54 | INFO |   [rank 8] source model + Fisher ready (dora)
+2026-08-10 10:44:03 | INFO |   [rank 8] source model + Fisher ready (ia3)
+2026-08-10 10:44:05 | INFO |   [rank 8]  0-shot lora         acc 0.7328
+2026-08-10 10:44:05 | INFO |   [rank 8]  0-shot unfrozen_lora acc 0.7328
+2026-08-10 10:44:05 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.7328
+2026-08-10 10:44:05 | INFO |   [rank 8]  0-shot dora         acc 0.7482
+2026-08-10 10:44:05 | INFO |   [rank 8]  0-shot unfrozen_dora acc 0.7482
+2026-08-10 10:44:05 | INFO |   [rank 8]  0-shot fisher_dora  acc 0.7482
+2026-08-10 10:44:05 | INFO |   [rank 8]  0-shot ia3          acc 0.7133
+2026-08-10 10:44:05 | INFO |   [rank 8]  0-shot unfrozen_ia3 acc 0.7133
+2026-08-10 10:44:05 | INFO |   [rank 8]  0-shot fisher_ia3   acc 0.7133
+2026-08-10 10:44:20 | INFO |   [rank 8]  1-shot lora         acc 0.4967
+2026-08-10 10:44:20 | INFO |   [rank 8]  1-shot unfrozen_lora acc 0.3937
+2026-08-10 10:44:20 | INFO |   [rank 8]  1-shot fisher_lora  acc 0.5226
+2026-08-10 10:44:20 | INFO |   [rank 8]  1-shot dora         acc 0.4933
+2026-08-10 10:44:20 | INFO |   [rank 8]  1-shot unfrozen_dora acc 0.3850
+2026-08-10 10:44:20 | INFO |   [rank 8]  1-shot fisher_dora  acc 0.5016
+2026-08-10 10:44:20 | INFO |   [rank 8]  1-shot ia3          acc 0.7325
+2026-08-10 10:44:20 | INFO |   [rank 8]  1-shot unfrozen_ia3 acc 0.4571
+2026-08-10 10:44:20 | INFO |   [rank 8]  1-shot fisher_ia3   acc 0.6905
+2026-08-10 10:44:37 | INFO |   [rank 8]  5-shot lora         acc 0.6136
+2026-08-10 10:44:37 | INFO |   [rank 8]  5-shot unfrozen_lora acc 0.5631
+2026-08-10 10:44:37 | INFO |   [rank 8]  5-shot fisher_lora  acc 0.6313
+2026-08-10 10:44:37 | INFO |   [rank 8]  5-shot dora         acc 0.6345
+2026-08-10 10:44:37 | INFO |   [rank 8]  5-shot unfrozen_dora acc 0.5748
+2026-08-10 10:44:37 | INFO |   [rank 8]  5-shot fisher_dora  acc 0.6228
+2026-08-10 10:44:37 | INFO |   [rank 8]  5-shot ia3          acc 0.7413
+2026-08-10 10:44:37 | INFO |   [rank 8]  5-shot unfrozen_ia3 acc 0.6182
+2026-08-10 10:44:37 | INFO |   [rank 8]  5-shot fisher_ia3   acc 0.7487
+2026-08-10 10:44:55 | INFO |   [rank 8] 10-shot lora         acc 0.6097
+2026-08-10 10:44:55 | INFO |   [rank 8] 10-shot unfrozen_lora acc 0.5801
+2026-08-10 10:44:55 | INFO |   [rank 8] 10-shot fisher_lora  acc 0.6210
+2026-08-10 10:44:55 | INFO |   [rank 8] 10-shot dora         acc 0.6513
+2026-08-10 10:44:55 | INFO |   [rank 8] 10-shot unfrozen_dora acc 0.5995
+2026-08-10 10:44:55 | INFO |   [rank 8] 10-shot fisher_dora  acc 0.6557
+2026-08-10 10:44:55 | INFO |   [rank 8] 10-shot ia3          acc 0.7437
+2026-08-10 10:44:55 | INFO |   [rank 8] 10-shot unfrozen_ia3 acc 0.6323
+2026-08-10 10:44:55 | INFO |   [rank 8] 10-shot fisher_ia3   acc 0.7430
+2026-08-10 10:45:12 | INFO |   [rank 8] 20-shot lora         acc 0.6979
+2026-08-10 10:45:12 | INFO |   [rank 8] 20-shot unfrozen_lora acc 0.7194
+2026-08-10 10:45:12 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.7409
+2026-08-10 10:45:12 | INFO |   [rank 8] 20-shot dora         acc 0.7315
+2026-08-10 10:45:12 | INFO |   [rank 8] 20-shot unfrozen_dora acc 0.7323
+2026-08-10 10:45:12 | INFO |   [rank 8] 20-shot fisher_dora  acc 0.7503
+2026-08-10 10:45:12 | INFO |   [rank 8] 20-shot ia3          acc 0.7468
+2026-08-10 10:45:12 | INFO |   [rank 8] 20-shot unfrozen_ia3 acc 0.7554
+2026-08-10 10:45:12 | INFO |   [rank 8] 20-shot fisher_ia3   acc 0.7859
+2026-08-10 10:45:23 | INFO |   [rank 16] source model + Fisher ready (lora)
+2026-08-10 10:45:34 | INFO |   [rank 16] source model + Fisher ready (dora)
+2026-08-10 10:45:44 | INFO |   [rank 16] source model + Fisher ready (ia3)
+2026-08-10 10:45:46 | INFO |   [rank 16]  0-shot lora         acc 0.7379
+2026-08-10 10:45:46 | INFO |   [rank 16]  0-shot unfrozen_lora acc 0.7379
+2026-08-10 10:45:46 | INFO |   [rank 16]  0-shot fisher_lora  acc 0.7379
+2026-08-10 10:45:46 | INFO |   [rank 16]  0-shot dora         acc 0.7482
+2026-08-10 10:45:46 | INFO |   [rank 16]  0-shot unfrozen_dora acc 0.7482
+2026-08-10 10:45:46 | INFO |   [rank 16]  0-shot fisher_dora  acc 0.7482
+2026-08-10 10:45:46 | INFO |   [rank 16]  0-shot ia3          acc 0.7133
+2026-08-10 10:45:46 | INFO |   [rank 16]  0-shot unfrozen_ia3 acc 0.7133
+2026-08-10 10:45:46 | INFO |   [rank 16]  0-shot fisher_ia3   acc 0.7133
+2026-08-10 10:46:02 | INFO |   [rank 16]  1-shot lora         acc 0.4805
+2026-08-10 10:46:02 | INFO |   [rank 16]  1-shot unfrozen_lora acc 0.3840
+2026-08-10 10:46:02 | INFO |   [rank 16]  1-shot fisher_lora  acc 0.5026
+2026-08-10 10:46:02 | INFO |   [rank 16]  1-shot dora         acc 0.4816
+2026-08-10 10:46:02 | INFO |   [rank 16]  1-shot unfrozen_dora acc 0.3737
+2026-08-10 10:46:02 | INFO |   [rank 16]  1-shot fisher_dora  acc 0.5033
+2026-08-10 10:46:02 | INFO |   [rank 16]  1-shot ia3          acc 0.7325
+2026-08-10 10:46:02 | INFO |   [rank 16]  1-shot unfrozen_ia3 acc 0.4571
+2026-08-10 10:46:02 | INFO |   [rank 16]  1-shot fisher_ia3   acc 0.6905
+2026-08-10 10:46:19 | INFO |   [rank 16]  5-shot lora         acc 0.6430
+2026-08-10 10:46:19 | INFO |   [rank 16]  5-shot unfrozen_lora acc 0.5521
+2026-08-10 10:46:19 | INFO |   [rank 16]  5-shot fisher_lora  acc 0.6426
+2026-08-10 10:46:19 | INFO |   [rank 16]  5-shot dora         acc 0.6394
+2026-08-10 10:46:19 | INFO |   [rank 16]  5-shot unfrozen_dora acc 0.5589
+2026-08-10 10:46:19 | INFO |   [rank 16]  5-shot fisher_dora  acc 0.6200
+2026-08-10 10:46:19 | INFO |   [rank 16]  5-shot ia3          acc 0.7413
+2026-08-10 10:46:19 | INFO |   [rank 16]  5-shot unfrozen_ia3 acc 0.6182
+2026-08-10 10:46:19 | INFO |   [rank 16]  5-shot fisher_ia3   acc 0.7487
+2026-08-10 10:46:37 | INFO |   [rank 16] 10-shot lora         acc 0.6009
+2026-08-10 10:46:37 | INFO |   [rank 16] 10-shot unfrozen_lora acc 0.5966
+2026-08-10 10:46:37 | INFO |   [rank 16] 10-shot fisher_lora  acc 0.6342
+2026-08-10 10:46:37 | INFO |   [rank 16] 10-shot dora         acc 0.6258
+2026-08-10 10:46:37 | INFO |   [rank 16] 10-shot unfrozen_dora acc 0.6020
+2026-08-10 10:46:37 | INFO |   [rank 16] 10-shot fisher_dora  acc 0.6488
+2026-08-10 10:46:37 | INFO |   [rank 16] 10-shot ia3          acc 0.7437
+2026-08-10 10:46:37 | INFO |   [rank 16] 10-shot unfrozen_ia3 acc 0.6323
+2026-08-10 10:46:37 | INFO |   [rank 16] 10-shot fisher_ia3   acc 0.7430
+2026-08-10 10:46:56 | INFO |   [rank 16] 20-shot lora         acc 0.7026
+2026-08-10 10:46:56 | INFO |   [rank 16] 20-shot unfrozen_lora acc 0.7237
+2026-08-10 10:46:56 | INFO |   [rank 16] 20-shot fisher_lora  acc 0.7429
+2026-08-10 10:46:56 | INFO |   [rank 16] 20-shot dora         acc 0.7257
+2026-08-10 10:46:56 | INFO |   [rank 16] 20-shot unfrozen_dora acc 0.7253
+2026-08-10 10:46:56 | INFO |   [rank 16] 20-shot fisher_dora  acc 0.7538
+2026-08-10 10:46:56 | INFO |   [rank 16] 20-shot ia3          acc 0.7468
+2026-08-10 10:46:56 | INFO |   [rank 16] 20-shot unfrozen_ia3 acc 0.7554
+2026-08-10 10:46:56 | INFO |   [rank 16] 20-shot fisher_ia3   acc 0.7859
+2026-08-10 10:46:56 | INFO | 
+================================================================
+Fold: universat/spatial/Fold_3 | source 3946 | target 1004
+================================================================
+2026-08-10 10:47:07 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-10 10:47:20 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-10 10:47:30 | INFO |   [rank 4] source model + Fisher ready (ia3)
+2026-08-10 10:47:32 | INFO |   [rank 4]  0-shot lora         acc 0.5797
+2026-08-10 10:47:32 | INFO |   [rank 4]  0-shot unfrozen_lora acc 0.5797
+2026-08-10 10:47:32 | INFO |   [rank 4]  0-shot fisher_lora  acc 0.5797
+2026-08-10 10:47:32 | INFO |   [rank 4]  0-shot dora         acc 0.5867
+2026-08-10 10:47:32 | INFO |   [rank 4]  0-shot unfrozen_dora acc 0.5867
+2026-08-10 10:47:32 | INFO |   [rank 4]  0-shot fisher_dora  acc 0.5867
+2026-08-10 10:47:32 | INFO |   [rank 4]  0-shot ia3          acc 0.5568
+2026-08-10 10:47:32 | INFO |   [rank 4]  0-shot unfrozen_ia3 acc 0.5568
+2026-08-10 10:47:32 | INFO |   [rank 4]  0-shot fisher_ia3   acc 0.5568
+2026-08-10 10:47:47 | INFO |   [rank 4]  1-shot lora         acc 0.4375
+2026-08-10 10:47:47 | INFO |   [rank 4]  1-shot unfrozen_lora acc 0.3350
+2026-08-10 10:47:47 | INFO |   [rank 4]  1-shot fisher_lora  acc 0.4499
+2026-08-10 10:47:47 | INFO |   [rank 4]  1-shot dora         acc 0.3928
+2026-08-10 10:47:47 | INFO |   [rank 4]  1-shot unfrozen_dora acc 0.2966
+2026-08-10 10:47:47 | INFO |   [rank 4]  1-shot fisher_dora  acc 0.4041
+2026-08-10 10:47:47 | INFO |   [rank 4]  1-shot ia3          acc 0.5554
+2026-08-10 10:47:47 | INFO |   [rank 4]  1-shot unfrozen_ia3 acc 0.3724
+2026-08-10 10:47:47 | INFO |   [rank 4]  1-shot fisher_ia3   acc 0.4933
+2026-08-10 10:48:04 | INFO |   [rank 4]  5-shot lora         acc 0.5219
+2026-08-10 10:48:04 | INFO |   [rank 4]  5-shot unfrozen_lora acc 0.4733
+2026-08-10 10:48:04 | INFO |   [rank 4]  5-shot fisher_lora  acc 0.5342
+2026-08-10 10:48:04 | INFO |   [rank 4]  5-shot dora         acc 0.5164
+2026-08-10 10:48:04 | INFO |   [rank 4]  5-shot unfrozen_dora acc 0.4812
+2026-08-10 10:48:04 | INFO |   [rank 4]  5-shot fisher_dora  acc 0.5164
+2026-08-10 10:48:04 | INFO |   [rank 4]  5-shot ia3          acc 0.5667
+2026-08-10 10:48:04 | INFO |   [rank 4]  5-shot unfrozen_ia3 acc 0.5041
+2026-08-10 10:48:04 | INFO |   [rank 4]  5-shot fisher_ia3   acc 0.5780
+2026-08-10 10:48:22 | INFO |   [rank 4] 10-shot lora         acc 0.5505
+2026-08-10 10:48:22 | INFO |   [rank 4] 10-shot unfrozen_lora acc 0.5929
+2026-08-10 10:48:22 | INFO |   [rank 4] 10-shot fisher_lora  acc 0.6119
+2026-08-10 10:48:22 | INFO |   [rank 4] 10-shot dora         acc 0.5742
+2026-08-10 10:48:22 | INFO |   [rank 4] 10-shot unfrozen_dora acc 0.5996
+2026-08-10 10:48:22 | INFO |   [rank 4] 10-shot fisher_dora  acc 0.6222
+2026-08-10 10:48:22 | INFO |   [rank 4] 10-shot ia3          acc 0.5734
+2026-08-10 10:48:22 | INFO |   [rank 4] 10-shot unfrozen_ia3 acc 0.5900
+2026-08-10 10:48:22 | INFO |   [rank 4] 10-shot fisher_ia3   acc 0.6324
+2026-08-10 10:48:40 | INFO |   [rank 4] 20-shot lora         acc 0.6053
+2026-08-10 10:48:40 | INFO |   [rank 4] 20-shot unfrozen_lora acc 0.6932
+2026-08-10 10:48:40 | INFO |   [rank 4] 20-shot fisher_lora  acc 0.6876
+2026-08-10 10:48:40 | INFO |   [rank 4] 20-shot dora         acc 0.6300
+2026-08-10 10:48:40 | INFO |   [rank 4] 20-shot unfrozen_dora acc 0.7086
+2026-08-10 10:48:40 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.7067
+2026-08-10 10:48:40 | INFO |   [rank 4] 20-shot ia3          acc 0.5735
+2026-08-10 10:48:40 | INFO |   [rank 4] 20-shot unfrozen_ia3 acc 0.7153
+2026-08-10 10:48:40 | INFO |   [rank 4] 20-shot fisher_ia3   acc 0.7015
+2026-08-10 10:48:50 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-10 10:49:03 | INFO |   [rank 8] source model + Fisher ready (dora)
+2026-08-10 10:49:13 | INFO |   [rank 8] source model + Fisher ready (ia3)
+2026-08-10 10:49:15 | INFO |   [rank 8]  0-shot lora         acc 0.5508
+2026-08-10 10:49:15 | INFO |   [rank 8]  0-shot unfrozen_lora acc 0.5508
+2026-08-10 10:49:15 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.5508
+2026-08-10 10:49:15 | INFO |   [rank 8]  0-shot dora         acc 0.5707
+2026-08-10 10:49:15 | INFO |   [rank 8]  0-shot unfrozen_dora acc 0.5707
+2026-08-10 10:49:15 | INFO |   [rank 8]  0-shot fisher_dora  acc 0.5707
+2026-08-10 10:49:15 | INFO |   [rank 8]  0-shot ia3          acc 0.5568
+2026-08-10 10:49:15 | INFO |   [rank 8]  0-shot unfrozen_ia3 acc 0.5568
+2026-08-10 10:49:15 | INFO |   [rank 8]  0-shot fisher_ia3   acc 0.5568
+2026-08-10 10:49:30 | INFO |   [rank 8]  1-shot lora         acc 0.4232
+2026-08-10 10:49:30 | INFO |   [rank 8]  1-shot unfrozen_lora acc 0.3310
+2026-08-10 10:49:30 | INFO |   [rank 8]  1-shot fisher_lora  acc 0.4459
+2026-08-10 10:49:30 | INFO |   [rank 8]  1-shot dora         acc 0.4235
+2026-08-10 10:49:30 | INFO |   [rank 8]  1-shot unfrozen_dora acc 0.3033
+2026-08-10 10:49:30 | INFO |   [rank 8]  1-shot fisher_dora  acc 0.4309
+2026-08-10 10:49:30 | INFO |   [rank 8]  1-shot ia3          acc 0.5554
+2026-08-10 10:49:30 | INFO |   [rank 8]  1-shot unfrozen_ia3 acc 0.3724
+2026-08-10 10:49:30 | INFO |   [rank 8]  1-shot fisher_ia3   acc 0.4933
+2026-08-10 10:49:49 | INFO |   [rank 8]  5-shot lora         acc 0.4986
+2026-08-10 10:49:49 | INFO |   [rank 8]  5-shot unfrozen_lora acc 0.4699
+2026-08-10 10:49:49 | INFO |   [rank 8]  5-shot fisher_lora  acc 0.5431
+2026-08-10 10:49:49 | INFO |   [rank 8]  5-shot dora         acc 0.5383
+2026-08-10 10:49:49 | INFO |   [rank 8]  5-shot unfrozen_dora acc 0.4671
+2026-08-10 10:49:49 | INFO |   [rank 8]  5-shot fisher_dora  acc 0.5380
+2026-08-10 10:49:49 | INFO |   [rank 8]  5-shot ia3          acc 0.5667
+2026-08-10 10:49:49 | INFO |   [rank 8]  5-shot unfrozen_ia3 acc 0.5041
+2026-08-10 10:49:49 | INFO |   [rank 8]  5-shot fisher_ia3   acc 0.5780
+2026-08-10 10:50:07 | INFO |   [rank 8] 10-shot lora         acc 0.5561
+2026-08-10 10:50:07 | INFO |   [rank 8] 10-shot unfrozen_lora acc 0.5805
+2026-08-10 10:50:07 | INFO |   [rank 8] 10-shot fisher_lora  acc 0.6176
+2026-08-10 10:50:07 | INFO |   [rank 8] 10-shot dora         acc 0.5798
+2026-08-10 10:50:07 | INFO |   [rank 8] 10-shot unfrozen_dora acc 0.6010
+2026-08-10 10:50:07 | INFO |   [rank 8] 10-shot fisher_dora  acc 0.6239
+2026-08-10 10:50:07 | INFO |   [rank 8] 10-shot ia3          acc 0.5734
+2026-08-10 10:50:07 | INFO |   [rank 8] 10-shot unfrozen_ia3 acc 0.5900
+2026-08-10 10:50:07 | INFO |   [rank 8] 10-shot fisher_ia3   acc 0.6324
+2026-08-10 10:50:24 | INFO |   [rank 8] 20-shot lora         acc 0.6004
+2026-08-10 10:50:24 | INFO |   [rank 8] 20-shot unfrozen_lora acc 0.6929
+2026-08-10 10:50:24 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.6884
+2026-08-10 10:50:24 | INFO |   [rank 8] 20-shot dora         acc 0.6375
+2026-08-10 10:50:24 | INFO |   [rank 8] 20-shot unfrozen_dora acc 0.7179
+2026-08-10 10:50:24 | INFO |   [rank 8] 20-shot fisher_dora  acc 0.7209
+2026-08-10 10:50:24 | INFO |   [rank 8] 20-shot ia3          acc 0.5735
+2026-08-10 10:50:24 | INFO |   [rank 8] 20-shot unfrozen_ia3 acc 0.7153
+2026-08-10 10:50:24 | INFO |   [rank 8] 20-shot fisher_ia3   acc 0.7015
+2026-08-10 10:50:35 | INFO |   [rank 16] source model + Fisher ready (lora)
+2026-08-10 10:50:48 | INFO |   [rank 16] source model + Fisher ready (dora)
+2026-08-10 10:50:57 | INFO |   [rank 16] source model + Fisher ready (ia3)
+2026-08-10 10:50:59 | INFO |   [rank 16]  0-shot lora         acc 0.5598
+2026-08-10 10:50:59 | INFO |   [rank 16]  0-shot unfrozen_lora acc 0.5598
+2026-08-10 10:50:59 | INFO |   [rank 16]  0-shot fisher_lora  acc 0.5598
+2026-08-10 10:50:59 | INFO |   [rank 16]  0-shot dora         acc 0.5677
+2026-08-10 10:50:59 | INFO |   [rank 16]  0-shot unfrozen_dora acc 0.5677
+2026-08-10 10:50:59 | INFO |   [rank 16]  0-shot fisher_dora  acc 0.5677
+2026-08-10 10:50:59 | INFO |   [rank 16]  0-shot ia3          acc 0.5568
+2026-08-10 10:50:59 | INFO |   [rank 16]  0-shot unfrozen_ia3 acc 0.5568
+2026-08-10 10:50:59 | INFO |   [rank 16]  0-shot fisher_ia3   acc 0.5568
+2026-08-10 10:51:16 | INFO |   [rank 16]  1-shot lora         acc 0.4248
+2026-08-10 10:51:16 | INFO |   [rank 16]  1-shot unfrozen_lora acc 0.3367
+2026-08-10 10:51:16 | INFO |   [rank 16]  1-shot fisher_lora  acc 0.4385
+2026-08-10 10:51:16 | INFO |   [rank 16]  1-shot dora         acc 0.4198
+2026-08-10 10:51:16 | INFO |   [rank 16]  1-shot unfrozen_dora acc 0.3073
+2026-08-10 10:51:16 | INFO |   [rank 16]  1-shot fisher_dora  acc 0.4188
+2026-08-10 10:51:16 | INFO |   [rank 16]  1-shot ia3          acc 0.5554
+2026-08-10 10:51:16 | INFO |   [rank 16]  1-shot unfrozen_ia3 acc 0.3724
+2026-08-10 10:51:16 | INFO |   [rank 16]  1-shot fisher_ia3   acc 0.4933
+2026-08-10 10:51:33 | INFO |   [rank 16]  5-shot lora         acc 0.5151
+2026-08-10 10:51:33 | INFO |   [rank 16]  5-shot unfrozen_lora acc 0.4781
+2026-08-10 10:51:33 | INFO |   [rank 16]  5-shot fisher_lora  acc 0.5414
+2026-08-10 10:51:33 | INFO |   [rank 16]  5-shot dora         acc 0.5236
+2026-08-10 10:51:33 | INFO |   [rank 16]  5-shot unfrozen_dora acc 0.4815
+2026-08-10 10:51:33 | INFO |   [rank 16]  5-shot fisher_dora  acc 0.5370
+2026-08-10 10:51:33 | INFO |   [rank 16]  5-shot ia3          acc 0.5667
+2026-08-10 10:51:33 | INFO |   [rank 16]  5-shot unfrozen_ia3 acc 0.5041
+2026-08-10 10:51:33 | INFO |   [rank 16]  5-shot fisher_ia3   acc 0.5780
+2026-08-10 10:51:51 | INFO |   [rank 16] 10-shot lora         acc 0.5717
+2026-08-10 10:51:51 | INFO |   [rank 16] 10-shot unfrozen_lora acc 0.5819
+2026-08-10 10:51:51 | INFO |   [rank 16] 10-shot fisher_lora  acc 0.5932
+2026-08-10 10:51:51 | INFO |   [rank 16] 10-shot dora         acc 0.5756
+2026-08-10 10:51:51 | INFO |   [rank 16] 10-shot unfrozen_dora acc 0.5950
+2026-08-10 10:51:51 | INFO |   [rank 16] 10-shot fisher_dora  acc 0.6105
+2026-08-10 10:51:51 | INFO |   [rank 16] 10-shot ia3          acc 0.5734
+2026-08-10 10:51:51 | INFO |   [rank 16] 10-shot unfrozen_ia3 acc 0.5900
+2026-08-10 10:51:51 | INFO |   [rank 16] 10-shot fisher_ia3   acc 0.6324
+2026-08-10 10:52:07 | INFO |   [rank 16] 20-shot lora         acc 0.6068
+2026-08-10 10:52:07 | INFO |   [rank 16] 20-shot unfrozen_lora acc 0.6970
+2026-08-10 10:52:07 | INFO |   [rank 16] 20-shot fisher_lora  acc 0.6951
+2026-08-10 10:52:07 | INFO |   [rank 16] 20-shot dora         acc 0.6199
+2026-08-10 10:52:07 | INFO |   [rank 16] 20-shot unfrozen_dora acc 0.7123
+2026-08-10 10:52:07 | INFO |   [rank 16] 20-shot fisher_dora  acc 0.7131
+2026-08-10 10:52:07 | INFO |   [rank 16] 20-shot ia3          acc 0.5735
+2026-08-10 10:52:07 | INFO |   [rank 16] 20-shot unfrozen_ia3 acc 0.7153
+2026-08-10 10:52:07 | INFO |   [rank 16] 20-shot fisher_ia3   acc 0.7015
+2026-08-10 10:52:07 | INFO | 
+================================================================
+Fold: universat/spatial/Fold_4 | source 3954 | target 996
+================================================================
+2026-08-10 10:52:16 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-10 10:52:29 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-10 10:52:38 | INFO |   [rank 4] source model + Fisher ready (ia3)
+2026-08-10 10:52:40 | INFO |   [rank 4]  0-shot lora         acc 0.6596
+2026-08-10 10:52:40 | INFO |   [rank 4]  0-shot unfrozen_lora acc 0.6596
+2026-08-10 10:52:40 | INFO |   [rank 4]  0-shot fisher_lora  acc 0.6596
+2026-08-10 10:52:40 | INFO |   [rank 4]  0-shot dora         acc 0.6566
+2026-08-10 10:52:40 | INFO |   [rank 4]  0-shot unfrozen_dora acc 0.6566
+2026-08-10 10:52:40 | INFO |   [rank 4]  0-shot fisher_dora  acc 0.6566
+2026-08-10 10:52:40 | INFO |   [rank 4]  0-shot ia3          acc 0.6546
+2026-08-10 10:52:40 | INFO |   [rank 4]  0-shot unfrozen_ia3 acc 0.6546
+2026-08-10 10:52:40 | INFO |   [rank 4]  0-shot fisher_ia3   acc 0.6546
+2026-08-10 10:52:57 | INFO |   [rank 4]  1-shot lora         acc 0.4577
+2026-08-10 10:52:57 | INFO |   [rank 4]  1-shot unfrozen_lora acc 0.3522
+2026-08-10 10:52:57 | INFO |   [rank 4]  1-shot fisher_lora  acc 0.4675
+2026-08-10 10:52:57 | INFO |   [rank 4]  1-shot dora         acc 0.4725
+2026-08-10 10:52:57 | INFO |   [rank 4]  1-shot unfrozen_dora acc 0.3323
+2026-08-10 10:52:57 | INFO |   [rank 4]  1-shot fisher_dora  acc 0.4894
+2026-08-10 10:52:57 | INFO |   [rank 4]  1-shot ia3          acc 0.6549
+2026-08-10 10:52:57 | INFO |   [rank 4]  1-shot unfrozen_ia3 acc 0.4294
+2026-08-10 10:52:57 | INFO |   [rank 4]  1-shot fisher_ia3   acc 0.6235
+2026-08-10 10:53:12 | INFO |   [rank 4]  5-shot lora         acc 0.5678
+2026-08-10 10:53:12 | INFO |   [rank 4]  5-shot unfrozen_lora acc 0.5529
+2026-08-10 10:53:12 | INFO |   [rank 4]  5-shot fisher_lora  acc 0.6067
+2026-08-10 10:53:12 | INFO |   [rank 4]  5-shot dora         acc 0.6240
+2026-08-10 10:53:12 | INFO |   [rank 4]  5-shot unfrozen_dora acc 0.5616
+2026-08-10 10:53:12 | INFO |   [rank 4]  5-shot fisher_dora  acc 0.6296
+2026-08-10 10:53:12 | INFO |   [rank 4]  5-shot ia3          acc 0.6549
+2026-08-10 10:53:12 | INFO |   [rank 4]  5-shot unfrozen_ia3 acc 0.5747
+2026-08-10 10:53:12 | INFO |   [rank 4]  5-shot fisher_ia3   acc 0.6486
+2026-08-10 10:53:30 | INFO |   [rank 4] 10-shot lora         acc 0.6634
+2026-08-10 10:53:30 | INFO |   [rank 4] 10-shot unfrozen_lora acc 0.6861
+2026-08-10 10:53:30 | INFO |   [rank 4] 10-shot fisher_lora  acc 0.6947
+2026-08-10 10:53:30 | INFO |   [rank 4] 10-shot dora         acc 0.6901
+2026-08-10 10:53:30 | INFO |   [rank 4] 10-shot unfrozen_dora acc 0.6991
+2026-08-10 10:53:30 | INFO |   [rank 4] 10-shot fisher_dora  acc 0.7171
+2026-08-10 10:53:30 | INFO |   [rank 4] 10-shot ia3          acc 0.6555
+2026-08-10 10:53:30 | INFO |   [rank 4] 10-shot unfrozen_ia3 acc 0.6933
+2026-08-10 10:53:30 | INFO |   [rank 4] 10-shot fisher_ia3   acc 0.6944
+2026-08-10 10:53:47 | INFO |   [rank 4] 20-shot lora         acc 0.6748
+2026-08-10 10:53:47 | INFO |   [rank 4] 20-shot unfrozen_lora acc 0.7360
+2026-08-10 10:53:47 | INFO |   [rank 4] 20-shot fisher_lora  acc 0.7317
+2026-08-10 10:53:47 | INFO |   [rank 4] 20-shot dora         acc 0.7083
+2026-08-10 10:53:47 | INFO |   [rank 4] 20-shot unfrozen_dora acc 0.7648
+2026-08-10 10:53:47 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.7714
+2026-08-10 10:53:47 | INFO |   [rank 4] 20-shot ia3          acc 0.6488
+2026-08-10 10:53:47 | INFO |   [rank 4] 20-shot unfrozen_ia3 acc 0.7399
+2026-08-10 10:53:47 | INFO |   [rank 4] 20-shot fisher_ia3   acc 0.7317
+2026-08-10 10:53:56 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-10 10:54:09 | INFO |   [rank 8] source model + Fisher ready (dora)
+2026-08-10 10:54:20 | INFO |   [rank 8] source model + Fisher ready (ia3)
+2026-08-10 10:54:22 | INFO |   [rank 8]  0-shot lora         acc 0.6496
+2026-08-10 10:54:22 | INFO |   [rank 8]  0-shot unfrozen_lora acc 0.6496
+2026-08-10 10:54:22 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.6496
+2026-08-10 10:54:22 | INFO |   [rank 8]  0-shot dora         acc 0.6566
+2026-08-10 10:54:22 | INFO |   [rank 8]  0-shot unfrozen_dora acc 0.6566
+2026-08-10 10:54:22 | INFO |   [rank 8]  0-shot fisher_dora  acc 0.6566
+2026-08-10 10:54:22 | INFO |   [rank 8]  0-shot ia3          acc 0.6546
+2026-08-10 10:54:22 | INFO |   [rank 8]  0-shot unfrozen_ia3 acc 0.6546
+2026-08-10 10:54:22 | INFO |   [rank 8]  0-shot fisher_ia3   acc 0.6546
+2026-08-10 10:54:39 | INFO |   [rank 8]  1-shot lora         acc 0.4270
+2026-08-10 10:54:39 | INFO |   [rank 8]  1-shot unfrozen_lora acc 0.3559
+2026-08-10 10:54:39 | INFO |   [rank 8]  1-shot fisher_lora  acc 0.4422
+2026-08-10 10:54:39 | INFO |   [rank 8]  1-shot dora         acc 0.4685
+2026-08-10 10:54:39 | INFO |   [rank 8]  1-shot unfrozen_dora acc 0.3418
+2026-08-10 10:54:39 | INFO |   [rank 8]  1-shot fisher_dora  acc 0.4921
+2026-08-10 10:54:39 | INFO |   [rank 8]  1-shot ia3          acc 0.6549
+2026-08-10 10:54:39 | INFO |   [rank 8]  1-shot unfrozen_ia3 acc 0.4294
+2026-08-10 10:54:39 | INFO |   [rank 8]  1-shot fisher_ia3   acc 0.6235
+2026-08-10 10:54:55 | INFO |   [rank 8]  5-shot lora         acc 0.5543
+2026-08-10 10:54:55 | INFO |   [rank 8]  5-shot unfrozen_lora acc 0.5522
+2026-08-10 10:54:55 | INFO |   [rank 8]  5-shot fisher_lora  acc 0.5969
+2026-08-10 10:54:55 | INFO |   [rank 8]  5-shot dora         acc 0.6181
+2026-08-10 10:54:55 | INFO |   [rank 8]  5-shot unfrozen_dora acc 0.5699
+2026-08-10 10:54:55 | INFO |   [rank 8]  5-shot fisher_dora  acc 0.6243
+2026-08-10 10:54:55 | INFO |   [rank 8]  5-shot ia3          acc 0.6549
+2026-08-10 10:54:55 | INFO |   [rank 8]  5-shot unfrozen_ia3 acc 0.5747
+2026-08-10 10:54:55 | INFO |   [rank 8]  5-shot fisher_ia3   acc 0.6486
+2026-08-10 10:55:11 | INFO |   [rank 8] 10-shot lora         acc 0.6361
+2026-08-10 10:55:11 | INFO |   [rank 8] 10-shot unfrozen_lora acc 0.6757
+2026-08-10 10:55:11 | INFO |   [rank 8] 10-shot fisher_lora  acc 0.6883
+2026-08-10 10:55:11 | INFO |   [rank 8] 10-shot dora         acc 0.6757
+2026-08-10 10:55:11 | INFO |   [rank 8] 10-shot unfrozen_dora acc 0.6897
+2026-08-10 10:55:11 | INFO |   [rank 8] 10-shot fisher_dora  acc 0.7081
+2026-08-10 10:55:11 | INFO |   [rank 8] 10-shot ia3          acc 0.6555
+2026-08-10 10:55:11 | INFO |   [rank 8] 10-shot unfrozen_ia3 acc 0.6933
+2026-08-10 10:55:11 | INFO |   [rank 8] 10-shot fisher_ia3   acc 0.6944
+2026-08-10 10:55:28 | INFO |   [rank 8] 20-shot lora         acc 0.6616
+2026-08-10 10:55:28 | INFO |   [rank 8] 20-shot unfrozen_lora acc 0.7364
+2026-08-10 10:55:28 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.7418
+2026-08-10 10:55:28 | INFO |   [rank 8] 20-shot dora         acc 0.6885
+2026-08-10 10:55:28 | INFO |   [rank 8] 20-shot unfrozen_dora acc 0.7652
+2026-08-10 10:55:28 | INFO |   [rank 8] 20-shot fisher_dora  acc 0.7757
+2026-08-10 10:55:28 | INFO |   [rank 8] 20-shot ia3          acc 0.6488
+2026-08-10 10:55:28 | INFO |   [rank 8] 20-shot unfrozen_ia3 acc 0.7399
+2026-08-10 10:55:28 | INFO |   [rank 8] 20-shot fisher_ia3   acc 0.7317
+2026-08-10 10:55:39 | INFO |   [rank 16] source model + Fisher ready (lora)
+2026-08-10 10:55:52 | INFO |   [rank 16] source model + Fisher ready (dora)
+2026-08-10 10:56:01 | INFO |   [rank 16] source model + Fisher ready (ia3)
+2026-08-10 10:56:03 | INFO |   [rank 16]  0-shot lora         acc 0.6456
+2026-08-10 10:56:03 | INFO |   [rank 16]  0-shot unfrozen_lora acc 0.6456
+2026-08-10 10:56:03 | INFO |   [rank 16]  0-shot fisher_lora  acc 0.6456
+2026-08-10 10:56:03 | INFO |   [rank 16]  0-shot dora         acc 0.6586
+2026-08-10 10:56:03 | INFO |   [rank 16]  0-shot unfrozen_dora acc 0.6586
+2026-08-10 10:56:03 | INFO |   [rank 16]  0-shot fisher_dora  acc 0.6586
+2026-08-10 10:56:03 | INFO |   [rank 16]  0-shot ia3          acc 0.6546
+2026-08-10 10:56:03 | INFO |   [rank 16]  0-shot unfrozen_ia3 acc 0.6546
+2026-08-10 10:56:03 | INFO |   [rank 16]  0-shot fisher_ia3   acc 0.6546
+2026-08-10 10:56:18 | INFO |   [rank 16]  1-shot lora         acc 0.4658
+2026-08-10 10:56:18 | INFO |   [rank 16]  1-shot unfrozen_lora acc 0.3637
+2026-08-10 10:56:18 | INFO |   [rank 16]  1-shot fisher_lora  acc 0.4813
+2026-08-10 10:56:18 | INFO |   [rank 16]  1-shot dora         acc 0.4971
+2026-08-10 10:56:18 | INFO |   [rank 16]  1-shot unfrozen_dora acc 0.3505
+2026-08-10 10:56:18 | INFO |   [rank 16]  1-shot fisher_dora  acc 0.4961
+2026-08-10 10:56:18 | INFO |   [rank 16]  1-shot ia3          acc 0.6549
+2026-08-10 10:56:18 | INFO |   [rank 16]  1-shot unfrozen_ia3 acc 0.4294
+2026-08-10 10:56:18 | INFO |   [rank 16]  1-shot fisher_ia3   acc 0.6235
+2026-08-10 10:56:34 | INFO |   [rank 16]  5-shot lora         acc 0.5772
+2026-08-10 10:56:34 | INFO |   [rank 16]  5-shot unfrozen_lora acc 0.5529
+2026-08-10 10:56:34 | INFO |   [rank 16]  5-shot fisher_lora  acc 0.5956
+2026-08-10 10:56:34 | INFO |   [rank 16]  5-shot dora         acc 0.5966
+2026-08-10 10:56:34 | INFO |   [rank 16]  5-shot unfrozen_dora acc 0.5636
+2026-08-10 10:56:34 | INFO |   [rank 16]  5-shot fisher_dora  acc 0.6216
+2026-08-10 10:56:34 | INFO |   [rank 16]  5-shot ia3          acc 0.6549
+2026-08-10 10:56:34 | INFO |   [rank 16]  5-shot unfrozen_ia3 acc 0.5747
+2026-08-10 10:56:34 | INFO |   [rank 16]  5-shot fisher_ia3   acc 0.6486
+2026-08-10 10:56:51 | INFO |   [rank 16] 10-shot lora         acc 0.6530
+2026-08-10 10:56:51 | INFO |   [rank 16] 10-shot unfrozen_lora acc 0.6825
+2026-08-10 10:56:51 | INFO |   [rank 16] 10-shot fisher_lora  acc 0.6908
+2026-08-10 10:56:51 | INFO |   [rank 16] 10-shot dora         acc 0.6839
+2026-08-10 10:56:51 | INFO |   [rank 16] 10-shot unfrozen_dora acc 0.6929
+2026-08-10 10:56:51 | INFO |   [rank 16] 10-shot fisher_dora  acc 0.7088
+2026-08-10 10:56:51 | INFO |   [rank 16] 10-shot ia3          acc 0.6555
+2026-08-10 10:56:51 | INFO |   [rank 16] 10-shot unfrozen_ia3 acc 0.6933
+2026-08-10 10:56:51 | INFO |   [rank 16] 10-shot fisher_ia3   acc 0.6944
+2026-08-10 10:57:09 | INFO |   [rank 16] 20-shot lora         acc 0.6748
+2026-08-10 10:57:09 | INFO |   [rank 16] 20-shot unfrozen_lora acc 0.7461
+2026-08-10 10:57:09 | INFO |   [rank 16] 20-shot fisher_lora  acc 0.7418
+2026-08-10 10:57:09 | INFO |   [rank 16] 20-shot dora         acc 0.7177
+2026-08-10 10:57:09 | INFO |   [rank 16] 20-shot unfrozen_dora acc 0.7675
+2026-08-10 10:57:09 | INFO |   [rank 16] 20-shot fisher_dora  acc 0.7738
+2026-08-10 10:57:09 | INFO |   [rank 16] 20-shot ia3          acc 0.6488
+2026-08-10 10:57:09 | INFO |   [rank 16] 20-shot unfrozen_ia3 acc 0.7399
+2026-08-10 10:57:09 | INFO |   [rank 16] 20-shot fisher_ia3   acc 0.7317
+2026-08-10 10:57:09 | INFO | 
+====================================================================================================
+TEMPORAL — UNIVERSAT
+====================================================================================================
+2026-08-10 10:57:09 | INFO | | Rank | Shots | lora         | unfrozen_lora | fisher_lora  | dora         | unfrozen_dora | fisher_dora  | ia3          | unfrozen_ia3 | fisher_ia3   |
+2026-08-10 10:57:09 | INFO | |-------------------------------------------------------------------------------------------------------------------------------------------------------|
+2026-08-10 10:57:09 | INFO | |    4 |     0 | 0.4023 ±0.152 | 0.4023 ±0.152 | 0.4023 ±0.152 | 0.4019 ±0.168 | 0.4019 ±0.168 | 0.4019 ±0.168 | 0.4011 ±0.163 | 0.4011 ±0.163 | 0.4011 ±0.163 |
+2026-08-10 10:57:09 | INFO | |    4 |     1 | 0.3852 ±0.107 | 0.3662 ±0.109 | 0.3883 ±0.107 | 0.3958 ±0.111 | 0.3510 ±0.112 | 0.3888 ±0.116 | 0.4180 ±0.158 | 0.3968 ±0.114 | 0.4725 ±0.141 |
+2026-08-10 10:57:09 | INFO | |    4 |     5 | 0.5235 ±0.082 | 0.5636 ±0.069 | 0.5600 ±0.078 | 0.5549 ±0.071 | 0.5829 ±0.071 | 0.5958 ±0.066 | 0.4256 ±0.156 | 0.5982 ±0.078 | 0.6156 ±0.089 |
+2026-08-10 10:57:09 | INFO | |    4 |    10 | 0.5658 ±0.072 | 0.6578 ±0.077 | 0.6430 ±0.076 | 0.6055 ±0.080 | 0.6786 ±0.078 | 0.6686 ±0.083 | 0.4267 ±0.164 | 0.6918 ±0.089 | 0.6757 ±0.090 |
+2026-08-10 10:57:09 | INFO | |    4 |    20 | 0.6198 ±0.088 | 0.7462 ±0.071 | 0.7370 ±0.066 | 0.6532 ±0.078 | 0.7709 ±0.066 | 0.7639 ±0.065 | 0.4285 ±0.164 | 0.7773 ±0.071 | 0.7602 ±0.074 |
+2026-08-10 10:57:09 | INFO | |    8 |     0 | 0.3920 ±0.151 | 0.3920 ±0.151 | 0.3920 ±0.151 | 0.3988 ±0.169 | 0.3988 ±0.169 | 0.3988 ±0.169 | 0.4011 ±0.163 | 0.4011 ±0.163 | 0.4011 ±0.163 |
+2026-08-10 10:57:09 | INFO | |    8 |     1 | 0.3989 ±0.094 | 0.3736 ±0.100 | 0.4059 ±0.099 | 0.4031 ±0.116 | 0.3594 ±0.109 | 0.4110 ±0.120 | 0.4180 ±0.158 | 0.3968 ±0.114 | 0.4725 ±0.141 |
+2026-08-10 10:57:09 | INFO | |    8 |     5 | 0.5412 ±0.082 | 0.5649 ±0.074 | 0.5774 ±0.074 | 0.5738 ±0.061 | 0.5855 ±0.070 | 0.6066 ±0.069 | 0.4256 ±0.156 | 0.5982 ±0.078 | 0.6156 ±0.089 |
+2026-08-10 10:57:09 | INFO | |    8 |    10 | 0.5854 ±0.076 | 0.6631 ±0.073 | 0.6528 ±0.072 | 0.6212 ±0.092 | 0.6830 ±0.075 | 0.6780 ±0.078 | 0.4267 ±0.164 | 0.6918 ±0.089 | 0.6757 ±0.090 |
+2026-08-10 10:57:09 | INFO | |    8 |    20 | 0.6351 ±0.077 | 0.7563 ±0.066 | 0.7491 ±0.064 | 0.6670 ±0.085 | 0.7769 ±0.062 | 0.7741 ±0.064 | 0.4285 ±0.164 | 0.7773 ±0.071 | 0.7602 ±0.074 |
+2026-08-10 10:57:09 | INFO | |   16 |     0 | 0.4068 ±0.155 | 0.4068 ±0.155 | 0.4068 ±0.155 | 0.4085 ±0.167 | 0.4085 ±0.167 | 0.4085 ±0.167 | 0.4011 ±0.163 | 0.4011 ±0.163 | 0.4011 ±0.163 |
+2026-08-10 10:57:09 | INFO | |   16 |     1 | 0.4037 ±0.091 | 0.3666 ±0.103 | 0.4090 ±0.101 | 0.4020 ±0.109 | 0.3528 ±0.111 | 0.4026 ±0.116 | 0.4180 ±0.158 | 0.3968 ±0.114 | 0.4725 ±0.141 |
+2026-08-10 10:57:09 | INFO | |   16 |     5 | 0.5421 ±0.085 | 0.5723 ±0.078 | 0.5761 ±0.080 | 0.5639 ±0.065 | 0.5887 ±0.070 | 0.6080 ±0.066 | 0.4256 ±0.156 | 0.5982 ±0.078 | 0.6156 ±0.089 |
+2026-08-10 10:57:09 | INFO | |   16 |    10 | 0.5879 ±0.083 | 0.6650 ±0.076 | 0.6557 ±0.080 | 0.6271 ±0.088 | 0.6825 ±0.076 | 0.6786 ±0.079 | 0.4267 ±0.164 | 0.6918 ±0.089 | 0.6757 ±0.090 |
+2026-08-10 10:57:09 | INFO | |   16 |    20 | 0.6406 ±0.079 | 0.7551 ±0.067 | 0.7462 ±0.072 | 0.6628 ±0.078 | 0.7687 ±0.067 | 0.7643 ±0.069 | 0.4285 ±0.164 | 0.7773 ±0.071 | 0.7602 ±0.074 |
+2026-08-10 10:57:09 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/peft_temporal_universat_20260810_100548.png
+2026-08-10 10:57:09 | INFO | 
+====================================================================================================
+SPATIAL — UNIVERSAT
+====================================================================================================
+2026-08-10 10:57:09 | INFO | | Rank | Shots | lora         | unfrozen_lora | fisher_lora  | dora         | unfrozen_dora | fisher_dora  | ia3          | unfrozen_ia3 | fisher_ia3   |
+2026-08-10 10:57:09 | INFO | |-------------------------------------------------------------------------------------------------------------------------------------------------------|
+2026-08-10 10:57:09 | INFO | |    4 |     0 | 0.7320 ±0.105 | 0.7320 ±0.105 | 0.7320 ±0.105 | 0.7318 ±0.104 | 0.7318 ±0.104 | 0.7318 ±0.104 | 0.7142 ±0.107 | 0.7142 ±0.107 | 0.7142 ±0.107 |
+2026-08-10 10:57:09 | INFO | |    4 |     1 | 0.4849 ±0.068 | 0.3774 ±0.074 | 0.5023 ±0.076 | 0.4953 ±0.100 | 0.3590 ±0.082 | 0.4967 ±0.102 | 0.7152 ±0.106 | 0.4564 ±0.079 | 0.6748 ±0.118 |
+2026-08-10 10:57:09 | INFO | |    4 |     5 | 0.5989 ±0.073 | 0.5512 ±0.076 | 0.6120 ±0.069 | 0.6112 ±0.075 | 0.5563 ±0.077 | 0.6032 ±0.075 | 0.7228 ±0.106 | 0.5953 ±0.073 | 0.7079 ±0.094 |
+2026-08-10 10:57:09 | INFO | |    4 |    10 | 0.6465 ±0.091 | 0.6470 ±0.072 | 0.6803 ±0.075 | 0.6724 ±0.082 | 0.6610 ±0.071 | 0.6952 ±0.069 | 0.7271 ±0.105 | 0.6770 ±0.074 | 0.7394 ±0.084 |
+2026-08-10 10:57:09 | INFO | |    4 |    20 | 0.7032 ±0.084 | 0.7427 ±0.070 | 0.7517 ±0.070 | 0.7279 ±0.083 | 0.7595 ±0.070 | 0.7728 ±0.068 | 0.7260 ±0.105 | 0.7684 ±0.067 | 0.7809 ±0.073 |
+2026-08-10 10:57:09 | INFO | |    8 |     0 | 0.7212 ±0.113 | 0.7212 ±0.113 | 0.7212 ±0.113 | 0.7305 ±0.107 | 0.7305 ±0.107 | 0.7305 ±0.107 | 0.7142 ±0.107 | 0.7142 ±0.107 | 0.7142 ±0.107 |
+2026-08-10 10:57:09 | INFO | |    8 |     1 | 0.4887 ±0.072 | 0.3788 ±0.071 | 0.5001 ±0.071 | 0.5106 ±0.083 | 0.3710 ±0.080 | 0.5147 ±0.087 | 0.7152 ±0.106 | 0.4564 ±0.079 | 0.6748 ±0.118 |
+2026-08-10 10:57:09 | INFO | |    8 |     5 | 0.5900 ±0.077 | 0.5563 ±0.074 | 0.6158 ±0.062 | 0.6190 ±0.070 | 0.5656 ±0.082 | 0.6211 ±0.073 | 0.7228 ±0.106 | 0.5953 ±0.073 | 0.7079 ±0.094 |
+2026-08-10 10:57:09 | INFO | |    8 |    10 | 0.6499 ±0.091 | 0.6502 ±0.081 | 0.6819 ±0.077 | 0.6811 ±0.083 | 0.6662 ±0.075 | 0.7029 ±0.074 | 0.7271 ±0.105 | 0.6770 ±0.074 | 0.7394 ±0.084 |
+2026-08-10 10:57:09 | INFO | |    8 |    20 | 0.7094 ±0.093 | 0.7469 ±0.075 | 0.7580 ±0.075 | 0.7380 ±0.093 | 0.7644 ±0.071 | 0.7815 ±0.072 | 0.7260 ±0.105 | 0.7684 ±0.067 | 0.7809 ±0.073 |
+2026-08-10 10:57:09 | INFO | |   16 |     0 | 0.7232 ±0.111 | 0.7232 ±0.111 | 0.7232 ±0.111 | 0.7307 ±0.107 | 0.7307 ±0.107 | 0.7307 ±0.107 | 0.7142 ±0.107 | 0.7142 ±0.107 | 0.7142 ±0.107 |
+2026-08-10 10:57:09 | INFO | |   16 |     1 | 0.5017 ±0.073 | 0.3868 ±0.066 | 0.5119 ±0.070 | 0.5094 ±0.082 | 0.3674 ±0.075 | 0.5085 ±0.079 | 0.7152 ±0.106 | 0.4564 ±0.079 | 0.6748 ±0.118 |
+2026-08-10 10:57:09 | INFO | |   16 |     5 | 0.6050 ±0.077 | 0.5563 ±0.073 | 0.6173 ±0.067 | 0.6117 ±0.074 | 0.5619 ±0.077 | 0.6151 ±0.067 | 0.7228 ±0.106 | 0.5953 ±0.073 | 0.7079 ±0.094 |
+2026-08-10 10:57:09 | INFO | |   16 |    10 | 0.6520 ±0.090 | 0.6538 ±0.079 | 0.6819 ±0.083 | 0.6739 ±0.088 | 0.6612 ±0.073 | 0.6968 ±0.078 | 0.7271 ±0.105 | 0.6770 ±0.074 | 0.7394 ±0.084 |
+2026-08-10 10:57:09 | INFO | |   16 |    20 | 0.7134 ±0.091 | 0.7511 ±0.070 | 0.7595 ±0.071 | 0.7374 ±0.090 | 0.7613 ±0.069 | 0.7778 ±0.071 | 0.7260 ±0.105 | 0.7684 ±0.067 | 0.7809 ±0.073 |
+2026-08-10 10:57:10 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/peft_spatial_universat_20260810_100548.png
+2026-08-10 10:57:10 | INFO |   [checkpoint] results written to /home/priyanka/crop_ml_experiments/results/results_json/peft_comparison_clean_dacia_universat_20260810_100548.json
+2026-08-10 10:57:10 | INFO | Saved markdown to /home/priyanka/crop_ml_experiments/results_tables/peft_comparison_clean_dacia_universat_20260810_100548.md
+2026-08-10 10:57:10 | INFO | Total time 51.3 min

@@ -1,0 +1,24 @@
+2026-08-03 10:28:16 | INFO | Run ID: 20260803_102816 | Log: /home/priyanka/crop_ml_experiments/results/logs/18_ensemble_fusion_fm4_20260803_102816.log
+2026-08-03 10:28:16 | INFO | Starting Ensemble CV: fm4_20260803_102816
+2026-08-03 10:28:16 | INFO | Models requested: ['prithvi', 'croma', 'dofa', 'universat']
+2026-08-03 10:28:16 | INFO | Top-K: 3 | SVE dims: 128 | Weight temp: 0.02 | Seed: 42 | Inner CV folds: 5
+2026-08-03 10:28:16 | INFO | Loading prithvi...
+2026-08-03 10:28:16 | INFO |   Reference model 'prithvi': 4950 rows, dim=768, metadata aligned.
+2026-08-03 10:28:16 | INFO | Loading croma...
+2026-08-03 10:28:16 | INFO | Loading dofa...
+2026-08-03 10:28:16 | INFO | Loading universat...
+2026-08-03 10:28:16 | INFO | Models used: ['prithvi', 'croma', 'dofa', 'universat']
+2026-08-03 10:28:16 | INFO | Total samples: 4950 | Classes: 8 | Class names: ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-08-03 10:28:16 | INFO | Class distribution: {'Alfalfa': 1640, 'Beans': 164, 'Clover': 70, 'Corn': 225, 'Pasture': 231, 'Rapeseed': 503, 'Soybean': 1235, 'Wheat': 882}
+2026-08-03 10:28:16 | INFO | Embedding dims: {'prithvi': 768, 'croma': 768, 'dofa': 768, 'universat': 768}
+2026-08-03 10:28:16 | INFO | 
+##################################################
+## STARTING TEMPORAL CV
+##################################################
+2026-08-03 10:28:16 | INFO | Years available: [np.int32(2020), np.int32(2021), np.int32(2022), np.int32(2023), np.int32(2024)]
+2026-08-03 10:28:16 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2020
+========================================
+2026-08-03 10:28:16 | INFO |   Train samples: 4149 | Test samples: 801 | Models: ['prithvi', 'croma', 'dofa', 'universat']
+2026-08-03 10:28:16 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7] | in test: [3, 5, 6, 7]

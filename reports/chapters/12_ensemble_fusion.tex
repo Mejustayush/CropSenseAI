@@ -1,0 +1,397 @@
+\chapter{Ensemble Fusion}
+\label{ch:fusion}
+
+Chapter~\ref{ch:complementarity} established that the backbones are representationally complementary on
+both datasets, with zero redundant pairs. The plan that followed was straightforward: fuse them and
+report the gain.
+
+\textbf{There is no gain on DACIA5.} All four fusion methods lose to simply using CROMA, and two lose
+every fold. On Rabi the accuracy gain is small, statistically unconfirmed, and accompanied by a
+\emph{fall} in $\kappa$. This chapter reports that outcome, verifies that the code is correct before
+concluding anything from it, and identifies a distinct mechanism for each method's failure.
+Chapter~\ref{ch:handicap} supplies the quantity that predicts all of it in advance.
+
+%==============================================================================
+\section{Verifying the machinery before trusting the negative result}
+%==============================================================================
+
+A negative result from buggy code is worthless, and no amount of code review distinguishes ``the
+implementation is wrong'' from ``the premise is wrong''. Synthetic data with known ground truth does,
+passed through the \emph{same} function the real experiment calls.
+
+\begin{table}[h]
+\centering
+\caption{Correctness controls on the fusion harness.}
+\label{tab:fusion-controls}
+\small
+\begin{tabular}{p{4.6cm}p{3.6cm}p{3.0cm}l}
+\toprule
+Setup & Expected & Observed & Result \\
+\midrule
+3 equally strong probes, independent errors & fusion \emph{must} win & Top-$K$ $+8.50$, SVE $+9.00$ & \textbf{PASS} \\
+1 strong $+$ 2 weak (mirrors DACIA5) & fusion should lose & Top-$K$ $-1.67$ & \textbf{PASS} \\
+a class absent from a training fold & labels stay correct & exact match & \textbf{PASS} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lessonbox}
+\textbf{The first control is the one that matters.} It proves the code \emph{does} produce ensemble
+gains when the statistical conditions hold, which converts ``ensembling does not work'' into
+``ensembling does not work \emph{here}'' - a completely different and defensible claim. The second
+control reproduces the DACIA5 failure from first principles on synthetic data, before the explanation
+was known.
+\end{lessonbox}
+
+\subsection{Bugs fixed before the reported runs}
+\label{sec:fusion-bugs-note}
+
+Four bugs were found and fixed \emph{before} these runs, and their character is the reason the controls
+exist:
+
+\begin{table}[h]
+\centering
+\caption{Bugs fixed before the reported fusion runs.}
+\label{tab:fusion-bugs}
+\small
+\begin{tabular}{p{1.6cm}p{5.6cm}p{6.0cm}}
+\toprule
+Severity & Bug & Consequence if unfixed \\
+\midrule
+Critical & \texttt{argmax(predict\_proba)} returned a \emph{column index} rather than a class label whenever a class was absent from a training fold & Every ensemble prediction silently mislabelled - 180 of 200 rows wrong in the test case \\
+Critical & Metadata left unfiltered on a length mismatch & Wrong samples assigned to CV folds \\
+High & Invalid SVD component count & Fold crash \\
+Method & Weighted fusion used near-uniform weights & ``Weighted'' was secretly a plain average \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first is the archetype of this project's bug class: with contiguous class labels it is invisible,
+and DACIA5's raw labels are non-contiguous (Chapter~\ref{ch:datasets}).
+
+%==============================================================================
+\section{DACIA5 results}
+%==============================================================================
+
+\begin{table}[h]
+\centering
+\caption{DACIA5 fusion, 5 backbones, MLP probe, $K=3$. \emph{Best single} is CROMA, selected by
+inner-CV on the training split only. Selection regret against \texttt{Oracle\_Single} is exactly
+$0.0000$ on all ten folds.
+Source: \file{ensemble\_results\_top5mlp\_20260803\_121555.json}.}
+\label{tab:fusion-dacia}
+\small
+\begin{tabular}{lrrrrrl}
+\toprule
+Method & Acc & Macro $F_1$ & $\kappa$ & $\Delta$ vs best & W/T/L & $p$ \\
+\midrule
+\multicolumn{7}{l}{\textbf{Spatial (GroupKFold)}} \\
+\textbf{Best single (CROMA)} & $\mathbf{92.44}$ & $78.83$ & $0.903$ & - & - & - \\
+Weighted & $92.38$ & $78.32$ & $0.902$ & $-0.06$ & 1/2/2 & $0.43$ \\
+Stacking & $89.75$ & $75.14$ & $0.869$ & $-2.69$ & 0/0/5 & $0.0016$ \\
+Top-$K$  & $87.23$ & $69.23$ & $0.834$ & $-5.21$ & 0/0/5 & $0.0004$ \\
+SVE      & $76.62$ & $59.14$ & $0.701$ & $\mathbf{-15.82}$ & 0/0/5 & $<0.0001$ \\
+\midrule
+\multicolumn{7}{l}{\textbf{Temporal (leave-one-year-out)}} \\
+\textbf{Best single (CROMA)} & $\mathbf{58.93}$ & $36.89$ & $0.463$ & - & - & - \\
+Weighted & $58.78$ & $37.02$ & $0.462$ & $-0.14$ & 4/0/1 & $0.68$ \\
+Stacking & $52.78$ & $34.30$ & $0.396$ & $-6.15$ & 1/0/4 & $0.17$ \\
+Top-$K$  & $50.91$ & $31.37$ & $0.368$ & $-8.02$ & 0/0/5 & $0.012$ \\
+SVE      & $45.48$ & $28.27$ & $0.313$ & $\mathbf{-13.44}$ & 0/0/5 & $0.016$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{findingbox}
+\textbf{No fusion method beat using CROMA alone, on either protocol.} Top-$K$ and SVE lost
+\emph{every} fold. Reproduced across ten configurations: $K \in \{2,3\}$; rosters of 2, 3, 4, 5 and 7
+models; and both linear and MLP probes.
+\end{findingbox}
+
+%==============================================================================
+\section{Rabi results}
+%==============================================================================
+
+\begin{table}[h]
+\centering
+\caption{Rabi fusion, 5-fold blocked spatial CV. Two rosters reported separately because they use
+different sample indices (Chapter~\ref{ch:datasets}).
+Sources: \file{ensemble\_results\_rabi\_full8\_20260804\_153534.json},
+\file{ensemble\_results\_rabi\_nogse7\_20260804\_153533.json}.}
+\label{tab:fusion-rabi}
+\small
+\begin{tabular}{lrrrrrl}
+\toprule
+Method & Acc & Macro $F_1$ & $\kappa$ & $\Delta$ vs best & W/T/L & $p$ \\
+\midrule
+\multicolumn{7}{l}{\textbf{8 models (20{,}316 samples)}} \\
+Best single (AlphaEarth) & $62.01$ & $\mathbf{26.39}$ & $\mathbf{0.301}$ & - & - & - \\
+Weighted & $\mathbf{63.14}$ & $23.70$ & $0.269$ & $+1.13$ & 4/0/1 & $0.128$ \\
+Top-$K$  & $62.68$ & $22.88$ & $0.262$ & $+0.67$ & 4/0/1 & $0.315$ \\
+Stacking & $51.18$ & $\mathbf{28.43}$ & $\mathbf{0.307}$ & $-10.84$ & 0/0/5 & $0.0015$ \\
+SVE      & $43.28$ & $24.21$ & $0.242$ & $-18.74$ & 0/0/5 & $0.0004$ \\
+\midrule
+\multicolumn{7}{l}{\textbf{7 models, no AlphaEarth (23{,}908 samples)}} \\
+Best single (AgriFM) & $60.03$ & $20.01$ & $0.231$ & - & - & - \\
+Weighted & $\mathbf{62.05}$ & $22.05$ & $0.222$ & $+2.03$ & 4/0/1 & $0.133$ \\
+Top-$K$  & $62.00$ & $22.91$ & $0.234$ & $+1.97$ & 4/0/1 & $0.106$ \\
+Stacking & $49.20$ & $\mathbf{26.53}$ & $\mathbf{0.290}$ & $-10.83$ & 0/0/5 & $0.0008$ \\
+SVE      & $40.72$ & $22.21$ & $0.222$ & $-19.31$ & 0/0/5 & $0.0007$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The accuracy gain is a \texorpdfstring{$\kappa$}{kappa} loss}
+
+\begin{findingbox}
+\textbf{On the full 8-model roster the fusion ``win'' does not survive a change of metric.} Top-$K$ and
+Weighted raise accuracy ($+0.67$, $+1.13$) while \emph{lowering} $\kappa$ from $0.301$ to $0.262$ and
+$0.269$, and macro-$F_1$ from $26.39$ to $22.88$ and $23.70$.
+
+The mechanism is arithmetic. Averaging posteriors over a roster in which every member is uncertain about
+minority classes pulls the argmax toward the \pct{55} majority class. Wheat predictions replace
+rare-class predictions; accuracy rises because most parcels \emph{are} wheat; $\kappa$ falls because
+agreement above chance is what is being destroyed. \textbf{On the metric that cannot be gamed by
+majority-guessing, fusion makes things worse.}
+
+Under the convention of Chapter~\ref{ch:protocol}, a sign disagreement between accuracy and $\kappa$ is
+not an improvement. \textbf{Any claim that ``fusion helps on Rabi'' is accuracy-specific.}
+\end{findingbox}
+
+Stacking is the exact mirror image and this is what makes the diagnosis credible rather than
+convenient: it loses $10.8$ accuracy points while achieving the \emph{best} macro-$F_1$ ($28.43$) and
+the \emph{best} $\kappa$ ($0.307$) of any method - beating even the best single model. It spreads
+predictions across minority classes instead of collapsing onto Wheat. \textbf{Ranked by $\kappa$,
+stacking wins; ranked by accuracy, it is second-worst.} Two methods, opposite behaviours, one
+underlying trade-off.
+
+%==============================================================================
+\section{Mechanism, per method}
+%==============================================================================
+
+\subsection{Weighted fusion is degenerate, not neutral}
+\label{sec:weighted-degenerate}
+
+Weighted's $-0.06$ on DACIA5 spatial and $-0.14$ temporal reads as a tie. It is not.
+
+\begin{retiredbox}
+\textbf{``Weighted fusion matches the best single model'' must not be reported as an ensemble result.}
+The temperature-sharpened weights place approximately \pct{92} of the total weight on CROMA, so the
+method \emph{is} CROMA plus a rounding error. In the v2 smoke run its per-fold delta is exactly
+$0.0000$ on all five temporal and all five spatial folds - a $5/5$ tie, which is the signature of a
+method that has collapsed onto one member.
+\end{retiredbox}
+
+Two facts about weighting are worth separating. The \emph{original} implementation used
+$w_m = s_m/\sum s_{m'}$, which on a narrow accuracy band gives near-uniform weights - $0.60$ against
+$0.65$ yields $0.48/0.52$ - so ``weighted'' fusion was secretly an unweighted mean. Fixing this to
+$w_m = \mathrm{softmax}(s_m/T)$ with $T=0.02$ was correct, and it \textbf{revealed a degeneracy rather
+than producing a gain}: with a genuine 34-point spread, correct weighting means putting everything on
+the leader.
+
+\begin{lessonbox}
+Fixing a real bug improved nothing, because the bug was masking the answer rather than causing it. The
+near-uniform weights were making Weighted look like an ensemble; correct weights made it look like
+CROMA. \textbf{Both the buggy and the fixed version were uninformative, for opposite reasons.}
+\end{lessonbox}
+
+\subsection{Top-\texorpdfstring{$K$}{K} averaging: the democratic-vote problem}
+
+Top-$K$ gives $K$ members an equal vote. With CROMA at \pct{92.4} and TerraFM at \pct{58.0}, the two
+weaker members out-vote the strongest on every sample where they agree with each other and disagree with
+it. The average is dragged toward the weaker models. This is the failure
+Chapter~\ref{ch:handicap} formalises, and it is why the DACIA5 loss ($-5.21$) is larger than the
+Rabi gain ($+1.97$): DACIA5's roster spread is $34.4$ points, Rabi's is $5.1$.
+
+\subsection{Stacking: the meta-learner is fitted on the pre-shift distribution}
+
+Stacking should have solved this. It \emph{learns} how much to trust each member and can assign
+near-zero weight to weak ones. It still lost $2.69$ points spatially. Inspecting what it learned - each member's share of the total learned weight:
+
+\begin{table}[h]
+\centering
+\caption{Stacking's learned weight shares, DACIA5 spatial. An equal split would be $0.200$. CROMA
+deserves roughly $0.90$ on out-of-distribution accuracy.}
+\label{tab:stacking-weights}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Fold & CROMA & UniverSat & Prithvi & DOFA & TerraFM \\
+\midrule
+0 & $0.304$ & $0.156$ & $0.205$ & $0.196$ & $0.139$ \\
+2 & $0.314$ & $0.170$ & $0.208$ & $0.195$ & $0.113$ \\
+4 & $0.297$ & $0.187$ & $0.176$ & $0.219$ & $0.121$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{findingbox}
+\textbf{CROMA received about \pct{30} of the learned weight when it deserved about \pct{90}.} An equal
+split is \pct{20}, so the meta-learner barely preferred CROMA over TerraFM.
+
+The reason is structural. The meta-classifier is trained on member predictions made on the
+\emph{training} distribution - the same fields and years the members were fitted on. In that regime
+all five members look respectable, so trust is distributed roughly evenly. The meta-learner has no way
+to know that CROMA is the only member that still works on a different field or a different year.
+
+\textbf{Under distribution shift, learned fusion weights do not transfer either.} The combiner is fitted
+on precisely the conditions that are about to change. This closes the obvious escape route from the
+Top-$K$ result - ``just learn the weights'' - and it is the more technically interesting of the two
+findings, because a learned combiner is exactly what one would reach for next.
+\end{findingbox}
+
+Out-of-fold construction of the meta-features is a correctness requirement and was implemented that way:
+a meta-learner trained on in-fold predictions sees members as far more accurate than they will be at
+test time and learns to trust them unconditionally. The failure above occurs \emph{despite} correct
+out-of-fold construction, which is what makes it a property of the shift rather than of the
+implementation.
+
+\subsection{SVE: variance is not discriminability}
+\label{sec:sve-fails}
+
+SVE concatenates all embeddings, standardises, and projects with truncated SVD before classifying.
+
+\begin{findingbox}
+\textbf{SVE fails consistently and catastrophically: $0/5$ folds in every configuration tested on both
+datasets.} DACIA5 $-15.82$ spatial and $-13.44$ temporal; Rabi $-18.74$ and $-19.31$. This is a
+two-dataset, six-roster, unanimous result - the most reproducible negative finding in the report - and it occurs while retaining $\sim$\pct{89} of the explained variance.
+
+The mechanism: SVD selects directions of greatest \textbf{variance}, and variance is not
+class-discriminative information. Weak models contribute high-variance noise that consumes the retained
+components, crowding out the strong model's useful but lower-variance directions. Consistent with this,
+SVE degrades \emph{further} as models are added ($-13.3$ to $-17.3$ temporal going from 4 to 7 models),
+and Chapter~\ref{ch:complementarity} independently predicted it: 19 of 28 Rabi pairs have SVCCA well
+above CKA, so a linear projection double-counts shared principal directions.
+\end{findingbox}
+
+%==============================================================================
+\section{The v2 methods: four attempts to escape the diagnosis}
+%==============================================================================
+
+Each mechanism above suggests a repair. Four were implemented behind an \texttt{--enable-v2} flag:
+
+\begin{description}[leftmargin=2em,itemsep=1pt]
+\item[ConfGated] Use the ensemble only where the best single model is \emph{uncertain}, otherwise defer
+      to it. Directly targets the democratic-vote problem. Threshold auto-tuned on out-of-fold training
+      predictions (\texttt{--conf-auto}).
+\item[CalibratedTopK] Calibrate each member's posteriors before averaging, so that averaging combines
+      comparable probabilities. Calibrator chosen automatically - isotonic only when the rarest
+      training class has $\ge\!1000$ samples, otherwise sigmoid.
+\item[Stacking\_L1] $\ell_1$-penalised meta-learner, to force sparse trust and let it discard weak
+      members rather than spreading weight evenly.
+\item[LDA\_SVE] Replace SVD with linear discriminant analysis in the early-fusion projection, so the
+      retained directions maximise class \emph{separation} rather than variance.
+\end{description}
+
+\begin{table}[h]
+\centering
+\caption{v2 methods, DACIA5 \textbf{smoke run only} - 2 backbones (Prithvi $+$ CROMA), logistic
+regression probe. Deltas are against \texttt{Best\_Single} (CROMA).
+Source: \file{ensemble\_results\_smoke\_v2\_20260805\_083947.json}.}
+\label{tab:fusion-v2}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Temporal} & \multicolumn{3}{c}{Spatial} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & $\Delta$ & W/T/L & $p$ & $\Delta$ & W/T/L & $p$ \\
+\midrule
+Best single (CROMA) & \multicolumn{3}{c}{$61.26$ acc} & \multicolumn{3}{c}{$90.46$ acc} \\
+\midrule
+Top-$K$   & $-4.08$ & 0/0/5 & $0.040$ & $-3.51$ & 0/0/5 & $0.0016$ \\
+Weighted  & $\ \ 0.00$ & \textbf{0/5/0} & - & $\ \ 0.00$ & \textbf{0/5/0} & - \\
+SVE       & $-6.36$ & 0/0/5 & $0.039$ & $-9.01$ & 0/0/5 & $0.0006$ \\
+Stacking  & $-1.86$ & 0/0/5 & $0.0076$ & $-1.07$ & 0/0/5 & $0.0008$ \\
+\midrule
+\textbf{ConfGated}      & $\mathbf{-0.75}$ & \textbf{0/4/1} & $0.374$ & $\mathbf{-0.14}$ & \textbf{0/4/1} & $0.374$ \\
+\textbf{Stacking\_L1}   & $-1.65$ & \textbf{2/0/3} & $0.141$ & $-0.81$ & 0/0/5 & $0.032$ \\
+CalibratedTopK & $-10.17$ & 1/0/4 & $0.412$ & $\mathbf{-19.08}$ & 0/0/5 & $0.0002$ \\
+LDA\_SVE       & $-10.06$ & 0/0/5 & $0.019$ & $-11.51$ & 0/0/5 & $0.0001$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{findingbox}
+\textbf{None of the four escapes the diagnosis, and the pattern of how they fail confirms it.}
+
+\textbf{ConfGated is the best method in the table and it works by not being an ensemble.} It ties
+\texttt{Best\_Single} on 4 of 5 folds in both protocols, losing on one. The auto-tuned threshold
+correctly concludes that the ensemble should almost never be consulted - which is the right answer, and
+therefore a null result. Confidence gating cannot manufacture competence that the roster does not have.
+
+\textbf{Stacking\_L1 is a genuine if small improvement over plain Stacking} ($-1.65$ against $-1.86$
+temporal; $-0.81$ against $-1.07$ spatial) and it is the only method to win any temporal folds ($2/5$).
+Sparsity helps the meta-learner discard a weak member - but it cannot fix the deeper problem, because
+the weights are still fitted on the pre-shift distribution.
+
+\textbf{CalibratedTopK is much worse than uncalibrated Top-$K$} ($-19.08$ against $-3.51$ spatial).
+Calibration is fitted on the source split and, under covariate shift, a source-fitted calibration map is
+itself invalid - the same failure as the stacking weights, one layer earlier. This is the third
+independent instance in the report of \emph{anything fitted on the source distribution failing to
+transfer}.
+
+\textbf{LDA\_SVE is worse than SVD-based SVE} ($-11.51$ against $-9.01$ spatial), which refutes the
+hypothesis it was built to test. The likely cause is a dimensionality bottleneck rather than the
+projection criterion: LDA yields at most $K-1 = 7$ components against SVE's 128, so the class-optimal
+projection is starved of capacity. \textbf{This is a confounded test and should not be read as
+``discriminative projection does not help''} - a fair comparison needs SVE truncated to 7 components
+as well (register~E3).
+\end{findingbox}
+
+\begin{pendingbox}
+Table~\ref{tab:fusion-v2} is a \textbf{2-model, logistic-regression smoke run} whose purpose was to
+verify that the four new methods execute correctly and produce sane numbers - which they do. With a
+2-model roster the handicap is $28.2$ points, far above the sign-flip threshold, so the smoke run cannot
+show any of them succeeding.
+
+The informative run is the v2 methods on the \textbf{Rabi} rosters, where the handicap is $1.6$--$4.3$
+points and Top-$K$ already shows a small positive effect. That run has not been executed. The
+prediction from Chapter~\ref{ch:handicap} is that ConfGated and Stacking\_L1 should show their value
+there, if anywhere.
+\end{pendingbox}
+
+%==============================================================================
+\section{The chain of reasoning that broke}
+%==============================================================================
+
+\begin{table}[h]
+\centering
+\caption{The intended argument, link by link, on both datasets.}
+\label{tab:fusion-chain}
+\small
+\begin{tabular}{p{5.0cm}p{3.2cm}p{3.6cm}c}
+\toprule
+Link & DACIA5 & Rabi & Holds? \\
+\midrule
+Models individually competent & yes (\pct{92.4} best) & marginal ($+3$ to $+5$ over majority) & weak on Rabi \\
+Models non-redundant (CKA $<0.70$) & yes, 0 of 36 pairs & yes, 0 of 28 pairs & \textbf{yes, both} \\
+$\therefore$ fusion helps & \textbf{no: $-5.21$, 0/5} & \textbf{partly: $+2$, $p>0.10$, $\kappa$ falls} & \textbf{no} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{findingbox}
+\textbf{Representational diversity does not predict ensemble benefit.} That is the finding, and it is
+demonstrated on two independent datasets rather than one. The second link is true; the arrow to the
+third is invalid.
+
+The error was not a miscalculation. It was an \textbf{incomplete inference}: the audit emitted ``STRONG
+FUSION candidate'' from a diversity measure alone, when the decision requires diversity \emph{and} a
+second quantity. Chapter~\ref{ch:handicap} identifies that quantity, shows it is computable from
+individual scores before any ensemble is built, and shows it predicts the sign of the outcome on both
+datasets across eight rosters.
+\end{findingbox}
+
+Two supporting measurements, both of which are in Chapter~\ref{ch:handicap} in full, explain why
+diversity was never going to be sufficient: model errors overlap $2.15\times$ (DACIA5) and $1.65\times$
+(Rabi) more than independence would predict, because every model fails on the same intrinsically hard
+parcels - and CKA cannot detect this at all, since CKA never sees the labels.
+
+\begin{lessonbox}
+\textbf{An important caveat on the positive half of the story.} Fusion among comparable models does win - $+8.5$ to $+13.2$ points, $5/5$ folds (Chapter~\ref{ch:handicap}) - but the best peer ensemble
+reaches $\approx$\pct{86.5} spatial accuracy while CROMA alone reaches \pct{92.4}.
+
+\textbf{Fusion lifts weaker models toward the leader and never past it.} So even the successful
+ensembles are not practically useful on DACIA5: the correct action remains ``use CROMA''. The
+contribution is the \emph{rule}, not the ensembles.
+\end{lessonbox}

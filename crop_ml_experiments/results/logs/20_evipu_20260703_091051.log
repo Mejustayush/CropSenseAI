@@ -1,0 +1,307 @@
+2026-07-03 09:10:51,692 | INFO | Run ID: 20260703_091051 | Log: /home/priyanka/crop_ml_experiments/results/logs/20_evipu_20260703_091051.log
+2026-07-03 09:10:51,693 | INFO | 
+################################################################################
+## PROCESSING MODEL: PRITHVI
+################################################################################
+2026-07-03 09:10:51,713 | INFO | Hyperparameters: epochs=50/20, batch_size=128/64, patience=15
+2026-07-03 09:10:51,714 | INFO | Model: prithvi, Device: cuda
+2026-07-03 09:10:51,714 | INFO | Train samples: 3927, Test samples: 1023
+2026-07-03 09:10:51,714 | INFO | Number of classes: 8, Class names: ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-07-03 09:10:51,714 | INFO | 
+--- GLOBAL OPTUNA TUNING (15 trials) ---
+2026-07-03 09:10:51,716 | INFO |       [Optuna] Starting global hyperparameter search for DISC+EviPU Phase 1...
+2026-07-03 09:10:53,174 | INFO | Epoch 5/30 | Train Loss: 0.9686 | Val Acc: 0.3232 | Val F1: 0.0611 | LR: 0.000223
+2026-07-03 09:10:53,345 | INFO | Epoch 10/30 | Train Loss: 0.9699 | Val Acc: 0.3232 | Val F1: 0.0611 | LR: 0.000179
+2026-07-03 09:10:53,381 | INFO | Early stopping at epoch 11
+2026-07-03 09:10:53,382 | INFO | Phase 1 (EviPU source) training completed in 0.6s (0.0 min)
+2026-07-03 09:10:53,576 | INFO | Epoch 5/30 | Train Loss: 0.9834 | Val Acc: 0.3232 | Val F1: 0.0611 | LR: 0.000105
+2026-07-03 09:10:53,758 | INFO | Epoch 10/30 | Train Loss: 0.9765 | Val Acc: 0.3232 | Val F1: 0.0611 | LR: 0.000085
+2026-07-03 09:10:53,795 | INFO | Early stopping at epoch 11
+2026-07-03 09:10:53,796 | INFO | Phase 1 (EviPU source) training completed in 0.4s (0.0 min)
+2026-07-03 09:10:53,989 | INFO | Epoch 5/30 | Train Loss: 1.0090 | Val Acc: 0.2424 | Val F1: 0.0488 | LR: 0.000143
+2026-07-03 09:10:54,182 | INFO | Epoch 10/30 | Train Loss: 0.9840 | Val Acc: 0.2424 | Val F1: 0.0488 | LR: 0.000115
+2026-07-03 09:10:54,220 | INFO | Early stopping at epoch 11
+2026-07-03 09:10:54,220 | INFO | Phase 1 (EviPU source) training completed in 0.4s (0.0 min)
+2026-07-03 09:10:54,410 | INFO | Epoch 5/30 | Train Loss: 0.9891 | Val Acc: 0.2424 | Val F1: 0.0488 | LR: 0.000345
+2026-07-03 09:10:54,597 | INFO | Epoch 10/30 | Train Loss: 0.9766 | Val Acc: 0.3232 | Val F1: 0.0611 | LR: 0.000277
+2026-07-03 09:10:54,635 | INFO | Early stopping at epoch 11
+2026-07-03 09:10:54,635 | INFO | Phase 1 (EviPU source) training completed in 0.4s (0.0 min)
+2026-07-03 09:10:54,821 | INFO | Epoch 5/30 | Train Loss: 0.9764 | Val Acc: 0.2424 | Val F1: 0.0488 | LR: 0.000286
+2026-07-03 09:10:55,005 | INFO | Epoch 10/30 | Train Loss: 0.9716 | Val Acc: 0.3232 | Val F1: 0.0611 | LR: 0.000230
+2026-07-03 09:10:55,046 | INFO | Early stopping at epoch 11
+2026-07-03 09:10:55,046 | INFO | Phase 1 (EviPU source) training completed in 0.4s (0.0 min)
+2026-07-03 09:10:55,232 | INFO | Epoch 5/30 | Train Loss: 0.9692 | Val Acc: 0.2424 | Val F1: 0.0488 | LR: 0.000135
+2026-07-03 09:10:55,415 | INFO | Epoch 10/30 | Train Loss: 0.9704 | Val Acc: 0.3232 | Val F1: 0.0611 | LR: 0.000109
+2026-07-03 09:10:55,453 | INFO | Early stopping at epoch 11
+2026-07-03 09:10:55,453 | INFO | Phase 1 (EviPU source) training completed in 0.4s (0.0 min)
+2026-07-03 09:10:55,639 | INFO | Epoch 5/30 | Train Loss: 1.0191 | Val Acc: 0.3232 | Val F1: 0.0611 | LR: 0.000113
+2026-07-03 09:10:55,820 | INFO | Epoch 10/30 | Train Loss: 0.9940 | Val Acc: 0.3232 | Val F1: 0.0611 | LR: 0.000091
+2026-07-03 09:10:55,857 | INFO | Early stopping at epoch 11
+2026-07-03 09:10:55,857 | INFO | Phase 1 (EviPU source) training completed in 0.4s (0.0 min)
+2026-07-03 09:10:56,048 | INFO | Epoch 5/30 | Train Loss: 1.0448 | Val Acc: 0.3232 | Val F1: 0.0611 | LR: 0.000185
+2026-07-03 09:10:56,230 | INFO | Epoch 10/30 | Train Loss: 1.0078 | Val Acc: 0.3232 | Val F1: 0.0611 | LR: 0.000149
+2026-07-03 09:10:56,268 | INFO | Early stopping at epoch 11
+2026-07-03 09:10:56,268 | INFO | Phase 1 (EviPU source) training completed in 0.4s (0.0 min)
+2026-07-03 09:10:56,464 | INFO | Epoch 5/30 | Train Loss: 0.9819 | Val Acc: 0.3232 | Val F1: 0.0611 | LR: 0.000031
+2026-07-03 09:10:56,648 | INFO | Epoch 10/30 | Train Loss: 0.9744 | Val Acc: 0.3232 | Val F1: 0.0611 | LR: 0.000025
+2026-07-03 09:10:56,686 | INFO | Early stopping at epoch 11
+2026-07-03 09:10:56,686 | INFO | Phase 1 (EviPU source) training completed in 0.4s (0.0 min)
+2026-07-03 09:10:56,882 | INFO | Epoch 5/30 | Train Loss: 0.9787 | Val Acc: 0.3232 | Val F1: 0.0611 | LR: 0.000140
+2026-07-03 09:10:57,069 | INFO | Epoch 10/30 | Train Loss: 0.9738 | Val Acc: 0.3232 | Val F1: 0.0611 | LR: 0.000113
+2026-07-03 09:10:57,106 | INFO | Early stopping at epoch 11
+2026-07-03 09:10:57,106 | INFO | Phase 1 (EviPU source) training completed in 0.4s (0.0 min)
+2026-07-03 09:10:57,304 | INFO | Epoch 5/30 | Train Loss: 0.9692 | Val Acc: 0.2424 | Val F1: 0.0488 | LR: 0.000830
+2026-07-03 09:10:57,489 | INFO | Epoch 10/30 | Train Loss: 0.9700 | Val Acc: 0.3232 | Val F1: 0.0611 | LR: 0.000667
+2026-07-03 09:10:57,526 | INFO | Early stopping at epoch 11
+2026-07-03 09:10:57,526 | INFO | Phase 1 (EviPU source) training completed in 0.4s (0.0 min)
+2026-07-03 09:10:57,727 | INFO | Epoch 5/30 | Train Loss: 0.9676 | Val Acc: 0.2424 | Val F1: 0.0488 | LR: 0.000029
+2026-07-03 09:10:57,914 | INFO | Epoch 10/30 | Train Loss: 0.9695 | Val Acc: 0.3232 | Val F1: 0.0611 | LR: 0.000023
+2026-07-03 09:10:57,951 | INFO | Early stopping at epoch 11
+2026-07-03 09:10:57,952 | INFO | Phase 1 (EviPU source) training completed in 0.4s (0.0 min)
+2026-07-03 09:10:58,151 | INFO | Epoch 5/30 | Train Loss: 0.9678 | Val Acc: 0.3232 | Val F1: 0.0611 | LR: 0.000063
+2026-07-03 09:10:58,336 | INFO | Epoch 10/30 | Train Loss: 0.9696 | Val Acc: 0.2424 | Val F1: 0.0488 | LR: 0.000051
+2026-07-03 09:10:58,374 | INFO | Early stopping at epoch 11
+2026-07-03 09:10:58,374 | INFO | Phase 1 (EviPU source) training completed in 0.4s (0.0 min)
+2026-07-03 09:10:58,576 | INFO | Epoch 5/30 | Train Loss: 0.9676 | Val Acc: 0.3232 | Val F1: 0.0611 | LR: 0.000011
+2026-07-03 09:10:58,758 | INFO | Epoch 10/30 | Train Loss: 0.9703 | Val Acc: 0.3232 | Val F1: 0.0611 | LR: 0.000009
+2026-07-03 09:10:58,832 | INFO | Early stopping at epoch 12
+2026-07-03 09:10:58,832 | INFO | Phase 1 (EviPU source) training completed in 0.4s (0.0 min)
+2026-07-03 09:10:59,029 | INFO | Epoch 5/30 | Train Loss: 0.9692 | Val Acc: 0.2424 | Val F1: 0.0488 | LR: 0.000622
+2026-07-03 09:10:59,212 | INFO | Epoch 10/30 | Train Loss: 0.9698 | Val Acc: 0.3232 | Val F1: 0.0611 | LR: 0.000500
+2026-07-03 09:10:59,249 | INFO | Early stopping at epoch 11
+2026-07-03 09:10:59,249 | INFO | Phase 1 (EviPU source) training completed in 0.4s (0.0 min)
+2026-07-03 09:10:59,252 | INFO |       [Optuna] Best Params: {'lr_base': 0.0016854985476124397, 'lr_shift': 0.00023893403650603837, 'weight_decay': 6.141048167037245e-05} | Best Val F1: 0.0611
+2026-07-03 09:10:59,259 | INFO | 
+--- TEMPORAL CV: 5 years ---
+2026-07-03 09:10:59,261 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2020
+========================================
+2026-07-03 09:10:59,295 | INFO |   -> Run 1/3: Phase 1 (DISC+EviPU on Source)...
+2026-07-03 09:11:00,405 | INFO | Epoch 5/50 | Train Loss: 0.6362 | Val Acc: 0.7843 | Val F1: 0.4908 | LR: 0.000233
+2026-07-03 09:11:01,528 | INFO | Epoch 10/50 | Train Loss: 0.5262 | Val Acc: 0.8336 | Val F1: 0.5757 | LR: 0.000216
+2026-07-03 09:11:02,648 | INFO | Epoch 15/50 | Train Loss: 0.4126 | Val Acc: 0.8655 | Val F1: 0.6035 | LR: 0.000190
+2026-07-03 09:11:03,771 | INFO | Epoch 20/50 | Train Loss: 0.3553 | Val Acc: 0.8748 | Val F1: 0.6336 | LR: 0.000156
+2026-07-03 09:11:04,897 | INFO | Epoch 25/50 | Train Loss: 0.3100 | Val Acc: 0.8828 | Val F1: 0.6247 | LR: 0.000119
+2026-07-03 09:11:06,018 | INFO | Epoch 30/50 | Train Loss: 0.2717 | Val Acc: 0.8868 | Val F1: 0.6532 | LR: 0.000083
+2026-07-03 09:11:07,145 | INFO | Epoch 35/50 | Train Loss: 0.2478 | Val Acc: 0.8895 | Val F1: 0.6351 | LR: 0.000049
+2026-07-03 09:11:08,270 | INFO | Epoch 40/50 | Train Loss: 0.2353 | Val Acc: 0.8908 | Val F1: 0.6524 | LR: 0.000023
+2026-07-03 09:11:09,399 | INFO | Epoch 45/50 | Train Loss: 0.2315 | Val Acc: 0.8935 | Val F1: 0.6405 | LR: 0.000006
+2026-07-03 09:11:10,527 | INFO | Epoch 50/50 | Train Loss: 0.2250 | Val Acc: 0.8935 | Val F1: 0.6401 | LR: 0.000000
+2026-07-03 09:11:10,527 | INFO | Phase 1 (EviPU source) training completed in 11.2s (0.2 min)
+2026-07-03 09:11:10,554 | INFO | Classification Report (preadapt):
+              precision    recall  f1-score   support
+
+     Alfalfa       0.00      0.00      0.00         0
+       Beans       0.00      0.00      0.00         0
+      Clover       0.00      0.00      0.00         0
+        Corn       0.00      0.00      0.00       152
+     Pasture       0.00      0.00      0.00         0
+    Rapeseed       0.02      0.01      0.01       142
+     Soybean       0.14      0.35      0.20        55
+       Wheat       0.68      0.43      0.52       352
+
+    accuracy                           0.24       701
+   macro avg       0.10      0.10      0.09       701
+weighted avg       0.36      0.24      0.28       701
+
+2026-07-03 09:11:10,860 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/cm_evipu_preadapt_prithvi_20260703_091051_Temporal_Year_2020_run0.png
+2026-07-03 09:11:10,860 | INFO |   -> Run 1/3: Phase 2 (EviPU adaptation on Target)...
+2026-07-03 09:11:14,817 | INFO | Adapt Epoch 5/20 | Total Loss: 0.4772 | Labeled: 0.3290 | Unl: 0.1445 | Vac: 0.0369
+2026-07-03 09:11:18,831 | INFO | Adapt Epoch 10/20 | Total Loss: 0.4587 | Labeled: 0.3391 | Unl: 0.1185 | Vac: 0.0111
+2026-07-03 09:11:22,853 | INFO | Adapt Epoch 15/20 | Total Loss: 0.4421 | Labeled: 0.3259 | Unl: 0.1152 | Vac: 0.0097
+2026-07-03 09:11:26,876 | INFO | Adapt Epoch 20/20 | Total Loss: 0.4276 | Labeled: 0.3136 | Unl: 0.1131 | Vac: 0.0091
+2026-07-03 09:11:26,877 | INFO | Phase 2 (EviPU adaptation) completed in 16.0s (0.3 min)
+2026-07-03 09:11:26,888 | INFO | Saved adapted checkpoint to /home/priyanka/crop_ml_experiments/checkpoints/evipu_adapt_prithvi_20260703_091051_Temporal_Year_2020_run0.pt
+2026-07-03 09:11:26,919 | INFO | Classification Report (postadapt):
+              precision    recall  f1-score   support
+
+     Alfalfa       0.00      0.00      0.00         0
+       Beans       0.00      0.00      0.00         0
+      Clover       0.00      0.00      0.00         0
+        Corn       0.09      0.03      0.05       152
+     Pasture       0.00      0.00      0.00         0
+    Rapeseed       0.03      0.01      0.01       142
+     Soybean       0.16      0.24      0.19        55
+       Wheat       0.57      0.18      0.27       352
+
+    accuracy                           0.12       701
+   macro avg       0.11      0.06      0.07       701
+weighted avg       0.32      0.12      0.16       701
+
+2026-07-03 09:11:27,214 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/cm_evipu_postadapt_prithvi_20260703_091051_Temporal_Year_2020_run0.png
+2026-07-03 09:11:27,215 | INFO |   -> Run 2/3: Phase 1 (DISC+EviPU on Source)...
+2026-07-03 09:11:28,312 | INFO | Epoch 5/50 | Train Loss: 0.6259 | Val Acc: 0.7936 | Val F1: 0.5156 | LR: 0.000233
+2026-07-03 09:11:29,434 | INFO | Epoch 10/50 | Train Loss: 0.5187 | Val Acc: 0.8322 | Val F1: 0.5721 | LR: 0.000216
+2026-07-03 09:11:30,556 | INFO | Epoch 15/50 | Train Loss: 0.4217 | Val Acc: 0.8575 | Val F1: 0.5970 | LR: 0.000190
+2026-07-03 09:11:31,686 | INFO | Epoch 20/50 | Train Loss: 0.3733 | Val Acc: 0.8602 | Val F1: 0.5900 | LR: 0.000156
+2026-07-03 09:11:32,815 | INFO | Epoch 25/50 | Train Loss: 0.3210 | Val Acc: 0.8682 | Val F1: 0.6180 | LR: 0.000119
+2026-07-03 09:11:33,943 | INFO | Epoch 30/50 | Train Loss: 0.2902 | Val Acc: 0.8775 | Val F1: 0.6406 | LR: 0.000083
+2026-07-03 09:11:35,075 | INFO | Epoch 35/50 | Train Loss: 0.2686 | Val Acc: 0.8855 | Val F1: 0.6388 | LR: 0.000049
+2026-07-03 09:11:36,203 | INFO | Epoch 40/50 | Train Loss: 0.2529 | Val Acc: 0.8881 | Val F1: 0.6445 | LR: 0.000023
+2026-07-03 09:11:37,327 | INFO | Epoch 45/50 | Train Loss: 0.2459 | Val Acc: 0.8842 | Val F1: 0.6376 | LR: 0.000006
+2026-07-03 09:11:37,778 | INFO | Early stopping at epoch 47
+2026-07-03 09:11:37,779 | INFO | Phase 1 (EviPU source) training completed in 10.6s (0.2 min)
+2026-07-03 09:11:37,804 | INFO | Classification Report (preadapt):
+              precision    recall  f1-score   support
+
+     Alfalfa       0.00      0.00      0.00         0
+       Beans       0.00      0.00      0.00         0
+      Clover       0.00      0.00      0.00         0
+        Corn       0.00      0.00      0.00       152
+     Pasture       0.00      0.00      0.00         0
+    Rapeseed       0.02      0.01      0.01       142
+     Soybean       0.17      0.42      0.24        55
+       Wheat       0.69      0.45      0.55       352
+
+    accuracy                           0.26       701
+   macro avg       0.11      0.11      0.10       701
+weighted avg       0.36      0.26      0.30       701
+
+2026-07-03 09:11:38,101 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/cm_evipu_preadapt_prithvi_20260703_091051_Temporal_Year_2020_run1.png
+2026-07-03 09:11:38,101 | INFO |   -> Run 2/3: Phase 2 (EviPU adaptation on Target)...
+2026-07-03 09:11:42,016 | INFO | Adapt Epoch 5/20 | Total Loss: 0.4996 | Labeled: 0.3502 | Unl: 0.1456 | Vac: 0.0377
+2026-07-03 09:11:46,018 | INFO | Adapt Epoch 10/20 | Total Loss: 0.4840 | Labeled: 0.3598 | Unl: 0.1229 | Vac: 0.0129
+2026-07-03 09:11:49,874 | INFO | Adapt Epoch 15/20 | Total Loss: 0.4657 | Labeled: 0.3492 | Unl: 0.1155 | Vac: 0.0100
+2026-07-03 09:11:53,838 | INFO | Adapt Epoch 20/20 | Total Loss: 0.4496 | Labeled: 0.3365 | Unl: 0.1122 | Vac: 0.0086
+2026-07-03 09:11:53,838 | INFO | Phase 2 (EviPU adaptation) completed in 15.7s (0.3 min)
+2026-07-03 09:11:53,848 | INFO | Saved adapted checkpoint to /home/priyanka/crop_ml_experiments/checkpoints/evipu_adapt_prithvi_20260703_091051_Temporal_Year_2020_run1.pt
+2026-07-03 09:11:53,879 | INFO | Classification Report (postadapt):
+              precision    recall  f1-score   support
+
+     Alfalfa       0.00      0.00      0.00         0
+       Beans       0.00      0.00      0.00         0
+      Clover       0.00      0.00      0.00         0
+        Corn       0.26      0.07      0.11       152
+     Pasture       0.00      0.00      0.00         0
+    Rapeseed       0.10      0.03      0.04       142
+     Soybean       0.16      0.22      0.18        55
+       Wheat       0.59      0.23      0.33       352
+
+    accuracy                           0.15       701
+   macro avg       0.14      0.07      0.08       701
+weighted avg       0.38      0.15      0.21       701
+
+2026-07-03 09:11:54,175 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/cm_evipu_postadapt_prithvi_20260703_091051_Temporal_Year_2020_run1.png
+2026-07-03 09:11:54,175 | INFO |   -> Run 3/3: Phase 1 (DISC+EviPU on Source)...
+2026-07-03 09:11:55,273 | INFO | Epoch 5/50 | Train Loss: 0.6329 | Val Acc: 0.8003 | Val F1: 0.5153 | LR: 0.000233
+2026-07-03 09:11:56,393 | INFO | Epoch 10/50 | Train Loss: 0.5260 | Val Acc: 0.8229 | Val F1: 0.5574 | LR: 0.000216
+2026-07-03 09:11:57,514 | INFO | Epoch 15/50 | Train Loss: 0.4473 | Val Acc: 0.8562 | Val F1: 0.6037 | LR: 0.000190
+2026-07-03 09:11:58,637 | INFO | Epoch 20/50 | Train Loss: 0.3727 | Val Acc: 0.8655 | Val F1: 0.6189 | LR: 0.000156
+2026-07-03 09:11:59,759 | INFO | Epoch 25/50 | Train Loss: 0.3168 | Val Acc: 0.8735 | Val F1: 0.6289 | LR: 0.000119
+2026-07-03 09:12:00,877 | INFO | Epoch 30/50 | Train Loss: 0.2901 | Val Acc: 0.8775 | Val F1: 0.6145 | LR: 0.000083
+2026-07-03 09:12:01,996 | INFO | Epoch 35/50 | Train Loss: 0.2671 | Val Acc: 0.8775 | Val F1: 0.6135 | LR: 0.000049
+2026-07-03 09:12:02,692 | INFO | Early stopping at epoch 39
+2026-07-03 09:12:02,692 | INFO | Phase 1 (EviPU source) training completed in 8.5s (0.1 min)
+2026-07-03 09:12:02,715 | INFO | Classification Report (preadapt):
+              precision    recall  f1-score   support
+
+     Alfalfa       0.00      0.00      0.00         0
+       Beans       0.00      0.00      0.00         0
+      Clover       0.00      0.00      0.00         0
+        Corn       0.00      0.00      0.00       152
+     Pasture       0.00      0.00      0.00         0
+    Rapeseed       0.03      0.01      0.01       142
+     Soybean       0.21      0.42      0.28        55
+       Wheat       0.73      0.60      0.66       352
+
+    accuracy                           0.33       701
+   macro avg       0.12      0.13      0.12       701
+weighted avg       0.39      0.33      0.35       701
+
+2026-07-03 09:12:03,009 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/cm_evipu_preadapt_prithvi_20260703_091051_Temporal_Year_2020_run2.png
+2026-07-03 09:12:03,009 | INFO |   -> Run 3/3: Phase 2 (EviPU adaptation on Target)...
+2026-07-03 09:12:06,856 | INFO | Adapt Epoch 5/20 | Total Loss: 0.5174 | Labeled: 0.3715 | Unl: 0.1422 | Vac: 0.0371
+2026-07-03 09:12:10,861 | INFO | Adapt Epoch 10/20 | Total Loss: 0.5174 | Labeled: 0.3915 | Unl: 0.1246 | Vac: 0.0135
+2026-07-03 09:12:14,861 | INFO | Adapt Epoch 15/20 | Total Loss: 0.4921 | Labeled: 0.3752 | Unl: 0.1159 | Vac: 0.0104
+2026-07-03 09:12:18,826 | INFO | Adapt Epoch 20/20 | Total Loss: 0.4758 | Labeled: 0.3632 | Unl: 0.1117 | Vac: 0.0089
+2026-07-03 09:12:18,826 | INFO | Phase 2 (EviPU adaptation) completed in 15.8s (0.3 min)
+2026-07-03 09:12:18,835 | INFO | Saved adapted checkpoint to /home/priyanka/crop_ml_experiments/checkpoints/evipu_adapt_prithvi_20260703_091051_Temporal_Year_2020_run2.pt
+2026-07-03 09:12:18,866 | INFO | Classification Report (postadapt):
+              precision    recall  f1-score   support
+
+     Alfalfa       0.00      0.00      0.00         0
+       Beans       0.00      0.00      0.00         0
+      Clover       0.00      0.00      0.00         0
+        Corn       0.23      0.07      0.10       152
+     Pasture       0.00      0.00      0.00         0
+    Rapeseed       0.11      0.03      0.04       142
+     Soybean       0.21      0.31      0.25        55
+       Wheat       0.62      0.25      0.36       352
+
+    accuracy                           0.17       701
+   macro avg       0.15      0.08      0.09       701
+weighted avg       0.40      0.17      0.23       701
+
+2026-07-03 09:12:19,164 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/cm_evipu_postadapt_prithvi_20260703_091051_Temporal_Year_2020_run2.png
+2026-07-03 09:12:19,165 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.2796, F1: 0.1030
+2026-07-03 09:12:19,165 | INFO |      Post-Adaptation (EviPU)    [Avg of 3] | Acc: 0.1465, F1: 0.0811
+2026-07-03 09:12:19,170 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2021
+========================================
+2026-07-03 09:12:19,197 | INFO |   -> Run 1/3: Phase 1 (DISC+EviPU on Source)...
+2026-07-03 09:12:20,238 | INFO | Epoch 5/50 | Train Loss: 0.6764 | Val Acc: 0.6965 | Val F1: 0.4340 | LR: 0.000233
+2026-07-03 09:12:21,299 | INFO | Epoch 10/50 | Train Loss: 0.5875 | Val Acc: 0.7399 | Val F1: 0.5401 | LR: 0.000216
+2026-07-03 09:12:22,362 | INFO | Epoch 15/50 | Train Loss: 0.4963 | Val Acc: 0.7706 | Val F1: 0.6156 | LR: 0.000190
+2026-07-03 09:12:23,430 | INFO | Epoch 20/50 | Train Loss: 0.4413 | Val Acc: 0.8000 | Val F1: 0.6601 | LR: 0.000156
+2026-07-03 09:12:24,499 | INFO | Epoch 25/50 | Train Loss: 0.3895 | Val Acc: 0.8280 | Val F1: 0.7078 | LR: 0.000119
+2026-07-03 09:12:25,563 | INFO | Epoch 30/50 | Train Loss: 0.3578 | Val Acc: 0.8364 | Val F1: 0.7453 | LR: 0.000083
+2026-07-03 09:12:26,613 | INFO | Epoch 35/50 | Train Loss: 0.3265 | Val Acc: 0.8462 | Val F1: 0.7540 | LR: 0.000049
+2026-07-03 09:12:27,689 | INFO | Epoch 40/50 | Train Loss: 0.3181 | Val Acc: 0.8490 | Val F1: 0.7699 | LR: 0.000023
+2026-07-03 09:12:28,768 | INFO | Epoch 45/50 | Train Loss: 0.3073 | Val Acc: 0.8531 | Val F1: 0.7768 | LR: 0.000006
+2026-07-03 09:12:29,832 | INFO | Epoch 50/50 | Train Loss: 0.3058 | Val Acc: 0.8490 | Val F1: 0.7682 | LR: 0.000000
+2026-07-03 09:12:29,833 | INFO | Phase 1 (EviPU source) training completed in 10.6s (0.2 min)
+2026-07-03 09:12:29,861 | INFO | Classification Report (preadapt):
+              precision    recall  f1-score   support
+
+     Alfalfa       0.87      0.47      0.61       347
+       Beans       0.00      0.00      0.00         0
+      Clover       0.00      0.00      0.00         0
+        Corn       0.01      0.21      0.02        14
+     Pasture       0.00      0.00      0.00         0
+    Rapeseed       0.03      0.07      0.04        29
+     Soybean       0.46      0.07      0.13       394
+       Wheat       0.36      0.51      0.42       100
+
+    accuracy                           0.28       884
+   macro avg       0.22      0.17      0.15       884
+weighted avg       0.59      0.28      0.35       884
+
+2026-07-03 09:12:30,339 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/cm_evipu_preadapt_prithvi_20260703_091051_Temporal_Year_2021_run0.png
+2026-07-03 09:12:30,339 | INFO |   -> Run 1/3: Phase 2 (EviPU adaptation on Target)...
+2026-07-03 09:12:34,052 | INFO | Adapt Epoch 5/20 | Total Loss: 0.5599 | Labeled: 0.3800 | Unl: 0.1743 | Vac: 0.0563
+2026-07-03 09:12:37,846 | INFO | Adapt Epoch 10/20 | Total Loss: 0.5579 | Labeled: 0.4135 | Unl: 0.1425 | Vac: 0.0194
+2026-07-03 09:12:41,640 | INFO | Adapt Epoch 15/20 | Total Loss: 0.5299 | Labeled: 0.4045 | Unl: 0.1241 | Vac: 0.0134
+2026-07-03 09:12:45,042 | INFO | Adapt Epoch 20/20 | Total Loss: 0.5095 | Labeled: 0.3918 | Unl: 0.1166 | Vac: 0.0106
+2026-07-03 09:12:45,043 | INFO | Phase 2 (EviPU adaptation) completed in 14.7s (0.2 min)
+2026-07-03 09:12:45,051 | INFO | Saved adapted checkpoint to /home/priyanka/crop_ml_experiments/checkpoints/evipu_adapt_prithvi_20260703_091051_Temporal_Year_2021_run0.pt
+2026-07-03 09:12:45,085 | INFO | Classification Report (postadapt):
+              precision    recall  f1-score   support
+
+     Alfalfa       0.67      0.14      0.23       347
+       Beans       0.00      0.00      0.00         0
+      Clover       0.00      0.00      0.00         0
+        Corn       0.00      0.14      0.01        14
+     Pasture       0.00      0.00      0.00         0
+    Rapeseed       0.06      0.10      0.08        29
+     Soybean       0.30      0.06      0.10       394
+       Wheat       0.47      0.38      0.42       100
+
+    accuracy                           0.13       884
+   macro avg       0.19      0.10      0.11       884
+weighted avg       0.45      0.13      0.19       884
+
+2026-07-03 09:12:45,379 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/cm_evipu_postadapt_prithvi_20260703_091051_Temporal_Year_2021_run0.png
+2026-07-03 09:12:45,380 | INFO |   -> Run 2/3: Phase 1 (DISC+EviPU on Source)...
+2026-07-03 09:12:46,422 | INFO | Epoch 5/50 | Train Loss: 0.6737 | Val Acc: 0.7077 | Val F1: 0.4724 | LR: 0.000233
+2026-07-03 09:12:47,457 | INFO | Epoch 10/50 | Train Loss: 0.5980 | Val Acc: 0.7469 | Val F1: 0.5499 | LR: 0.000216
+2026-07-03 09:12:48,471 | INFO | Epoch 15/50 | Train Loss: 0.5027 | Val Acc: 0.7706 | Val F1: 0.5878 | LR: 0.000190
+2026-07-03 09:12:49,519 | INFO | Epoch 20/50 | Train Loss: 0.4463 | Val Acc: 0.7888 | Val F1: 0.6085 | LR: 0.000156
+2026-07-03 09:12:50,545 | INFO | Epoch 25/50 | Train Loss: 0.4056 | Val Acc: 0.7986 | Val F1: 0.6189 | LR: 0.000119
+2026-07-03 09:12:51,583 | INFO | Epoch 30/50 | Train Loss: 0.3763 | Val Acc: 0.8112 | Val F1: 0.6359 | LR: 0.000083
+2026-07-03 09:12:52,625 | INFO | Epoch 35/50 | Train Loss: 0.3550 | Val Acc: 0.8098 | Val F1: 0.6338 | LR: 0.000049
+2026-07-03 09:12:53,670 | INFO | Epoch 40/50 | Train Loss: 0.3356 | Val Acc: 0.8126 | Val F1: 0.6382 | LR: 0.000023
+2026-07-03 09:12:54,741 | INFO | Epoch 45/50 | Train Loss: 0.3298 | Val Acc: 0.8196 | Val F1: 0.6493 | LR: 0.000006
+2026-07-03 09:12:55,812 | INFO | Epoch 50/50 | Train Loss: 0.3246 | Val Acc: 0.8168 | Val F1: 0.6405 | LR: 0.000000
+2026-07-03 09:12:55,812 | INFO | Phase 1 (EviPU source) training completed in 10.4s (0.2 min)

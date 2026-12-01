@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AI-powered crop classification from satellite imagery. Draw a polygon on the map and get instant predictions." />
+    <title>🌾 Crop Classifier | Geospatial AI</title>
+
+    <!-- No map CSS here: the map is MapLibre GL, and its stylesheet is imported
+         by MapView.jsx so the bundler versions it with the library. The Leaflet
+         and Leaflet.Draw stylesheets that used to sit here were left behind by
+         the switch to MapLibre - two render-blocking CDN requests styling
+         components the app no longer contains. -->
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

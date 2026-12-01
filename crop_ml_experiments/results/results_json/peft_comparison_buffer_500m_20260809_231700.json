@@ -1,0 +1,131 @@
+{
+  "run_id": "20260809_231700",
+  "dataset": "dacia",
+  "embeddings_dir": "/home/priyanka/nas/crop_ml_experiments_extension/embeddings_dacia",
+  "rabi_clean_index": false,
+  "dacia_spatial_key": "blocks",
+  "n_blocks": 20,
+  "spatial_buffer_m": 500.0,
+  "models": [
+    "terramind",
+    "croma"
+  ],
+  "methods": [
+    "lora",
+    "fisher_dora"
+  ],
+  "ranks": [
+    4
+  ],
+  "shots": [
+    20
+  ],
+  "n_runs": 3,
+  "n_classes": 8,
+  "class_names": [
+    "Alfalfa",
+    "Beans",
+    "Clover",
+    "Corn",
+    "Pasture",
+    "Rapeseed",
+    "Soybean",
+    "Wheat"
+  ],
+  "excluded": {
+    "gse": "17.6% distinct rows - coordinate-keyed model on ~108 DACIA centroids (unfixable)",
+    "tessera": "6.9% distinct rows (exactly 373 = the centroid x year count) - unfixable",
+    "scalemae": "1 distinct row for all 5,431 patches - extraction failure",
+    "satmae": "dropped by project decision (superseded model)"
+  },
+  "scaler_fit": "source_split_only",
+  "adapt_steps": 200,
+  "balanced_source_loss": false,
+  "lambda_ewc": 1000.0,
+  "results": {
+    "terramind": {
+      "temporal": {
+        "4": {
+          "20": {
+            "lora": {
+              "accuracy": 0.905877241625722,
+              "accuracy_std": 0.031312061560937174,
+              "f1_macro": 0.6312621461232237,
+              "kappa": 0.8524264087321569,
+              "n": 15
+            },
+            "fisher_dora": {
+              "accuracy": 0.9487832183336764,
+              "accuracy_std": 0.022526159717799456,
+              "f1_macro": 0.7727273388424402,
+              "kappa": 0.9176274926032201,
+              "n": 15
+            }
+          }
+        }
+      },
+      "spatial": {
+        "4": {
+          "20": {
+            "lora": {
+              "accuracy": 0.8548249837162663,
+              "accuracy_std": 0.05076843312247886,
+              "f1_macro": 0.6072303775124289,
+              "kappa": 0.7986379358148693,
+              "n": 15
+            },
+            "fisher_dora": {
+              "accuracy": 0.9113200382765643,
+              "accuracy_std": 0.024904301876136677,
+              "f1_macro": 0.7585848416626501,
+              "kappa": 0.8751048920045256,
+              "n": 15
+            }
+          }
+        }
+      }
+    },
+    "croma": {
+      "temporal": {
+        "4": {
+          "20": {
+            "lora": {
+              "accuracy": 0.8257952768554944,
+              "accuracy_std": 0.04968076359470999,
+              "f1_macro": 0.5063902561514567,
+              "kappa": 0.7301903527244549,
+              "n": 15
+            },
+            "fisher_dora": {
+              "accuracy": 0.9051965706758838,
+              "accuracy_std": 0.03632671279672025,
+              "f1_macro": 0.6348085691976945,
+              "kappa": 0.8502757359130213,
+              "n": 15
+            }
+          }
+        }
+      },
+      "spatial": {
+        "4": {
+          "20": {
+            "lora": {
+              "accuracy": 0.7640781692023372,
+              "accuracy_std": 0.08336478653048783,
+              "f1_macro": 0.5079496283235466,
+              "kappa": 0.6814355394684597,
+              "n": 15
+            },
+            "fisher_dora": {
+              "accuracy": 0.8511388861683474,
+              "accuracy_std": 0.048038972920102674,
+              "f1_macro": 0.6584248213933476,
+              "kappa": 0.7927177438654723,
+              "n": 15
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+# CropSense AI — supporting services
+#
+# Neither service is required to serve a prediction. The API starts, validates
+# polygons, screens land cover and classifies with both of these down; it simply
+# reports itself as degraded and hides the panels that depend on them. That is
+# deliberate — a database outage must never cost a user their answer.
+#
+#   docker compose up -d
+#   docker compose ps
+#
+# Then in backend/.env:
+#   POSTGIS_DSN=postgresql://cropsense:cropsense@localhost:5432/cropsense
+#   QDRANT_URL=http://localhost:6333
+
+services:
+  postgis:
+    image: postgis/postgis:16-3.4
+    container_name: cropsense-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cropsense
+      POSTGRES_PASSWORD: cropsense
+      POSTGRES_DB: cropsense
+    ports:
+      # Bound to localhost only. These are development credentials; do not
+      # expose this port publicly without changing them first.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgis_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cropsense -d cropsense"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  qdrant:
+    image: qdrant/qdrant:v1.19.0
+    container_name: cropsense-qdrant
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6333:6333"   # REST + dashboard at /dashboard
+      - "127.0.0.1:6334:6334"   # gRPC
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      # Qdrant images carry no curl or wget, so probe from inside with bash's
+      # /dev/tcp rather than adding a package just to health-check it.
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgis_data:
+  qdrant_data:

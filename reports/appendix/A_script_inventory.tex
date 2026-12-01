@@ -1,0 +1,206 @@
+\chapter{Script Inventory}
+\label{app:scripts}
+
+Every executable in \file{crop\_ml\_experiments/} at the time of writing: 28{,}073 lines across 55
+files. The \emph{status} column is the honest one - \textbf{canonical} means it produced a number
+quoted in this report; \textbf{superseded} means a later script replaced it and its outputs must not be
+mixed with current ones; \textbf{support} means it is infrastructure rather than an experiment.
+
+Paths were normalised on 2026-08-07: every executable now lives in
+\file{scripts/}, superseded files moved to \file{archive/superseded\_scripts/},
+and \file{config\_v4.py} alone remains at \file{crop\_ml\_experiments/} root, since
+it defines \texttt{EXP\_ROOT} and with it every output directory. Note that
+\emph{status} describes a script's \emph{results}, not whether its code is still
+executed - see the caveat on \file{scripts/12\_lora.py} below.
+
+%==============================================================================
+\section{Extraction and data preparation}
+%==============================================================================
+
+\begin{longtable}{p{5.2cm}rp{2.0cm}p{5.6cm}}
+\caption{Extraction, metadata and index construction.}\label{tab:app-extract}\\
+\toprule
+File & Lines & Status & Purpose \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{\emph{(continued)}}\\
+\toprule
+File & Lines & Status & Purpose \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\file{archive/superseded\_scripts/from\_experiment\_root/01\_generate\_embeddings\_v3.py} & 824 & superseded & first DACIA5 extraction; v4/v5 replace it \\
+\file{archive/superseded\_scripts/from\_experiment\_root/01\_generate\_embeddings\_v4.py} & 490 & superseded & multi-model refactor \\
+\file{scripts/01\_generate\_embeddings\_v5.py} & 886 & \textbf{canonical} & DACIA5 patch $\rightarrow$ \texttt{\{model\}\_X.npy}, all backbones \\
+\file{scripts/01\_gee\_shapefile\_extraction.py} & 342 & \textbf{canonical} & Rabi polygons $\rightarrow$ GEE embeddings \\
+\file{scripts/01b\_generate\_precomputed\_embeddings.py} & 290 & \textbf{canonical} & AlphaEarth / Tessera coordinate-keyed fetch \\
+\file{scripts/01c\_generate\_universat\_embeddings.py} & 330 & \textbf{canonical} & UniverSat via \texttt{torch.hub}, 14-band S1-first fused tensor \\
+\file{scripts/01d\_generate\_rabi\_pixel\_embeddings.py} & 408 & \textbf{canonical} & Rabi pixel-model extraction; chunked, \textbf{resume logic has register~D2 defect} \\
+\file{scripts/build\_aligned\_index.py} & 266 & \textbf{canonical} & cross-model row alignment on (lon, lat) at 6 dp; \texttt{core} 24{,}582 and \texttt{all\_clean} 20{,}874 \\
+\file{scripts/concat\_chunks.py} & 231 & support & merge chunked extraction output \\
+\file{scripts/use\_croma.py} & 322 & support & CROMA-specific extraction path \\
+\file{scripts/12b\_extract\_metadata.py} & 110 & \textbf{canonical} & year / patch\_id arrays from filenames \\
+\file{scripts/12c\_extract\_centroid\_metadata.py} & 158 & \textbf{canonical} & \textbf{correct} geographic key: 116 centroids from GeoTIFF bounds \\
+\file{scripts/01b\_extract\_patch\_stats.py} & 138 & support & per-band statistics; DISC input \\
+\file{scripts/rabi\_data.py} & 350 & support & Rabi loading, class filter, KMeans blocking, fold cache \\
+\file{scripts/remove\_overlaps.py} & 86 & support & polygon de-duplication \\
+\file{config\_v4.py} & 519 & \textbf{canonical} & single source of truth; \textbf{register~D4 and~D5 documentation errors} \\
+\end{longtable}
+
+%==============================================================================
+\section{Diagnostics and controls}
+%==============================================================================
+
+\begin{longtable}{p{5.2cm}rp{2.0cm}p{5.6cm}}
+\caption{Baselines, sanity checks and similarity audits.}\label{tab:app-diag}\\
+\toprule
+File & Lines & Status & Purpose \\
+\midrule
+\endfirsthead
+\toprule
+File & Lines & Status & Purpose \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\file{scripts/02\_run\_baselines\_v4.py} & 598 & \textbf{canonical} & LogReg / XGB / KNN / MLP on frozen embeddings \\
+\file{scripts/02b\_embedding\_sanity\_checks.py} & 339 & \textbf{canonical} & \textbf{label permutation}, distinct rows, constant dims, majority and stratified baselines \\
+\file{scripts/02c\_probe\_sweep.py} & 295 & \textbf{canonical} & 3 backbones $\times$ 3 transforms $\times$ 7 heads \\
+\file{scripts/16\_cka\_svcca\_audit.py} & 587 & \textbf{canonical} & CKA / SVCCA, all pairs; SVCCA verified to $3\times10^{-15}$ \\
+\file{scripts/18\_benchmark\_speed.py} & 357 & \textbf{canonical} & per-patch inference latency \\
+\file{scripts/18b\_ensemble\_handicap\_analysis.py} & 446 & \textbf{canonical} & handicap computation, error co-occurrence, roster sweep \\
+\file{scripts/test\_peft.py} & 277 & \textbf{canonical} & 43 property assertions on \file{peft\_methods.py}; all pass \\
+\file{scripts/torch\_probe.py} & 245 & \textbf{canonical} & \texttt{WeightedMLPProbe}; base-class order is load-bearing (\S\ref{sec:mro-trap}) \\
+\file{scripts/04\_generate\_report.py} & 370 & support & table generation \\
+\file{scripts/06\_generate\_report.py} & 492 & support & table generation \\
+\file{scripts/process\_json.py} & 52 & support & results-JSON post-processing \\
+\file{archive/superseded\_scripts/from\_experiment\_root/run\_refactor.py} & 88 & support & batch launcher \\
+\end{longtable}
+
+%==============================================================================
+\section{Unsupervised domain adaptation}
+%==============================================================================
+
+\begin{longtable}{p{5.2cm}rp{2.0cm}p{5.6cm}}
+\caption{The twelve UDA methods of Chapter~\ref{ch:uda}.}\label{tab:app-uda}\\
+\toprule
+File & Lines & Status & Purpose \\
+\midrule
+\endfirsthead
+\toprule
+File & Lines & Status & Purpose \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\file{scripts/07\_mlls\_correction.py} & 498 & \textbf{canonical} & MLLS label-shift correction; established covariate shift \\
+\file{scripts/08\_edl\_uncertainty.py} & 575 & \textbf{canonical} & evidential head; the uncertainty-gap collapse \\
+\file{scripts/09\_gtcr\_laplacian.py} & 684 & \textbf{canonical} & graph-Laplacian regularisation \\
+\file{scripts/10\_group\_sparse.py} & 698 & \textbf{canonical} & GTCR $+\ \ell_{2,1}$ group sparsity, Optuna-tuned \\
+\file{scripts/11\_nnpu\_realignment.py} & 519 & \textbf{canonical} & non-negative PU realignment, Corn anchor \\
+\file{scripts/09\_domain\_adaptation.py} & 438 & superseded & first DA attempt \\
+\file{scripts/10\_disc\_domain\_adapt\_cv.py} & 630 & \textbf{canonical} & DISC FiLM modulation, 3-way tuning comparison \\
+\file{scripts/19\_disc\_edl\_nnpu\_cv.py} & 608 & superseded & ``Mega-Pipeline v1''; worse than DISC alone \\
+\file{scripts/20\_evipu\_cv.py} & 975 & \textbf{canonical} & DISC $+$ evidential PU with EMA teacher \\
+\file{scripts/21\_openmatch\_socr\_cv.py} & 1{,}057 & \textbf{canonical} & \textbf{the only positive UDA method}: SOCR $+$ FreeMatch \\
+\file{scripts/22\_zeromatch\_stub\_cv.py} & 1{,}498 & \textbf{canonical} & ensemble-teacher distillation; \textbf{baseline is not comparable} (register~D1) \\
+\file{scripts/20\_optimal\_transport\_cv.py} & 1{,}015 & \textbf{canonical} & Sinkhorn OT; largest negative result \\
+\end{longtable}
+
+%==============================================================================
+\section{Parameter-efficient adaptation and meta-learning}
+%==============================================================================
+
+\begin{longtable}{p{5.2cm}rp{2.0cm}p{5.6cm}}
+\caption{PEFT and meta-learning. Note the concentration of \emph{superseded} entries - this is the
+one-script-per-method design that \file{peft\_methods.py} replaced.}\label{tab:app-peft}\\
+\toprule
+File & Lines & Status & Purpose \\
+\midrule
+\endfirsthead
+\toprule
+File & Lines & Status & Purpose \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\file{archive/superseded\_scripts/from\_experiment\_root/03\_finetune\_prithvi\_lora.py} & 491 & superseded & first LoRA experiment \\
+\file{scripts/12\_lora.py} & 745 & \textbf{results retired}, \textbf{code live} & EWC penalty was \textbf{exactly $0.0$}; its outputs are plain LoRA (register~A3). Renamed from \file{12\_fisher\_lora.py}; \textbf{still imported by 11 scripts} (\S\ref{sec:lora-shared}) \\
+\file{scripts/13\_fisher\_lora\_grid\_cv.py} & 475 & superseded & grid over the above \\
+\file{scripts/15\_ia3\_cv.py} & 498 & superseded & IA\textsuperscript{3}; pre-correction harness \\
+\file{scripts/16\_adalora\_cv.py} & 452 & superseded & AdaLoRA; \textbf{not yet ported} to \file{peft\_methods.py} \\
+\file{scripts/17\_dora\_cv.py} & 612 & \textbf{retired} & test-set selection (register~A1); \texttt{reset\_dora} defect (register~D1) \\
+\file{scripts/17\_fisher\_dora\_optuna\_cv.py} & 607 & \textbf{retired} & same selection leak \\
+\file{scripts/peft\_methods.py} & 588 & \textbf{canonical} & 9 methods in \texttt{METHOD\_SPECS}; no \texttt{X\_eval}; raises on empty EWC set \\
+\file{scripts/23\_peft\_comparison\_cv.py} & 580 & \textbf{canonical} & the corrected harness; \texttt{--dataset}, \texttt{--adapt-steps}, per-fold scaler \\
+\file{scripts/03\_run\_protonet.py} & 531 & superseded & first ProtoNet \\
+\file{scripts/14\_protonet\_cv.py} & 380 & \textbf{canonical} & ProtoNet under both CV protocols \\
+\file{scripts/04\_run\_continual.py} & 721 & \textbf{exploratory} & DER++ / EWC continual learning; not reported \\
+\file{scripts/05\_temporal\_xai.py} & 569 & \textbf{exploratory} & Captum temporal attribution; not reported \\
+\end{longtable}
+
+%==============================================================================
+\section{Ensemble fusion}
+%==============================================================================
+
+\begin{longtable}{p{5.2cm}rp{2.0cm}p{5.6cm}}
+\caption{The fusion harness.}\label{tab:app-fusion}\\
+\toprule
+File & Lines & Status & Purpose \\
+\midrule
+\endfirsthead
+\bottomrule
+\endfoot
+\file{scripts/18\_ensemble\_fusion\_cv.py} & 1{,}732 & \textbf{canonical} & Top-$K$, Weighted, SVE, Stacking $+$ four v2 methods behind \texttt{--enable-v2}; \texttt{--dataset}, \texttt{--spatial-group}, \texttt{--conf-auto} \\
+\end{longtable}
+
+The largest single file in the project, and deliberately so: it owns every fusion method, both
+protocols, both datasets, the honest and oracle baselines, the paired statistics and the table
+generation, so that a method comparison cannot accidentally be run under two different protocols.
+
+%==============================================================================
+\section{Two scripts that are not reported, and why}
+%==============================================================================
+
+\file{scripts/04\_run\_continual.py} (721 lines) implements DER++ and EWC continual learning across
+years, and \file{scripts/05\_temporal\_xai.py} (569 lines) implements Captum-based temporal attribution.
+Both run. Neither appears in this report's results.
+
+The continual-learning work was overtaken by the PEFT results, which answer the same question - adapting to a new year without forgetting the old ones - more directly and with a cleaner
+protocol; the Fisher/EWC penalty of Chapter~\ref{ch:peft} is the surviving piece of it. The XAI work
+produced attribution maps that were not validated against any ground truth, so nothing quantitative can
+be claimed from them. Both are recorded here rather than deleted, as continuation candidates: 1{,}290
+lines of working code, with no results that can be defended.
+
+%==============================================================================
+\section{A retired script whose code is still load-bearing}
+\label{sec:lora-shared}
+%==============================================================================
+
+\file{scripts/12\_lora.py} - renamed from \file{12\_fisher\_lora.py} on 2026-08-07,
+since its EWC penalty evaluated to exactly $0.0$ and what it actually ran was plain
+LoRA (register~A3) - is marked \emph{retired}. That word describes its
+\emph{numbers}, which are not quoted anywhere in this report. Its \emph{code} is
+another matter: eleven scripts load it at run time by filesystem path,
+
+\begin{verbatim}
+lora_path = Path(__file__).parent / "12_lora.py"
+spec = importlib.util.spec_from_file_location("fisher_lora", lora_path)
+\end{verbatim}
+
+\noindent for its \texttt{load\_embeddings\_filtered}, \texttt{LoRALinear},
+\texttt{LoRAMLP}, \texttt{train\_source} and \texttt{finetune} definitions. The
+consumers are \file{10\_disc\_domain\_adapt\_cv.py}, \file{13\_fisher\_lora\_grid\_cv.py},
+\file{15\_ia3\_cv.py}, \file{16\_adalora\_cv.py}, \file{17\_dora\_cv.py},
+\file{17\_fisher\_dora\_optuna\_cv.py}, \file{18\_ensemble\_fusion\_cv.py},
+\file{19\_disc\_edl\_nnpu\_cv.py}, \file{20\_evipu\_cv.py},
+\file{20\_optimal\_transport\_cv.py} and \file{23\_peft\_comparison\_cv.py} - including
+the two most canonical harnesses in the project.
+
+Deleting or relocating this file out of \file{scripts/} therefore breaks the
+ensemble-fusion and PEFT-comparison results, despite its \emph{retired} label. The
+\texttt{sys.modules["fisher\_lora"]} alias was left unchanged through the rename so
+that no consumer had to be re-verified. Note also that \texttt{fisher\_lora} is
+independently a \emph{method} name in \file{scripts/peft\_methods.py}'s
+\texttt{METHOD\_SPECS} and appears in results JSON; the two uses are unrelated.

@@ -1,0 +1,25 @@
+=== XGBoost on prithvi ===
+Params: {'subsample': 1.0, 'n_estimators': 200, 'max_depth': 7, 'learning_rate': 0.2, 'colsample_bytree': 0.8}
+
+Accuracy: 0.3851
+F1 macro: 0.2043
+Kappa: 0.2780
+
+                precision    recall  f1-score   support
+
+       Alfalfa       0.24      0.64      0.35        72
+        Barley       0.00      0.00      0.00         0
+         Beans       0.28      0.56      0.37        48
+        Clover       0.07      0.02      0.03        52
+          Corn       0.00      0.00      0.00        16
+        Fallow       0.00      0.00      0.00         0
+Grass_mixtures       0.00      0.00      0.00         0
+       Pasture       0.52      0.49      0.51        71
+      Rapeseed       0.62      0.03      0.06       303
+       Soybean       0.60      0.54      0.57       329
+     Sunflower       0.00      0.00      0.00         0
+         Wheat       0.46      0.73      0.57       132
+
+      accuracy                           0.39      1023
+     macro avg       0.23      0.25      0.20      1023
+  weighted avg       0.51      0.39      0.35      1023

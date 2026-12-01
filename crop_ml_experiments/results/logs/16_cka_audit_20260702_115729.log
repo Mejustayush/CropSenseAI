@@ -1,0 +1,196 @@
+2026-07-02 11:57:29,670 | INFO | ============================================================
+2026-07-02 11:57:29,670 | INFO | CKA + SVCCA Audit | Run ID: 20260702_115729
+2026-07-02 11:57:29,670 | INFO | Models : ['prithvi', 'dofa', 'croma', 'agrifm', 'scalemae', 'satmae', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-02 11:57:29,670 | INFO | Split  : train | Max samples: 2000
+2026-07-02 11:57:29,670 | INFO | ============================================================
+2026-07-02 11:57:29,700 | INFO | Loaded prithvi: (2000, 768)  (from v5 layout)
+2026-07-02 11:57:29,721 | INFO | Loaded dofa: (2000, 768)  (from v5 layout)
+2026-07-02 11:57:29,738 | INFO | Loaded croma: (2000, 768)  (from v5 layout)
+2026-07-02 11:57:29,771 | INFO | Loaded agrifm: (2000, 1024)  (from v5 layout)
+2026-07-02 11:57:29,804 | INFO | Loaded scalemae: (2000, 1024)  (from v5 layout)
+2026-07-02 11:57:29,838 | INFO | Loaded satmae: (2000, 1024)  (from v5 layout)
+2026-07-02 11:57:29,845 | INFO | Loaded terramind: (2000, 384)  (from v5 layout)
+2026-07-02 11:57:29,870 | INFO | Loaded terrafm: (2000, 768)  (from v5 layout)
+2026-07-02 11:57:29,872 | INFO | Loaded gse: (2000, 64)  (from v5 layout)
+2026-07-02 11:57:29,875 | INFO | Loaded tessera: (2000, 128)  (from v5 layout)
+2026-07-02 11:57:29,893 | INFO | Loaded universat: (2000, 768)  (from v5 layout)
+2026-07-02 11:57:29,894 | INFO | Computing pairwise CKA + SVCCA for 11 models (55 unique pairs)...
+2026-07-02 11:57:29,894 | INFO |   [1/55] CKA + SVCCA: prithvi vs dofa ...
+2026-07-02 11:57:31,235 | INFO |     CKA=0.4135  SVCCA=0.6919  (1.3s)
+2026-07-02 11:57:31,236 | INFO |   [2/55] CKA + SVCCA: prithvi vs croma ...
+2026-07-02 11:57:33,204 | INFO |     CKA=0.6537  SVCCA=0.4729  (2.0s)
+2026-07-02 11:57:33,205 | INFO |   [3/55] CKA + SVCCA: prithvi vs agrifm ...
+2026-07-02 11:57:34,871 | INFO |     CKA=0.2504  SVCCA=0.7378  (1.7s)
+2026-07-02 11:57:34,872 | INFO |   [4/55] CKA + SVCCA: prithvi vs scalemae ...
+2026-07-02 11:57:42,660 | INFO |     CKA=-0.0009  SVCCA=0.0000  (7.8s)
+2026-07-02 11:57:42,660 | INFO |   [5/55] CKA + SVCCA: prithvi vs satmae ...
+2026-07-02 11:57:44,348 | INFO |     CKA=0.0046  SVCCA=0.3723  (1.7s)
+2026-07-02 11:57:44,348 | INFO |   [6/55] CKA + SVCCA: prithvi vs terramind ...
+2026-07-02 11:57:45,310 | INFO |     CKA=0.2467  SVCCA=0.3702  (1.0s)
+2026-07-02 11:57:45,311 | INFO |   [7/55] CKA + SVCCA: prithvi vs terrafm ...
+2026-07-02 11:57:48,043 | INFO |     CKA=0.1264  SVCCA=0.6918  (2.7s)
+2026-07-02 11:57:48,044 | INFO |   [8/55] CKA + SVCCA: prithvi vs gse ...
+2026-07-02 11:57:49,170 | INFO |     CKA=0.0836  SVCCA=0.3627  (1.1s)
+2026-07-02 11:57:49,170 | INFO |   [9/55] CKA + SVCCA: prithvi vs tessera ...
+2026-07-02 11:57:51,270 | INFO |     CKA=0.1472  SVCCA=0.3220  (2.1s)
+2026-07-02 11:57:51,271 | INFO |   [10/55] CKA + SVCCA: prithvi vs universat ...
+2026-07-02 11:57:52,943 | INFO |     CKA=0.5031  SVCCA=0.4950  (1.7s)
+2026-07-02 11:57:52,943 | INFO |   [11/55] CKA + SVCCA: dofa vs croma ...
+2026-07-02 11:57:55,068 | INFO |     CKA=0.3651  SVCCA=0.6679  (2.1s)
+2026-07-02 11:57:55,068 | INFO |   [12/55] CKA + SVCCA: dofa vs agrifm ...
+2026-07-02 11:57:56,704 | INFO |     CKA=0.0554  SVCCA=0.8679  (1.6s)
+2026-07-02 11:57:56,704 | INFO |   [13/55] CKA + SVCCA: dofa vs scalemae ...
+2026-07-02 11:58:04,897 | INFO |     CKA=-0.0001  SVCCA=0.0000  (8.2s)
+2026-07-02 11:58:04,898 | INFO |   [14/55] CKA + SVCCA: dofa vs satmae ...
+2026-07-02 11:58:07,833 | INFO |     CKA=0.0065  SVCCA=0.3493  (2.9s)
+2026-07-02 11:58:07,834 | INFO |   [15/55] CKA + SVCCA: dofa vs terramind ...
+2026-07-02 11:58:09,252 | INFO |     CKA=0.1900  SVCCA=0.6493  (1.4s)
+2026-07-02 11:58:09,252 | INFO |   [16/55] CKA + SVCCA: dofa vs terrafm ...
+2026-07-02 11:58:15,260 | INFO |     CKA=0.0809  SVCCA=0.4682  (6.0s)
+2026-07-02 11:58:15,260 | INFO |   [17/55] CKA + SVCCA: dofa vs gse ...
+2026-07-02 11:58:16,161 | INFO |     CKA=0.0774  SVCCA=0.6151  (0.9s)
+2026-07-02 11:58:16,161 | INFO |   [18/55] CKA + SVCCA: dofa vs tessera ...
+2026-07-02 11:58:16,998 | INFO |     CKA=0.1272  SVCCA=0.5986  (0.8s)
+2026-07-02 11:58:16,998 | INFO |   [19/55] CKA + SVCCA: dofa vs universat ...
+2026-07-02 11:58:18,363 | INFO |     CKA=0.4507  SVCCA=0.7525  (1.4s)
+2026-07-02 11:58:18,363 | INFO |   [20/55] CKA + SVCCA: croma vs agrifm ...
+2026-07-02 11:58:20,643 | INFO |     CKA=0.5205  SVCCA=0.9075  (2.3s)
+2026-07-02 11:58:20,643 | INFO |   [21/55] CKA + SVCCA: croma vs scalemae ...
+2026-07-02 11:58:25,467 | INFO |     CKA=-0.0013  SVCCA=0.0000  (4.8s)
+2026-07-02 11:58:25,467 | INFO |   [22/55] CKA + SVCCA: croma vs satmae ...
+2026-07-02 11:58:27,119 | INFO |     CKA=0.0060  SVCCA=0.3727  (1.7s)
+2026-07-02 11:58:27,119 | INFO |   [23/55] CKA + SVCCA: croma vs terramind ...
+2026-07-02 11:58:28,171 | INFO |     CKA=0.1615  SVCCA=0.4290  (1.1s)
+2026-07-02 11:58:28,172 | INFO |   [24/55] CKA + SVCCA: croma vs terrafm ...
+2026-07-02 11:58:32,050 | INFO |     CKA=0.1267  SVCCA=0.5617  (3.9s)
+2026-07-02 11:58:32,050 | INFO |   [25/55] CKA + SVCCA: croma vs gse ...
+2026-07-02 11:58:32,866 | INFO |     CKA=0.0958  SVCCA=0.4881  (0.8s)
+2026-07-02 11:58:32,866 | INFO |   [26/55] CKA + SVCCA: croma vs tessera ...
+2026-07-02 11:58:33,670 | INFO |     CKA=0.1639  SVCCA=0.4632  (0.8s)
+2026-07-02 11:58:33,670 | INFO |   [27/55] CKA + SVCCA: croma vs universat ...
+2026-07-02 11:58:34,894 | INFO |     CKA=0.5942  SVCCA=0.6260  (1.2s)
+2026-07-02 11:58:34,894 | INFO |   [28/55] CKA + SVCCA: agrifm vs scalemae ...
+2026-07-02 11:58:40,389 | INFO |     CKA=-0.0027  SVCCA=0.0000  (5.5s)
+2026-07-02 11:58:40,389 | INFO |   [29/55] CKA + SVCCA: agrifm vs satmae ...
+2026-07-02 11:58:42,013 | INFO |     CKA=0.0042  SVCCA=0.3838  (1.6s)
+2026-07-02 11:58:42,013 | INFO |   [30/55] CKA + SVCCA: agrifm vs terramind ...
+2026-07-02 11:58:43,069 | INFO |     CKA=0.0468  SVCCA=0.8017  (1.1s)
+2026-07-02 11:58:43,069 | INFO |   [31/55] CKA + SVCCA: agrifm vs terrafm ...
+2026-07-02 11:58:46,616 | INFO |     CKA=0.0251  SVCCA=0.7790  (3.5s)
+2026-07-02 11:58:46,617 | INFO |   [32/55] CKA + SVCCA: agrifm vs gse ...
+2026-07-02 11:58:47,641 | INFO |     CKA=0.0299  SVCCA=0.4501  (1.0s)
+2026-07-02 11:58:47,641 | INFO |   [33/55] CKA + SVCCA: agrifm vs tessera ...
+2026-07-02 11:58:48,853 | INFO |     CKA=0.0690  SVCCA=0.5239  (1.2s)
+2026-07-02 11:58:48,853 | INFO |   [34/55] CKA + SVCCA: agrifm vs universat ...
+2026-07-02 11:58:50,997 | INFO |     CKA=0.3876  SVCCA=0.9041  (2.1s)
+2026-07-02 11:58:50,997 | INFO |   [35/55] CKA + SVCCA: scalemae vs satmae ...
+2026-07-02 11:58:55,445 | INFO |     CKA=0.0001  SVCCA=0.0002  (4.4s)
+2026-07-02 11:58:55,445 | INFO |   [36/55] CKA + SVCCA: scalemae vs terramind ...
+2026-07-02 11:58:59,780 | INFO |     CKA=0.0007  SVCCA=0.0000  (4.3s)
+2026-07-02 11:58:59,781 | INFO |   [37/55] CKA + SVCCA: scalemae vs terrafm ...
+2026-07-02 11:59:05,783 | INFO |     CKA=-0.0009  SVCCA=0.0000  (6.0s)
+2026-07-02 11:59:05,783 | INFO |   [38/55] CKA + SVCCA: scalemae vs gse ...
+2026-07-02 11:59:09,572 | INFO |     CKA=-0.0002  SVCCA=0.0000  (3.8s)
+2026-07-02 11:59:09,573 | INFO |   [39/55] CKA + SVCCA: scalemae vs tessera ...
+2026-07-02 11:59:14,067 | INFO |     CKA=-0.0017  SVCCA=0.0000  (4.5s)
+2026-07-02 11:59:14,067 | INFO |   [40/55] CKA + SVCCA: scalemae vs universat ...
+2026-07-02 11:59:18,611 | INFO |     CKA=-0.0011  SVCCA=0.0000  (4.5s)
+2026-07-02 11:59:18,611 | INFO |   [41/55] CKA + SVCCA: satmae vs terramind ...
+2026-07-02 11:59:20,190 | INFO |     CKA=0.0037  SVCCA=0.3786  (1.6s)
+2026-07-02 11:59:20,190 | INFO |   [42/55] CKA + SVCCA: satmae vs terrafm ...
+2026-07-02 11:59:21,985 | INFO |     CKA=0.0098  SVCCA=0.3408  (1.8s)
+2026-07-02 11:59:21,985 | INFO |   [43/55] CKA + SVCCA: satmae vs gse ...
+2026-07-02 11:59:23,006 | INFO |     CKA=0.0049  SVCCA=0.3739  (1.0s)
+2026-07-02 11:59:23,006 | INFO |   [44/55] CKA + SVCCA: satmae vs tessera ...
+2026-07-02 11:59:24,008 | INFO |     CKA=0.0066  SVCCA=0.3733  (1.0s)
+2026-07-02 11:59:24,008 | INFO |   [45/55] CKA + SVCCA: satmae vs universat ...
+2026-07-02 11:59:25,470 | INFO |     CKA=0.0059  SVCCA=0.3761  (1.5s)
+2026-07-02 11:59:25,471 | INFO |   [46/55] CKA + SVCCA: terramind vs terrafm ...
+2026-07-02 11:59:26,307 | INFO |     CKA=0.0207  SVCCA=0.5691  (0.8s)
+2026-07-02 11:59:26,307 | INFO |   [47/55] CKA + SVCCA: terramind vs gse ...
+2026-07-02 11:59:26,831 | INFO |     CKA=0.0400  SVCCA=0.2031  (0.5s)
+2026-07-02 11:59:26,831 | INFO |   [48/55] CKA + SVCCA: terramind vs tessera ...
+2026-07-02 11:59:27,279 | INFO |     CKA=0.0544  SVCCA=0.2723  (0.4s)
+2026-07-02 11:59:27,279 | INFO |   [49/55] CKA + SVCCA: terramind vs universat ...
+2026-07-02 11:59:28,491 | INFO |     CKA=0.1819  SVCCA=0.4354  (1.2s)
+2026-07-02 11:59:28,491 | INFO |   [50/55] CKA + SVCCA: terrafm vs gse ...
+2026-07-02 11:59:30,244 | INFO |     CKA=0.0247  SVCCA=0.5498  (1.8s)
+2026-07-02 11:59:30,244 | INFO |   [51/55] CKA + SVCCA: terrafm vs tessera ...
+2026-07-02 11:59:31,169 | INFO |     CKA=0.0436  SVCCA=0.5417  (0.9s)
+2026-07-02 11:59:31,169 | INFO |   [52/55] CKA + SVCCA: terrafm vs universat ...
+2026-07-02 11:59:32,388 | INFO |     CKA=0.1088  SVCCA=0.6542  (1.2s)
+2026-07-02 11:59:32,388 | INFO |   [53/55] CKA + SVCCA: gse vs tessera ...
+2026-07-02 11:59:32,757 | INFO |     CKA=0.5080  SVCCA=0.8159  (0.4s)
+2026-07-02 11:59:32,758 | INFO |   [54/55] CKA + SVCCA: gse vs universat ...
+2026-07-02 11:59:33,487 | INFO |     CKA=0.0654  SVCCA=0.3165  (0.7s)
+2026-07-02 11:59:33,487 | INFO |   [55/55] CKA + SVCCA: tessera vs universat ...
+2026-07-02 11:59:34,402 | INFO |     CKA=0.1164  SVCCA=0.3246  (0.9s)
+2026-07-02 11:59:35,055 | INFO | Saved: cka_heatmap_20260702_115729.png
+2026-07-02 11:59:35,555 | INFO | Saved: svcca_heatmap_20260702_115729.png
+2026-07-02 11:59:35,555 | INFO | No baseline_results_v4.json found; using 0.0 for all accuracies.
+2026-07-02 11:59:35,555 | INFO | 
+── Fusion Recommendations (sorted by CKA, high=redundant) ──
+2026-07-02 11:59:35,555 | INFO |   Pair                            CKA  Recommendation
+2026-07-02 11:59:35,555 | INFO |   --------------------------------------------------------------------------------
+2026-07-02 11:59:35,555 | INFO |   prithvi vs croma             0.6537  EARLY FUSION or Mixture-of-Experts (complementary but correlated)
+2026-07-02 11:59:35,555 | INFO |   croma vs universat           0.5942  EARLY FUSION or Mixture-of-Experts (complementary but correlated)
+2026-07-02 11:59:35,555 | INFO |   croma vs agrifm              0.5205  EARLY FUSION or Mixture-of-Experts (complementary but correlated)
+2026-07-02 11:59:35,555 | INFO |   gse vs tessera               0.5080  EARLY FUSION or Mixture-of-Experts (complementary but correlated)
+2026-07-02 11:59:35,556 | INFO |   prithvi vs universat         0.5031  EARLY FUSION or Mixture-of-Experts (complementary but correlated)
+2026-07-02 11:59:35,556 | INFO |   dofa vs universat            0.4507  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   prithvi vs dofa              0.4135  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   agrifm vs universat          0.3876  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   dofa vs croma                0.3651  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   prithvi vs agrifm            0.2504  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   prithvi vs terramind         0.2467  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   dofa vs terramind            0.1900  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   terramind vs universat       0.1819  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   croma vs tessera             0.1639  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   croma vs terramind           0.1615  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   prithvi vs tessera           0.1472  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   dofa vs tessera              0.1272  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   croma vs terrafm             0.1267  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   prithvi vs terrafm           0.1264  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   tessera vs universat         0.1164  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   terrafm vs universat         0.1088  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   croma vs gse                 0.0958  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   prithvi vs gse               0.0836  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   dofa vs terrafm              0.0809  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   dofa vs gse                  0.0774  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   agrifm vs tessera            0.0690  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   gse vs universat             0.0654  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   dofa vs agrifm               0.0554  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   terramind vs tessera         0.0544  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   agrifm vs terramind          0.0468  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   terrafm vs tessera           0.0436  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   terramind vs gse             0.0400  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   agrifm vs gse                0.0299  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   agrifm vs terrafm            0.0251  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   terrafm vs gse               0.0247  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   terramind vs terrafm         0.0207  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   satmae vs terrafm            0.0098  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   satmae vs tessera            0.0066  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   dofa vs satmae               0.0065  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,556 | INFO |   croma vs satmae              0.0060  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,557 | INFO |   satmae vs universat          0.0059  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,557 | INFO |   satmae vs gse                0.0049  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,557 | INFO |   prithvi vs satmae            0.0046  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,557 | INFO |   agrifm vs satmae             0.0042  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,557 | INFO |   satmae vs terramind          0.0037  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,557 | INFO |   scalemae vs terramind        0.0007  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,557 | INFO |   scalemae vs satmae           0.0001  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,557 | INFO |   dofa vs scalemae             -0.0001  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,557 | INFO |   scalemae vs gse              -0.0002  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,557 | INFO |   prithvi vs scalemae          -0.0009  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,557 | INFO |   scalemae vs terrafm          -0.0009  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,557 | INFO |   scalemae vs universat        -0.0011  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,557 | INFO |   croma vs scalemae            -0.0013  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,557 | INFO |   scalemae vs tessera          -0.0017  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,557 | INFO |   agrifm vs scalemae           -0.0027  STRONG FUSION candidate (each model carries unique signal)
+2026-07-02 11:59:35,558 | INFO | 
+Saved: /home/priyanka/crop_ml_experiments/results/cka_svcca_audit_20260702_115729.json
+2026-07-02 11:59:35,559 | INFO | 
+[DONE] Total time: 125.9s
+2026-07-02 11:59:35,559 | INFO | Heatmaps: /home/priyanka/crop_ml_experiments/results/plots/cka_heatmap_20260702_115729.png
+2026-07-02 11:59:35,559 | INFO | 
+[OK] No highly redundant pairs found (all CKA <= 0.7).

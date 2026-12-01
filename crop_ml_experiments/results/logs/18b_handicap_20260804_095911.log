@@ -1,0 +1,24 @@
+2026-08-04 09:59:11 | INFO | Run ID: 20260804_095911 | Log: /home/priyanka/crop_ml_experiments/results/logs/18b_handicap_20260804_095911.log
+2026-08-04 09:59:11 | INFO | Analysing 3 result file(s) | CV: spatial
+2026-08-04 09:59:11 | INFO |   ensemble_results_rabi_trio_20260804_093907.json: rabi | 3 models | 5 folds | mean handicap 1.59 pt | mean TopK delta +1.95 pt
+2026-08-04 09:59:11 | INFO |   ensemble_results_rabi_all7_20260804_090149.json: rabi | 7 models | 5 folds | mean handicap 3.41 pt | mean TopK delta +1.95 pt
+2026-08-04 09:59:11 | INFO |   ensemble_results_rabi_gse8_20260804_093907.json: rabi | 8 models | 5 folds | mean handicap 4.01 pt | mean TopK delta +0.09 pt
+2026-08-04 09:59:11 | INFO | Computing error co-occurrence from ensemble_preds_rabi_trio_20260804_093907.npz
+2026-08-04 09:59:11 | INFO |   3 pairs | mean ratio 1.69x (1.00 = independent errors) over 23910 predictions
+2026-08-04 09:59:11 | INFO |     agrifm     vs prithvi    ratio 1.71x
+2026-08-04 09:59:11 | INFO |     agrifm     vs terramind  ratio 1.71x
+2026-08-04 09:59:11 | INFO |     prithvi    vs terramind  ratio 1.65x
+2026-08-04 09:59:11 | INFO | 
+====================================================================================================
+2026-08-04 09:59:11 | INFO | SPATIAL HANDICAP SUMMARY
+2026-08-04 09:59:11 | INFO | ====================================================================================================
+2026-08-04 09:59:11 | INFO | | Models                          | Folds | Handicap | TopK Δ   | Wins |
+2026-08-04 09:59:11 | INFO | |---------------------------------|-------|----------|----------|------|
+2026-08-04 09:59:11 | INFO | | agrifm+prithv+terram            |     5 |    1.59p |   +1.95p | 5/5  |
+2026-08-04 09:59:11 | INFO | | agrifm+dofa+prithv+satmae+scale |     5 |    3.41p |   +1.95p | 5/5  |
+2026-08-04 09:59:11 | INFO | | agrifm+dofa+prithv+satmae+scale |     5 |    4.01p |   +0.09p | 4/5  |
+2026-08-04 09:59:11 | INFO | ====================================================================================================
+2026-08-04 09:59:11 | INFO | Saved markdown summary to /home/priyanka/crop_ml_experiments/results_tables/handicap_analysis_rabi_sweep_20260804_095911.md
+2026-08-04 09:59:11 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/handicap_vs_delta_TopK_rabi_sweep_20260804_095911.png
+2026-08-04 09:59:12 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/handicap_vs_delta_Weighted_rabi_sweep_20260804_095911.png
+2026-08-04 09:59:12 | INFO | Saved analysis to /home/priyanka/crop_ml_experiments/results/results_json/handicap_analysis_rabi_sweep_20260804_095911.json

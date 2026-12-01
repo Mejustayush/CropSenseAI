@@ -1,0 +1,168 @@
+2026-08-01 03:41:14,670 | INFO | Auto-detected models: ['prithvi', 'dofa', 'croma', 'agrifm', 'scalemae', 'satmae', 'terramind', 'terrafm', 'universat', 'tessera', 'gse']
+2026-08-01 03:41:14,670 | INFO | Starting Directional Fisher-DoRA Grid Search: multi_fisher_dora_20260801_034114
+2026-08-01 03:41:14,670 | INFO | 
+################################################################################
+## PROCESSING MODEL: PRITHVI
+################################################################################
+2026-08-01 03:41:14,834 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2020
+========================================
+2026-08-01 03:41:14,897 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-01 03:41:37,486 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.2547
+2026-08-01 03:41:37,486 | INFO |       Computing Fisher diagonal on Source Data...
+2026-08-01 03:41:39,002 | INFO |       [Optuna] Tuning Differential LRs and Lambda EWC on Source...
+2026-08-01 03:41:52,911 | INFO |       [Optuna] Best Params: {'base_lr': 0.00014548695428496744, 'mag_lr_multiplier': 9.819995736842074, 'lambda_ewc': 1764.10821662393} | Best Source Val Acc: 0.9881
+2026-08-01 03:41:52,911 | INFO |     --> Evaluating 0-shot
+2026-08-01 03:41:52,911 | INFO |     --> Evaluating 1-shot
+2026-08-01 03:41:59,994 | INFO |     --> Evaluating 5-shot
+2026-08-01 03:42:06,892 | INFO |     --> Evaluating 20-shot
+2026-08-01 03:42:18,622 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2021
+========================================
+2026-08-01 03:42:18,656 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-01 03:42:37,198 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.2528
+2026-08-01 03:42:37,198 | INFO |       Computing Fisher diagonal on Source Data...
+2026-08-01 03:42:38,659 | INFO |       [Optuna] Tuning Differential LRs and Lambda EWC on Source...
+2026-08-01 03:42:51,592 | INFO |       [Optuna] Best Params: {'base_lr': 0.00016948249166311968, 'mag_lr_multiplier': 6.585591922659358, 'lambda_ewc': 6669.233133883895} | Best Source Val Acc: 0.9868
+2026-08-01 03:42:51,592 | INFO |     --> Evaluating 0-shot
+2026-08-01 03:42:51,593 | INFO |     --> Evaluating 1-shot
+2026-08-01 03:42:58,979 | INFO |     --> Evaluating 5-shot
+2026-08-01 03:43:05,849 | INFO |     --> Evaluating 20-shot
+2026-08-01 03:43:18,150 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2022
+========================================
+2026-08-01 03:43:19,189 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-01 03:43:38,100 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.4762
+2026-08-01 03:43:38,100 | INFO |       Computing Fisher diagonal on Source Data...
+2026-08-01 03:43:39,691 | INFO |       [Optuna] Tuning Differential LRs and Lambda EWC on Source...
+2026-08-01 03:43:53,948 | INFO |       [Optuna] Best Params: {'base_lr': 0.0003038912251299806, 'mag_lr_multiplier': 10.751770777862648, 'lambda_ewc': 13.3085147484113} | Best Source Val Acc: 0.9863
+2026-08-01 03:43:53,948 | INFO |     --> Evaluating 0-shot
+2026-08-01 03:43:53,948 | INFO |     --> Evaluating 1-shot
+2026-08-01 03:44:00,580 | INFO |     --> Evaluating 5-shot
+2026-08-01 03:44:10,060 | INFO |     --> Evaluating 20-shot
+2026-08-01 03:44:24,652 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2023
+========================================
+2026-08-01 03:44:24,681 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-01 03:44:43,303 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.5780
+2026-08-01 03:44:43,303 | INFO |       Computing Fisher diagonal on Source Data...
+2026-08-01 03:44:44,885 | INFO |       [Optuna] Tuning Differential LRs and Lambda EWC on Source...
+2026-08-01 03:44:57,587 | INFO |       [Optuna] Best Params: {'base_lr': 0.0002978690443779047, 'mag_lr_multiplier': 27.051597300552107, 'lambda_ewc': 11.097959825684438} | Best Source Val Acc: 0.9886
+2026-08-01 03:44:57,587 | INFO |     --> Evaluating 0-shot
+2026-08-01 03:44:57,587 | INFO |     --> Evaluating 1-shot
+2026-08-01 03:45:05,113 | INFO |     --> Evaluating 5-shot
+2026-08-01 03:45:16,118 | INFO |     --> Evaluating 20-shot
+2026-08-01 03:45:35,355 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2024
+========================================
+2026-08-01 03:45:35,385 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-01 03:45:54,929 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.3881
+2026-08-01 03:45:54,929 | INFO |       Computing Fisher diagonal on Source Data...
+2026-08-01 03:45:56,347 | INFO |       [Optuna] Tuning Differential LRs and Lambda EWC on Source...
+2026-08-01 03:46:10,018 | INFO |       [Optuna] Best Params: {'base_lr': 1.4972218092017836e-05, 'mag_lr_multiplier': 8.015706301225432, 'lambda_ewc': 293.83828161200756} | Best Source Val Acc: 0.9859
+2026-08-01 03:46:10,018 | INFO |     --> Evaluating 0-shot
+2026-08-01 03:46:10,018 | INFO |     --> Evaluating 1-shot
+2026-08-01 03:46:17,518 | INFO |     --> Evaluating 5-shot
+2026-08-01 03:46:27,167 | INFO |     --> Evaluating 20-shot
+2026-08-01 03:46:43,683 | INFO | 
+
+### TEMPORAL Domain Shift: FISHER-DORA
+
+2026-08-01 03:46:43,683 | INFO | | Foundation Model | Rank | Shots | Frozen Acc | NaiveDoRA Acc | FisherDoRA Acc | FisherDoRA F1 | $\Delta$ Accuracy | Verdict |
+2026-08-01 03:46:43,683 | INFO | |---|---|---|---|---|---|---|---|---|
+2026-08-01 03:46:43,683 | INFO | | **PRITHVI** | 16 | 1 | 39.00% | 40.13% | 41.40% | 24.24% | +2.40% | FAILED |
+2026-08-01 03:46:43,683 | INFO | | **PRITHVI** | 16 | 5 | 39.00% | 41.27% | 43.63% | 25.05% | +4.64% | FAILED |
+2026-08-01 03:46:43,684 | INFO | | **PRITHVI** | 16 | 20 | 39.00% | 52.98% | 52.87% | 28.70% | +13.87% | FAILED |
+2026-08-01 03:46:43,684 | INFO | 
+
+2026-08-01 03:46:43,694 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_0
+========================================
+2026-08-01 03:46:48,314 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-01 03:47:04,249 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.6174
+2026-08-01 03:47:04,249 | INFO |       Computing Fisher diagonal on Source Data...
+2026-08-01 03:47:05,806 | INFO |       [Optuna] Tuning Differential LRs and Lambda EWC on Source...
+2026-08-01 03:47:19,729 | INFO |       [Optuna] Best Params: {'base_lr': 3.554363144738105e-05, 'mag_lr_multiplier': 23.510945661217537, 'lambda_ewc': 1073.956628865363} | Best Source Val Acc: 0.9819
+2026-08-01 03:47:19,729 | INFO |     --> Evaluating 0-shot
+2026-08-01 03:47:19,729 | INFO |     --> Evaluating 1-shot
+2026-08-01 03:47:25,878 | INFO |     --> Evaluating 5-shot
+2026-08-01 03:47:35,599 | INFO |     --> Evaluating 20-shot
+2026-08-01 03:47:52,508 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_1
+========================================
+2026-08-01 03:47:52,540 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-01 03:48:12,702 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.6687
+2026-08-01 03:48:12,702 | INFO |       Computing Fisher diagonal on Source Data...
+2026-08-01 03:48:14,268 | INFO |       [Optuna] Tuning Differential LRs and Lambda EWC on Source...
+2026-08-01 03:48:27,928 | INFO |       [Optuna] Best Params: {'base_lr': 0.00028198086645457793, 'mag_lr_multiplier': 24.537994496402018, 'lambda_ewc': 3552.089460516414} | Best Source Val Acc: 0.9882
+2026-08-01 03:48:27,929 | INFO |     --> Evaluating 0-shot
+2026-08-01 03:48:27,929 | INFO |     --> Evaluating 1-shot
+2026-08-01 03:48:35,384 | INFO |     --> Evaluating 5-shot
+2026-08-01 03:48:45,498 | INFO |     --> Evaluating 20-shot
+2026-08-01 03:49:02,591 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_2
+========================================
+2026-08-01 03:49:02,622 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-01 03:49:22,980 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.6812
+2026-08-01 03:49:22,980 | INFO |       Computing Fisher diagonal on Source Data...
+2026-08-01 03:49:24,558 | INFO |       [Optuna] Tuning Differential LRs and Lambda EWC on Source...
+2026-08-01 03:49:38,271 | INFO |       [Optuna] Best Params: {'base_lr': 8.288491857738964e-05, 'mag_lr_multiplier': 2.3421456492385393, 'lambda_ewc': 814.4409845023011} | Best Source Val Acc: 0.9837
+2026-08-01 03:49:38,271 | INFO |     --> Evaluating 0-shot
+2026-08-01 03:49:38,272 | INFO |     --> Evaluating 1-shot
+2026-08-01 03:49:44,430 | INFO |     --> Evaluating 5-shot
+2026-08-01 03:49:54,485 | INFO |     --> Evaluating 20-shot
+2026-08-01 03:50:11,444 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_3
+========================================
+2026-08-01 03:50:11,477 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-01 03:50:31,529 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.7351
+2026-08-01 03:50:31,529 | INFO |       Computing Fisher diagonal on Source Data...
+2026-08-01 03:50:33,098 | INFO |       [Optuna] Tuning Differential LRs and Lambda EWC on Source...
+2026-08-01 03:50:46,774 | INFO |       [Optuna] Best Params: {'base_lr': 1.4723229275613353e-05, 'mag_lr_multiplier': 1.6026901705985566, 'lambda_ewc': 1113.1141684223974} | Best Source Val Acc: 0.9867
+2026-08-01 03:50:46,774 | INFO |     --> Evaluating 0-shot
+2026-08-01 03:50:46,774 | INFO |     --> Evaluating 1-shot
+2026-08-01 03:50:54,324 | INFO |     --> Evaluating 5-shot
+2026-08-01 03:51:04,441 | INFO |     --> Evaluating 20-shot
+2026-08-01 03:51:22,138 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_4
+========================================
+2026-08-01 03:51:22,169 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-01 03:51:42,475 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.7358
+2026-08-01 03:51:42,476 | INFO |       Computing Fisher diagonal on Source Data...
+2026-08-01 03:51:44,057 | INFO |       [Optuna] Tuning Differential LRs and Lambda EWC on Source...
+2026-08-01 03:51:57,809 | INFO |       [Optuna] Best Params: {'base_lr': 2.0415331931054444e-05, 'mag_lr_multiplier': 13.534166388499015, 'lambda_ewc': 1459.3986233644682} | Best Source Val Acc: 0.9857
+2026-08-01 03:51:57,809 | INFO |     --> Evaluating 0-shot
+2026-08-01 03:51:57,809 | INFO |     --> Evaluating 1-shot
+2026-08-01 03:52:03,740 | INFO |     --> Evaluating 5-shot
+2026-08-01 03:52:09,675 | INFO |     --> Evaluating 20-shot
+2026-08-01 03:52:23,833 | INFO | 
+
+### SPATIAL Domain Shift: FISHER-DORA
+
+2026-08-01 03:52:23,834 | INFO | | Foundation Model | Rank | Shots | Frozen Acc | NaiveDoRA Acc | FisherDoRA Acc | FisherDoRA F1 | $\Delta$ Accuracy | Verdict |
+2026-08-01 03:52:23,834 | INFO | |---|---|---|---|---|---|---|---|---|
+2026-08-01 03:52:23,834 | INFO | | **PRITHVI** | 16 | 1 | 68.76% | 69.11% | 69.34% | 52.73% | +0.58% | SUCCESS |
+2026-08-01 03:52:23,834 | INFO | | **PRITHVI** | 16 | 5 | 68.76% | 69.63% | 70.00% | 53.35% | +1.24% | SUCCESS |
+2026-08-01 03:52:23,834 | INFO | | **PRITHVI** | 16 | 20 | 68.76% | 71.17% | 71.81% | 52.56% | +3.05% | SUCCESS |
+2026-08-01 03:52:23,834 | INFO | 
+

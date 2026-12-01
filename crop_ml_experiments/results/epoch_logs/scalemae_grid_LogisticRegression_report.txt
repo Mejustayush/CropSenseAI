@@ -1,0 +1,25 @@
+=== LogisticRegression | model=scalemae ===
+Params: {'penalty': 'l2', 'C': 0.01}
+
+Accuracy : 0.0704
+F1 macro : 0.0164
+Kappa    : 0.0000
+
+                precision    recall  f1-score   support
+
+       Alfalfa       0.07      1.00      0.13        72
+        Barley       0.00      0.00      0.00         0
+         Beans       0.00      0.00      0.00        48
+        Clover       0.00      0.00      0.00        52
+          Corn       0.00      0.00      0.00        16
+        Fallow       0.00      0.00      0.00         0
+Grass_mixtures       0.00      0.00      0.00         0
+       Pasture       0.00      0.00      0.00        71
+      Rapeseed       0.00      0.00      0.00       303
+       Soybean       0.00      0.00      0.00       329
+     Sunflower       0.00      0.00      0.00         0
+         Wheat       0.00      0.00      0.00       132
+
+      accuracy                           0.07      1023
+     macro avg       0.01      0.08      0.01      1023
+  weighted avg       0.00      0.07      0.01      1023

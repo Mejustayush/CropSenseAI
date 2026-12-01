@@ -1,0 +1,85 @@
+Date: 23 June 2026
+
+=========================================
+CURRENT STANDING & IMMEDIATE TASKS
+=========================================
+
+1. DEBUGGING CROSS-VALIDATION SCRIPT (Immediate Priority)
+- File: c:\Desktop\ui_crop_clf\crop_ml_experiments\scripts\13_fisher_lora_grid_cv.py
+- Problem: The accuracy is degrading instead of increasing during the cross-validation testing. so maybe there is a bug in the code that needs to be fixed before continuing.
+- Details: The script currently runs grid search across all models, ranks (4, 8, 16), and shots (0, 1, 5, 10, 15, 20) for both temporal and spatial cross-validation. It outputs a detailed table (Acc, F1, etc.) and plots mapping Rank vs. Shot vs. Accuracy.
+
+2. CROSS-VALIDATION IMPLEMENTATION & STRATEGY
+We must strictly implement two types of cross-validation:
+- Temporal (Time-wise) Split: "Leave-one-year-out" using the 2021, 2022, 2023, and 2024 data. Validates performance across different time periods.
+- Spatial (Location-wise) Split: Divide the dataset (~250 patches) into 5 parts based on spatial locations or clusters (e.g., train on A, B, C; test on D). Crucially, ensure zero overlap between training and testing patches to completely avoid "spatial data leakage".
+- Note: Splitting the dataset only requires modifying the data preprocessing code; the core pipeline stays exactly the same.
+
+3. DATASET PROCESSING (THE "UP DATASET")
+- Task: Write 2 background script to extract embeddings for the new, larger UP dataset  and agrifieldnet using its shapefiles/TIF files.
+- Restriction: DO NOT use random splitting on this new dataset.
+- Requirement: Implement "Smart Sampling" (location-wise clustering) to guarantee that polygons do not overlap between the train and test sets.
+- Note: We already wrote a script to fetch embeddings of the Rabi crop UP dataset using shapefiles. However, Mam thinks the DACIA dataset might be too small (causing our current issues), so we need to verify this pipeline on different datasets. We must find a way to get the pre-existing embeddings of AlphaEarth.
+
+4. PARAMETER GRIDS & TARGET METRICS FOR PEFT
+- Unsupervised methods failed, so we are using LoRA (Refer to: c:\Desktop\ui_crop_clf\crop_ml_experiments\docs\google_doc.txt for detailed history).
+- Shot Generalization Grid: Do not arbitrarily stick to 20-shot. Systematically test configurations for 0-shot, 1-shot, 5-shot, 10-shot, 15-shot, and 20-shot.
+- Rank Variations Grid: Test LoRA rank r ∈ {4, 8, 16}.
+- Target Matrix Locations: Test across distinct target matrix locations (Q only, V only, Q+V, Q+K+V).{i think this requireed to chaange our pipeline as we are currently using the freeze method so we can write the code for it if possible in separtefolder and later try it }
+- Target Metrics: Evaluate specific target metrics (like query values) to see how each configuration performs individually. 
+5. ADVANCED RANK ADAPTATIONS & META-LEARNING
+- Rank Adaptations: We must validate if LoRA is truly the best. Implement and run IA³ and AdaLoRA alongside standard LoRA.
+- ProtoNet / MAML-based Projection Head: Implement this method. The goal is unsupervised meta-learning directly on the embeddings without fully fine-tuning the model. This avoids expensive fine-tuning and ensures lightning-fast response times for live user queries in the UI.{but we must achieve thsi goal honestly without any data leakge or cheating, if by using unsupervised methods not possible its ok but we must be honest with our results we cant use any data of the test dataset. }
+- Application: Run ProtoNet and the three rank adaptations on the newly extracted UP dataset embeddings.
+
+6. DOCUMENTATION & COMPREHENSIVE FLOWCHART
+- Task: Draw a comprehensive block diagram / flowchart detailing everything done over the last 3 weeks for the professor/research paper. As i need to present in forn of professor what i done , what problem i face and whay alternateive i choose etc etc 
+- Required Details: Include every micro-level detail: inputs, outputs, applied methods, failed methods (and why they failed), and the justification for the next step.
+- Must Include: Fixes for Prithvi/Chroma bands, Maximum Likelihood Label Shift (MLLS), Evidential Deep Learning (EDL), Node Laplacian (NAP), the working pipeline, LoRA ranks used, and shot generalizations and many more things.
+- Resources: Utilize the `docs` folder and `google_doc.txt` (which contains day-wise work from the initial spectral adapter project to the current one). the spectral adapter work is differnt form this project.
+
+=========================================
+PIPELINE METHODOLOGIES & FUTURE TASKS
+=========================================
+
+We need to implement the complete pipeline for the following methods and generate specific experiments:
+
+Method 1: Foundation encoder as frozen feature extractor + linear probe
+- Models: Prithvi, SatMAE, Scale-MAE, DOFA.
+- Probes: LogisticRegression, XGBoost, kNN (k=20), MLP.
+- Metrics: OA, Macro F1, Kappa, Per-class F1, Inference speed, Embedding dimension, Confusion matrix, Training time.
+
+Method 2: Meta-learning projection head (ProtoNet/MAML)
+- Note: Not meta-training the whole foundation model, only the lightweight projection MLP.
+
+Method 3.3: Continual learning with DER++
+- Check Negative Backward Transfer (BWT) / forgetting. Prove DER++ has less forgetting than EWC alone or naive fine-tuning.
+
+Method 3.4: Temporal attribution for XAI
+- Apply Captum on the temporal attention weights.
+
+// some of the script are alredy done, we have run our expeiments till the nnpu and fisher lora and earlier i found out that the unsupervised is not working so we used the fisher lroa and it woked so then my mam told me to some mroe experimet to validate lora, cv etc etc so form here we need to debug wrote new script etc.
+
+Future Experiments Overview:
+- Experiments 4.1: Baseline vs. meta-head on AgriFieldNet (Table 2).
+- Experiments 4.2: CL ablation: EWC vs DER++ vs naive FT (Table 3).
+- Experiments 4.3: Few-shot generalization: 1-shot, 5-shot, 10-shot (Table 4).
+
+Future Tasks (if possible we can wrote the scipt for it now in an separte folder and later we use them):
+- Cross-Modal Foundation Model Auditing: Evaluate AlphaEarth against others (Prithvi, CROMA, DOFA) using Centered Kernel Alignment (CKA) and SVCCA.
+- Fusion Decision Rule: If CKA is [0.5, 0.7] -> Early Fusion/MoE. If CKA > 0.7 -> Retain single highest-performing model.
+- Optimization Diagnostics: Plot validation accuracy against total trainable parameter counts.
+- Uncertainty Mapping: MC Dropout vs Deep Ensembles vs Bayesian LoRA; compute ECE, NLL, AURC. Joint four-component decomposition (epistemic, aleatoric, spatial, domain).
+
+Context on Failures & Diagnosis (To be documented in Flowchart):
+- Temporal-Spatial Confounding & Massive Label Shift: ("Corn Bias" Trap) Global prior P(Y) forcing unknown features to dominant classes.
+- Missing Local Conditioning: Phenological covariates shifting (P(X|Y) failure).
+- Post-Hoc Diagnosis (MLLS): Bayesian correction. If Accuracy recovers >70%, it's pure label prior shift.
+- Evidential Deep Learning (EDL): Swap linear layer for EDL head (Dirichlet distribution) to compute epistemic uncertainty.
+- GTCR Node Laplacian: Patch-Topology Manifest Graph to smooth spatial transitions.
+- Group Sparse Projection (L2,1 norm): Zeros out shift-sensitive feature dimensions.
+- nnPU Loss Optimization Loop: Realignment treating 2024 as Unlabeled (U).
+- Fisher-Regularized LoRA Adaptation: FIM used as EWC penalty during backprop to preserve structural knowledge.
+
+
+// you can see the docs, resluts, etc folder to better and better understanding.

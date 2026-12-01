@@ -1,0 +1,152 @@
+2026-06-26 21:06:33,473 | INFO | Run ID: 20260626_210633 | Log: /home/priyanka/crop_ml_experiments/results/logs/01_embeddings_v5_20260626_210633.log
+2026-06-26 21:06:33,475 | INFO | ============================================================
+2026-06-26 21:06:33,475 | INFO | DACIA5 FM Embedding Generation v5 | Run ID: 20260626_210633
+2026-06-26 21:06:33,475 | INFO | Models : ['prithvi', 'dofa', 'croma', 'agrifm', 'scalemae', 'satmae', 'terramind', 'terrafm', 'olmoearth', 'gse', 'tessera', 'universat']
+2026-06-26 21:06:33,475 | INFO | Resume : True
+2026-06-26 21:06:33,475 | INFO | NAS dir: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_dacia
+2026-06-26 21:06:33,475 | INFO | ============================================================
+2026-06-26 21:06:33,475 | INFO |   OK Train S2: /home/priyanka/crop_ml_experiments/data/DACIA5/Dataset_DACIA5/32x32_patches/32x32_SAR+MSI_patches/problem1/training_2020-2023/sentinel2_patches_tiff
+2026-06-26 21:06:33,475 | INFO |   OK Test S2: /home/priyanka/crop_ml_experiments/data/DACIA5/Dataset_DACIA5/32x32_patches/32x32_SAR+MSI_patches/problem1/test_2024/sentinel2_patches_tiff
+2026-06-26 21:06:33,475 | INFO |   OK Train CSV: /home/priyanka/crop_ml_experiments/data/DACIA5/Dataset_DACIA5/32x32_patches/32x32_SAR+MSI_patches/problem1/training_2020-2023/train.csv
+2026-06-26 21:06:33,476 | INFO |   OK Test CSV: /home/priyanka/crop_ml_experiments/data/DACIA5/Dataset_DACIA5/32x32_patches/32x32_SAR+MSI_patches/problem1/test_2024/test.csv
+2026-06-26 21:06:33,605 | INFO | Device : cuda
+2026-06-26 21:06:33,605 | INFO | Building global class name list from CSVs...
+2026-06-26 21:06:33,855 | INFO | Global class names (12): ['Alfalfa', 'Barley', 'Beans', 'Clover', 'Corn', 'Fallow', 'Grass_mixtures', 'Pasture', 'Rapeseed', 'Soybean', 'Sunflower', 'Wheat']
+2026-06-26 21:06:33,856 | INFO | 
+=======================================================
+2026-06-26 21:06:33,856 | INFO |   [1/12] PRITHVI | route=rs_embed_standard | dim=768
+2026-06-26 21:06:33,856 | INFO | =======================================================
+2026-06-26 21:06:33,856 | INFO | Loading TRAIN patches (bands=[1, 2, 3, 8, 10, 11])...
+2026-06-26 21:06:33,865 | INFO | CSV: train.csv (5431 rows)
+2026-06-26 21:06:34,084 | INFO | Matched 5431 tiff files to CSV
+2026-06-26 21:06:44,576 | INFO | HTTP Request: HEAD https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-100M-TL/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-06-26 21:06:44,620 | INFO | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/ibm-nasa-geospatial/Prithvi-EO-2.0-100M-TL/2c84e383194986040f883cc43d7869002c425e1b/config.json "HTTP/1.1 200 OK"
+2026-06-26 21:06:47,438 | INFO | HTTP Request: HEAD https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-100M-TL/resolve/main/Prithvi_EO_V2_100M_TL.pt "HTTP/1.1 302 Found"
+2026-06-26 21:06:47,439 | WARNING | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-06-26 21:06:48,219 | INFO | prithvi: embedding shape = (768,)
+2026-06-26 21:07:28,029 | INFO | Saved prithvi_train_X.npy (5431, 768)
+2026-06-26 21:07:28,030 | INFO | Loading TEST patches (bands=[1, 2, 3, 8, 10, 11])...
+2026-06-26 21:07:28,035 | INFO | CSV: test.csv (1023 rows)
+2026-06-26 21:07:28,079 | INFO | Matched 1023 tiff files to CSV
+2026-06-26 21:07:29,876 | INFO | prithvi: embedding shape = (768,)
+2026-06-26 21:07:37,311 | INFO | Saved prithvi_test_X.npy (1023, 768)
+2026-06-26 21:07:37,312 | INFO | ✅ PRITHVI done in 63.5s (11.7 ms/sample)
+2026-06-26 21:07:37,312 | INFO | 
+=======================================================
+2026-06-26 21:07:37,312 | INFO |   [2/12] DOFA | route=rs_embed_dofa | dim=768
+2026-06-26 21:07:37,312 | INFO | =======================================================
+2026-06-26 21:07:37,312 | INFO | Loading TRAIN patches for DOFA...
+2026-06-26 21:07:37,322 | INFO | CSV: train.csv (5431 rows)
+2026-06-26 21:07:37,542 | INFO | Matched 5431 tiff files to CSV
+2026-06-26 21:07:48,603 | INFO | HTTP Request: HEAD https://huggingface.co/earthflow/DOFA/resolve/main/DOFA_ViT_base_e100.pth "HTTP/1.1 302 Found"
+2026-06-26 21:08:23,472 | INFO | Saved dofa_train_X.npy (5431, 768)
+2026-06-26 21:08:23,472 | INFO | Loading TEST patches for DOFA...
+2026-06-26 21:08:23,476 | INFO | CSV: test.csv (1023 rows)
+2026-06-26 21:08:23,521 | INFO | Matched 1023 tiff files to CSV
+2026-06-26 21:08:31,586 | INFO | Saved dofa_test_X.npy (1023, 768)
+2026-06-26 21:08:31,586 | INFO | ✅ DOFA done in 54.3s (10.0 ms/sample)
+2026-06-26 21:08:31,587 | INFO | 
+=======================================================
+2026-06-26 21:08:31,587 | INFO |   [3/12] CROMA | route=rs_embed_standard | dim=768
+2026-06-26 21:08:31,587 | INFO | =======================================================
+2026-06-26 21:08:31,587 | INFO | Loading TRAIN patches (bands=None)...
+2026-06-26 21:08:31,596 | INFO | CSV: train.csv (5431 rows)
+2026-06-26 21:08:31,827 | INFO | Matched 5431 tiff files to CSV
+2026-06-26 21:08:41,435 | ERROR | ❌ FAILED croma: Unknown model 'croma'. Available: ['dofa', 'prithvi']. If this list is empty, ensure requested embedder module is importable (e.g. optional deps like torch/ee are installed).
+2026-06-26 21:08:41,436 | INFO | 
+=======================================================
+2026-06-26 21:08:41,436 | INFO |   [4/12] AGRIFM | route=rs_embed_standard | dim=768
+2026-06-26 21:08:41,437 | INFO | =======================================================
+2026-06-26 21:08:41,437 | INFO | Loading TRAIN patches (bands=[1, 2, 3, 4, 5, 6, 7, 8, 10, 11])...
+2026-06-26 21:08:41,445 | INFO | CSV: train.csv (5431 rows)
+2026-06-26 21:08:41,673 | INFO | Matched 5431 tiff files to CSV
+2026-06-26 21:09:15,277 | INFO | agrifm: embedding shape = (1024,)
+2026-06-26 21:11:45,790 | INFO | Saved agrifm_train_X.npy (5431, 1024)
+2026-06-26 21:11:45,790 | INFO | Loading TEST patches (bands=[1, 2, 3, 4, 5, 6, 7, 8, 10, 11])...
+2026-06-26 21:11:45,794 | INFO | CSV: test.csv (1023 rows)
+2026-06-26 21:11:45,839 | INFO | Matched 1023 tiff files to CSV
+2026-06-26 21:11:47,644 | INFO | agrifm: embedding shape = (1024,)
+2026-06-26 21:12:15,910 | INFO | Saved agrifm_test_X.npy (1023, 1024)
+2026-06-26 21:12:15,910 | INFO | ✅ AGRIFM done in 214.5s (39.5 ms/sample)
+2026-06-26 21:12:15,910 | INFO | 
+=======================================================
+2026-06-26 21:12:15,910 | INFO |   [5/12] SCALEMAE | route=rs_embed_standard | dim=1024
+2026-06-26 21:12:15,910 | INFO | =======================================================
+2026-06-26 21:12:15,911 | INFO | Loading TRAIN patches (bands=[1, 2, 3])...
+2026-06-26 21:12:15,920 | INFO | CSV: train.csv (5431 rows)
+2026-06-26 21:12:16,149 | INFO | Matched 5431 tiff files to CSV
+2026-06-26 21:12:27,408 | INFO | HTTP Request: HEAD https://huggingface.co/MVRL/scalemae-vitlarge-800/resolve/main/config.json "HTTP/1.1 404 Not Found"
+2026-06-26 21:12:31,623 | INFO | HTTP Request: HEAD https://huggingface.co/MVRL/scalemae-vitlarge-800/resolve/main/model.safetensors "HTTP/1.1 404 Not Found"
+2026-06-26 21:12:31,974 | INFO | HTTP Request: HEAD https://huggingface.co/MVRL/scalemae-vitlarge-800/resolve/main/pytorch_model.bin "HTTP/1.1 302 Found"
+2026-06-26 21:12:35,483 | INFO | scalemae: embedding shape = (1024,)
+2026-06-26 21:13:59,221 | INFO | Saved scalemae_train_X.npy (5431, 1024)
+2026-06-26 21:13:59,221 | INFO | Loading TEST patches (bands=[1, 2, 3])...
+2026-06-26 21:13:59,226 | INFO | CSV: test.csv (1023 rows)
+2026-06-26 21:13:59,269 | INFO | Matched 1023 tiff files to CSV
+2026-06-26 21:14:00,997 | INFO | scalemae: embedding shape = (1024,)
+2026-06-26 21:14:16,159 | INFO | Saved scalemae_test_X.npy (1023, 1024)
+2026-06-26 21:14:16,159 | INFO | ✅ SCALEMAE done in 120.2s (22.1 ms/sample)
+2026-06-26 21:14:16,160 | INFO | 
+=======================================================
+2026-06-26 21:14:16,160 | INFO |   [6/12] SATMAE | route=rs_embed_standard | dim=1024
+2026-06-26 21:14:16,160 | INFO | =======================================================
+2026-06-26 21:14:16,160 | INFO | Loading TRAIN patches (bands=[1, 2, 3])...
+2026-06-26 21:14:16,170 | INFO | CSV: train.csv (5431 rows)
+2026-06-26 21:14:16,394 | INFO | Matched 5431 tiff files to CSV
+2026-06-26 21:14:26,263 | INFO | HTTP Request: HEAD https://huggingface.co/MVRL/satmae-vitlarge-fmow-pretrain-800/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-06-26 21:14:26,310 | INFO | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/MVRL/satmae-vitlarge-fmow-pretrain-800/172006a2996d9756b418e788c059114394251e3a/config.json "HTTP/1.1 200 OK"
+2026-06-26 21:14:30,489 | INFO | HTTP Request: HEAD https://huggingface.co/MVRL/satmae-vitlarge-fmow-pretrain-800/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+2026-06-26 21:14:41,230 | INFO | satmae: embedding shape = (1024,)
+2026-06-26 21:16:01,581 | INFO | Saved satmae_train_X.npy (5431, 1024)
+2026-06-26 21:16:01,582 | INFO | Loading TEST patches (bands=[1, 2, 3])...
+2026-06-26 21:16:01,587 | INFO | CSV: test.csv (1023 rows)
+2026-06-26 21:16:01,635 | INFO | Matched 1023 tiff files to CSV
+2026-06-26 21:16:03,374 | INFO | satmae: embedding shape = (1024,)
+2026-06-26 21:16:18,434 | INFO | Saved satmae_test_X.npy (1023, 1024)
+2026-06-26 21:16:18,434 | INFO | ✅ SATMAE done in 122.3s (22.5 ms/sample)
+2026-06-26 21:16:18,435 | INFO | 
+=======================================================
+2026-06-26 21:16:18,435 | INFO |   [7/12] TERRAMIND | route=rs_embed_standard | dim=768
+2026-06-26 21:16:18,435 | INFO | =======================================================
+2026-06-26 21:16:18,435 | INFO | Loading TRAIN patches (bands=None)...
+2026-06-26 21:16:18,448 | INFO | CSV: train.csv (5431 rows)
+2026-06-26 21:16:18,678 | INFO | Matched 5431 tiff files to CSV
+2026-06-26 21:16:42,188 | INFO | HTTP Request: HEAD https://huggingface.co/ibm-esa-geospatial/TerraMind-1.0-small/resolve/main/TerraMind_v1_small.pt "HTTP/1.1 302 Found"
+2026-06-26 21:16:51,113 | INFO | terramind: embedding shape = (384,)
+2026-06-26 21:17:43,651 | INFO | Saved terramind_train_X.npy (5431, 384)
+2026-06-26 21:17:43,651 | INFO | Loading TEST patches (bands=None)...
+2026-06-26 21:17:43,656 | INFO | CSV: test.csv (1023 rows)
+2026-06-26 21:17:43,700 | INFO | Matched 1023 tiff files to CSV
+2026-06-26 21:17:45,503 | INFO | terramind: embedding shape = (384,)
+2026-06-26 21:17:55,438 | INFO | Saved terramind_test_X.npy (1023, 384)
+2026-06-26 21:17:55,439 | INFO | ✅ TERRAMIND done in 97.0s (17.9 ms/sample)
+2026-06-26 21:17:55,439 | INFO | 
+=======================================================
+2026-06-26 21:17:55,439 | INFO |   [8/12] TERRAFM | route=rs_embed_standard | dim=768
+2026-06-26 21:17:55,439 | INFO | =======================================================
+2026-06-26 21:17:55,439 | INFO | Loading TRAIN patches (bands=None)...
+2026-06-26 21:17:55,447 | INFO | CSV: train.csv (5431 rows)
+2026-06-26 21:17:55,666 | INFO | Matched 5431 tiff files to CSV
+2026-06-26 21:18:05,699 | INFO | HTTP Request: HEAD https://huggingface.co/MBZUAI/TerraFM/resolve/main/TerraFM-B.pth "HTTP/1.1 302 Found"
+2026-06-26 21:18:25,390 | INFO | terrafm: embedding shape = (768,)
+2026-06-26 21:19:10,612 | INFO | Saved terrafm_train_X.npy (5431, 768)
+2026-06-26 21:19:10,612 | INFO | Loading TEST patches (bands=None)...
+2026-06-26 21:19:10,616 | INFO | CSV: test.csv (1023 rows)
+2026-06-26 21:19:10,660 | INFO | Matched 1023 tiff files to CSV
+2026-06-26 21:19:12,474 | INFO | terrafm: embedding shape = (768,)
+2026-06-26 21:19:20,971 | INFO | Saved terrafm_test_X.npy (1023, 768)
+2026-06-26 21:19:20,971 | INFO | ✅ TERRAFM done in 85.5s (15.8 ms/sample)
+2026-06-26 21:19:20,972 | INFO | 
+=======================================================
+2026-06-26 21:19:20,972 | INFO |   [9/12] OLMOEARTH | route=rs_embed_standard | dim=192
+2026-06-26 21:19:20,972 | INFO | =======================================================
+2026-06-26 21:19:20,972 | INFO | Loading TRAIN patches (bands=None)...
+2026-06-26 21:19:20,981 | INFO | CSV: train.csv (5431 rows)
+2026-06-26 21:19:21,206 | INFO | Matched 5431 tiff files to CSV
+2026-06-26 21:19:31,032 | ERROR | ❌ FAILED olmoearth: Unknown model 'olmoearth'. Available: ['agrifm', 'dofa', 'prithvi', 'satmae', 'scalemae', 'terrafm', 'terramind']. If this list is empty, ensure requested embedder module is importable (e.g. optional deps like torch/ee are installed).
+2026-06-26 21:19:31,034 | INFO | 
+=======================================================
+2026-06-26 21:19:31,034 | INFO |   [10/12] GSE | route=rs_embed_cloud | dim=64
+2026-06-26 21:19:31,034 | INFO | =======================================================
+2026-06-26 21:19:31,034 | INFO | Cloud fetch: gse → canonical ID: gse
+2026-06-27 11:38:21,846 | WARNING | Sleeping 1.48 seconds before retry 1 of 5 for request: POST https://earthengine.googleapis.com/v1/projects/89049957773/value:compute?prettyPrint=false&alt=json, after 503

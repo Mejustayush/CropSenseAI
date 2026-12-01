@@ -1,0 +1,169 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="Pg4Z22eP0cwow3okganE" name="Page-1">
+    <mxGraphModel dx="3285" dy="811" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="440" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="h1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=12;fontColor=#666666;" value="&lt;b&gt;1. Inputs&lt;/b&gt;" vertex="1">
+          <mxGeometry height="20" width="250" x="-50" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=12;fontColor=#666666;" value="&lt;b&gt;2. Diagnose&lt;/b&gt; &lt;font style=&quot;font-size:10px;&quot;&gt;no target labels&lt;/font&gt;" vertex="1">
+          <mxGeometry height="20" width="250" x="255" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="h3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=12;fontColor=#666666;" value="&lt;b&gt;3. Decide&lt;/b&gt;" vertex="1">
+          <mxGeometry height="20" width="230" x="428.75" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="h4" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=12;fontColor=#666666;" value="&lt;b&gt;4. Adapt&lt;/b&gt; &lt;font style=&quot;font-size:10px;&quot;&gt;n labels per class&lt;/font&gt;" vertex="1">
+          <mxGeometry height="20" width="480" x="630" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="h5" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=12;fontColor=#666666;" value="&lt;b&gt;5. Evaluate&lt;/b&gt;" vertex="1">
+          <mxGeometry height="20" width="330" x="945" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;arcSize=12;fontSize=11;" value="&lt;b&gt;Source split&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;abundant labels&lt;/font&gt;" vertex="1">
+          <mxGeometry height="38" width="90" x="40" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;arcSize=12;fontSize=11;" value="&lt;b&gt;Target split&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;unlabelled + n per class&lt;/font&gt;" vertex="1">
+          <mxGeometry height="38" width="90" x="40" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=center;arcSize=12;fontSize=11;" value="&lt;b&gt;Frozen foundation model&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;9 RSFMs, never updated&lt;br&gt;one embedding per sample&lt;br&gt;64–1024 dim, cached once&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="130" x="140" y="132.5" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="b1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#666666;rounded=1;" target="b2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="b3" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#666666;rounded=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="b2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;arcSize=12;fontSize=11;" value="&lt;b&gt;Prior skew s&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;max class share of the&lt;br&gt;estimated target prior&lt;/font&gt;" vertex="1">
+          <mxGeometry height="55" width="120" x="320" y="77.5" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;arcSize=12;fontSize=11;" value="&lt;b&gt;Symmetric KLD&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;Gaussian fit to source and&lt;br&gt;target embeddings&lt;/font&gt;" vertex="1">
+          <mxGeometry height="55" width="120" x="320" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;align=center;arcSize=12;fontSize=11;dashed=1;" value="&lt;b&gt;Discriminator AUC&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;flat across regimes,&lt;br&gt;NOT usable as a trigger&lt;/font&gt;" vertex="1">
+          <mxGeometry height="55" width="120" x="320" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="b2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#666666;rounded=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;" target="d1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="132.5" />
+              <mxPoint x="240" y="100" />
+            </Array>
+            <mxPoint x="290" y="170" as="sourcePoint" />
+            <mxPoint x="425" y="70" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="b2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#666666;rounded=1;" target="d2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="300" y="190" />
+              <mxPoint x="300" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="b2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#b85450;dashed=1;rounded=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;" target="d3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="237.5" y="270.01" />
+            </Array>
+            <mxPoint x="290" y="220" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="q1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="&lt;b&gt;s large?&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;prior skewed&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="102.5" x="492.5" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="q2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="&lt;b&gt;how large is d?&lt;/b&gt;" vertex="1">
+          <mxGeometry height="70" width="120" x="483.75" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="d1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#666666;rounded=1;" target="q1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#666666;fontSize=10;rounded=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="q2" value="no">
+          <mxGeometry relative="1" x="-0.2784" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="543.8" y="180" />
+              <mxPoint x="543.8" y="180" />
+            </Array>
+            <mxPoint x="543.75" y="150" as="sourcePoint" />
+            <mxPoint x="549.35" y="203.29" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="d2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#666666;rounded=1;" target="q2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hd" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=center;arcSize=12;fontSize=11;" value="&lt;b&gt;Classification head&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;Linear(d→256) → LayerNorm → GELU&lt;br&gt;→ dropout 0.3 → Linear(256→C)&lt;br&gt;the only trainable part&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="150" x="616" y="142.5" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#666666;rounded=1;dashed=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="hd">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="310.05" />
+              <mxPoint x="690" y="310.05" />
+              <mxPoint x="690" y="220.05" />
+              <mxPoint x="691.05" y="220.05" />
+            </Array>
+            <mxPoint x="220.00000000000045" y="230" as="sourcePoint" />
+            <mxPoint x="730.0000000000005" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=center;arcSize=12;fontSize=11;" value="&lt;b&gt;Adapter only&lt;/b&gt;&amp;nbsp;&amp;nbsp;λ → ∞&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;head weights held at θ*, lowest capacity&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="200" x="800" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=center;arcSize=12;fontSize=11;" value="&lt;b&gt;Adapter + anchored head&lt;/b&gt;&amp;nbsp;&amp;nbsp;λ = 1000&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;head weights move, pulled back toward θ* in proportion to F&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="200" x="798" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=center;arcSize=12;fontSize=11;" value="&lt;b&gt;Adapter + head&lt;/b&gt;&amp;nbsp;&amp;nbsp;λ = 0&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;head weights move freely, highest capacity&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="200" x="800" y="222.5" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="q1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#666666;fontSize=10;rounded=1;" target="t1" value="yes: do not adapt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="q2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#666666;fontSize=10;rounded=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="t2" value="small d">
+          <mxGeometry relative="1" x="-0.2266" y="-1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="780.02" y="230.02" />
+              <mxPoint x="780.02" y="210.05" />
+              <mxPoint x="900.02" y="210.05" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="q2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#666666;fontSize=10;rounded=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="t3" value="large d">
+          <mxGeometry relative="1" x="0.0319" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="543.8" y="290.04" />
+              <mxPoint x="900" y="290.04" />
+            </Array>
+            <mxPoint x="546.3157894736846" y="287.457510964912" as="sourcePoint" />
+            <mxPoint x="900.0000000000005" y="277.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ad" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=center;arcSize=8;fontSize=10;dashed=1;" value="&lt;b&gt;Adapter family&lt;/b&gt; inserted in both linear layers of the head&amp;nbsp; LoRA &amp;middot; DoRA &amp;middot; IA³&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot;&gt;3 families × 3 treatments = 9 configurations&lt;/font&gt;" vertex="1">
+          <mxGeometry height="38" width="200" x="800" y="301" as="geometry" />
+        </mxCell>
+        <mxCell id="ev" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;arcSize=12;fontSize=11;" value="&lt;b&gt;Accuracy on the held-out target rows&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;blocked cross-validation,&lt;br&gt;never on the n support rows&lt;/font&gt;" vertex="1">
+          <mxGeometry height="77.5" width="160" x="1030" y="137.5" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="t1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#666666;rounded=1;" target="ev">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="t2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#666666;rounded=1;" target="ev">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1090" y="190" />
+              <mxPoint x="1090" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="t3" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#666666;rounded=1;" target="ev">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lg" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=10;fontColor=#666666;" value="&lt;b&gt;green&lt;/b&gt; label-free measurement&amp;nbsp;&amp;nbsp;·&amp;nbsp;&amp;nbsp;&lt;b&gt;yellow&lt;/b&gt; decision&amp;nbsp;&amp;nbsp;·&amp;nbsp;&amp;nbsp;&lt;b&gt;orange&lt;/b&gt; treatment of the head&amp;nbsp;&amp;nbsp;·&amp;nbsp;&amp;nbsp;&lt;b&gt;red dashed&lt;/b&gt; measured but not usable" vertex="1">
+          <mxGeometry height="1" width="720" x="-40" y="320" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

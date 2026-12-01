@@ -1,0 +1,234 @@
+\chapter{The Web Application}
+\label{ch:webapp}
+
+An engineering objective ran alongside the research: expose the pipeline so that a non-programmer can
+select a field on a map and obtain a prediction. This chapter documents what was built.
+
+\begin{pendingbox}
+\textbf{This is an early prototype and is described as one.} A user can draw a polygon on a satellite
+map and receive a full end-to-end response, and the land-cover screening stage is real. \textbf{The
+classification head is not a trained model} - it is a fixed random projection - and the similarity
+search is synthetic. The larger system described in the original design documents (Qdrant vector
+retrieval, PostGIS storage, uncertainty maps, boundary subdivision, LLM explanation agents) is
+\textbf{not implemented}. What runs and what does not is stated explicitly in
+Section~\ref{sec:webapp-honest}.
+\end{pendingbox}
+
+%==============================================================================
+\section{Architecture}
+%==============================================================================
+
+Two independent processes, 2{,}606 lines total.
+
+\begin{table}[h]
+\centering
+\caption{Application modules, with line counts. \emph{Real} means the module does what its name says
+against a live external service or a correct algorithm; \emph{prototype} means it returns plausible
+values from a stub.}
+\label{tab:webapp-modules}
+\small
+\begin{tabular}{p{4.0cm}rp{2.0cm}p{5.8cm}}
+\toprule
+Module & Lines & Status & Responsibility \\
+\midrule
+\multicolumn{4}{l}{\textbf{Backend - FastAPI, Python}} \\
+\file{config.py}            & 55  & real & single source of truth; \texttt{.env} overrides \\
+\file{spatial\_utils.py}    & 70  & \textbf{real} & polygon repair, equal-area area check, centroid, bbox \\
+\file{main.py}              & 120 & real & one endpoint (\texttt{POST /predict}) $+$ \texttt{/health} \\
+\file{satellite\_fetcher.py}& 138 & \textbf{real} & CDSE Processing API; synthetic fallback \\
+\file{run\_phase1.py}       & 145 & real & CLI entry point, no UI needed \\
+\file{pipeline.py}          & 261 & mixed & the only orchestrator; steps 1--4 real, 5--7 stubbed \\
+\file{dynamic\_world.py}    & 292 & \textbf{real} & Earth Engine Dynamic World; mock fallback \\
+\midrule
+\multicolumn{4}{l}{\textbf{Frontend - React $+$ Vite}} \\
+\file{main.jsx}             & 10  & real & mount point \\
+\file{api.js}               & 30  & real & axios wrapper \\
+\file{MapView.jsx}          & 182 & \textbf{real} & Leaflet $+$ leaflet-draw $+$ Turf.js area check \\
+\file{index.css}            & 200 & real & design tokens, dark theme \\
+\file{Results.jsx}          & 295 & real & prediction dashboard \\
+\file{EarlyStopCard.jsx}    & 375 & real & rejection card when screening halts the pipeline \\
+\file{App.jsx}              & 433 & real & state, model selector, layout \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Request path}
+
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item User draws a polygon on a Leaflet satellite basemap (ESRI World Imagery, with a CARTO label
+      overlay).
+\item \textbf{Turf.js computes the area client-side} and the polygon turns red above 1~km$^2$ - immediate feedback with no round trip.
+\item \texttt{POST /predict} with \texttt{\{geometry, model\_id\}}. Pydantic rejects anything whose
+      \texttt{geometry.type} is not \texttt{Polygon}.
+\item \texttt{run\_pipeline()} executes the seven stages below.
+\item React renders \file{Results.jsx}, or \file{EarlyStopCard.jsx} when
+      \texttt{early\_stopped == true}.
+\end{enumerate}
+
+\subsection{The seven pipeline stages}
+
+Deliberately, \emph{one} function orchestrates everything - \texttt{run\_pipeline()} in
+\file{pipeline.py} - so that the flow can be read top to bottom in one place and the CLI
+(\file{run\_phase1.py}) exercises exactly the same path as the API.
+
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item \textbf{Spatial validation} - Shapely \texttt{make\_valid()} repairs self-intersections;
+      area is computed by reprojecting to \textbf{EPSG:6933}, an equal-area projection, rather than
+      measuring in degrees; \texttt{ValueError} above the 1~km$^2$ limit becomes HTTP 422.
+\item \textbf{Dynamic World land-cover check} - \emph{early stopping}, described below.
+\item \textbf{Satellite patch fetch} - CDSE Processing API, $64\times64$ px at 10~m, 6 bands
+      (\texttt{B02, B03, B04, B8A, B11, B12}), least-cloud mosaicking over the Rabi window
+      2023-11-01 to 2024-03-31.
+\item \textbf{NDVI} - mean $(\text{B8A}-\text{B04})/(\text{B8A}+\text{B04})$, retained as a
+      field-level indicator.
+\item \textbf{Embedding} - \texttt{dummy} or \texttt{prithvi}, selected per request.
+\item \textbf{Classification} - softmax over 7 crop classes. \textbf{Stub.}
+\item \textbf{Similarity search} - cosine against synthetic vectors. \textbf{Stub.}
+\end{enumerate}
+
+%==============================================================================
+\section{Two design decisions worth defending}
+%==============================================================================
+
+\subsection{Early stopping on land cover}
+
+This is the strongest idea in the application and it is fully implemented. Before any GPU work,
+\file{dynamic\_world.py} queries Google's Dynamic World 10~m land-cover collection over the polygon,
+takes the mean per-class probability, and halts unless the dominant class is cropland:
+
+\begin{lstlisting}[language=Python]
+PROCEED_CLASSES = {"crops"}
+WARN_CLASSES    = {"grass"}   # young crop or pasture - proceed, but flag it
+# water, trees, flooded_vegetation, shrub_and_scrub, built, bare,
+# snow_and_ice  ->  HALT
+\end{lstlisting}
+
+Three reasons this belongs in the design rather than in a to-do list:
+
+\textbf{It is the correct instrument, where NDVI is not.} A dense forest and a dense wheat field both
+have NDVI above $0.6$. NDVI measures greenness; Dynamic World separates trees from crops at pixel level.
+Using NDVI as a cropland gate would silently accept forest.
+
+\textbf{It converts the most common user error into a fast, informative response.} A user who draws over
+a river or a rooftop gets a dedicated card naming the detected class with its confidence, rather than a
+confident crop prediction for a rooftop. Requests that halt cost one Earth Engine call.
+
+\textbf{It fails safe in both directions.} If Earth Engine has no coverage, the pipeline proceeds
+\emph{with a warning} rather than blocking; if the whole query throws, it falls back to a mock and
+records \texttt{source: "mock"} in the response so the caller can tell. Grass proceeds but is flagged,
+because grass is genuinely ambiguous between pasture and young crop.
+
+\subsection{Graceful degradation everywhere external}
+
+Every external dependency has a fallback, and every fallback announces itself:
+
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item No CDSE credentials $\rightarrow$ synthetic patch with realistic per-band wheat reflectance
+      (B02 $\approx 0.05$, B8A $\approx 0.35$), printed warning.
+\item \texttt{EE\_ENABLED=false} $\rightarrow$ coordinate-heuristic mock, \texttt{source} field set.
+\item No GPU $\rightarrow$ \texttt{dummy} embedding, deterministic from patch statistics.
+\end{itemize}
+
+The result is that the full UI runs on a laptop with zero credentials, which is what made frontend work
+possible without server access. The design cost is that \textbf{a response cannot be trusted without
+checking its \texttt{source} field} - a mock and a real Dynamic World result are shaped identically.
+For a prototype that is the right trade; for anything user-facing the mock should be refused rather than
+silently substituted.
+
+\begin{lessonbox}
+The same property that makes this convenient is the property that made six extraction failures invisible
+in Chapter~\ref{ch:fm}: a fallback that returns plausible values is indistinguishable from success unless
+something forces the distinction. Here the \texttt{source} field is that something. In the research
+pipeline the equivalent is the distinct-row audit.
+\end{lessonbox}
+
+%==============================================================================
+\section{What runs and what does not}
+\label{sec:webapp-honest}
+%==============================================================================
+
+\begin{table}[h]
+\centering
+\caption{Honest capability statement. The middle column is what a demonstration actually shows.}
+\label{tab:webapp-status}
+\small
+\begin{tabular}{p{4.0cm}p{4.6cm}p{5.2cm}}
+\toprule
+Capability & Status & Detail \\
+\midrule
+Polygon drawing, editing, deletion & \textbf{works} & Leaflet-draw, satellite basemap, 1~km$^2$ enforced client- and server-side \\
+\addlinespace
+Area / centroid / bbox & \textbf{works, correct} & equal-area EPSG:6933, not degree-space \\
+\addlinespace
+Land-cover screening & \textbf{works} & real Earth Engine when configured; mock otherwise, flagged \\
+\addlinespace
+Sentinel-2 patch fetch & \textbf{works} & real CDSE Processing API; synthetic fallback \\
+\addlinespace
+NDVI & \textbf{works} & mean over patch \\
+\addlinespace
+Prithvi embedding & \textbf{code path exists} & loads \texttt{ibm-nasa-geospatial/Prithvi-100M}, cached after first call; needs GPU \\
+\addlinespace
+\textbf{Crop classification} & \textbf{NOT a trained model} & fixed random projection with seed 99, then softmax. \emph{The predicted class is not a prediction.} \\
+\addlinespace
+\textbf{Similarity search} & \textbf{synthetic} & compares the embedding against perturbed copies of itself; no vector database exists \\
+\addlinespace
+Vector retrieval (Qdrant) & \textbf{not implemented} & designed, not built \\
+Spatial storage (PostGIS) & \textbf{not implemented} & designed, not built \\
+Uncertainty maps & \textbf{not implemented} & \\
+Boundary subdivision & \textbf{not implemented} & \\
+LLM explanation agent & \textbf{not implemented} & \\
+Authentication, rate limiting, persistence & \textbf{not implemented} & single-process dev server \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The stub classifier deserves to be stated as bluntly as possible, because a screenshot of the dashboard
+looks like a working system:
+
+\begin{retiredbox}
+\textbf{No crop prediction produced by the web application means anything.}
+\texttt{pipeline.\_classify()} multiplies the embedding by a \texttt{default\_rng(99)} random matrix and
+takes a softmax. The output is deterministic, confident-looking, and unrelated to the crop in the
+polygon. The same applies to \texttt{\_mock\_similarity()}, which perturbs the query embedding and
+reports the cosine similarity to itself.
+
+The research pipeline's trained heads (Chapters~\ref{ch:frozen}, \ref{ch:peft}) have \textbf{never been
+connected to the web application}. Doing so is the first BTP task in Chapter~\ref{ch:future}.
+\end{retiredbox}
+
+%==============================================================================
+\section{Known gaps between the application and the research}
+%==============================================================================
+
+Three mismatches would have to be resolved before the trained heads could simply be dropped in, and
+they are worth recording because each is a small piece of work that is easy to overlook until it blocks
+the integration.
+
+\textbf{Patch geometry differs.} The application fetches $64\times64$ px; DACIA5 is $32\times32$ and the
+Rabi extraction uses a 160~m buffer ($320\times320$~m, i.e.\ $32\times32$ at 10~m). A head trained on
+$32\times32$ embeddings cannot consume a $64\times64$ patch without re-pooling.
+
+\textbf{Band set differs by model.} \texttt{config.S2\_BANDS} is the 6-band Prithvi contract. CROMA - the best DACIA5 backbone - needs Sentinel-1 as well, and UniverSat needs the 14-band fused tensor in
+S1-first order. The application currently cannot supply either.
+
+\textbf{Class sets differ.} \texttt{CROP\_LABELS} lists 7 classes (Wheat, Mustard, Sugarcane, Potato,
+Pea, Pigeon Pea, Chickpea/Lentil); the Rabi research set has 10 after the $\ge\!100$-sample filter, and
+DACIA5 has 8 entirely different ones. Any integration must pick a target class set and say so.
+
+\begin{btpbox}
+Ordered by value, the continuation work on this application is:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item \textbf{Replace \texttt{\_classify()} with a trained head} - a serialised
+      \texttt{WeightedMLPProbe} on Rabi embeddings, with the 10-class Rabi label set. This is the
+      difference between a demonstration and a tool, and it requires resolving the three mismatches
+      above.
+\item \textbf{Report honest confidence.} Given the Rabi results, the interface should show accuracy
+      against the majority baseline and $\kappa$, not a bare softmax maximum. A \pct{60}-accurate
+      10-class model displaying ``\pct{94} confident'' is actively misleading, and the stub currently
+      does exactly that.
+\item \textbf{Wire up real retrieval} - Qdrant with the cached research embeddings, so ``similar
+      fields'' returns actual parcels. The embeddings already exist; only the index does not.
+\item \textbf{Surface the early-stop reason in the UI more prominently}, and add the \texttt{source}
+      field to the visible response so a user can see whether the land-cover check was real.
+\end{enumerate}
+\end{btpbox}

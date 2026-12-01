@@ -1,0 +1,204 @@
+\chapter{Problem Formulation}
+\label{ch:problem}
+
+%==============================================================================
+\section{Task}
+%==============================================================================
+
+Let $x\in\mathbb{R}^{C\times H\times W}$ be a multispectral satellite patch covering an
+agricultural parcel and $y\in\{1,\dots,K\}$ its crop label. A frozen foundation model
+$f_\theta:\mathbb{R}^{C\times H\times W}\rightarrow\mathbb{R}^{d}$ maps the patch to an embedding
+$z=f_\theta(x)$, with $\theta$ fixed. A classification head $g_\phi:\mathbb{R}^{d}\rightarrow
+\Delta^{K-1}$ maps the embedding to a distribution over classes.
+
+The frozen-probe protocol fits $\phi$ only:
+\begin{equation}
+\hat\phi \;=\; \arg\min_{\phi}\ \sum_{i\in\mathcal{S}} \ell\!\left(g_\phi(f_\theta(x_i)),\,y_i\right),
+\label{eq:probe}
+\end{equation}
+where $\mathcal{S}$ is the source split. Because $\theta$ is fixed, $z_i$ can be precomputed once
+and cached, which is what makes the design attractive operationally: extraction costs hours,
+probing costs seconds.
+
+\begin{quote}\small
+\textbf{A consequence that is easy to forget and matters throughout.} Equation~\ref{eq:probe}
+measures the composition $g_\phi\circ f_\theta$, never $f_\theta$ alone. A frozen-embedding
+benchmark is a benchmark of \emph{embedding plus probe}. Chapter~\ref{ch:frozen} documents the case
+where this distinction changed a reported number by $25.8$ points and would have put a factual
+error in a paper.
+\end{quote}
+
+%==============================================================================
+\section{The two shifts, formally}
+%==============================================================================
+
+Write the source and target joint distributions as $p_{\mathcal{S}}(x,y)$ and
+$p_{\mathcal{T}}(x,y)$. Factorising two ways isolates the two classical shift families:
+\begin{align}
+p(x,y) &= p(y)\,p(x\mid y) && \text{label shift if } p_{\mathcal{S}}(y)\neq p_{\mathcal{T}}(y),\ p(x\mid y)\text{ stable} \\
+p(x,y) &= p(x)\,p(y\mid x) && \text{covariate shift if } p_{\mathcal{S}}(x)\neq p_{\mathcal{T}}(x),\ p(y\mid x)\text{ stable}
+\end{align}
+
+The distinction is not academic here, because the two demand different remedies. Label shift is
+correctable \emph{post hoc} with no weight updates - reweight the posterior by the estimated
+target prior ratio. Covariate shift is not; if the physical appearance of a class has changed, no
+reweighting of class frequencies recovers it.
+
+Chapter~\ref{ch:ood} settles which one this is, experimentally rather than by assumption. The short
+answer is covariate shift, which is why every prior-correction method in this report fails and why
+the project moved to representation-level adaptation.
+
+\subsection{Temporal shift}
+
+DACIA5 spans 2020--2024. Under leave-one-year-out cross-validation, one year is held out entirely:
+\begin{equation}
+\mathcal{S}=\{i: \text{year}_i \neq t\},\qquad \mathcal{T}=\{i: \text{year}_i = t\}.
+\end{equation}
+Physically, the shift arises from interannual weather variation, differing sowing dates, crop
+rotation, and atmospheric conditions at acquisition. Its signature in the data is that the
+\emph{same} field carries a \emph{different} label in a different year, and its spectral trajectory
+differs even where the label does not.
+
+\subsection{Spatial shift}
+
+Fields are partitioned into geographic groups and whole groups are held out:
+\begin{equation}
+\mathcal{S}=\{i: \text{group}_i \notin G_k\},\qquad \mathcal{T}=\{i: \text{group}_i \in G_k\}.
+\end{equation}
+
+The choice of group key \emph{is} the protocol, and choosing it casually silently decides how hard
+the benchmark is. This report contains a worked example of getting it wrong
+(Section~\ref{sec:patchid-defect}) and of the surprising result that correcting it barely moved the
+numbers (register~A6).
+
+\subsection{Why temporal shift is the harder problem}
+
+Measured on DACIA5, the same backbone loses $28$--$40$ accuracy points moving from spatial to
+temporal holdout. The asymmetry has a clean explanation: spatial holdout changes \emph{which
+fields} are seen while the mapping from spectra to crop identity is estimated on the same season,
+whereas temporal holdout changes the mapping itself. Section~\ref{sec:spatial-easy} argues from the
+group-key experiment that DACIA5 spatial holdout is genuinely easy rather than merely leaky.
+
+%==============================================================================
+\section{Adaptation regimes}
+%==============================================================================
+
+Three regimes are separated by how many target labels are available, and each is a different
+chapter.
+
+\begin{table}[h]
+\centering
+\caption{Adaptation regimes investigated, with the chapter reporting each.}
+\label{tab:regimes}
+\small
+\begin{tabular}{p{3.0cm}p{2.4cm}p{6.4cm}c}
+\toprule
+Regime & Target labels & Methods & Chapter \\
+\midrule
+Zero-shot / frozen & none & Probe fitted on source only & \ref{ch:frozen} \\
+\addlinespace
+Unsupervised DA & none, target $x$ available
+& MLLS, EDL, GTCR, $\ell_{2,1}$, nnPU, DISC, EviPU, OpenMatch SOCR, ZeroMatch, Optimal Transport
+& \ref{ch:uda} \\
+\addlinespace
+Few-shot PEFT & $n$ per class, $n\in\{1,5,10,15,20\}$
+& LoRA, DoRA, IA\textsuperscript{3}, AdaLoRA, unfrozen, and Fisher-regularised variants
+& \ref{ch:peft} \\
+\addlinespace
+Metric-based & $n$ per class, no weight update & ProtoNet & \ref{ch:meta} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The few-shot setting is the operationally realistic one for the application that motivated this
+work. A field officer can label a handful of parcels per crop in a new district; nobody is going to
+label ten thousand.
+
+%==============================================================================
+\section{Fusion, formally}
+%==============================================================================
+
+Given $M$ backbones producing embeddings $z^{(1)},\dots,z^{(M)}$ for the same parcel, four
+combination families were evaluated. The distinction between them is \emph{where} in the pipeline
+information is combined.
+
+\paragraph{Late fusion - Top-$K$ averaging.} Fit an independent probe per backbone, then average
+the posteriors of the $K$ best members as ranked by an honest source-side score:
+\begin{equation}
+\bar{p}(y\mid x) \;=\; \frac{1}{K}\sum_{m\in\mathcal{K}} g_{\phi_m}\!\left(z^{(m)}\right),
+\qquad \hat y=\arg\max_y \bar p(y\mid x).
+\end{equation}
+
+\paragraph{Late fusion - score-weighted.} As above, with weights sharpened from the source
+scores $s_m$ by a temperature $T$:
+\begin{equation}
+w_m=\frac{\exp(s_m/T)}{\sum_{m'}\exp(s_{m'}/T)},\qquad
+\bar p = \sum_m w_m\, g_{\phi_m}\!\left(z^{(m)}\right).
+\end{equation}
+The temperature matters more than it appears. With the naive $w_m=s_m/\sum s_{m'}$, accuracies in a
+narrow band give near-uniform weights - $0.60$ against $0.65$ yields $0.48/0.52$ - so
+``weighted'' fusion silently becomes an unweighted mean under another name.
+Section~\ref{sec:weighted-degenerate} shows that fixing this revealed a degeneracy rather than
+producing a gain, which is the more useful outcome.
+
+\paragraph{Early fusion - SVE.} Concatenate raw embeddings, standardise, project with truncated
+SVD, and classify in the reduced space:
+\begin{equation}
+z^{\text{cat}}=\left[z^{(1)};\dots;z^{(M)}\right]\in\mathbb{R}^{\sum_m d_m},
+\qquad z^{\text{sve}}=U_r^{\!\top} \,\mathrm{std}(z^{\text{cat}}).
+\end{equation}
+SVD maximises retained \emph{variance}, which is not the same as class separation - the
+distinction that Section~\ref{sec:sve-fails} shows to be decisive.
+
+\paragraph{Learned late fusion - stacking.} Fit a meta-classifier on the concatenated
+\emph{out-of-fold} posteriors of every member:
+\begin{equation}
+h_\psi\!\left(\left[g_{\phi_1}(z^{(1)});\dots;g_{\phi_M}(z^{(M)})\right]\right).
+\end{equation}
+Out-of-fold construction is not an optimisation detail but a correctness requirement: a
+meta-learner trained on in-fold predictions sees members as far more accurate than they will be at
+test time and learns to trust them unconditionally.
+
+\subsection{The criterion for success}
+
+The comparison that matters is against the \textbf{best single model selected honestly} - by
+inner cross-validation on the training split, never by test accuracy. Beating the \emph{average}
+member is automatic and uninformative (Equation~\ref{eq:ambiguity}); beating the best member is
+the only claim with operational content, because the best member is what a practitioner would
+otherwise deploy.
+
+This report therefore reports, for every fusion method and every fold:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item the paired per-fold delta against \texttt{Best\_Single};
+\item win / tie / loss counts across folds;
+\item a paired $t$-test, accompanied by an explicit warning that with five folds it is
+      underpowered by construction and that the win count and effect size are the honest headline.
+\end{itemize}
+
+An \texttt{Oracle\_Single} baseline - the member with the best \emph{test} accuracy - is also
+computed. It is not a method, since it requires the labels being predicted, and it is deliberately
+excluded from every method table. Its only use is the gap to \texttt{Best\_Single}, the
+\textbf{selection regret}, which quantifies what honest selection costs. On DACIA5 that regret is
+exactly $0.0000$ across all ten folds; on Rabi it is $0.29$--$1.01$ points. Both pre-emptively
+close the reviewer question ``perhaps you simply picked the wrong backbone''.
+
+%==============================================================================
+\section{Deployment constraint}
+%==============================================================================
+
+One constraint shaped which methods were considered viable at all. The target application serves
+interactive requests: a user draws a polygon and expects a prediction. That rules out anything
+requiring per-request gradient computation, and makes the following the operative currencies:
+
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item \textbf{Trainable parameters} - PEFT methods add $\sim\!0.4\%$ of network parameters.
+\item \textbf{Inference latency} - measured at $7.1$--$11.0$~ms per patch across the backbones,
+      with PEFT adding under $2$~ms.
+\item \textbf{Adaptation cost} - a few hundred gradient steps on $\le\!200$ labelled examples,
+      which is minutes, not hours.
+\end{itemize}
+
+A method that needs the full source dataset present at adaptation time, or that must be re-fitted
+per request, is not deployable here regardless of its accuracy. This is why the report treats
+few-shot PEFT as the practically interesting regime and unsupervised DA as the scientifically
+interesting one.

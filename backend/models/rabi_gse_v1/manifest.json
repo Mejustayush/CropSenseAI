@@ -1,0 +1,20 @@
+{
+  "model_id": "rabi_gse_v1",
+  "backbone": "alphaearth",
+  "embed_dim": 64,
+  "n_classes": 10,
+  "version": "0.0.0-placeholder",
+  "placeholder": true,
+  "trained_on": "RANDOM VECTORS \u2014 carries no information",
+  "protocol": null,
+  "cv_scores": null,
+  "region_name": "Uttar Pradesh, India",
+  "region_bbox": [
+    77.0,
+    23.8,
+    84.7,
+    30.5
+  ],
+  "priority": 10,
+  "notes": "Structural placeholder so the API and UI can be built before the real head is trained. Replace with the bundle exported by crop_ml_experiments/scripts/25_export_serving_bundle.py."
+}

@@ -1,0 +1,25 @@
+=== MLP on prithvi ===
+Params: {'learning_rate_init': 0.001, 'hidden_layer_sizes': (128,), 'alpha': 0.001}
+
+Accuracy: 0.3851
+F1 macro: 0.2297
+Kappa: 0.2673
+
+                precision    recall  f1-score   support
+
+       Alfalfa       0.26      0.67      0.37        72
+        Barley       0.00      0.00      0.00         0
+         Beans       0.29      0.38      0.32        48
+        Clover       0.00      0.00      0.00        52
+          Corn       0.00      0.00      0.00        16
+        Fallow       0.00      0.00      0.00         0
+Grass_mixtures       0.00      0.00      0.00         0
+       Pasture       0.75      0.62      0.68        71
+      Rapeseed       0.37      0.04      0.07       303
+       Soybean       0.55      0.55      0.55       329
+     Sunflower       0.00      0.00      0.00         0
+         Wheat       0.44      0.70      0.54       132
+
+      accuracy                           0.39      1023
+     macro avg       0.22      0.25      0.21      1023
+  weighted avg       0.42      0.39      0.35      1023

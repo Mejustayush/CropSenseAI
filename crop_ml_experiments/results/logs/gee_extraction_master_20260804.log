@@ -1,0 +1,29 @@
+2026-08-04 08:54:50,752 | INFO | ============================================================
+2026-08-04 08:54:50,752 | INFO | Log file: /home/priyanka/crop_ml_experiments/results/logs/gee_extraction_master_20260804.log
+2026-08-04 08:54:50,752 | INFO | 🚀 GEE Extraction via rs-embed | Run ID: 20260804_085450
+2026-08-04 08:54:50,752 | INFO | Shapefile: /home/priyanka/UP_cm/Rabi_gt_2024_cleaned.shp
+2026-08-04 08:54:50,752 | INFO | Model: TESSERA | Workers: 8 | Backend: auto
+2026-08-04 08:54:50,752 | INFO | ============================================================
+2026-08-04 08:54:53,964 | INFO | ✅ Google Earth Engine initialized successfully.
+2026-08-04 08:54:53,965 | INFO | Loading shapefile...
+2026-08-04 08:54:54,220 | INFO | Total polygons: 24695
+2026-08-04 08:54:55,790 | INFO | Using device: cuda
+2026-08-04 08:54:55,791 | INFO | Loading TESSERA via rs-embed...
+2026-08-04 08:54:55,818 | INFO | Temporal spec: YEAR(2024) [annual model]
+2026-08-04 08:54:57,571 | INFO | Starting extraction with 8 concurrent workers...
+2026-08-04 09:23:46,123 | INFO | 💾 Saved Chunk 0000 → (500, 128)
+2026-08-04 09:43:10,926 | INFO | 💾 Saved Chunk 0001 → (500, 128)
+2026-08-04 10:04:02,164 | INFO | 💾 Saved Chunk 0002 → (500, 128)
+2026-08-04 10:16:34,266 | INFO | 💾 Saved Chunk 0003 → (500, 128)
+2026-08-04 10:27:07,040 | WARNING | Failed at global idx 2388 (Lon: 77.99892032951078, Lat: 28.555608149959163) - Error: Tiles have different CRS; cannot mosaic.
+2026-08-04 10:27:07,041 | WARNING | Failed at global idx 2389 (Lon: 77.99960054196492, Lat: 28.555411175801368) - Error: Tiles have different CRS; cannot mosaic.
+2026-08-04 10:28:37,431 | WARNING | Failed at global idx 2415 (Lon: 78.00001884902888, Lat: 28.639915400514095) - Error: Tiles have different CRS; cannot mosaic.
+2026-08-04 10:28:37,437 | INFO | 💾 Saved Chunk 0004 → (500, 128)
+2026-08-04 10:43:03,460 | INFO | 💾 Saved Chunk 0005 → (500, 128)
+2026-08-04 11:04:15,763 | INFO | 💾 Saved Chunk 0006 → (500, 128)
+2026-08-04 11:05:37,893 | WARNING | Failed at global idx 3529 (Lon: 77.66459664809085, Lat: 29.19592910764397) - Error: No tiles fetched; cannot mosaic.
+2026-08-04 11:05:37,893 | WARNING | Failed at global idx 3530 (Lon: 77.66081058826417, Lat: 29.18977242468713) - Error: No tiles fetched; cannot mosaic.
+2026-08-04 11:16:14,224 | INFO | 💾 Saved Chunk 0007 → (500, 128)
+2026-08-04 11:23:29,613 | INFO | 💾 Saved Chunk 0008 → (500, 128)
+2026-08-04 11:37:47,869 | INFO | 💾 Saved Chunk 0009 → (500, 128)
+2026-08-04 11:55:12,418 | INFO | 💾 Saved Chunk 0010 → (500, 128)

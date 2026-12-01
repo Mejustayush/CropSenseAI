@@ -1,0 +1,484 @@
+\chapter{Unsupervised Domain Adaptation: A Negative-Result Survey}
+\label{ch:uda}
+
+This chapter answers Q4: can the temporal shift be corrected with no target labels at all? Twelve
+methods spanning five method families were implemented and evaluated. \textbf{Eleven fail. One - OpenMatch SOCR - gives consistent positive transfer, and even that leaves an $8$-point gap to a
+20-shot supervised method.}
+
+The chapter is organised by \emph{mechanism} rather than by chronology, because the useful content is
+not the list of failures but the identification of \emph{why} each family fails on this problem. Three
+distinct mechanisms account for all eleven.
+
+\begin{table}[h]
+\centering
+\caption{The twelve methods, grouped by family, with the outcome and the mechanism. $\Delta$ is
+temporal accuracy change on CROMA unless stated. \textbf{Baselines are not comparable across rows} - see Section~\ref{sec:baseline-warning}.}
+\label{tab:uda-summary}
+\small
+\begin{tabular}{p{3.0cm}p{3.3cm}rp{5.4cm}}
+\toprule
+Family & Method & $\Delta$ & Mechanism of failure \\
+\midrule
+\multirow{2}{*}{\shortstack[l]{Posterior /\\prior correction}}
+ & MLLS & $-1.17$ & assumes label shift; shift is covariate \\
+ & nnPU realignment & $-0.88$ & anchor-class assumption unmet \\
+\midrule
+\multirow{2}{*}{\shortstack[l]{Graph / sparsity\\regularisation}}
+ & GTCR (Laplacian) & $-3.52$ & graph built in the shifted space \\
+ & GTCR $+\ \ell_{2,1}$ & $-8.70$ & as above, plus feature pruning on source \\
+\midrule
+\multirow{2}{*}{Feature modulation}
+ & DISC (FiLM) & $+2.40$ & genuine but small; head-level only \\
+ & DISC $+$ EDL $+$ nnPU & $\approx\!-13$ & compounded pipeline, no single owner \\
+\midrule
+\multirow{3}{*}{\shortstack[l]{Confidence-gated\\pseudo-labelling}}
+ & EviPU & $-1.23$ & \textbf{teacher confidently wrong} \\
+ & ZeroMatch & $-14.44$ & \textbf{teacher is 6 bad probes averaged} \\
+ & OpenMatch SOCR & $\mathbf{+5.75}$ & \textbf{works: uses no labels at all} \\
+\midrule
+\multirow{1}{*}{Geometric alignment}
+ & Sinkhorn OT & $\mathbf{-22.77}$ & \textbf{marginal alignment shreds classes} \\
+\midrule
+\multirow{2}{*}{Diagnostic only}
+ & EDL uncertainty & - & measurement, not a remedy (Ch.~\ref{ch:ood}) \\
+ & $\ell_{2,1}$ group sparsity & - & subsumed into GTCR above \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==============================================================================
+\section{A methodological warning that applies to this entire chapter}
+\label{sec:baseline-warning}
+%==============================================================================
+
+\begin{retiredbox}
+\textbf{The word ``Baseline'' means three different things across the scripts in this chapter, and
+the absolute numbers are therefore NOT comparable between methods.} This was discovered while writing
+this report and is register entry~D1.
+
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item \file{19\_disc\_cv.py}, \file{20\_evipu\_cv.py}, \file{21\_openmatch\_socr\_cv.py}: baseline
+      $=$ the student's own frozen \textbf{DISC head} trained on source. CROMA temporal
+      \pct{58.90}--\pct{61.66}.
+\item \file{22\_zeromatch\_stub\_cv.py}: baseline $=$ \textbf{argmax of the ensemble teacher} - the
+      averaged probabilities of six \emph{other} models' linear probes. CROMA temporal
+      \textbf{\pct{25.12}}.
+\item Chapter~\ref{ch:frozen}: baseline $=$ frozen \texttt{WeightedMLPProbe}. CROMA temporal
+      \pct{58.93}.
+\end{itemize}
+
+ZeroMatch's headline ``$+\pct{22.10}$ for CROMA'' is a gain over a \pct{25} ensemble vote, not over
+CROMA's own \pct{61.66} frozen head. Measured against the correct anchor, \textbf{ZeroMatch loses
+$14.44$ points}. The $+\pct{22.10}$ figure must not be quoted, and the same caution applies to
+ZeroMatch's spatial ``$+\pct{58.83}$''.
+\end{retiredbox}
+
+Consequently every $\Delta$ in this chapter is reported \emph{within} its own script's baseline, and
+cross-method comparison is done only on the \emph{adapted} absolute value against a single stated
+anchor (CROMA's frozen DISC head, \pct{61.66} temporal). A follow-up run that re-anchors all methods
+to one baseline is listed in Chapter~\ref{ch:future}.
+
+A second warning, applying to the GSE and Tessera rows in every table below:
+
+\begin{retiredbox}
+The UDA scripts label AlphaEarth ``DEAD'' ($\kappa = 0.000$, ``64-dim annual summaries too compressed
+for 8-class separation'') and Tessera ``SUSPICIOUS'' (``geographic identity leakage'', \pct{99.34}
+spatial). Both diagnoses are \textbf{wrong}. Both models are coordinate-keyed and DACIA5 has
+$\sim\!108$ distinct fields, so they receive $330$ and $373$ distinct vectors for $5{,}431$ patches
+(Table~\ref{tab:distinct-rows}). Measured train/test embedding overlap for Tessera is $0/1023$ - there is no coordinate memorisation. AlphaEarth is the \emph{best of eight models} on Rabi, where all
+centroids are distinct. Their DACIA5 rows are uninformative about the \emph{model} and are excluded
+from every average, as the original tables did - but for the right reason. Register~A7, A8.
+\end{retiredbox}
+
+%==============================================================================
+\section{Family 1: posterior and prior correction}
+%==============================================================================
+
+MLLS is reported in Chapter~\ref{ch:ood} as the diagnostic that established covariate shift. It is
+listed here for completeness: $-1.17$ to $+0.69$ accuracy points, with macro-$F_1$ and $\kappa$
+falling on all three backbones.
+
+\textbf{nnPU realignment} treats one class as a positive anchor and the target set as unlabelled,
+applying non-negative positive-unlabelled learning to re-estimate the decision boundary. Corn was
+chosen as the anchor with an estimated prior $p=0.1696$.
+
+\begin{table}[h]
+\centering
+\caption{nnPU realignment, DACIA5 2024 holdout. Source:
+\file{nnpu\_realignment\_results.json}.}
+\label{tab:nnpu}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Pre acc & Pre $F_1$ & Post acc & Post $F_1$ & $\Delta$ acc \\
+\midrule
+CROMA    & $44.97$ & $34.63$ & $44.09$ & $35.05$ & $-0.88$ \\
+Prithvi  & $39.39$ & $30.41$ & $37.83$ & $29.39$ & $-1.56$ \\
+DOFA     & $24.34$ & $21.91$ & $24.73$ & $22.63$ & $+0.39$ \\
+SatMAE   & $10.75$ & $\ \,5.27$ & $15.84$ & $\ \,8.14$ & $+5.09$ \\
+ScaleMAE & $\ \,7.04$ & $\ \,1.64$ & $\ \,7.04$ & $\ \,1.64$ & $\ \ 0.00$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two apparent gains are not gains. SatMAE's $+5.09$ starts from \pct{10.75} - below the
+\pct{12.5} chance level for 8 classes - so it is noise on a broken model. ScaleMAE's exact
+$0.00$ is the constant-embedding failure of Section~\ref{sec:fm-scalemae}: nothing can change its
+predictions because it has one input vector. On the three functioning backbones the method is neutral
+to mildly harmful.
+
+The mechanism is the same as MLLS's: nnPU adjusts a decision boundary in a feature space whose
+class-conditional structure has moved. Corn is also a poor anchor - its 2024 $F_1$ is $0.000$
+before adaptation - so the method is anchored on a class the model cannot find.
+
+%==============================================================================
+\section{Family 2: graph and sparsity regularisation}
+%==============================================================================
+
+GTCR adds a graph-Laplacian smoothness penalty over the target embeddings, encouraging nearby points
+to receive the same label, and was combined with an $\ell_{2,1}$ group-sparsity penalty to prune
+feature groups that do not transfer.
+
+\begin{table}[h]
+\centering
+\caption{GTCR Laplacian regularisation, DACIA5. \emph{Internal} is in-distribution, \emph{2024} is the
+temporal holdout. \emph{Centroid} is a nearest-class-centroid variant.
+Source: \file{gtcr\_laplacian\_results.json}.}
+\label{tab:gtcr}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{Baseline} & \multicolumn{2}{c}{$+$ GTCR} & \multicolumn{2}{c}{Centroid variant} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Model & internal & 2024 & internal & 2024 & internal & 2024 \\
+\midrule
+CROMA    & $97.07$ & $46.24$ & $97.71$ & $\mathbf{42.72}$ & $87.79$ & $42.91$ \\
+Prithvi  & $94.15$ & $39.39$ & $94.53$ & $39.00$ & $60.94$ & $15.15$ \\
+DOFA     & $95.93$ & $26.39$ & $95.93$ & $25.61$ & $75.19$ & $24.54$ \\
+SatMAE   & $38.68$ & $\ \,9.29$ & $38.80$ & $\ \,9.87$ & $\ \,2.93$ & $\ \,5.47$ \\
+ScaleMAE & $39.95$ & $\ \,7.04$ & $39.95$ & $\ \,7.04$ & $\ \,0.51$ & $\ \,5.08$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{findingbox}
+\textbf{GTCR improves in-distribution accuracy and degrades out-of-distribution accuracy}, on every
+functioning backbone. CROMA: internal $97.07\rightarrow97.71$ ($+0.64$) while 2024 falls
+$46.24\rightarrow42.72$ ($-3.52$). The script's own verdict for CROMA is
+\texttt{GTCR\_HARMFUL}.
+
+The mechanism is direct. The Laplacian graph is constructed from pairwise distances \emph{in the
+shifted embedding space}. Under covariate shift that space has moved, so the graph encodes the wrong
+neighbourhood structure, and smoothing over it propagates labels along incorrect edges. The stronger
+the regulariser, the more confidently the wrong structure is enforced - which is why the effect is
+harmful rather than merely neutral.
+\end{findingbox}
+
+Adding $\ell_{2,1}$ group sparsity does not rescue it. Under Optuna-tuned penalties
+(\file{group\_sparse\_results.json}): CROMA baseline \pct{45.36} $\rightarrow$ GTCR \pct{34.21}
+$\rightarrow$ GTCR$+\ell_{2,1}$ \pct{36.66}, a net $-8.70$ points. The group-sparsity term selects
+feature groups by their usefulness \emph{on source}, which is precisely the criterion that fails to
+transfer.
+
+An honest note on tuning: Prithvi is the one model where GTCR$+\ell_{2,1}$ helps
+($39.78\rightarrow42.91$, $+3.13$). With five backbones and two penalty settings, one positive result
+of that size is what multiple comparisons produce. It is not reported as a finding.
+
+The centroid variant is uniformly catastrophic (Prithvi internal $94.15\rightarrow60.94$) and was
+abandoned.
+
+%==============================================================================
+\section{Family 3: feature modulation - DISC}
+%==============================================================================
+
+DISC inserts FiLM (feature-wise linear modulation) layers that apply a learned per-channel scale and
+shift, conditioned on target statistics. It modulates the representation without changing the
+backbone.
+
+\begin{table}[h]
+\centering
+\caption{DISC with FiLM modulation, DACIA5, default hyperparameters. Source:
+\file{disc\_table.txt}.}
+\label{tab:disc}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Temporal} & \multicolumn{3}{c}{Spatial} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Model & base & DISC & $\Delta$ & base & DISC & $\Delta$ \\
+\midrule
+CROMA   & $45.73$ & $48.13$ & $+2.40$ & $83.55$ & $86.27$ & $+2.72$ \\
+Prithvi & $37.98$ & $42.31$ & $+4.33$ & $69.40$ & $76.42$ & $\mathbf{+7.02}$ \\
+DOFA    & $33.91$ & $36.20$ & $+2.29$ & $69.62$ & $72.53$ & $+2.91$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+DISC is the first method in the chapter that helps consistently: positive on all three backbones,
+both protocols. With global Optuna tuning it reaches CROMA \pct{50.68} temporal and \pct{88.44}
+spatial.
+
+Two observations qualify it. First, the gains are $2$--$7$ points against a $28$--$40$ point deficit - \pct{6}--\pct{20} of the problem. Second, a three-way tuning comparison (default / per-fold Optuna
+/ global Optuna) shows tuning is \emph{necessary}, not decorative: Prithvi spatial moves
+$76.42 \rightarrow 81.52$ under per-fold tuning. Global tuning wins on temporal for all three models,
+which is consistent with per-fold tuning overfitting the fold it is tuned on.
+
+The DISC-tuned head becomes the base on which EviPU, OpenMatch and ZeroMatch are built - and is the
+source of the baseline confusion in Section~\ref{sec:baseline-warning}.
+
+\subsection{A compounded pipeline that failed}
+
+DISC $+$ EDL $+$ nnPU (``Mega-Pipeline v1'') combined the FiLM modulation, evidential uncertainty and
+PU realignment in one flow, reaching roughly \pct{48} CROMA temporal - \emph{below} the
+DISC-only \pct{50.68}.
+
+\begin{lessonbox}
+Stacking three methods that each address a different failure mode produced a result worse than the
+best single component, and the pipeline had no single owner: with three interacting hyperparameter
+sets there was no way to attribute the loss. \textbf{The ablation discipline used later in
+Chapter~\ref{ch:peft} - vary exactly one factor - was adopted as a direct consequence of this
+failure.}
+\end{lessonbox}
+
+%==============================================================================
+\section{Family 4: confidence-gated pseudo-labelling}
+%==============================================================================
+
+This is the family Chapter~\ref{ch:ood} predicted would fail, and the predictions are borne out - with one instructive exception.
+
+\subsection{EviPU: the teacher is confidently wrong}
+
+EviPU adds an EMA teacher generating pseudo-labels, gated by evidential uncertainty.
+
+\begin{table}[h]
+\centering
+\caption{EviPU, DACIA5 temporal, 9 models, 5 folds $\times$ 3 runs. Source:
+\file{evipu\_20260707\_104749.json}.}
+\label{tab:evipu}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Base acc & EviPU acc & $\Delta$ acc & $\Delta F_1$ & $\Delta\kappa$ \\
+\midrule
+CROMA     & $58.90$ & $57.67$ & $-1.23$ & $-0.31$ & $-0.010$ \\
+Prithvi   & $40.70$ & $39.42$ & $-1.27$ & $-0.35$ & $-0.010$ \\
+TerraFM   & $40.31$ & $40.55$ & $+0.24$ & $+0.04$ & $+0.002$ \\
+TerraMind & $38.00$ & $38.81$ & $+0.81$ & $+0.86$ & $+0.008$ \\
+DOFA      & $33.69$ & $32.41$ & $-1.27$ & $-0.65$ & $-0.005$ \\
+UniverSat & $33.56$ & $32.14$ & $-1.42$ & $+0.62$ & $-0.006$ \\
+AgriFM    & $31.84$ & $29.30$ & $-2.54$ & $-0.72$ & $-0.011$ \\
+\midrule
+\multicolumn{2}{l}{\textbf{Average (7 valid models)}} & \multicolumn{4}{r}{$\mathbf{39.63 \rightarrow 38.55}$ \quad $\Delta = \mathbf{-1.08}$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Spatially EviPU is neutral ($+0.23$ average, all seven within $\pm1.3$). Temporally it is negative on
+five of seven models.
+
+This is Table~\ref{tab:edl} cashing out. The EMA teacher's pseudo-labels are gated on a confidence
+signal whose ability to separate correct from wrong predictions has collapsed by \pct{57}--\pct{82}
+under exactly this shift. High-confidence wrong labels pass the gate, the student trains on them, and
+the student ends up marginally worse than no adaptation. \textbf{Spatial neutrality and temporal harm
+is the signature of a gate that works in-distribution and fails out of it.}
+
+\subsection{ZeroMatch: averaging bad teachers does not make a good one}
+
+ZeroMatch replaces the EMA teacher with an ensemble of six \emph{other} models' frozen probes,
+distilling into a DISC student with KD annealing and FreeMatch adaptive thresholding. A clean 4.4-hour
+run, 5{,}686 log lines, zero errors.
+
+Measured against CROMA's own frozen DISC head (\pct{61.66}), ZeroMatch's \pct{47.22} is
+$\mathbf{-14.44}$ points - the worst confidence-gated result in the chapter. Three mechanisms
+compound:
+
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item \textbf{The teacher is worse than any of its members.} Six source-trained probes are each
+      \pct{30}--\pct{40} accurate on the shifted target; their average is \pct{25.12}, worse than the
+      best member. Per-fold, the teacher scores \pct{3.99} on Y2020 - below the \pct{12.5} chance
+      level. The student is being distilled from noise. \emph{This is the same phenomenon
+      Chapter~\ref{ch:handicap} formalises: averaging models of unequal and uniformly low competence
+      is destructive, not protective.}
+\item \textbf{FreeMatch's adaptive threshold self-defeats.} The measured \texttt{trust\_rate} stays
+      at \pct{95}--\pct{100} for the whole run. Because the threshold adapts to the confidence
+      distribution, and \emph{all} predictions are low-confidence under shift, the threshold drops to
+      meet them and nearly every pseudo-label passes. An adaptive gate calibrated on a broken
+      distribution admits everything.
+\item \textbf{The student learns source perfectly and is then pulled away from it.} Source-validation
+      $F_1$ reaches \pct{85}--\pct{90} while the KD term drags target representations toward the
+      teacher's wrong locations.
+\end{enumerate}
+
+The per-fold breakdown also exposes an averaging artefact worth generalising: CROMA's five temporal
+folds are \pct{13.36}, \pct{41.35}, \pct{71.11}, \pct{73.17}, \pct{37.11}. The two folds above
+\pct{70} are Y2022 and Y2023 - adjacent to the training distribution - and they carry the average.
+\textbf{On Y2024, the fold that represents the actual deployment question, ZeroMatch scores
+\pct{37.11}.}
+
+\subsection{OpenMatch SOCR: the one that works, and why}
+
+OpenMatch SOCR combines DISC with a soft open-set consistency regularisation loss and FreeMatch
+adaptive thresholding.
+
+\begin{table}[h]
+\centering
+\caption{OpenMatch SOCR, DACIA5 temporal, 5 folds $\times$ 3 runs, global Optuna. Source:
+\file{openmatch\_socr\_20260713\_112625.json}.}
+\label{tab:openmatch}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Base acc & OM acc & $\Delta$ acc & $\Delta F_1$ & $\Delta\kappa$ \\
+\midrule
+\textbf{CROMA} & $61.66$ & $\mathbf{67.41}$ & $\mathbf{+5.75}$ & $+3.76$ & $+0.060$ \\
+AgriFM    & $51.01$ & $55.98$ & $+4.97$ & $+1.03$ & $+0.049$ \\
+Prithvi   & $42.17$ & $43.65$ & $+1.48$ & $+0.68$ & $+0.022$ \\
+TerraFM   & $37.29$ & $38.91$ & $+1.62$ & $-2.30$ & $+0.019$ \\
+UniverSat & $45.21$ & $45.47$ & $+0.26$ & $+0.71$ & $+0.014$ \\
+TerraMind & $43.27$ & $43.60$ & $+0.33$ & $+0.05$ & $+0.003$ \\
+DOFA      & $34.86$ & $35.76$ & $+0.90$ & $-0.29$ & $-0.008$ \\
+\midrule
+\multicolumn{2}{l}{\textbf{Average (7 valid models)}} & \multicolumn{4}{r}{$\mathbf{45.07 \rightarrow 47.25}$ \quad $\Delta = \mathbf{+2.18}$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Spatially it is exactly neutral ($+0.01$ average) - it does not corrupt in-distribution performance,
+which several other methods in this chapter do.
+
+\begin{findingbox}
+\textbf{OpenMatch SOCR is the only unsupervised method in this project with consistent positive
+transfer}: $+2.18$ average temporal, positive on all seven valid backbones, $+5.75$ on CROMA, no
+spatial cost.
+
+\textbf{The reason is structural, and it is the chapter's most transferable insight.} SOCR's
+consistency loss enforces agreement between two augmented views of the same unlabelled sample. It
+never constructs a pseudo-label, so it \textbf{cannot inherit the teacher's errors} - which
+Chapter~\ref{ch:ood} showed to be confident and therefore ungateable. EviPU and ZeroMatch both
+consume label estimates; OpenMatch consumes only \emph{invariance}. Under a shift that breaks
+confidence calibration, label-free objectives survive and label-consuming ones do not.
+\end{findingbox}
+
+Two limits are stated plainly. Six of seven models remain below \pct{60} temporal accuracy, so the
+method does not make them deployable; and the gap to 20-shot DoRA (\pct{75.32}) is $7.91$ points, so
+\textbf{a handful of labels beats the best label-free method available}. The models that fail worst
+before adaptation still fail worst after it - OpenMatch amplifies existing representation quality
+rather than compensating for its absence.
+
+%==============================================================================
+\section{Family 5: geometric alignment - Sinkhorn optimal transport}
+%==============================================================================
+
+Chapter~\ref{ch:ood} rated geometric alignment \emph{plausible}: it operates on $p(x)$ and needs no
+confidence estimate, so neither identified failure mechanism applies. It is the largest negative
+result in the chapter.
+
+\begin{table}[h]
+\centering
+\caption{Sinkhorn optimal transport, DACIA5, Optuna-tuned, 5 folds $\times$ 3 runs. Source:
+\file{optimal\_transport\_20260727\_233514.json}.}
+\label{tab:ot}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Temporal} & \multicolumn{3}{c}{Spatial} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Model & base & OT & $\Delta$ & base & OT & $\Delta$ \\
+\midrule
+\textbf{CROMA} & $61.31$ & $38.54$ & $\mathbf{-22.77}$ & $93.31$ & $50.33$ & $\mathbf{-42.98}$ \\
+UniverSat & $39.89$ & $26.37$ & $-13.52$ & $82.16$ & $67.01$ & $-15.15$ \\
+Prithvi   & $38.97$ & $27.03$ & $-11.95$ & $70.00$ & $45.40$ & $-24.59$ \\
+DOFA      & $34.07$ & $27.60$ & $-6.46$  & $69.67$ & $52.50$ & $-17.17$ \\
+TerraFM   & $32.86$ & $28.32$ & $-4.54$  & $62.22$ & $49.07$ & $-13.15$ \\
+TerraMind & $19.50$ & $21.66$ & $+2.16$  & $42.79$ & $42.29$ & $-0.49$ \\
+AgriFM    & $13.26$ & $23.82$ & $+10.56$ & $35.46$ & $28.19$ & $-7.27$ \\
+\midrule
+\multicolumn{4}{l}{Spatial average, all 9 models} & $65.35$ & $51.75$ & $\mathbf{-13.59}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{findingbox}
+\textbf{Unsupervised Sinkhorn OT causes severe negative transfer on frozen remote-sensing embeddings - and the damage is worse on the \emph{easy} protocol.} CROMA loses $22.77$ points temporally and
+$42.98$ points spatially, failing a spatial gate it previously passed at \pct{93.31}. The spatial
+average across nine models falls $13.59$ points.
+
+The mechanism: Sinkhorn aligns the \textbf{marginal} $p(x)$, and is entirely unsupervised on the
+target side, so it has no term that preserves class structure. Minimising Wasserstein distance will
+happily map a source Corn cluster onto a target Soybean region if that lowers global transport cost.
+Year-over-year change in class prevalence and cluster shape - which agricultural data always has - therefore \textbf{guarantees} that the optimal coupling crosses class boundaries. In 768--1024
+dimensions, without structural priors, the coupling effectively scrambles them. \texttt{sinkhorn\_lpl1}
+group-lasso and Optuna tuning were both applied and neither prevented it.
+\end{findingbox}
+
+The spatial result is the diagnostic one. Spatially the two domains are already well aligned and the
+frozen probe reaches \pct{93}; there is nothing to correct, and OT's forced alignment can only destroy
+existing structure. \textbf{A method that damages performance most where the shift is smallest is not
+mis-tuned - it is mis-specified.}
+
+The Tessera row illustrates why $F_1$ must be reported: temporal accuracy $82.68 \rightarrow 82.75$
+($+0.07$, ``passes the gate'') while macro-$F_1$ falls $67.12 \rightarrow 57.06$ ($-10.06$). Accuracy
+was preserved by an already-dominant model while minority-class structure was destroyed.
+
+%==============================================================================
+\section{Synthesis}
+%==============================================================================
+
+Ranking every unsupervised method against one anchor - CROMA's frozen DISC head, \pct{61.66}
+temporal:
+
+\begin{table}[h]
+\centering
+\caption{Unsupervised methods ranked, CROMA temporal, single anchor. Supervised rows shown for scale.}
+\label{tab:uda-ranking}
+\small
+\begin{tabular}{rlrrl}
+\toprule
+& Method & Acc & $\Delta$ vs anchor & Type \\
+\midrule
+1 & \textbf{OpenMatch SOCR} & $\mathbf{67.41}$ & $\mathbf{+5.75}$ & label-free consistency \\
+2 & DISC (FiLM, tuned)     & $61.66$ & - (anchor) & feature modulation \\
+3 & EviPU                  & $57.67$ & $-3.99$  & pseudo-label $+$ evidential gate \\
+4 & DISC$+$EDL$+$nnPU      & $\approx48$ & $\approx-14$ & compounded pipeline \\
+5 & ZeroMatch              & $47.22$ & $-14.44$ & ensemble-teacher distillation \\
+6 & Sinkhorn OT            & $38.54$ & $-23.12$ & marginal alignment \\
+\midrule
+  & LoRA, 20-shot          & $\approx75$ & $+13$ & \emph{supervised} \\
+  & DoRA, 20-shot          & $75.32$ & $+13.66$ & \emph{supervised} \\
+  & Oracle centroid        & $85.50$ & $+23.84$ & \emph{uses test labels} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{findingbox}
+\textbf{Three conclusions.}
+
+\textbf{(1) The unsupervised ceiling on this problem is roughly \pct{67}, and twenty labels per class
+beat it by eight points.} The progression \pct{46} frozen $\rightarrow$ \pct{61.66} DISC
+$\rightarrow$ \pct{67.41} OpenMatch $\rightarrow$ \pct{75.32} DoRA $\rightarrow$ \pct{85.50} oracle
+quantifies the value of labels precisely: the entire unsupervised literature surveyed here buys about
+\pct{21} of the frozen-to-oracle gap, and twenty labels per class buy about \pct{74} of it. For the
+motivating application - a field officer who can label a handful of parcels - that is a decisive
+argument, and it is why the project's effort moved to Chapter~\ref{ch:peft}.
+
+\textbf{(2) Label-consuming objectives fail; label-free ones survive.} Every method that constructs a
+target label estimate (MLLS, nnPU, EviPU, ZeroMatch) is neutral or harmful, because
+Chapter~\ref{ch:ood} showed the confidence signal those estimates depend on collapses under this
+shift. The only positive method uses no labels at all - just view consistency. This is a
+\emph{structural} property, not a tuning outcome.
+
+\textbf{(3) Methods that impose structure on the target space cause active harm.} GTCR builds its
+graph in the shifted space; OT aligns marginals with no class-preserving term. Both are worse than
+doing nothing, and OT is worse where the shift is smaller. Under strong covariate shift, imposing
+unsupervised structure is more dangerous than leaving the representation alone.
+\end{findingbox}
+
+\begin{pendingbox}
+Four items are open. \textbf{(a)} A re-anchoring run putting all methods on one baseline definition
+(register~D1). \textbf{(b)} OpenMatch on Rabi - it has only been tested on DACIA5, so its status as
+``the recommended unsupervised baseline'' rests on one dataset. \textbf{(c)} OpenMatch combined with
+few-shot PEFT, which the results predict should be complementary since one is label-free and the
+other label-efficient. \textbf{(d)} Class-regularised OT (\texttt{sinkhorn\_l1l2} with label-informed
+groups on the source side), the one variant whose failure mechanism the diagnosis does not
+immediately predict.
+\end{pendingbox}

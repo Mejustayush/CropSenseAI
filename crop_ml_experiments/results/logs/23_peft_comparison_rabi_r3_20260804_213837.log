@@ -1,0 +1,8 @@
+2026-08-04 21:38:37 | INFO | Run ID: 20260804_213837 | Log: /home/priyanka/crop_ml_experiments/results/logs/23_peft_comparison_rabi_r3_20260804_213837.log
+2026-08-04 21:38:37 | INFO | Dataset: rabi | device: cuda | embeddings: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi
+2026-08-04 21:38:37 | INFO | Models: ['agrifm', 'gse']
+2026-08-04 21:38:37 | INFO | Methods: ['lora', 'fisher_lora', 'dora', 'fisher_dora'] | ranks [4, 8, 16] | shots [0, 1, 5, 10, 15, 20] | runs 3
+2026-08-04 21:38:37 | INFO |    lora         layer=lora  base_trainable=False ewc=False
+2026-08-04 21:38:37 | INFO |    fisher_lora  layer=lora  base_trainable=True ewc=True
+2026-08-04 21:38:37 | INFO |    dora         layer=dora  base_trainable=False ewc=False
+2026-08-04 21:38:37 | INFO |    fisher_dora  layer=dora  base_trainable=True ewc=True

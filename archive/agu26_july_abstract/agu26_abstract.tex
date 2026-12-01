@@ -1,0 +1,219 @@
+% ═══════════════════════════════════════════════════════════════════════════════
+%  AGU26 ABSTRACT - Krishnkant Sahu, Priyanka Goyal, Adway Mitra (IIT Kharagpur)
+%
+%  Submission deadline: 5 August 2026, 23:59 EDT
+%
+%  NOTE: AGU submits through a Confex WEB FORM that accepts PLAIN TEXT only.
+%  This file is for records, supervisor review, and printing. The text you
+%  actually paste into the form is in  agu26_SUBMIT.txt  (identical wording).
+%
+%  Compile:  pdflatex agu26_abstract.tex
+% ═══════════════════════════════════════════════════════════════════════════════
+\documentclass[11pt, a4paper]{article}
+
+% ── Packages ──────────────────────────────────────────────────────────────────
+\usepackage[margin=2.3cm, top=2.4cm, bottom=2.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{colortbl}
+\usepackage{hyperref}
+
+% ── Palette ───────────────────────────────────────────────────────────────────
+\definecolor{teal}{HTML}{2A7B8C}
+\definecolor{gold}{HTML}{A8841E}
+\definecolor{ink}{HTML}{1C2535}
+\definecolor{muted}{HTML}{5B6B7E}
+\definecolor{surface}{HTML}{EAE4D8}
+\definecolor{teallight}{HTML}{EAF4F6}
+
+% ── Hyperref ──────────────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true, urlcolor=teal, linkcolor=teal,
+  pdfauthor={Krishnkant Sahu, Priyanka Goyal, Adway Mitra},
+  pdftitle={AGU26 Abstract - Foundation Model Fusion for Crop Classification},
+}
+
+% ── Typography ────────────────────────────────────────────────────────────────
+\color{ink}
+\setstretch{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+
+% ── Header / footer ───────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{muted}\textbf{AGU Fall Meeting 2026}\enspace-\enspace San Francisco}
+\fancyhead[R]{\footnotesize\color{muted}Abstract Submission}
+\fancyfoot[C]{\footnotesize\color{muted}\thepage}
+
+% ── Helpers ───────────────────────────────────────────────────────────────────
+\newcommand{\kw}[1]{\colorbox{teallight}{\small\textcolor{teal}{\textbf{#1}}}}
+\newcommand{\eyebrow}[1]{%
+  \vspace{10pt}{\small\bfseries\color{gold}\MakeUppercase{#1}}\par\vspace{3pt}}
+
+\begin{document}
+
+% ── Title block ───────────────────────────────────────────────────────────────
+\begin{center}
+
+{\footnotesize\bfseries\color{teal}\MakeUppercase{Earth and Space Science Informatics}}
+
+\vspace{12pt}
+
+{\large\bfseries
+When Does Fusing Remote Sensing Foundation Models Help?\\
+Representational Diversity Fails to Predict Ensemble Gain\\
+in Multi-Year Crop Classification}
+
+\vspace{12pt}
+
+{\normalsize
+\textbf{Krishnkant Sahu}\enspace$\cdot$\enspace
+Priyanka Goyal\enspace$\cdot$\enspace
+Adway Mitra}
+
+\vspace{3pt}
+{\small\itshape\color{muted}Indian Institute of Technology Kharagpur, India}
+
+\vspace{10pt}
+
+\kw{crop classification}\quad
+\kw{foundation models}\quad
+\kw{model fusion}\\[5pt]
+\kw{distribution shift}\quad
+\kw{Sentinel-2}\quad
+\kw{food security}
+
+\vspace{8pt}
+{\color{gold}\rule{0.42\textwidth}{0.6pt}}
+
+\end{center}
+
+\vspace{4pt}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  ABSTRACT BODY - this exact text goes into the Confex form.
+%  1,853 characters excluding spaces / 2,152 including spaces.
+% ══════════════════════════════════════════════════════════════════════════════
+
+Satellite crop-type mapping underpins food-security monitoring, and remote sensing
+foundation models (RSFMs) are increasingly combined in ensembles on the assumption that
+representationally diverse backbones contribute complementary information. Whether that
+assumption predicts real accuracy gains has not been tested under realistic distribution
+shift. We benchmark seven open-weight RSFMs on AI4AGRI DACIA5 (Sentinel-2, Romania,
+2020--2024; 6{,}454 patches; 8 crop classes), probing frozen embeddings with an identical
+MLP head under 5-fold spatial GroupKFold and leave-one-year-out temporal cross-validation.
+We quantify representational similarity using CKA and SVCCA, then evaluate four fusion
+strategies (Top-$K$ averaging, score-weighted fusion, SVD-compressed early fusion, and
+stacking), selecting and weighting models from training data only. Accuracy falls 28--40
+points from spatial to temporal holdout (CROMA 92.4\% to 58.9\%), identifying crop year as
+the dominant error source. CKA finds no redundant pair (maximum 0.674) and Prithvi is
+near-orthogonal to every other model (SVCCA 0.011--0.057). Despite this diversity, every
+fusion strategy loses to the best single model in all five folds of both protocols
+(Top-$K$ $-5.2$, stacking $-2.7$, SVD fusion $-15.8$ points spatially). Restricting fusion
+to models of comparable accuracy reverses the result: the identical algorithm gains $+8.5$
+to $+13.2$ points, winning 5 of 5 folds. Two mechanisms explain this. Errors are not
+independent, co-occurring 2.15 times more than chance because all backbones fail on the
+same spectrally ambiguous fields; CKA cannot detect this because it never uses labels.
+Second, ambiguity decomposition requires fusion to overcome a handicap equal to mean minus
+best individual error, and the sign flips between handicaps of 9.6 and 11.2 points.
+Stacking does not rescue this: its weights are fitted before the shift and give the
+strongest backbone only 30\% influence. Ensemble benefit is therefore governed by the
+competence handicap, computable from individual scores alone, rather than by
+representational similarity, providing a pre-flight test for foundation model fusion.
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  EVERYTHING BELOW IS SUPPORTING MATERIAL - it is NOT part of the AGU submission.
+% ══════════════════════════════════════════════════════════════════════════════
+
+\vspace{14pt}
+{\color{gold}\rule{0.42\textwidth}{0.6pt}}
+\vspace{2pt}
+
+{\footnotesize\itshape\color{muted}
+Supporting material below is not part of the AGU submission. The Confex form receives only
+the paragraph above (and, optionally, the plain-language summary).}
+
+\eyebrow{Plain-language summary (optional AGU field)}
+
+{\small
+Satellites can identify which crop is growing in a field, which matters for tracking food
+supplies. Large ``foundation model'' AI systems do this well, and researchers often combine
+several of them expecting better accuracy. We tested seven such models on five years of
+European farm data and found that combining them made results worse, not better. The reason
+is simple but easily missed: combining works only when the models are roughly equally
+accurate. One model was far better than the rest, so averaging it with weaker models pulled
+the answer away from the correct one. We show that a simple calculation using each model's
+individual score predicts in advance whether combining will help, and that the popular
+similarity measures used to justify combining do not.}
+
+\eyebrow{Key results behind the abstract}
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{lXrr}
+\toprule
+\rowcolor{surface}
+\textbf{Foundation model} & \textbf{Role} & \textbf{Spatial} & \textbf{Temporal} \\
+\midrule
+CROMA      & strongest backbone; best single model in every fold & \textbf{92.4\%} & \textbf{58.9\%} \\
+UniverSat  & second                                              & 78.8\% & 39.1\% \\
+Prithvi    & near-orthogonal to all others (SVCCA 0.011--0.057)  & 72.4\% & 38.9\% \\
+DOFA       & mid                                                 & 67.6\% & 32.4\% \\
+TerraFM    & weakest of the five                                 & 58.0\% & 29.6\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vspace{-4pt}
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{Xrrr}
+\toprule
+\rowcolor{surface}
+\textbf{Fused set} & \textbf{Handicap} & \textbf{Top-$K$ $\Delta$} & \textbf{Folds won} \\
+\midrule
+Prithvi + DOFA                          & 2.4 pts  & $+8.50\%$  & 5 of 5 \\
+UniverSat + Prithvi + DOFA              & 5.9 pts  & $+13.21\%$ & 5 of 5 \\
+UniverSat + Prithvi + DOFA + TerraFM    & 9.6 pts  & $+13.21\%$ & 5 of 5 \\
+CROMA + UniverSat + Prithvi             & 11.2 pts & $-5.21\%$  & 0 of 5 \\
+All five, including CROMA               & 18.6 pts & $-5.21\%$  & 0 of 5 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+{\footnotesize\color{muted}
+Handicap $=$ mean individual error $-$ best individual error (Krogh \& Vedelsby, 1995).
+The sign of the ensemble effect flips between handicaps of 9.6 and 11.2 points, so the
+usable diversity among these models is worth roughly 10 accuracy points. Because the
+handicap uses only individual model scores, it predicts whether fusion will pay before any
+ensemble is built.}
+
+\eyebrow{Submission checklist}
+
+{\small
+\begin{tabular}{@{}ll@{}}
+Title & 147 / 300 characters \\
+Abstract body & 1{,}853 characters excluding spaces (AGU26 limit: 2{,}000) \\
+ & 2{,}152 including spaces -- use the shorter Version B if the form counts spaces \\
+Section & ESSI (primary recommendation); GC as a second, reworded submission \\
+Figure & optional; the handicap table above is the strongest single visual \\
+Blocking & supervisor approval of the negative-result framing \\
+\end{tabular}}
+
+\end{document}

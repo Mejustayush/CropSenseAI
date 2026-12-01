@@ -1,0 +1,303 @@
+2026-07-01 11:12:12,193 | INFO | Run ID: 20260701_111212 | Log: /home/priyanka/crop_ml_experiments/results/logs/19_disc_edl_nnpu_20260701_111212.log | Device: cuda
+2026-07-01 11:12:12,193 | INFO | 
+################################################################################
+## PROCESSING MODEL: PRITHVI
+################################################################################
+2026-07-01 11:12:12,216 | INFO | 
+--- TEMPORAL CV: 5 years ---
+2026-07-01 11:12:12,221 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2020
+========================================
+2026-07-01 11:12:12,257 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:12:25,979 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.2509, F1: 0.1127
+2026-07-01 11:12:25,983 | INFO |   -> Phase 2: nnPU Realignment (P=257, U=775, prior=0.2490)
+2026-07-01 11:12:27,647 | INFO |      Post-Adaptation (nnPU) | Acc: 0.1561, F1: 0.0832
+2026-07-01 11:12:27,651 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2021
+========================================
+2026-07-01 11:12:27,680 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:12:40,068 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.4200, F1: 0.1716
+2026-07-01 11:12:40,071 | INFO |   -> Phase 2: nnPU Realignment (P=241, U=971, prior=0.1988)
+2026-07-01 11:12:41,686 | INFO |      Post-Adaptation (nnPU) | Acc: 0.3700, F1: 0.1431
+2026-07-01 11:12:41,691 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2022
+========================================
+2026-07-01 11:12:41,725 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:12:54,615 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.4626, F1: 0.2646
+2026-07-01 11:12:54,618 | INFO |   -> Phase 2: nnPU Realignment (P=168, U=728, prior=0.1875)
+2026-07-01 11:12:55,786 | INFO |      Post-Adaptation (nnPU) | Acc: 0.4109, F1: 0.2310
+2026-07-01 11:12:55,790 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2023
+========================================
+2026-07-01 11:12:55,817 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:13:06,517 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.6489, F1: 0.2870
+2026-07-01 11:13:06,521 | INFO |   -> Phase 2: nnPU Realignment (P=146, U=1405, prior=0.0941)
+2026-07-01 11:13:08,359 | INFO |      Post-Adaptation (nnPU) | Acc: 0.6695, F1: 0.2638
+2026-07-01 11:13:08,363 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2024
+========================================
+2026-07-01 11:13:08,391 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:13:17,104 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.3304, F1: 0.2413
+2026-07-01 11:13:17,107 | INFO |   -> Phase 2: nnPU Realignment (P=188, U=995, prior=0.1589)
+2026-07-01 11:13:18,555 | INFO |      Post-Adaptation (nnPU) | Acc: 0.3177, F1: 0.2155
+2026-07-01 11:13:18,555 | INFO | 
+### TEMPORAL Domain Shift (Mega-Pipeline)
+
+2026-07-01 11:13:18,555 | INFO | | Foundation Model | Pre-Adapt Acc | Pre-Adapt F1 | Post-Adapt Acc | Post-Adapt F1 | $\Delta$ Accuracy | 60% Threshold |
+2026-07-01 11:13:18,555 | INFO | |---|---|---|---|---|---|---|
+2026-07-01 11:13:18,556 | INFO | | **PRITHVI** | 42.26% | 21.54% | 38.48% | 18.73% | -3.77% | X Fail |
+2026-07-01 11:13:18,558 | INFO | 
+--- SPATIAL CV: 5-fold GroupKFold ---
+2026-07-01 11:13:18,562 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_0
+========================================
+2026-07-01 11:13:18,590 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:13:30,649 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.6063, F1: 0.3812
+2026-07-01 11:13:30,652 | INFO |   -> Phase 2: nnPU Realignment (P=158, U=988, prior=0.1379)
+2026-07-01 11:13:32,023 | INFO |      Post-Adaptation (nnPU) | Acc: 0.5810, F1: 0.3835
+2026-07-01 11:13:32,027 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_1
+========================================
+2026-07-01 11:13:32,056 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:13:43,416 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.6586, F1: 0.4816
+2026-07-01 11:13:43,419 | INFO |   -> Phase 2: nnPU Realignment (P=151, U=996, prior=0.1316)
+2026-07-01 11:13:44,799 | INFO |      Post-Adaptation (nnPU) | Acc: 0.6044, F1: 0.4400
+2026-07-01 11:13:44,802 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_2
+========================================
+2026-07-01 11:13:44,830 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:13:55,781 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.6426, F1: 0.4414
+2026-07-01 11:13:55,784 | INFO |   -> Phase 2: nnPU Realignment (P=153, U=985, prior=0.1344)
+2026-07-01 11:13:57,159 | INFO |      Post-Adaptation (nnPU) | Acc: 0.5614, F1: 0.3530
+2026-07-01 11:13:57,163 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_3
+========================================
+2026-07-01 11:13:57,192 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:14:08,365 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.7432, F1: 0.5382
+2026-07-01 11:14:08,368 | INFO |   -> Phase 2: nnPU Realignment (P=235, U=989, prior=0.1920)
+2026-07-01 11:14:09,944 | INFO |      Post-Adaptation (nnPU) | Acc: 0.5549, F1: 0.3607
+2026-07-01 11:14:09,949 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_4
+========================================
+2026-07-01 11:14:09,976 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:14:21,868 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.7126, F1: 0.4882
+2026-07-01 11:14:21,871 | INFO |   -> Phase 2: nnPU Realignment (P=231, U=988, prior=0.1895)
+2026-07-01 11:14:23,401 | INFO |      Post-Adaptation (nnPU) | Acc: 0.6134, F1: 0.4348
+2026-07-01 11:14:23,401 | INFO | 
+### SPATIAL Domain Shift (Mega-Pipeline)
+
+2026-07-01 11:14:23,401 | INFO | | Foundation Model | Pre-Adapt Acc | Pre-Adapt F1 | Post-Adapt Acc | Post-Adapt F1 | $\Delta$ Accuracy | 60% Threshold |
+2026-07-01 11:14:23,401 | INFO | |---|---|---|---|---|---|---|
+2026-07-01 11:14:23,402 | INFO | | **PRITHVI** | 67.27% | 46.61% | 58.30% | 39.44% | -8.96% | X Fail |
+2026-07-01 11:14:23,402 | INFO | 
+################################################################################
+## PROCESSING MODEL: DOFA
+################################################################################
+2026-07-01 11:14:23,417 | INFO | 
+--- TEMPORAL CV: 5 years ---
+2026-07-01 11:14:23,420 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2020
+========================================
+2026-07-01 11:14:23,451 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:14:34,854 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.2097, F1: 0.1202
+2026-07-01 11:14:34,856 | INFO |   -> Phase 2: nnPU Realignment (P=248, U=784, prior=0.2403)
+2026-07-01 11:14:36,244 | INFO |      Post-Adaptation (nnPU) | Acc: 0.2135, F1: 0.1526
+2026-07-01 11:14:36,247 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2021
+========================================
+2026-07-01 11:14:36,276 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:14:46,169 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.2885, F1: 0.1328
+2026-07-01 11:14:46,172 | INFO |   -> Phase 2: nnPU Realignment (P=251, U=961, prior=0.2071)
+2026-07-01 11:14:47,727 | INFO |      Post-Adaptation (nnPU) | Acc: 0.2987, F1: 0.1390
+2026-07-01 11:14:47,731 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2022
+========================================
+2026-07-01 11:14:47,758 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:14:57,981 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.4272, F1: 0.2570
+2026-07-01 11:14:57,984 | INFO |   -> Phase 2: nnPU Realignment (P=173, U=723, prior=0.1931)
+2026-07-01 11:14:59,064 | INFO |      Post-Adaptation (nnPU) | Acc: 0.3905, F1: 0.2201
+2026-07-01 11:14:59,067 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2023
+========================================
+2026-07-01 11:14:59,092 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:15:06,277 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.5319, F1: 0.2480
+2026-07-01 11:15:06,280 | INFO |   -> Phase 2: nnPU Realignment (P=168, U=1383, prior=0.1083)
+2026-07-01 11:15:08,111 | INFO |      Post-Adaptation (nnPU) | Acc: 0.5064, F1: 0.2322
+2026-07-01 11:15:08,116 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2024
+========================================
+2026-07-01 11:15:08,143 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:15:14,797 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.2522, F1: 0.1553
+2026-07-01 11:15:14,800 | INFO |   -> Phase 2: nnPU Realignment (P=160, U=1023, prior=0.1352)
+2026-07-01 11:15:15,789 | INFO |      Post-Adaptation (nnPU) | Acc: 0.2893, F1: 0.2444
+2026-07-01 11:15:15,790 | INFO | 
+### TEMPORAL Domain Shift (Mega-Pipeline)
+
+2026-07-01 11:15:15,790 | INFO | | Foundation Model | Pre-Adapt Acc | Pre-Adapt F1 | Post-Adapt Acc | Post-Adapt F1 | $\Delta$ Accuracy | 60% Threshold |
+2026-07-01 11:15:15,790 | INFO | |---|---|---|---|---|---|---|
+2026-07-01 11:15:15,790 | INFO | | **DOFA** | 34.19% | 18.27% | 33.97% | 19.76% | -0.22% | X Fail |
+2026-07-01 11:15:15,795 | INFO | 
+--- SPATIAL CV: 5-fold GroupKFold ---
+2026-07-01 11:15:15,798 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_0
+========================================
+2026-07-01 11:15:15,828 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:15:26,540 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.6245, F1: 0.3876
+2026-07-01 11:15:26,543 | INFO |   -> Phase 2: nnPU Realignment (P=158, U=988, prior=0.1379)
+2026-07-01 11:15:27,911 | INFO |      Post-Adaptation (nnPU) | Acc: 0.6235, F1: 0.4162
+2026-07-01 11:15:27,914 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_1
+========================================
+2026-07-01 11:15:27,941 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:15:39,604 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.7028, F1: 0.5308
+2026-07-01 11:15:39,606 | INFO |   -> Phase 2: nnPU Realignment (P=153, U=994, prior=0.1334)
+2026-07-01 11:15:41,011 | INFO |      Post-Adaptation (nnPU) | Acc: 0.6888, F1: 0.5270
+2026-07-01 11:15:41,017 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_2
+========================================
+2026-07-01 11:15:41,046 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:15:52,883 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.6660, F1: 0.4055
+2026-07-01 11:15:52,887 | INFO |   -> Phase 2: nnPU Realignment (P=153, U=985, prior=0.1344)
+2026-07-01 11:15:54,267 | INFO |      Post-Adaptation (nnPU) | Acc: 0.6203, F1: 0.3821
+2026-07-01 11:15:54,272 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_3
+========================================
+2026-07-01 11:15:54,300 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:16:05,966 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.7382, F1: 0.4321
+2026-07-01 11:16:05,968 | INFO |   -> Phase 2: nnPU Realignment (P=237, U=987, prior=0.1936)
+2026-07-01 11:16:07,530 | INFO |      Post-Adaptation (nnPU) | Acc: 0.6767, F1: 0.3915
+2026-07-01 11:16:07,534 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_4
+========================================
+2026-07-01 11:16:07,563 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:16:18,979 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.6872, F1: 0.4490
+2026-07-01 11:16:18,982 | INFO |   -> Phase 2: nnPU Realignment (P=231, U=988, prior=0.1895)
+2026-07-01 11:16:20,432 | INFO |      Post-Adaptation (nnPU) | Acc: 0.5850, F1: 0.3912
+2026-07-01 11:16:20,432 | INFO | 
+### SPATIAL Domain Shift (Mega-Pipeline)
+
+2026-07-01 11:16:20,432 | INFO | | Foundation Model | Pre-Adapt Acc | Pre-Adapt F1 | Post-Adapt Acc | Post-Adapt F1 | $\Delta$ Accuracy | 60% Threshold |
+2026-07-01 11:16:20,432 | INFO | |---|---|---|---|---|---|---|
+2026-07-01 11:16:20,433 | INFO | | **DOFA** | 68.37% | 44.10% | 63.89% | 42.16% | -4.49% | Pass |
+2026-07-01 11:16:20,433 | INFO | 
+################################################################################
+## PROCESSING MODEL: CROMA
+################################################################################
+2026-07-01 11:16:20,445 | INFO | 
+--- TEMPORAL CV: 5 years ---
+2026-07-01 11:16:20,448 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2020
+========================================
+2026-07-01 11:16:20,477 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:16:30,720 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.2285, F1: 0.1112
+2026-07-01 11:16:30,723 | INFO |   -> Phase 2: nnPU Realignment (P=252, U=780, prior=0.2442)
+2026-07-01 11:16:32,098 | INFO |      Post-Adaptation (nnPU) | Acc: 0.1660, F1: 0.0839
+2026-07-01 11:16:32,101 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2021
+========================================
+2026-07-01 11:16:32,129 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:16:43,600 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.6086, F1: 0.2546
+2026-07-01 11:16:43,603 | INFO |   -> Phase 2: nnPU Realignment (P=236, U=976, prior=0.1947)
+2026-07-01 11:16:44,481 | INFO |      Post-Adaptation (nnPU) | Acc: 0.5260, F1: 0.2399
+2026-07-01 11:16:44,485 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2022
+========================================
+2026-07-01 11:16:44,515 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:16:55,334 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.6354, F1: 0.3571
+2026-07-01 11:16:55,336 | INFO |   -> Phase 2: nnPU Realignment (P=161, U=735, prior=0.1797)
+2026-07-01 11:16:56,313 | INFO |      Post-Adaptation (nnPU) | Acc: 0.5973, F1: 0.3387
+2026-07-01 11:16:56,317 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2023
+========================================
+2026-07-01 11:16:56,340 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:17:04,390 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.6277, F1: 0.3289
+2026-07-01 11:17:04,394 | INFO |   -> Phase 2: nnPU Realignment (P=145, U=1406, prior=0.0935)
+2026-07-01 11:17:06,158 | INFO |      Post-Adaptation (nnPU) | Acc: 0.6035, F1: 0.2908
+2026-07-01 11:17:06,162 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2024
+========================================
+2026-07-01 11:17:06,190 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:17:12,186 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.4311, F1: 0.3314
+2026-07-01 11:17:12,189 | INFO |   -> Phase 2: nnPU Realignment (P=175, U=1008, prior=0.1479)
+2026-07-01 11:17:13,400 | INFO |      Post-Adaptation (nnPU) | Acc: 0.4047, F1: 0.2954
+2026-07-01 11:17:13,400 | INFO | 
+### TEMPORAL Domain Shift (Mega-Pipeline)
+
+2026-07-01 11:17:13,400 | INFO | | Foundation Model | Pre-Adapt Acc | Pre-Adapt F1 | Post-Adapt Acc | Post-Adapt F1 | $\Delta$ Accuracy | 60% Threshold |
+2026-07-01 11:17:13,400 | INFO | |---|---|---|---|---|---|---|
+2026-07-01 11:17:13,401 | INFO | | **CROMA** | 50.62% | 27.66% | 45.95% | 24.97% | -4.67% | X Fail |
+2026-07-01 11:17:13,405 | INFO | 
+--- SPATIAL CV: 5-fold GroupKFold ---
+2026-07-01 11:17:13,411 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_0
+========================================
+2026-07-01 11:17:13,441 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:17:24,370 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.8057, F1: 0.6604
+2026-07-01 11:17:24,373 | INFO |   -> Phase 2: nnPU Realignment (P=158, U=988, prior=0.1379)
+2026-07-01 11:17:25,544 | INFO |      Post-Adaptation (nnPU) | Acc: 0.7864, F1: 0.6504
+2026-07-01 11:17:25,547 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_1
+========================================
+2026-07-01 11:17:25,574 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:17:35,040 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.8203, F1: 0.7476
+2026-07-01 11:17:35,043 | INFO |   -> Phase 2: nnPU Realignment (P=151, U=996, prior=0.1316)
+2026-07-01 11:17:35,796 | INFO |      Post-Adaptation (nnPU) | Acc: 0.8173, F1: 0.7537
+2026-07-01 11:17:35,800 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_2
+========================================
+2026-07-01 11:17:35,825 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:17:43,485 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.8132, F1: 0.6167
+2026-07-01 11:17:43,488 | INFO |   -> Phase 2: nnPU Realignment (P=153, U=985, prior=0.1344)
+2026-07-01 11:17:44,759 | INFO |      Post-Adaptation (nnPU) | Acc: 0.8416, F1: 0.6867
+2026-07-01 11:17:44,763 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_3
+========================================
+2026-07-01 11:17:44,788 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:17:54,723 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.8933, F1: 0.6150
+2026-07-01 11:17:54,725 | INFO |   -> Phase 2: nnPU Realignment (P=231, U=993, prior=0.1887)
+2026-07-01 11:17:56,149 | INFO |      Post-Adaptation (nnPU) | Acc: 0.8590, F1: 0.6075
+2026-07-01 11:17:56,152 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_4
+========================================
+2026-07-01 11:17:56,177 | INFO |   -> Phase 1: Training DISC+EDL on Source (lr_base=0.001000, lr_shift=0.000100)...
+2026-07-01 11:18:08,004 | INFO |      Pre-Adaptation (Zero-Shot) | Acc: 0.8765, F1: 0.6229
+2026-07-01 11:18:08,006 | INFO |   -> Phase 2: nnPU Realignment (P=231, U=988, prior=0.1895)
+2026-07-01 11:18:09,448 | INFO |      Post-Adaptation (nnPU) | Acc: 0.7854, F1: 0.5698
+2026-07-01 11:18:09,449 | INFO | 
+### SPATIAL Domain Shift (Mega-Pipeline)
+
+2026-07-01 11:18:09,449 | INFO | | Foundation Model | Pre-Adapt Acc | Pre-Adapt F1 | Post-Adapt Acc | Post-Adapt F1 | $\Delta$ Accuracy | 60% Threshold |
+2026-07-01 11:18:09,449 | INFO | |---|---|---|---|---|---|---|
+2026-07-01 11:18:09,449 | INFO | | **CROMA** | 84.18% | 65.25% | 81.80% | 65.36% | -2.38% | Pass |
+2026-07-01 11:18:09,450 | INFO | 
+Saved full results to /home/priyanka/crop_ml_experiments/results/disc_edl_nnpu_20260701_111212.json

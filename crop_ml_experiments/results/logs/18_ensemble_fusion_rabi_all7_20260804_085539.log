@@ -1,0 +1,87 @@
+2026-08-04 08:55:39 | INFO | Run ID: 20260804_085539 | Log: /home/priyanka/crop_ml_experiments/results/logs/18_ensemble_fusion_rabi_all7_20260804_085539.log
+2026-08-04 08:55:39 | INFO | Starting Ensemble CV: rabi_all7_20260804_085539
+2026-08-04 08:55:39 | INFO | Dataset: rabi | Embeddings dir: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi
+2026-08-04 08:55:39 | INFO | Models requested: ['agrifm', 'dofa', 'prithvi', 'satmae', 'scalemae', 'terrafm', 'terramind']
+2026-08-04 08:55:39 | INFO | Probe: mlp | Top-K: 3 | SVE dims: 128 | Weight temp: 0.02 | Seed: 42 | Inner CV folds: 5
+2026-08-04 08:55:39 | INFO | Spatial group key: kmeans_blocks (k=20) | clean index: False
+2026-08-04 08:55:39 | INFO | Temporal CV is UNDEFINED on Rabi (single season Nov 2023 - Mar 2024) and will be skipped -- see RABI_HAS_TEMPORAL_SPLIT in config_v4.py.
+2026-08-04 08:55:39 | INFO | Loading agrifm...
+2026-08-04 08:55:39 | INFO |   Reference model 'agrifm': 23910 rows, dim=1024.
+2026-08-04 08:55:39 | INFO | Loading dofa...
+2026-08-04 08:55:39 | INFO | Loading prithvi...
+2026-08-04 08:55:39 | INFO | Loading satmae...
+2026-08-04 08:55:39 | INFO | Loading scalemae...
+2026-08-04 08:55:39 | INFO | Loading terrafm...
+2026-08-04 08:55:39 | INFO | Loading terramind...
+2026-08-04 08:55:53 | INFO | Spatial grouping: KMeans over lon/lat centroids, 20 blocks requested 20.
+2026-08-04 08:55:53 | INFO |   block  0 | n=  1681 | centre (81.828, 27.382) | extent (146.4, 152.9) km
+2026-08-04 08:55:53 | INFO |   block  1 | n=  1356 | centre (79.182, 27.97) | extent (117.6, 102.8) km
+2026-08-04 08:55:53 | INFO |   block  2 | n=   884 | centre (82.436, 25.409) | extent (115.9, 128.4) km
+2026-08-04 08:55:53 | INFO |   block  3 | n=  1107 | centre (77.521, 29.663) | extent (72.6, 91.5) km
+2026-08-04 08:55:53 | INFO |   block  4 | n=  1077 | centre (81.279, 25.631) | extent (131.4, 137.8) km
+2026-08-04 08:55:53 | INFO |   block  5 | n=  2164 | centre (82.896, 26.938) | extent (127.2, 137.8) km
+2026-08-04 08:55:53 | INFO |   block  6 | n=  2015 | centre (78.717, 28.538) | extent (92.1, 99.4) km
+2026-08-04 08:55:53 | INFO |   block  7 | n=  1525 | centre (79.721, 26.656) | extent (117.2, 101.4) km
+2026-08-04 08:55:53 | INFO |   block  8 | n=  1144 | centre (79.704, 28.44) | extent (131.3, 97.6) km
+2026-08-04 08:55:53 | INFO |   block  9 | n=  1102 | centre (80.334, 27.535) | extent (122.4, 150.1) km
+2026-08-04 08:55:53 | INFO |   block 10 | n=  1058 | centre (77.816, 28.233) | extent (61.1, 101.1) km
+2026-08-04 08:55:53 | INFO |   block 11 | n=   304 | centre (78.536, 24.93) | extent (46.3, 114.6) km
+2026-08-04 08:55:53 | INFO |   block 12 | n=  1021 | centre (82.004, 26.23) | extent (108.9, 111.2) km
+2026-08-04 08:55:53 | INFO |   block 13 | n=  1361 | centre (77.518, 28.971) | extent (83.8, 79.5) km
+2026-08-04 08:55:53 | INFO |   block 14 | n=   712 | centre (83.161, 24.937) | extent (76.6, 138.2) km
+2026-08-04 08:55:53 | INFO |   block 15 | n=   960 | centre (79.478, 25.664) | extent (135.8, 119.4) km
+2026-08-04 08:55:53 | INFO |   block 16 | n=  1089 | centre (78.452, 29.163) | extent (84.8, 95.4) km
+2026-08-04 08:55:53 | INFO |   block 17 | n=  1176 | centre (80.495, 26.097) | extent (122.9, 167.8) km
+2026-08-04 08:55:53 | INFO |   block 18 | n=   982 | centre (77.948, 27.371) | extent (107.8, 103.9) km
+2026-08-04 08:55:53 | INFO |   block 19 | n=  1192 | centre (79.072, 27.105) | extent (105.7, 113.3) km
+2026-08-04 08:55:53 | INFO | Models used: ['agrifm', 'dofa', 'prithvi', 'satmae', 'scalemae', 'terrafm', 'terramind']
+2026-08-04 08:55:53 | INFO | Total samples: 23910 | Classes: 10 | Class names: ['Chickpea/Lentil', 'Fallow', 'Mango Orchard', 'Mustard', 'Pea', 'Pigeon pea', 'Potato', 'Sugarcane', 'Vegetable', 'Wheat']
+2026-08-04 08:55:53 | INFO | Class distribution: {'Chickpea/Lentil': 231, 'Fallow': 104, 'Mango Orchard': 129, 'Mustard': 5381, 'Pea': 480, 'Pigeon pea': 381, 'Potato': 1151, 'Sugarcane': 2326, 'Vegetable': 137, 'Wheat': 13590}
+2026-08-04 08:55:53 | INFO | Embedding dims: {'agrifm': 1024, 'dofa': 768, 'prithvi': 768, 'satmae': 1024, 'scalemae': 1024, 'terrafm': 768, 'terramind': 384}
+2026-08-04 08:55:53 | INFO | 
+##################################################
+## TEMPORAL CV SKIPPED
+##################################################
+2026-08-04 08:55:53 | INFO | Dataset 'rabi' has a single season, so leave-one-year-out CV is undefined -- there is no second year to hold out. All temporal rows in the tables below will read NO DATA. Spatial CV is the only protocol here.
+2026-08-04 08:55:53 | INFO | 
+==============================================================================================================
+2026-08-04 08:55:53 | INFO | TEMPORAL MASTER SUMMARY TABLE (mean +/- std across folds)
+2026-08-04 08:55:53 | INFO | ==============================================================================================================
+2026-08-04 08:55:53 | INFO | | Method        | Folds | Target Acc       | Macro F1         | Weighted F1 | Kappa  | Verdict |
+2026-08-04 08:55:53 | INFO | |---------------|-------|------------------|------------------|-------------|--------|---------|
+2026-08-04 08:55:53 | INFO | | agrifm        |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 08:55:53 | INFO | | dofa          |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 08:55:53 | INFO | | prithvi       |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 08:55:53 | INFO | | satmae        |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 08:55:53 | INFO | | scalemae      |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 08:55:53 | INFO | | terrafm       |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 08:55:53 | INFO | | terramind     |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 08:55:53 | INFO | | Best_Single   |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 08:55:53 | INFO | | Oracle_Single |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 08:55:53 | INFO | | TopK          |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 08:55:53 | INFO | | Weighted      |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 08:55:53 | INFO | | SVE           |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 08:55:53 | INFO | | Stacking      |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 08:55:53 | INFO | ==============================================================================================================
+2026-08-04 08:55:53 | INFO | 
+TEMPORAL FUSION vs BEST_SINGLE (paired, per fold, accuracy)
+2026-08-04 08:55:53 | INFO | ----------------------------------------------------------------------------------------------------
+2026-08-04 08:55:53 | INFO | | Method   | Folds | Mean Delta | Std Delta | Win/Tie/Loss | Paired t p-value |
+2026-08-04 08:55:53 | INFO | |----------|-------|------------|-----------|--------------|------------------|
+2026-08-04 08:55:53 | INFO | | TopK     |     0 |        N/A |       N/A |          N/A |              N/A |
+2026-08-04 08:55:53 | INFO | | Weighted |     0 |        N/A |       N/A |          N/A |              N/A |
+2026-08-04 08:55:53 | INFO | | SVE      |     0 |        N/A |       N/A |          N/A |              N/A |
+2026-08-04 08:55:53 | INFO | | Stacking |     0 |        N/A |       N/A |          N/A |              N/A |
+2026-08-04 08:55:53 | INFO | ----------------------------------------------------------------------------------------------------
+2026-08-04 08:55:53 | INFO | NOTE: with ~5 folds these tests are underpowered; read win/loss and mean delta, not the p-value, as the primary evidence.
+2026-08-04 08:55:53 | INFO | 
+##################################################
+## STARTING SPATIAL CV
+##################################################
+2026-08-04 08:55:53 | INFO | Spatial CV: 23910 rows with a known kmeans block, 20 unique groups.
+2026-08-04 08:55:53 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_0
+========================================
+2026-08-04 08:55:53 | INFO |   Train samples: 19314 | Test samples: 4596 | Models: ['agrifm', 'dofa', 'prithvi', 'satmae', 'scalemae', 'terrafm', 'terramind']
+2026-08-04 08:55:53 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] | in test: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]

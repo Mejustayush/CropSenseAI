@@ -1,0 +1,125 @@
+{
+  "experiment": "DISC_DomainAdaptation",
+  "results": {
+    "prithvi": {
+      "model_id": "prithvi",
+      "n_classes": 8,
+      "class_names": [
+        "Alfalfa",
+        "Beans",
+        "Clover",
+        "Corn",
+        "Pasture",
+        "Rapeseed",
+        "Soybean",
+        "Wheat"
+      ],
+      "methods": {
+        "Baseline": {
+          "accuracy": 0.3636,
+          "f1_macro": 0.2932,
+          "kappa": 0.2587
+        },
+        "LDA-NullOut (k=1)": {
+          "accuracy": 0.3627,
+          "f1_macro": 0.2927,
+          "kappa": 0.258
+        },
+        "Centroid-Align": {
+          "accuracy": 0.694,
+          "f1_macro": 0.6952,
+          "kappa": 0.6258
+        },
+        "DANN": {
+          "accuracy": 0.2893,
+          "f1_macro": 0.2695,
+          "kappa": 0.1705
+        }
+      },
+      "best_method": "Centroid-Align",
+      "improvement": 0.3304,
+      "verdict": "DOMAIN_SIGNAL_SEPARABLE",
+      "verdict_msg": "Domain adaptation improved accuracy by 33.0%. The FM embeddings contain a separable temporal domain signal. This is a publishable finding: explicit domain alignment recovers 33.0% of the lost accuracy."
+    },
+    "dofa": {
+      "model_id": "dofa",
+      "n_classes": 8,
+      "class_names": [
+        "Alfalfa",
+        "Beans",
+        "Clover",
+        "Corn",
+        "Pasture",
+        "Rapeseed",
+        "Soybean",
+        "Wheat"
+      ],
+      "methods": {
+        "Baseline": {
+          "accuracy": 0.2805,
+          "f1_macro": 0.2239,
+          "kappa": 0.1766
+        },
+        "LDA-NullOut (k=1)": {
+          "accuracy": 0.2737,
+          "f1_macro": 0.2187,
+          "kappa": 0.1695
+        },
+        "Centroid-Align": {
+          "accuracy": 0.8045,
+          "f1_macro": 0.7777,
+          "kappa": 0.7567
+        },
+        "DANN": {
+          "accuracy": 0.2747,
+          "f1_macro": 0.2399,
+          "kappa": 0.1564
+        }
+      },
+      "best_method": "Centroid-Align",
+      "improvement": 0.524,
+      "verdict": "DOMAIN_SIGNAL_SEPARABLE",
+      "verdict_msg": "Domain adaptation improved accuracy by 52.4%. The FM embeddings contain a separable temporal domain signal. This is a publishable finding: explicit domain alignment recovers 52.4% of the lost accuracy."
+    },
+    "croma": {
+      "model_id": "croma",
+      "n_classes": 8,
+      "class_names": [
+        "Alfalfa",
+        "Beans",
+        "Clover",
+        "Corn",
+        "Pasture",
+        "Rapeseed",
+        "Soybean",
+        "Wheat"
+      ],
+      "methods": {
+        "Baseline": {
+          "accuracy": 0.4643,
+          "f1_macro": 0.3745,
+          "kappa": 0.3654
+        },
+        "LDA-NullOut (k=1)": {
+          "accuracy": 0.4643,
+          "f1_macro": 0.3734,
+          "kappa": 0.3654
+        },
+        "Centroid-Align": {
+          "accuracy": 0.8553,
+          "f1_macro": 0.8007,
+          "kappa": 0.8181
+        },
+        "DANN": {
+          "accuracy": 0.433,
+          "f1_macro": 0.3421,
+          "kappa": 0.3228
+        }
+      },
+      "best_method": "Centroid-Align",
+      "improvement": 0.391,
+      "verdict": "DOMAIN_SIGNAL_SEPARABLE",
+      "verdict_msg": "Domain adaptation improved accuracy by 39.1%. The FM embeddings contain a separable temporal domain signal. This is a publishable finding: explicit domain alignment recovers 39.1% of the lost accuracy."
+    }
+  }
+}

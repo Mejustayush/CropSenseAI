@@ -1,0 +1,33 @@
+2026-06-28 21:35:35,884 | INFO | Run ID: 20260628_213535 | Log: /home/priyanka/crop_ml_experiments/results/logs/01_embeddings_v5_20260628_213535.log
+2026-06-28 21:35:35,886 | INFO | ============================================================
+2026-06-28 21:35:35,886 | INFO | DACIA5 FM Embedding Generation v5 | Run ID: 20260628_213535
+2026-06-28 21:35:35,886 | INFO | Models : ['universat']
+2026-06-28 21:35:35,886 | INFO | Resume : True
+2026-06-28 21:35:35,886 | INFO | NAS dir: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_dacia
+2026-06-28 21:35:35,886 | INFO | ============================================================
+2026-06-28 21:35:35,886 | INFO |   OK Train S2: /home/priyanka/crop_ml_experiments/data/DACIA5/Dataset_DACIA5/32x32_patches/32x32_SAR+MSI_patches/problem1/training_2020-2023/sentinel2_patches_tiff
+2026-06-28 21:35:35,886 | INFO |   OK Test S2: /home/priyanka/crop_ml_experiments/data/DACIA5/Dataset_DACIA5/32x32_patches/32x32_SAR+MSI_patches/problem1/test_2024/sentinel2_patches_tiff
+2026-06-28 21:35:35,886 | INFO |   OK Train CSV: /home/priyanka/crop_ml_experiments/data/DACIA5/Dataset_DACIA5/32x32_patches/32x32_SAR+MSI_patches/problem1/training_2020-2023/train.csv
+2026-06-28 21:35:35,886 | INFO |   OK Test CSV: /home/priyanka/crop_ml_experiments/data/DACIA5/Dataset_DACIA5/32x32_patches/32x32_SAR+MSI_patches/problem1/test_2024/test.csv
+2026-06-28 21:35:35,902 | INFO | Device : cuda
+2026-06-28 21:35:35,902 | INFO | Building global class name list from CSVs...
+2026-06-28 21:35:36,115 | INFO | Global class names (12): ['Alfalfa', 'Barley', 'Beans', 'Clover', 'Corn', 'Fallow', 'Grass_mixtures', 'Pasture', 'Rapeseed', 'Soybean', 'Sunflower', 'Wheat']
+2026-06-28 21:35:36,116 | INFO | 
+=======================================================
+2026-06-28 21:35:36,116 | INFO |   [1/1] UNIVERSAT | route=torch_hub | dim=768
+2026-06-28 21:35:36,116 | INFO | =======================================================
+2026-06-28 21:35:36,116 | INFO | Loading fused 14-band TRAIN patches (S1-first)...
+2026-06-28 21:35:53,806 | INFO | Loading gastruc/UniverSat/from_pretrained via torch.hub...
+2026-06-28 21:35:56,125 | INFO | HTTP Request: HEAD https://huggingface.co/g-astruc/UniverSat/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-06-28 21:35:56,126 | WARNING | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-06-28 21:35:56,172 | INFO | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/g-astruc/UniverSat/b6456ee87a162128ea5600cf45d2767a6e48f2f9/config.json "HTTP/1.1 200 OK"
+2026-06-28 21:35:58,793 | INFO | HTTP Request: HEAD https://huggingface.co/g-astruc/UniverSat/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+2026-06-28 21:35:59,219 | INFO | ✅ UniverSat loaded.
+2026-06-28 21:35:59,221 | ERROR | ❌ FAILED universat: UniverSat.forward() missing 6 required positional arguments: 'wavelengths', 'input_res', 'scale', 'latent_grid', 'output_grid', and 'subpatches'
+2026-06-28 21:35:59,223 | INFO | 
+============================================================
+2026-06-28 21:35:59,223 | INFO | Done. Total time: 23.3s
+2026-06-28 21:35:59,223 | INFO | Embeddings: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_dacia
+2026-06-28 21:35:59,223 | INFO | Models summary:
+2026-06-28 21:35:59,223 | INFO |   ❌ universat        UniverSat.forward() missing 6 required positional arguments: 'wavelengths', 'input_res', 'scale', 'latent_grid', 'output_grid', and 'subpatches'
+2026-06-28 21:35:59,223 | INFO | ============================================================

@@ -1,0 +1,254 @@
+===============================================================================
+AGU FALL MEETING 2026 - ABSTRACT FOR YOUR REVIEW
+===============================================================================
+
+To:        Prof. Priyanka Goyal, Prof. Adway Mitra
+From:      Krishnkant Sahu
+Date:      3 August 2026
+Deadline:  5 August 2026, 23:59 EDT
+
+This is the abstract I intend to submit. It reports a NEGATIVE result on
+ensembling, reframed around a new positive finding. Because this differs from
+what we originally planned, I would like your approval before submitting.
+
+
+===============================================================================
+TITLE
+===============================================================================
+
+When Does Fusing Remote Sensing Foundation Models Help? Representational
+Diversity Fails to Predict Ensemble Gain in Multi-Year Crop Classification
+
+
+===============================================================================
+AUTHORS
+===============================================================================
+
+Krishnkant Sahu, Priyanka Goyal, Adway Mitra
+Indian Institute of Technology Kharagpur, India
+
+
+===============================================================================
+ABSTRACT
+===============================================================================
+
+Satellite crop-type mapping underpins food-security monitoring, and remote
+sensing foundation models (RSFMs) are increasingly combined in ensembles on the
+assumption that representationally diverse backbones contribute complementary
+information. Whether that assumption predicts real accuracy gains has not been
+tested under realistic distribution shift. We benchmark seven open-weight RSFMs
+on AI4AGRI DACIA5 (Sentinel-2, Romania, 2020-2024; 6,454 patches; 8 crop
+classes), probing frozen embeddings with an identical MLP head under 5-fold
+spatial GroupKFold and leave-one-year-out temporal cross-validation. We quantify
+representational similarity using CKA and SVCCA, then evaluate four fusion
+strategies (Top-K averaging, score-weighted fusion, SVD-compressed early fusion,
+and stacking), selecting and weighting models from training data only. Accuracy
+falls 28-40 points from spatial to temporal holdout (CROMA 92.4% to 58.9%),
+identifying crop year as the dominant error source. CKA finds no redundant pair
+(maximum 0.674) and Prithvi is near-orthogonal to every other model (SVCCA
+0.011-0.057). Despite this diversity, every fusion strategy loses to the best
+single model in all five folds of both protocols (Top-K -5.2, stacking -2.7, SVD
+fusion -15.8 points spatially). Restricting fusion to models of comparable
+accuracy reverses the result: the identical algorithm gains +8.5 to +13.2
+points, winning 5 of 5 folds. Two mechanisms explain this. Errors are not
+independent, co-occurring 2.15 times more than chance because all backbones fail
+on the same spectrally ambiguous fields; CKA cannot detect this because it never
+uses labels. Second, ambiguity decomposition requires fusion to overcome a
+handicap equal to mean minus best individual error, and the sign flips between
+handicaps of 9.6 and 11.2 points. Stacking does not rescue this: its weights are
+fitted before the shift and give the strongest backbone only 30% influence.
+Ensemble benefit is therefore governed by the competence handicap, computable
+from individual scores alone, rather than by representational similarity,
+providing a pre-flight test for foundation model fusion.
+
+  Title:    147 characters (AGU limit: 300)
+  Abstract: 1,853 characters excluding spaces (AGU limit: 2,000)
+
+
+===============================================================================
+WHAT THIS ABSTRACT SAYS, IN SHORT
+===============================================================================
+
+Our original plan was: (1) individual foundation model results, (2)
+complementarity via CKA/SVCCA, (3) ensembling for an accuracy gain.
+
+Parts 1 and 2 worked. Part 3 did not - every ensembling method performed WORSE
+than simply using the single best model, CROMA.
+
+We investigated why, and the answer is a finding in its own right:
+
+    Ensembling helps only when the models being combined are roughly EQUAL in
+    accuracy. It does not depend on how DIFFERENT their internal
+    representations are, which is what CKA and SVCCA measure.
+
+When we fuse models of similar strength, the same algorithm gains +8.5 to +13.2
+accuracy points and wins every fold. When CROMA is added - it is far stronger
+than the rest - the same algorithm loses every fold. The sign of the effect is
+set entirely by the quality gap.
+
+We can also predict this in advance. Using the classical ambiguity decomposition
+(Krogh & Vedelsby, 1995), fusion must overcome a "handicap" equal to the mean
+individual error minus the best individual error. On our data the sign flips
+between a handicap of 9.6 and 11.2 points. Since the handicap uses only
+individual model scores, it tells you whether fusion will pay BEFORE building
+any ensemble.
+
+
+===============================================================================
+KEY EVIDENCE
+===============================================================================
+
+1. INDIVIDUAL MODELS (frozen embeddings, MLP probe)
+
+   Model        Spatial    Temporal    Drop
+   ---------------------------------------------
+   CROMA         92.4%       58.9%     -33.5
+   UniverSat     78.8%       39.1%     -39.7
+   Prithvi       72.4%       38.9%     -33.5
+   DOFA          67.6%       32.4%     -35.2
+   TerraFM       58.0%       29.6%     -28.4
+
+   Every model loses 28-40 points when the test YEAR changes. Crop year is a
+   far harder problem than crop location.
+
+
+2. COMPLEMENTARITY (CKA / SVCCA, 9 models, 36 pairs)
+
+   Highest CKA of any pair:      0.674  (Prithvi-CROMA)
+   Pairs above 0.70 threshold:   none
+   Prithvi SVCCA vs all others:  0.011 - 0.057
+
+   The models genuinely are different. This measurement is correct and we
+   verified the code (the SVCCA formula matches an independent reference
+   implementation to ~3e-15).
+
+
+3. ENSEMBLING (spatial CV, difference vs best single model)
+
+   Method       Accuracy    Change    Folds won
+   ------------------------------------------------
+   CROMA alone   92.44%        -          -
+   Weighted      92.38%     -0.06%      1 of 5
+   Stacking      89.75%     -2.69%      0 of 5
+   Top-K         87.23%     -5.21%      0 of 5
+   SVE           76.62%    -15.82%      0 of 5
+
+   Reproduced across 10 configurations (K = 2 and 3; 2, 3, 4, 5 and 7 models;
+   linear and MLP probes). The result is stable.
+
+
+4. THE DECISIVE EXPERIMENT - fusion works when models are equal
+
+   Models fused                          Handicap   Top-K change   Folds won
+   --------------------------------------------------------------------------
+   Prithvi + DOFA                          2.4 p       +8.50%        5 of 5
+   UniverSat + Prithvi + DOFA              5.9 p      +13.21%        5 of 5
+   UniverSat + Prithvi + DOFA + TerraFM    9.6 p      +13.21%        5 of 5
+   CROMA + UniverSat + Prithvi            11.2 p       -5.21%        0 of 5
+   All five, including CROMA              18.6 p       -5.21%        0 of 5
+
+   Same algorithm, same data, same protocol. Only the quality gap changes, and
+   it flips the sign of the result.
+
+
+5. WHY CKA DID NOT PREDICT THIS
+
+   CKA asks "do the models compute different features?"
+   Ensembling needs "do the models make different MISTAKES?"
+
+   These are not the same. We measured error overlap directly: across all 10
+   model pairs, errors co-occur 2.15 times more often than if they were
+   independent. Even the pair with the LOWEST CKA (0.061, almost completely
+   different representations) still fails on the same samples 1.45 times more
+   than chance. All models fail on the same genuinely hard fields - mixed
+   pixels, field boundaries, and crops that look alike in Sentinel-2. CKA
+   cannot see this because it never looks at the labels.
+
+
+===============================================================================
+IS THE CODE CORRECT? - YES, VERIFIED
+===============================================================================
+
+A negative result from buggy code is worthless, so we validated the fusion code
+on synthetic data with known ground truth, using the SAME function as the real
+experiment:
+
+  Test 1: three equally-strong models with independent errors
+          -> ensembling MUST win.  Observed: Top-K +8.50%, SVE +9.00%.  PASS
+
+  Test 2: one strong + two weak models (mirrors our real data)
+          -> ensembling should lose.  Observed: Top-K -1.67%.  PASS
+
+  Test 3: a class missing from a training fold
+          -> predictions must stay correctly labelled.  PASS
+
+Test 1 proves the code DOES produce ensemble gains when the statistical
+conditions hold. So the failure on DACIA5 is a property of the models, not a
+bug.
+
+We also found and fixed four real bugs before these runs, the most serious being
+that predictions were being silently mislabelled whenever a crop class was
+absent from a training fold. All fixes are documented in daily_changes.md.
+
+We confirmed the correct embeddings were used (the NAS copy at
+/home/priyanka/nas/crop_ml_experiments_extension/embeddings_dacia).
+
+
+===============================================================================
+WHAT I NEED FROM YOU
+===============================================================================
+
+1. Do you approve submitting a partly negative result framed this way?
+
+   My view: yes. A plain "we tried ensembling and it failed" would be weak. But
+   "we identify the quantity that determines whether ensembling helps, and show
+   it is not the one the standard similarity metrics measure" is a genuine
+   contribution, and we have a controlled experiment showing both signs of the
+   effect rather than merely asserting it.
+
+2. Which section should I submit to? I plan ESSI (Earth and Space Science
+   Informatics), since this is a methods contribution. GC (Global Environmental
+   Change) is also possible. AGU allows two abstracts per first author if they
+   go to different sections.
+
+3. Should I test one more method before submitting? Confidence-gated fusion
+   (use the ensemble only where CROMA is uncertain) is the one remaining
+   variant not ruled out by our diagnosis. It needs about 30 minutes.
+
+
+===============================================================================
+HONEST LIMITATIONS
+===============================================================================
+
+- Single dataset. The mechanism should generalise, but the specific threshold
+  (about 10 points) is likely specific to DACIA5.
+- Five folds per protocol, so statistical power is limited. We report win/loss
+  counts alongside p-values for this reason.
+- The ambiguity decomposition is formally derived for regression under squared
+  loss. We apply it descriptively to classification error. This is defensible
+  as a heuristic but should not be presented as exact theory.
+- No ensemble beat CROMA alone. The best peer ensemble reaches about 86.5%
+  spatial accuracy against CROMA's 92.4%. Fusion lifts weaker models toward the
+  leader but never past it, so the practical recommendation remains to use
+  CROMA.
+- Only linear meta-learners were tried for stacking.
+
+
+===============================================================================
+SUPPORTING FILES
+===============================================================================
+
+Full technical report:
+  crop_ml_experiments/results_tables/ensemble_supervisor_report.md
+
+Raw results:
+  crop_ml_experiments/results_tables/ensemble_table_top5mlp_*.md   (main result)
+  crop_ml_experiments/results_tables/ensemble_table_mlp_*.md       (peer groups)
+  crop_ml_experiments/results/results_json/ensemble_results_*.json
+
+Change log and bug fixes:
+  crop_ml_experiments/docs/daily_changes.md  (entry dated 2026-08-03)
+
+All experiments were run on the amgpus server (10.71.9.15), conda env web_ui.
+
+===============================================================================

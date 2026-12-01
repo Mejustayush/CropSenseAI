@@ -1,0 +1,69 @@
+# Probe Sweep (heads)
+
+5-fold blocked spatial CV, 20 KMeans blocks. Majority-class floor: **56.84% accuracy, 0.000 kappa**.
+
+| Model | Transform | Head | Accuracy | Balanced acc | Macro F1 | Kappa |
+|---|---|---|---:|---:|---:|---:|
+| agrifm | standard | logreg | 62.23% | 22.31% | 24.89% | 0.304 |
+| gse | l2norm | mlp | 62.16% | 28.30% | 30.20% | 0.330 |
+| gse | standard | mlp | 62.03% | 27.87% | 29.50% | 0.323 |
+| agrifm | l2norm | logreg | 61.96% | 22.13% | 24.61% | 0.300 |
+| gse | standard | logreg | 61.49% | 29.00% | 31.46% | 0.300 |
+| gse | l2norm | logreg | 61.44% | 28.84% | 31.17% | 0.300 |
+| gse | pca_whiten | mlp | 61.19% | 24.54% | 27.73% | 0.283 |
+| gse | pca_whiten | logreg | 61.13% | 28.93% | 30.73% | 0.296 |
+| agrifm | pca_whiten | mlp | 60.15% | 20.61% | 23.06% | 0.261 |
+| gse | standard | rf | 59.43% | 17.78% | 19.53% | 0.155 |
+| gse | l2norm | rf | 59.40% | 17.75% | 19.40% | 0.154 |
+| agrifm | pca_whiten | logreg | 59.24% | 22.30% | 23.90% | 0.252 |
+| gse | l2norm | knn | 59.18% | 24.31% | 25.20% | 0.240 |
+| gse | standard | knn | 59.10% | 24.06% | 24.90% | 0.238 |
+| agrifm | standard | mlp | 58.79% | 19.46% | 21.79% | 0.231 |
+| prithvi | l2norm | mlp | 58.68% | 24.04% | 25.73% | 0.246 |
+| gse | pca_whiten | xgb | 58.51% | 29.48% | 29.97% | 0.310 |
+| agrifm | l2norm | mlp | 58.49% | 19.58% | 21.32% | 0.239 |
+| prithvi | standard | logreg | 58.44% | 28.41% | 29.47% | 0.278 |
+| prithvi | l2norm | logreg | 58.44% | 28.56% | 29.61% | 0.279 |
+| gse | pca_whiten | knn | 58.42% | 20.82% | 21.98% | 0.184 |
+| agrifm | standard | rf | 58.18% | 14.35% | 15.08% | 0.118 |
+| agrifm | l2norm | rf | 58.05% | 14.32% | 15.06% | 0.115 |
+| agrifm | pca_whiten | xgb | 58.04% | 20.54% | 22.45% | 0.259 |
+| prithvi | pca_whiten | logreg | 57.99% | 24.38% | 25.63% | 0.214 |
+| gse | standard | xgb | 57.91% | 31.83% | 31.49% | 0.327 |
+| prithvi | pca_whiten | mlp | 57.72% | 21.11% | 23.79% | 0.216 |
+| gse | l2norm | xgb | 57.71% | 31.09% | 30.72% | 0.326 |
+| agrifm | pca_whiten | rf | 57.65% | 11.85% | 10.62% | 0.052 |
+| gse | pca_whiten | rf | 57.61% | 13.27% | 13.04% | 0.046 |
+| agrifm | pca_whiten | knn | 57.36% | 16.30% | 16.31% | 0.180 |
+| prithvi | standard | mlp | 57.33% | 25.26% | 26.31% | 0.252 |
+| prithvi | l2norm | rf | 57.28% | 11.86% | 10.66% | 0.038 |
+| prithvi | standard | rf | 57.27% | 11.51% | 10.03% | 0.039 |
+| prithvi | pca_whiten | rf | 57.02% | 10.54% | 8.34% | 0.009 |
+| agrifm | standard | knn | 56.73% | 15.31% | 15.51% | 0.157 |
+| agrifm | l2norm | knn | 56.66% | 15.29% | 15.47% | 0.157 |
+| prithvi | pca_whiten | knn | 56.54% | 14.22% | 14.51% | 0.111 |
+| prithvi | pca_whiten | xgb | 55.70% | 20.64% | 22.49% | 0.220 |
+| prithvi | standard | knn | 55.62% | 15.58% | 15.77% | 0.120 |
+| prithvi | l2norm | knn | 55.52% | 15.43% | 15.52% | 0.118 |
+| prithvi | standard | xgb | 55.03% | 22.52% | 24.00% | 0.222 |
+| prithvi | l2norm | xgb | 55.00% | 22.69% | 24.26% | 0.221 |
+| agrifm | l2norm | xgb | 54.88% | 21.70% | 22.79% | 0.248 |
+| agrifm | standard | xgb | 54.51% | 21.78% | 23.17% | 0.238 |
+| gse | pca_whiten | torchmlp | 51.33% | 39.42% | 30.75% | 0.307 |
+| agrifm | pca_whiten | torchmlp | 50.30% | 28.50% | 26.10% | 0.269 |
+| prithvi | pca_whiten | torchmlp | 48.25% | 33.69% | 28.96% | 0.257 |
+| gse | standard | torchmlp | 45.82% | 46.17% | 29.30% | 0.285 |
+| prithvi | standard | torchmlp | 45.33% | 38.45% | 28.27% | 0.260 |
+| gse | l2norm | torchmlp | 45.11% | 46.19% | 29.22% | 0.281 |
+| prithvi | l2norm | torchmlp | 44.78% | 38.96% | 27.89% | 0.255 |
+| prithvi | standard | logreg_bal | 43.84% | 37.21% | 26.94% | 0.250 |
+| prithvi | l2norm | logreg_bal | 43.80% | 37.19% | 26.89% | 0.250 |
+| gse | l2norm | logreg_bal | 39.98% | 45.32% | 26.61% | 0.242 |
+| gse | standard | logreg_bal | 39.67% | 44.91% | 26.49% | 0.239 |
+| agrifm | l2norm | logreg_bal | 39.67% | 37.97% | 23.97% | 0.227 |
+| agrifm | standard | logreg_bal | 39.48% | 38.38% | 24.00% | 0.226 |
+| gse | pca_whiten | logreg_bal | 38.87% | 43.61% | 25.85% | 0.231 |
+| agrifm | pca_whiten | logreg_bal | 35.82% | 35.15% | 21.62% | 0.199 |
+| agrifm | standard | torchmlp | 34.65% | 34.75% | 20.38% | 0.167 |
+| prithvi | pca_whiten | logreg_bal | 34.28% | 38.03% | 21.98% | 0.194 |
+| agrifm | l2norm | torchmlp | 33.14% | 34.28% | 19.91% | 0.162 |

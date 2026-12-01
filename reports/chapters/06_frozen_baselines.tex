@@ -1,0 +1,271 @@
+\chapter{Frozen-Embedding Baselines}
+\label{ch:frozen}
+
+This chapter answers Q1: how well do frozen foundation-model embeddings classify crops, and how much
+does distribution shift cost? It reports the two-dataset benchmark, the temporal collapse that is the
+report's largest single effect, and the demonstration that backbone dominance does not transfer.
+
+%==============================================================================
+\section{DACIA5}
+%==============================================================================
+
+\begin{table}[h]
+\centering
+\caption{DACIA5 frozen benchmark. Identical \texttt{WeightedMLPProbe} on every backbone; 5-fold
+\texttt{GroupKFold} spatial and 5-fold leave-one-year-out temporal.
+Source: \file{ensemble\_results\_top5mlp\_20260803\_121555.json}.}
+\label{tab:dacia-bench}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Spatial acc & Spatial $F_1$ & Temporal acc & Temporal $F_1$ & Temporal $\kappa$ & Collapse \\
+\midrule
+\textbf{CROMA} & $\mathbf{92.44 \pm 3.53}$ & $78.83$ & $\mathbf{58.93 \pm 19.53}$ & $36.89$ & $0.463$ & $-33.5$ \\
+UniverSat      & $78.78 \pm 3.40$ & $64.37$ & $39.13 \pm 10.41$ & $25.83$ & $0.241$ & $-39.7$ \\
+Prithvi        & $72.38 \pm 3.62$ & $55.74$ & $38.92 \pm 12.36$ & $22.61$ & $0.220$ & $-33.5$ \\
+DOFA           & $67.57 \pm 3.42$ & $48.92$ & $32.39 \pm 10.67$ & $18.86$ & $0.149$ & $-35.2$ \\
+TerraFM        & $58.03 \pm 4.03$ & $40.18$ & $29.62 \pm\ \,7.85$ & $17.59$ & $0.121$ & $-28.4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{findingbox}
+\textbf{Every backbone loses 28--40 accuracy points moving from spatial to temporal holdout.} The
+effect is uniform across five architecturally unrelated models, which rules out an
+architecture-specific explanation. \textbf{The crop year, not the location, is the dominant error
+source in this task}, and the frozen-embedding paradigm does not survive it.
+\end{findingbox}
+
+Two secondary observations from the same table:
+
+\textbf{CROMA dominates by an unusual margin} - $13.7$ points spatially and $19.8$ points
+temporally over the second-best model. That margin, not any property of the fusion code, is what
+makes DACIA5 ensembling impossible (Chapter~\ref{ch:handicap}).
+
+\textbf{Temporal fold variance is enormous.} CROMA's temporal standard deviation is $\pm19.53$
+against $\pm3.53$ spatially - a $5.5\times$ increase. The five years are not equally hard, and a
+single-number temporal accuracy conceals that. The 2024 fold is the only one holding out the
+\emph{future}; the other four interpolate between surrounding years. Any claim about temporal
+robustness averaged over all five folds is averaging two different questions.
+
+\subsection{The probe is not a detail}
+\label{sec:probe-matters}
+
+The first version of this benchmark used logistic regression. Re-running with the MLP probe, on
+identical embeddings, folds and seeds:
+
+\begin{table}[h]
+\centering
+\caption{Linear against non-linear probe, DACIA5 spatial accuracy. Same embeddings, same folds.}
+\label{tab:probe-effect}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Model & Logistic regression & MLP & $\Delta$ \\
+\midrule
+\textbf{Prithvi} & $52.91$ & $\mathbf{72.38}$ & $\mathbf{+19.47}$ \\
+TerraFM   & $53.67$ & $58.03$ & $+4.36$ \\
+UniverSat & $75.81$ & $78.78$ & $+2.97$ \\
+DOFA      & $64.70$ & $67.57$ & $+2.87$ \\
+CROMA     & $90.46$ & $92.44$ & $+1.98$ \\
+\midrule
+AgriFM    & $\ \,7.09$ & $32.89$ & $\mathbf{+25.80}$ \\
+TerraMind & $31.88$ & $42.21$ & $+10.33$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{findingbox}
+\textbf{Prithvi's embeddings are not linearly separable for this task.} A $19.5$-point gap between a
+linear and a one-hidden-layer probe is not noise; it means the class structure exists in the
+representation but not along linear directions. Reporting Prithvi at \pct{52.9} - as the first
+draft did - would have been a factual error, and it also \emph{reorders the roster}: Prithvi
+overtakes TerraFM only under the non-linear probe.
+\end{findingbox}
+
+The AgriFM row is more extreme still ($+25.80$) and is the reason its degeneracy was investigated at
+all. A model that goes from \pct{7} to \pct{33} by adding one hidden layer is not being measured;
+something is wrong with its input.
+
+\begin{lessonbox}
+A ``foundation model benchmark'' is a benchmark of \textbf{(embedding, probe, protocol)}. Published
+linear-probe leaderboards can invert under a two-layer head. Every table in this report names its
+probe in the caption for this reason.
+\end{lessonbox}
+
+\subsection{Probe sweep on Rabi: the metric decides the winner}
+
+A wider sweep was run on Rabi - three backbones $\times$ three input transforms $\times$ seven
+heads - and it exposes something the DACIA5 sweep did not.
+
+\begin{table}[h]
+\centering
+\caption{Rabi probe sweep extract, 5-fold blocked spatial CV. Majority floor \pct{56.84} accuracy,
+\pct{10.00} balanced accuracy, $\kappa=0.000$.
+Source: \file{probe\_sweep\_heads\_20260804\_170000}.}
+\label{tab:probe-sweep}
+\small
+\begin{tabular}{lllrrrr}
+\toprule
+Model & Transform & Head & Acc & Bal.\ acc & Macro $F_1$ & $\kappa$ \\
+\midrule
+agrifm & standard & logreg & $\mathbf{62.23}$ & $22.31$ & $24.89$ & $0.304$ \\
+gse & l2norm & mlp & $62.16$ & $28.30$ & $30.20$ & $\mathbf{0.330}$ \\
+gse & standard & logreg & $61.49$ & $29.00$ & $31.46$ & $0.300$ \\
+gse & standard & xgb & $57.91$ & $31.83$ & $\mathbf{31.49}$ & $0.327$ \\
+\midrule
+gse & standard & torchmlp & $45.82$ & $\mathbf{46.17}$ & $29.30$ & $0.285$ \\
+gse & l2norm & logreg\_bal & $39.98$ & $45.32$ & $26.61$ & $0.242$ \\
+agrifm & l2norm & torchmlp & $33.14$ & $34.28$ & $19.91$ & $0.162$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The head that maximises accuracy and the head that maximises balanced accuracy are \emph{different
+heads, in opposite halves of the table}. \texttt{gse+standard+torchmlp} scores \pct{45.82} accuracy - eleven points \emph{below} the majority floor - while achieving \pct{46.17} balanced accuracy,
+the best in the sweep by $15$ points. Class-weighted heads (\texttt{torchmlp},
+\texttt{logreg\_bal}) systematically trade accuracy for minority-class recall.
+
+\begin{findingbox}
+On a dataset that is \pct{56.8} one class, \textbf{``which probe is best'' has no answer independent
+of the metric}. Unweighted heads win on accuracy by predicting Wheat; weighted heads win on balanced
+accuracy by not. Reporting a single ``best probe'' number is a choice of objective disguised as a
+measurement. This is the same failure mode as the fusion accuracy/$\kappa$ split in
+Chapter~\ref{ch:fusion}, appearing at a different layer of the pipeline.
+\end{findingbox}
+
+A consequence worth stating for the benchmark's internal consistency: the DACIA5 tables use
+\texttt{WeightedMLPProbe} (class-weighted), and the Rabi individual-model tables use the same probe.
+Rabi accuracies are therefore \emph{not} the maximum obtainable - \texttt{agrifm+logreg} reaches
+\pct{62.23} against the probe's \pct{60.03} - but they are comparable across backbones and across
+datasets, which is what the benchmark is for.
+
+%==============================================================================
+\section{UP Rabi}
+%==============================================================================
+
+\begin{table}[h]
+\centering
+\caption{Rabi frozen benchmark, full 8-model roster on the \texttt{all\_clean} index
+(20{,}316 samples, required because AlphaEarth has \pct{15.1} all-NaN rows). 5-fold blocked spatial
+CV. \emph{Lift} is against the \pct{56.84} majority floor.
+Source: \file{ensemble\_results\_rabi\_full8\_20260804\_153534.json}.}
+\label{tab:rabi-bench8}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Dim & Spatial acc & Macro $F_1$ & Weighted $F_1$ & $\kappa$ & Lift \\
+\midrule
+\textbf{AlphaEarth} & $\mathbf{64}$ & $\mathbf{62.01 \pm 3.48}$ & $\mathbf{26.39}$ & $\mathbf{58.53}$ & $\mathbf{0.301}$ & $\mathbf{+5.17}$ \\
+UniverSat & 768  & $59.25 \pm 3.97$ & $21.49$ & $54.79$ & $0.222$ & $+2.41$ \\
+AgriFM    & 1024 & $58.77 \pm 4.31$ & $19.37$ & $53.80$ & $0.212$ & $+1.93$ \\
+TerraMind & 384  & $58.00 \pm 4.66$ & $22.10$ & $54.24$ & $0.214$ & $+1.16$ \\
+TerraFM   & 768  & $57.53 \pm 4.78$ & $22.49$ & $53.32$ & $0.194$ & $+0.69$ \\
+Prithvi   & 768  & $57.32 \pm 4.37$ & $22.62$ & $53.95$ & $0.234$ & $+0.48$ \\
+\textbf{CROMA} & 768 & $56.28 \pm 3.92$ & $19.64$ & $50.85$ & $0.162$ & $\mathbf{-0.56}$ \\
+DOFA      & 768  & $55.03 \pm 4.88$ & $18.37$ & $49.37$ & $0.126$ & $\mathbf{-1.81}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Rabi, 7 models without AlphaEarth on the \texttt{core} index (23{,}908 samples - all the
+data). Reported separately rather than merged, because the two rosters are evaluated on different
+sample counts and merging them would compare across indices.
+Source: \file{ensemble\_results\_rabi\_nogse7\_20260804\_153533.json}.}
+\label{tab:rabi-bench7}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Spatial acc & Macro $F_1$ & Weighted $F_1$ & $\kappa$ & Lift \\
+\midrule
+AgriFM    & $\mathbf{60.03 \pm 2.55}$ & $20.01$ & $54.90$ & $0.231$ & $+3.19$ \\
+UniverSat & $59.27 \pm 2.84$ & $23.55$ & $54.89$ & $\mathbf{0.234}$ & $+2.43$ \\
+TerraMind & $58.85 \pm 2.22$ & $22.49$ & $53.49$ & $0.204$ & $+2.01$ \\
+Prithvi   & $58.03 \pm 2.05$ & $23.42$ & $54.70$ & $0.236$ & $+1.19$ \\
+TerraFM   & $56.12 \pm 2.35$ & $22.18$ & $53.38$ & $0.209$ & $-0.72$ \\
+CROMA     & $55.71 \pm 2.81$ & $18.93$ & $50.12$ & $0.150$ & $-1.13$ \\
+DOFA      & $53.95 \pm 2.20$ & $18.11$ & $47.91$ & $0.120$ & $-2.89$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Four readings of the Rabi benchmark}
+
+\paragraph{1. The roster is flat.} $5.1$--$7.0$ points separate best from worst, against DACIA5's
+$34.4$. No Rabi backbone dominates. This is not an incidental difference: it is the precondition
+under which fusion has any chance of helping, and Chapter~\ref{ch:fusion} shows that it does - a
+little.
+
+\paragraph{2. Backbone dominance does not transfer.}
+
+\begin{findingbox}
+\textbf{CROMA is first of five on DACIA5 by $13.7$ points and seventh of eight on Rabi, below the
+majority-class floor on accuracy.} DOFA is last on both. Prithvi is third of five on DACIA5 and sixth
+of eight on Rabi. \textbf{Selecting a remote-sensing foundation model on published reputation or on
+another dataset's leaderboard is unsafe}, and the safe procedure is to probe candidate backbones on
+the target distribution - which is cheap precisely because they are frozen.
+\end{findingbox}
+
+CROMA retains $\kappa = 0.162 > 0$, so it has not stopped learning; it has stopped being better than
+guessing the majority class. This is exactly the situation the four-metric convention of
+Chapter~\ref{ch:protocol} exists to make visible.
+
+\paragraph{3. AlphaEarth wins with 64 dimensions, and the reason is input form.} It leads on
+accuracy, macro-$F_1$ and $\kappa$ simultaneously - the only unambiguous win in either dataset - with a $12\times$ smaller embedding than AgriFM. The mechanism is stated in
+Chapter~\ref{ch:fm}: AlphaEarth encodes a fused Sentinel-1/2 $+$ Landsat \emph{trajectory}, while
+every other roster member receives a single seasonal median composite. Crops separate by phenology.
+The honest framing is that AlphaEarth is the only model in the roster that is shown the
+discriminative signal, and its win is therefore an argument for \emph{temporal input}, not for
+Google's encoder.
+
+Its \pct{15.1} all-NaN rate is the operational cost of that advantage, and it is why two indices
+exist (Chapter~\ref{ch:datasets}).
+
+\paragraph{4. Two models fall below the trivial baseline.} CROMA at $-0.56$ and DOFA at $-1.81$
+points of accuracy lift. Reported as such rather than as ``\pct{55}--\pct{56} accuracy'', which
+would read as competence.
+
+%==============================================================================
+\section{Why these absolute numbers are the expected order of magnitude}
+%==============================================================================
+
+Rabi accuracy of \pct{60} against published smallholder figures of \pct{85}--\pct{97} invites the
+assumption that something is broken. Two independent lines of evidence say otherwise.
+
+\textbf{The pipeline was validated, not defended.} Permuting the training labels under the identical
+folds gives \pct{56.70} against the \pct{56.84} floor - an excess of $-0.14$ points. A pipeline
+with fold leakage cannot do that. All models show \pct{100} distinct rows, zero constant dimensions
+and zero non-finite rows (Table~\ref{tab:rabi-sanity}).
+
+\textbf{The comparison is not like for like.} The published figures come from random
+cross-validation, over small areas, with 4--6 classes. This work is at the hard end of every axis
+simultaneously: 10 classes, a \pct{55} majority, geographically blocked folds, a single composite
+input, and a frozen backbone with a small head. The methods literature reports that random CV can be
+up to \pct{40} more optimistic than spatial CV, which accounts for the gap without needing a bug.
+
+DACIA5 makes the same point internally: \pct{92.44} spatial and \pct{58.93} temporal, same model,
+same probe, same data. The protocol sets the number.
+
+%==============================================================================
+\section{What this chapter establishes}
+%==============================================================================
+
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item Temporal shift costs $28$--$40$ accuracy points on DACIA5, uniformly across five backbones.
+      This is the largest effect in the report and it motivates every adaptation chapter that
+      follows.
+\item Spatial shift is comparatively cheap on DACIA5 - and Section~\ref{sec:spatial-easy} shows
+      this is a genuine property of the dataset, not an artefact of the leaky group key.
+\item The probe changes reported accuracy by up to $25.8$ points and can reorder the roster.
+\item On an imbalanced dataset the best probe depends on which metric is chosen, with no
+      metric-independent answer.
+\item Backbone rank does not transfer across datasets. CROMA: first, then seventh.
+\item Absolute accuracies are low, validated by label permutation, and honestly reported against
+      majority baselines.
+\end{enumerate}
+
+The temporal collapse is what the rest of the report tries to fix - with no target labels
+(Chapter~\ref{ch:uda}), with a handful (Chapter~\ref{ch:peft}), and by combining backbones
+(Chapter~\ref{ch:fusion}).

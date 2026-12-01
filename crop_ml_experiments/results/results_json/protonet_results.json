@@ -1,0 +1,87 @@
+{
+  "experiment": "Method 3.2 \u2014 ProtoNet Few-Shot Classification",
+  "total_time_sec": 19.18,
+  "protonet_config": {
+    "hidden_dim": 256,
+    "output_dim": 128,
+    "lr": 0.001,
+    "train_episodes": 200,
+    "test_episodes": 600,
+    "shots": [
+      1,
+      5,
+      10
+    ],
+    "query_size": 15
+  },
+  "device": "cuda",
+  "results": {
+    "prithvi": {
+      "model_id": "prithvi",
+      "input_dim": 768,
+      "hidden_dim": 256,
+      "output_dim": 128,
+      "n_way": 12,
+      "class_names": [
+        "Alfalfa",
+        "Barley",
+        "Beans",
+        "Clover",
+        "Corn",
+        "Fallow",
+        "Grass_mixtures",
+        "Pasture",
+        "Rapeseed",
+        "Soybean",
+        "Sunflower",
+        "Wheat"
+      ],
+      "num_train": 5163,
+      "num_test": 1291,
+      "shot_results": {
+        "1-shot": {
+          "mean_accuracy": 0.2226,
+          "std_accuracy": 0.0757,
+          "num_episodes": 600,
+          "k_shot": 1,
+          "n_way": 12,
+          "ci_95": 0.0061,
+          "train_time_sec": 4.86,
+          "eval_time_sec": 2.21,
+          "total_params": 229760,
+          "checkpoint": "/home/priyanka/crop_ml_experiments/checkpoints/protonet/protonet_prithvi_1shot.pt",
+          "final_train_loss": 2.4863,
+          "final_train_acc": 0.0556
+        },
+        "5-shot": {
+          "mean_accuracy": 0.294,
+          "std_accuracy": 0.1117,
+          "num_episodes": 600,
+          "k_shot": 5,
+          "n_way": 12,
+          "ci_95": 0.0089,
+          "train_time_sec": 3.33,
+          "eval_time_sec": 2.22,
+          "total_params": 229760,
+          "checkpoint": "/home/priyanka/crop_ml_experiments/checkpoints/protonet/protonet_prithvi_5shot.pt",
+          "final_train_loss": 2.4867,
+          "final_train_acc": 0.0667
+        },
+        "10-shot": {
+          "mean_accuracy": 0.2799,
+          "std_accuracy": 0.1045,
+          "num_episodes": 600,
+          "k_shot": 10,
+          "n_way": 12,
+          "ci_95": 0.0084,
+          "train_time_sec": 3.22,
+          "eval_time_sec": 2.21,
+          "total_params": 229760,
+          "checkpoint": "/home/priyanka/crop_ml_experiments/checkpoints/protonet/protonet_prithvi_10shot.pt",
+          "final_train_loss": 2.4869,
+          "final_train_acc": 0.0833
+        }
+      }
+    }
+  }
+}

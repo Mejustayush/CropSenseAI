@@ -1,0 +1,376 @@
+2026-08-04 17:00:00 | INFO | Run ID: 20260804_170000 | Log: /home/priyanka/crop_ml_experiments/results/logs/02c_probe_sweep_heads_20260804_170000.log
+2026-08-04 17:00:00 | INFO | Using all-clean index (20872 rows) - gse is in the run.
+2026-08-04 17:00:00 | INFO | Heads: ['logreg', 'logreg_bal', 'knn', 'rf', 'xgb', 'mlp', 'torchmlp'] | transforms: ['standard', 'l2norm', 'pca_whiten'] | models: ['gse', 'agrifm', 'prithvi']
+2026-08-04 17:00:12 | INFO |   gse              | standard   | logreg     | acc 0.6149 | bal 0.2900 | macroF1 0.3146 | kappa 0.300 | 12s
+2026-08-04 17:00:21 | INFO |   gse              | standard   | logreg_bal | acc 0.3967 | bal 0.4491 | macroF1 0.2649 | kappa 0.239 | 9s
+2026-08-04 17:00:21 | INFO |   gse              | standard   | knn        | acc 0.5910 | bal 0.2406 | macroF1 0.2490 | kappa 0.238 | 1s
+2026-08-04 17:00:40 | INFO |   gse              | standard   | rf         | acc 0.5943 | bal 0.1778 | macroF1 0.1953 | kappa 0.155 | 19s
+2026-08-04 17:01:24 | INFO |   gse              | standard   | xgb        | acc 0.5791 | bal 0.3183 | macroF1 0.3149 | kappa 0.327 | 44s
+2026-08-04 17:01:37 | INFO |   gse              | standard   | mlp        | acc 0.6203 | bal 0.2787 | macroF1 0.2950 | kappa 0.323 | 13s
+2026-08-04 17:02:05 | INFO |   gse              | standard   | torchmlp   | acc 0.4582 | bal 0.4617 | macroF1 0.2930 | kappa 0.285 | 28s
+2026-08-04 17:02:16 | INFO |   gse              | l2norm     | logreg     | acc 0.6144 | bal 0.2884 | macroF1 0.3117 | kappa 0.300 | 11s
+2026-08-04 17:02:26 | INFO |   gse              | l2norm     | logreg_bal | acc 0.3998 | bal 0.4532 | macroF1 0.2661 | kappa 0.242 | 10s
+2026-08-04 17:02:27 | INFO |   gse              | l2norm     | knn        | acc 0.5918 | bal 0.2431 | macroF1 0.2520 | kappa 0.240 | 1s
+2026-08-04 17:02:45 | INFO |   gse              | l2norm     | rf         | acc 0.5940 | bal 0.1775 | macroF1 0.1940 | kappa 0.154 | 18s
+2026-08-04 17:03:34 | INFO |   gse              | l2norm     | xgb        | acc 0.5771 | bal 0.3109 | macroF1 0.3072 | kappa 0.326 | 50s
+2026-08-04 17:03:47 | INFO |   gse              | l2norm     | mlp        | acc 0.6216 | bal 0.2830 | macroF1 0.3020 | kappa 0.330 | 12s
+2026-08-04 17:04:07 | INFO |   gse              | l2norm     | torchmlp   | acc 0.4511 | bal 0.4619 | macroF1 0.2922 | kappa 0.281 | 20s
+2026-08-04 17:04:10 | INFO |   gse              | pca_whiten | logreg     | acc 0.6113 | bal 0.2893 | macroF1 0.3073 | kappa 0.296 | 3s
+2026-08-04 17:04:13 | INFO |   gse              | pca_whiten | logreg_bal | acc 0.3887 | bal 0.4361 | macroF1 0.2585 | kappa 0.231 | 3s
+2026-08-04 17:04:13 | INFO |   gse              | pca_whiten | knn        | acc 0.5842 | bal 0.2082 | macroF1 0.2198 | kappa 0.184 | 1s
+2026-08-04 17:04:32 | INFO |   gse              | pca_whiten | rf         | acc 0.5761 | bal 0.1327 | macroF1 0.1304 | kappa 0.046 | 19s
+2026-08-04 17:05:29 | INFO |   gse              | pca_whiten | xgb        | acc 0.5851 | bal 0.2948 | macroF1 0.2997 | kappa 0.310 | 57s
+2026-08-04 17:05:37 | INFO |   gse              | pca_whiten | mlp        | acc 0.6119 | bal 0.2454 | macroF1 0.2773 | kappa 0.283 | 8s
+2026-08-04 17:06:11 | INFO |   gse              | pca_whiten | torchmlp   | acc 0.5133 | bal 0.3942 | macroF1 0.3075 | kappa 0.307 | 34s
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+2026-08-04 17:08:51 | INFO |   agrifm           | standard   | logreg     | acc 0.6223 | bal 0.2231 | macroF1 0.2489 | kappa 0.304 | 160s
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+2026-08-04 17:11:33 | INFO |   agrifm           | standard   | logreg_bal | acc 0.3948 | bal 0.3838 | macroF1 0.2400 | kappa 0.226 | 162s
+2026-08-04 17:11:39 | INFO |   agrifm           | standard   | knn        | acc 0.5673 | bal 0.1531 | macroF1 0.1551 | kappa 0.157 | 6s
+2026-08-04 17:12:27 | INFO |   agrifm           | standard   | rf         | acc 0.5818 | bal 0.1435 | macroF1 0.1508 | kappa 0.118 | 48s
+2026-08-04 17:34:54 | INFO |   agrifm           | standard   | xgb        | acc 0.5451 | bal 0.2178 | macroF1 0.2317 | kappa 0.238 | 1347s
+2026-08-04 17:36:13 | INFO |   agrifm           | standard   | mlp        | acc 0.5879 | bal 0.1946 | macroF1 0.2179 | kappa 0.231 | 79s
+2026-08-04 17:36:46 | INFO |   agrifm           | standard   | torchmlp   | acc 0.3465 | bal 0.3475 | macroF1 0.2038 | kappa 0.167 | 33s
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+2026-08-04 17:39:35 | INFO |   agrifm           | l2norm     | logreg     | acc 0.6196 | bal 0.2213 | macroF1 0.2461 | kappa 0.300 | 169s
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+2026-08-04 17:42:16 | INFO |   agrifm           | l2norm     | logreg_bal | acc 0.3967 | bal 0.3797 | macroF1 0.2397 | kappa 0.227 | 161s
+2026-08-04 17:42:23 | INFO |   agrifm           | l2norm     | knn        | acc 0.5666 | bal 0.1529 | macroF1 0.1547 | kappa 0.157 | 7s
+2026-08-04 17:43:11 | INFO |   agrifm           | l2norm     | rf         | acc 0.5805 | bal 0.1432 | macroF1 0.1506 | kappa 0.115 | 49s
+2026-08-04 18:05:46 | INFO |   agrifm           | l2norm     | xgb        | acc 0.5488 | bal 0.2170 | macroF1 0.2279 | kappa 0.248 | 1355s
+2026-08-04 18:06:39 | INFO |   agrifm           | l2norm     | mlp        | acc 0.5849 | bal 0.1958 | macroF1 0.2132 | kappa 0.239 | 53s
+2026-08-04 18:07:06 | INFO |   agrifm           | l2norm     | torchmlp   | acc 0.3314 | bal 0.3428 | macroF1 0.1991 | kappa 0.162 | 27s
+2026-08-04 18:07:13 | INFO |   agrifm           | pca_whiten | logreg     | acc 0.5924 | bal 0.2230 | macroF1 0.2390 | kappa 0.252 | 7s
+2026-08-04 18:07:23 | INFO |   agrifm           | pca_whiten | logreg_bal | acc 0.3582 | bal 0.3515 | macroF1 0.2162 | kappa 0.199 | 10s
+2026-08-04 18:07:28 | INFO |   agrifm           | pca_whiten | knn        | acc 0.5736 | bal 0.1630 | macroF1 0.1631 | kappa 0.180 | 5s
+2026-08-04 18:07:54 | INFO |   agrifm           | pca_whiten | rf         | acc 0.5765 | bal 0.1185 | macroF1 0.1062 | kappa 0.052 | 26s
+2026-08-04 18:10:09 | INFO |   agrifm           | pca_whiten | xgb        | acc 0.5804 | bal 0.2054 | macroF1 0.2245 | kappa 0.259 | 135s
+2026-08-04 18:10:23 | INFO |   agrifm           | pca_whiten | mlp        | acc 0.6015 | bal 0.2061 | macroF1 0.2306 | kappa 0.261 | 15s
+2026-08-04 18:11:07 | INFO |   agrifm           | pca_whiten | torchmlp   | acc 0.5030 | bal 0.2850 | macroF1 0.2610 | kappa 0.269 | 44s
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+2026-08-04 18:13:24 | INFO |   prithvi          | standard   | logreg     | acc 0.5844 | bal 0.2841 | macroF1 0.2947 | kappa 0.278 | 137s
+2026-08-04 18:15:10 | INFO |   prithvi          | standard   | logreg_bal | acc 0.4384 | bal 0.3721 | macroF1 0.2694 | kappa 0.250 | 106s
+2026-08-04 18:15:15 | INFO |   prithvi          | standard   | knn        | acc 0.5562 | bal 0.1558 | macroF1 0.1577 | kappa 0.120 | 5s
+2026-08-04 18:15:56 | INFO |   prithvi          | standard   | rf         | acc 0.5727 | bal 0.1151 | macroF1 0.1003 | kappa 0.039 | 41s
+2026-08-04 18:32:46 | INFO |   prithvi          | standard   | xgb        | acc 0.5503 | bal 0.2252 | macroF1 0.2400 | kappa 0.222 | 1010s
+2026-08-04 18:33:24 | INFO |   prithvi          | standard   | mlp        | acc 0.5733 | bal 0.2526 | macroF1 0.2631 | kappa 0.252 | 39s
+2026-08-04 18:34:13 | INFO |   prithvi          | standard   | torchmlp   | acc 0.4533 | bal 0.3845 | macroF1 0.2827 | kappa 0.260 | 48s
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+2026-08-04 18:36:04 | INFO |   prithvi          | l2norm     | logreg     | acc 0.5844 | bal 0.2856 | macroF1 0.2961 | kappa 0.279 | 111s
+2026-08-04 18:37:24 | INFO |   prithvi          | l2norm     | logreg_bal | acc 0.4380 | bal 0.3719 | macroF1 0.2689 | kappa 0.250 | 80s
+2026-08-04 18:37:28 | INFO |   prithvi          | l2norm     | knn        | acc 0.5552 | bal 0.1543 | macroF1 0.1552 | kappa 0.118 | 4s
+2026-08-04 18:38:05 | INFO |   prithvi          | l2norm     | rf         | acc 0.5728 | bal 0.1186 | macroF1 0.1066 | kappa 0.038 | 38s
+2026-08-04 18:47:15 | INFO |   prithvi          | l2norm     | xgb        | acc 0.5500 | bal 0.2269 | macroF1 0.2426 | kappa 0.221 | 550s
+2026-08-04 18:47:40 | INFO |   prithvi          | l2norm     | mlp        | acc 0.5868 | bal 0.2404 | macroF1 0.2573 | kappa 0.246 | 25s
+2026-08-04 18:48:31 | INFO |   prithvi          | l2norm     | torchmlp   | acc 0.4478 | bal 0.3896 | macroF1 0.2789 | kappa 0.255 | 51s
+2026-08-04 18:48:35 | INFO |   prithvi          | pca_whiten | logreg     | acc 0.5799 | bal 0.2438 | macroF1 0.2563 | kappa 0.214 | 4s
+2026-08-04 18:48:40 | INFO |   prithvi          | pca_whiten | logreg_bal | acc 0.3428 | bal 0.3803 | macroF1 0.2198 | kappa 0.194 | 4s
+2026-08-04 18:48:42 | INFO |   prithvi          | pca_whiten | knn        | acc 0.5654 | bal 0.1422 | macroF1 0.1451 | kappa 0.111 | 2s
+2026-08-04 18:49:05 | INFO |   prithvi          | pca_whiten | rf         | acc 0.5702 | bal 0.1054 | macroF1 0.0834 | kappa 0.009 | 22s
+2026-08-04 18:50:24 | INFO |   prithvi          | pca_whiten | xgb        | acc 0.5570 | bal 0.2064 | macroF1 0.2249 | kappa 0.220 | 79s
+2026-08-04 18:50:33 | INFO |   prithvi          | pca_whiten | mlp        | acc 0.5772 | bal 0.2111 | macroF1 0.2379 | kappa 0.216 | 10s
+2026-08-04 18:51:11 | INFO |   prithvi          | pca_whiten | torchmlp   | acc 0.4825 | bal 0.3369 | macroF1 0.2896 | kappa 0.257 | 38s
+2026-08-04 18:51:11 | INFO | 
+====================================================================================================
+2026-08-04 18:51:11 | INFO | TOP 15 BY ACCURACY   (majority-class floor = 56.84%)
+2026-08-04 18:51:11 | INFO | ====================================================================================================
+2026-08-04 18:51:11 | INFO |   0.6223  acc | kappa 0.304 | agrifm           standard   logreg
+2026-08-04 18:51:11 | INFO |   0.6216  acc | kappa 0.330 | gse              l2norm     mlp
+2026-08-04 18:51:11 | INFO |   0.6203  acc | kappa 0.323 | gse              standard   mlp
+2026-08-04 18:51:11 | INFO |   0.6196  acc | kappa 0.300 | agrifm           l2norm     logreg
+2026-08-04 18:51:11 | INFO |   0.6149  acc | kappa 0.300 | gse              standard   logreg
+2026-08-04 18:51:11 | INFO |   0.6144  acc | kappa 0.300 | gse              l2norm     logreg
+2026-08-04 18:51:11 | INFO |   0.6119  acc | kappa 0.283 | gse              pca_whiten mlp
+2026-08-04 18:51:11 | INFO |   0.6113  acc | kappa 0.296 | gse              pca_whiten logreg
+2026-08-04 18:51:11 | INFO |   0.6015  acc | kappa 0.261 | agrifm           pca_whiten mlp
+2026-08-04 18:51:11 | INFO |   0.5943  acc | kappa 0.155 | gse              standard   rf
+2026-08-04 18:51:11 | INFO |   0.5940  acc | kappa 0.154 | gse              l2norm     rf
+2026-08-04 18:51:11 | INFO |   0.5924  acc | kappa 0.252 | agrifm           pca_whiten logreg
+2026-08-04 18:51:11 | INFO |   0.5918  acc | kappa 0.240 | gse              l2norm     knn
+2026-08-04 18:51:11 | INFO |   0.5910  acc | kappa 0.238 | gse              standard   knn
+2026-08-04 18:51:11 | INFO |   0.5879  acc | kappa 0.231 | agrifm           standard   mlp
+2026-08-04 18:51:11 | INFO | 
+TOP 15 BY KAPPA   (majority-class floor = 0.000)
+2026-08-04 18:51:11 | INFO | ====================================================================================================
+2026-08-04 18:51:11 | INFO |   kappa 0.330 | acc 0.6216 | gse              l2norm     mlp
+2026-08-04 18:51:11 | INFO |   kappa 0.327 | acc 0.5791 | gse              standard   xgb
+2026-08-04 18:51:11 | INFO |   kappa 0.326 | acc 0.5771 | gse              l2norm     xgb
+2026-08-04 18:51:11 | INFO |   kappa 0.323 | acc 0.6203 | gse              standard   mlp
+2026-08-04 18:51:11 | INFO |   kappa 0.310 | acc 0.5851 | gse              pca_whiten xgb
+2026-08-04 18:51:11 | INFO |   kappa 0.307 | acc 0.5133 | gse              pca_whiten torchmlp
+2026-08-04 18:51:11 | INFO |   kappa 0.304 | acc 0.6223 | agrifm           standard   logreg
+2026-08-04 18:51:11 | INFO |   kappa 0.300 | acc 0.6196 | agrifm           l2norm     logreg
+2026-08-04 18:51:11 | INFO |   kappa 0.300 | acc 0.6144 | gse              l2norm     logreg
+2026-08-04 18:51:11 | INFO |   kappa 0.300 | acc 0.6149 | gse              standard   logreg
+2026-08-04 18:51:11 | INFO |   kappa 0.296 | acc 0.6113 | gse              pca_whiten logreg
+2026-08-04 18:51:11 | INFO |   kappa 0.285 | acc 0.4582 | gse              standard   torchmlp
+2026-08-04 18:51:11 | INFO |   kappa 0.283 | acc 0.6119 | gse              pca_whiten mlp
+2026-08-04 18:51:11 | INFO |   kappa 0.281 | acc 0.4511 | gse              l2norm     torchmlp
+2026-08-04 18:51:11 | INFO |   kappa 0.279 | acc 0.5844 | prithvi          l2norm     logreg
+2026-08-04 18:51:11 | INFO | 
+Saved to /home/priyanka/crop_ml_experiments/results/results_json/probe_sweep_heads_20260804_170000.json
+2026-08-04 18:51:11 | INFO | Saved markdown to /home/priyanka/crop_ml_experiments/results_tables/probe_sweep_heads_20260804_170000.md

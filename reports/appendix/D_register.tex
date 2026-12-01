@@ -1,0 +1,378 @@
+\chapter{Suspicious Findings Register}
+\label{app:register}
+
+A single place recording every result, file or claim in this project that is known-wrong, superseded,
+unexplained, or resting on an assumption that has not been checked. Compiled 5~August 2026 while
+assembling this report; maintained as \file{reports/SUSPICIOUS\_FINDINGS\_REGISTER.md}.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Status codes. Severity is about the effect on a publishable claim, not about difficulty of
+repair.}
+\label{tab:reg-status}
+\begin{tabular}{p{2.6cm}p{10.8cm}}
+\toprule
+Status & Meaning \\
+\midrule
+\texttt{RETIRED} & Number is wrong, cause identified. Do not quote under any circumstances. \\
+\texttt{PENDING} & Fix is in the code; the corrected number does not exist yet. \\
+\texttt{UNEXPLAINED} & Observed, reproducible, cause not established. \\
+\texttt{UNVERIFIED} & Believed correct, never tested. A latent risk, not a known error. \\
+\texttt{DECISION} & Not a bug - an open methodological choice that changes what the paper claims. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==============================================================================
+\section{A. Numbers that must not be quoted}
+%==============================================================================
+
+\paragraph{A1. All pre-4-August DoRA and Fisher-DoRA numbers - test-set model selection.}
+\texttt{RETIRED} $\cdot$ critical $\cdot$ \file{17\_dora\_cv.py}, \file{17\_fisher\_dora\_optuna\_cv.py}.
+Both passed the held-out split into \texttt{finetune(..., X\_eval=...)}, which both early-stopped on it
+\emph{and} reported on it. Quantified by controlled experiment: \textbf{mean $+1.47$ points}, worst case
+$+3.04$ (prithvi spatial). DoRA's $+21$ to $+30$ temporal gain survives; the Fisher-vs-DoRA comparison
+does not, since its claimed edges were $+0.41$ and $+0.65$, both below the leak.
+\file{12\_fisher\_lora.py} never had this bug, so the comparison was \textbf{unfair in one direction}.
+Affected figures: ``DoRA is the champion: \pct{75.32} temporal / \pct{86.21} spatial''.
+
+\paragraph{A2. CROMA \pct{75.32} / \pct{86.21} - unknown embedding provenance.}
+\texttt{RETIRED} $\cdot$ critical. Two CROMA extractions exist with the same shape and different
+contents: \texttt{.../crop\_ml\_experiments/embeddings/} (local, June) and
+\texttt{.../nas/.../embeddings\_dacia/} (August); \texttt{np.array\_equal == False}, both $(5431, 768)$.
+Frozen-baseline comparison isolates it: prithvi and dofa agree old-vs-new to $0.05$ pt, CROMA differs by
+$+17.6$ temporal / $+11.1$ spatial. \texttt{metadata\_years.npy} and \texttt{metadata\_patch\_ids.npy}
+are byte-identical between directories, ruling out fold differences. Which extraction produced the June
+numbers is unknown, so they are unusable independently of A1.
+\emph{Guard:} \file{23\_peft\_comparison\_cv.py} exits if \texttt{EMBEDDINGS\_DIR} resolves to the local
+copy, and records the resolved path in every JSON.
+
+\paragraph{A3. ``Fisher adds $+7.97$ (LoRA) / $+9.57$ (DoRA)'' - attribution disproved.}
+\texttt{RETIRED} $\cdot$ critical $\cdot$ \file{PEFT\_4METHOD\_REPORT\_20260804.md}~\S6.
+\texttt{fisher\_lora} differs from \texttt{lora} in \emph{two} ways: base weights become trainable
+\emph{and} an EWC penalty is applied. The report credited the whole gap to Fisher. The
+\texttt{unfrozen\_*} ablation separates them:
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Protocol & frozen & \texttt{lora} & \texttt{unfrozen\_lora} & \texttt{fisher\_lora} & trainable base & \textbf{Fisher} \\
+\midrule
+Temporal & $46.45$ & $69.78$ & $\mathbf{80.60}$ & $79.40$ & $+10.82$ & $\mathbf{-1.20}$ \\
+Spatial  & $77.59$ & $75.86$ & $79.75$ & $\mathbf{80.61}$ & $+3.89$ & $+0.86$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On DACIA5 temporal the penalty is \textbf{negative}. The finding is relocated rather than destroyed:
+Fisher pays where adaptation would otherwise overfit (spatial 5-shot: $67.35$ against $72.23$,
+$\mathbf{+4.88}$) and costs where the source no longer applies. Report as damage limitation.
+
+\paragraph{A4. Every number in \file{PEFT\_4METHOD\_REPORT\_20260804.md} - scaler fitted across the
+domain gap.} \texttt{PENDING} $\cdot$ high. \texttt{StandardScaler().fit\_transform(X\_dict[model])} ran
+over \emph{all} rows before folds were cut, so the source model trained on features centred using
+target-domain statistics - transductive preprocessing in an experiment about adapting across a gap. It
+flatters the frozen baseline most, which is exactly the quantity the ``adapt / don't adapt'' verdict turns
+on. All five columns received identical treatment, so the ordering and the 6/6 win count are expected to
+survive; the absolutes are not quotable until the re-run lands.
+\emph{Fix:} per-fold, source-split-only; JSON records \texttt{scaler\_fit}.
+
+\paragraph{A5. Rabi collapse mechanism - the stated cause is not the whole cause.}
+\texttt{RETIRED} (explanation) / \texttt{PENDING} (numbers) $\cdot$ high. The report attributes the
+$20$--$24$ point collapse to balanced support against a \pct{57}-Wheat test set. But a pure prior mismatch
+\emph{raises} macro-$F_1$ while lowering accuracy, and all three metrics fall (prithvi, rank 8: accuracy
+$0.579\rightarrow0.391$, macro-$F_1$ $0.244\rightarrow0.209$, $\kappa$ $0.241\rightarrow0.207$) - source
+knowledge is being destroyed, not re-priored. \textbf{Actual mechanism}:
+\texttt{batch\_size = min(32, n)} at a fixed 50 epochs means 1-shot $=$ 50 gradient steps and 20-shot
+$=$ \textbf{350}, so ``more shots'' silently meant ``$7\times$ further from source''. Confirmed by the
+fix: with \texttt{--adapt-steps 200} the monotonic decline disappears
+($34.9 \rightarrow 35.2 \rightarrow 38.4$).
+\emph{Also:} the hypothesis that \texttt{--balanced-source-loss} would fix this was \textbf{wrong} - it
+bought $0.013$ macro-$F_1$ for $8.6$ accuracy points. Run Rabi without it.
+
+\paragraph{A6. DACIA \texttt{patch\_id} is not a geographic key - but the inflation claim is NOT
+supported.} \texttt{UNEXPLAINED} / claim overstated $\cdot$ medium (downgraded from critical).
+\texttt{metadata\_patch\_ids.npy} takes \texttt{parts[4]} of \texttt{S2\_patch\_20200218\_101\_1.tif},
+documented as ``patch\_id (geographic group)''. It is not one: \texttt{parts[3]} is the crop code and
+\texttt{parts[4]} a running index within a (date, crop) group. Measured: 52 distinct \texttt{patch\_id}
+values against \textbf{116 distinct GeoTIFF centroids}, 89 of 116 centroids appearing under more than one
+id. Under the exact \texttt{GroupKFold(5)} the scripts use, the share of test rows whose centroid also
+appears in training is \pct{76.8}/\pct{83.5}/\pct{92.2}/\pct{85.4}/\pct{83.5} - 5{,}439 of 6{,}454 rows.
+
+The key is genuinely wrong and the overlap is genuinely alarming. \textbf{But the inferred consequence
+does not hold.} The changelog of 4~August states the absolute spatial accuracies are inflated and the
+28--40 point drop correspondingly exaggerated. That was an inference; the measurement existed and was
+never compared (Table~\ref{tab:corrections-groupkey}): correcting the key moves accuracy by at most
+$0.66$ points and moves CROMA by $0.05$.
+
+Defensible reading: within a single year, crop spectra are consistent enough across \emph{different}
+fields that field-level generalisation is genuinely easy. \textbf{Still open}: why is a protocol with
+\pct{77}--\pct{92} overlap indistinguishable from one with none? Until that is settled, cite neither the
+inflation claim nor its refutation as decided.
+\emph{Partial fix:} \file{12c\_extract\_centroid\_metadata.py} produces the correct key and
+\file{18\_ensemble\_fusion\_cv.py} gained \texttt{--spatial-group}. \textbf{Default is still
+\texttt{patch\_id}}, and the flag was never propagated to scripts 13--17, 19--22.
+\emph{Provenance gap:} \texttt{spatial\_group\_key} is \texttt{null} in both JSONs; recoverable only from
+the logs.
+
+\paragraph{A7. Tessera \pct{99.35} spatial / \pct{100.00} under PEFT - duplicate-row leakage.}
+\texttt{RETIRED} $\cdot$ high $\cdot$ corrected \textbf{twice}. Originally attributed to ``geographic
+identity leakage - the model memorises absolute GPS coordinates''. Not supported: exact train/test
+vector overlap is $\mathbf{0/1023}$ (\pct{0.0}). Real cause: DACIA5's 5{,}431 training patches come from
+$\sim\!108$ distinct field centroids $\approx373$ (centroid, year) pairs; Tessera is coordinate-keyed and
+returns exactly 373 distinct vectors (\pct{6.9}). With label-pure duplicate groups, bit-identical rows
+land in both folds; under 20-shot PEFT the support set contains rows bit-identical to test rows, giving a
+clean \pct{100.00} - lookup, not classification.
+
+\paragraph{A8. ``AlphaEarth is dead - mathematically incapable of crop classification''.}
+\texttt{RETIRED} $\cdot$ high $\cdot$ corrected \textbf{twice, both times confidently wrong}. Claimed
+(13 July) that Google's 64-dim annual compression ``permanently destroys phenology''. Actual cause was
+the same geometry as A7 - 330 distinct vectors (\pct{6.1}) for 5{,}431 patches. On Rabi, where all
+24{,}582 centroids are distinct, AlphaEarth is \pct{100} unique rows and the \textbf{best model of eight
+on all three metrics} (\pct{62.01}, \pct{26.39} macro-$F_1$, $\kappa=0.301$) - on 64 dimensions against
+768- and 1024-dim backbones.
+\emph{Lesson:} before concluding ``model X cannot do task Y'', count how many distinct input vectors X
+actually received.
+
+\paragraph{A9. The 8-model Rabi PEFT mean averages across two sample indices.}
+\texttt{RETIRED} (comparability) / \texttt{PENDING} (numbers) $\cdot$ medium. The 4~August Rabi groups
+passed \texttt{--rabi-clean-index} to \file{r3} (agrifm, gse) but not to \file{r1} (croma, universat,
+prithvi) or \file{r2} (dofa, terrafm, terramind). So AgriFM and AlphaEarth were evaluated on the
+\texttt{all\_clean} index (20{,}874 rows) and the other six on \texttt{core} (23{,}908) - a
+\pct{13} difference in sample count. The 8-model mean in Table~\ref{tab:peft-rabi} is therefore not a
+mean over one dataset, and AlphaEarth's frozen \pct{61.32} is not directly comparable with
+UniverSat's \pct{59.63}. Per-model rows remain valid within their own index. Found 5~August while
+relaunching. \emph{Fix:} the relaunch passes \texttt{--rabi-clean-index} for all eight models.
+
+\paragraph{A10. ROCm wheels were installed into \texttt{web\_ui}, breaking it.}
+resolved $\cdot$ operational, no effect on any number. On external advice that ``\texttt{amgpus}''
+implied AMD hardware, \texttt{torch 2.5.1+cu121} was uninstalled and a ROCm 6.1 build installed. The
+machine is an \textbf{NVIDIA A40} (driver 550.163.01, CUDA 12.4, no \texttt{rocm-smi}), so ROCm would
+have disabled the GPU permanently. The install also died at \texttt{[Errno 28]} mid-unpack, leaving a
+5.4~GB half-written \texttt{site-packages/torch} whose \texttt{torch.\_C} would not import.
+
+Two facts worth recording. A running job \textbf{survives} \texttt{pip uninstall torch}, because Linux
+keeps deleted-but-open inodes alive - \texttt{lsof -u priyanka +L1} showed the in-flight Rabi run still
+holding \texttt{\textasciitilde orch/lib/libtorch\_cuda.so}; that space is charged by \texttt{df} and
+invisible to \texttt{du}. And the premise was wrong from the start: the run had been on the GPU the
+whole time, visible in the \texttt{nvidia-smi} process list. \pct{100}--\pct{150} CPU in \texttt{top}
+is normal for a GPU job here, since one core feeds the device.
+\emph{Restored with} \texttt{pip install --no-cache-dir torch==2.5.1 torchvision==0.20.1
+torchaudio==2.5.1 --index-url .../cu121}; verified \texttt{torch.cuda.is\_available() == True} on the
+A40. See Appendix~\ref{app:repro}.
+
+%==============================================================================
+\section{B. Claims that do not replicate}
+%==============================================================================
+
+\paragraph{B1. ``Prithvi is uniquely orthogonal''.} \texttt{RETIRED} as a general claim $\cdot$ medium.
+DACIA5: SVCCA $0.011$--$0.057$ against all others, an order of magnitude below any other pair. Rabi:
+$0.404$--$0.689$, unremarkable. DACIA5-specific, and plausibly another symptom of the A7/A8 duplicate-row
+geometry rather than a property of Prithvi.
+
+\paragraph{B2. ``CROMA is the strongest backbone''.} \texttt{DECISION} / dataset-specific $\cdot$ medium.
+First of seven on DACIA5 by 34 points; \textbf{seventh of eight on Rabi} (\pct{56.28}, below the majority
+floor on accuracy). This also killed the experiment most wanted: the plan was for CROMA to dominate Rabi,
+push the handicap past $4.28$ and flip the fusion sign \emph{within} one dataset. Rabi never crosses its
+own threshold, so the threshold is located on DACIA5 only.
+
+\paragraph{B3. ``CKA/SVCCA identify fusion candidates''.} \texttt{RETIRED} as stated $\cdot$ medium
+$\cdot$ \file{16\_cka\_svcca\_audit.py} output string. The script prints \texttt{STRONG FUSION candidate}
+from diversity alone. Measured error co-occurrence: $2.15\times$ chance on DACIA5, $1.65\times$ on Rabi;
+even the lowest-CKA pair fails together $1.45\times$ more than chance. Correlation between CKA and
+error-correlation across pairs is $+0.613$ - real, far too weak as a proxy. The recommendation string
+should require a handicap check.
+
+\paragraph{B4. ``Shift dominates architecture''.} \texttt{RETIRED} $\cdot$ low. Held under the old
+mixed-probe numbers (38-pt collapse against a 14-pt spread); fails under the uniform MLP probe, where the
+CROMA--Prithvi spatial spread ($37.6$ pt) \emph{exceeds} CROMA's temporal drop ($29.2$ pt).
+
+%==============================================================================
+\section{C. Unexplained observations}
+%==============================================================================
+
+\paragraph{C1. ScaleMAE returns ONE distinct vector for all 5{,}431 DACIA patches.}
+\texttt{UNEXPLAINED} / genuine extraction failure $\cdot$ medium. Unlike AlphaEarth and Tessera this is
+not dataset geometry - a pixel model should return 5{,}431 distinct vectors. Never diagnosed; the model
+was dropped. Worth one hour, because the same failure mode could be silently affecting a model still in
+the roster.
+
+\paragraph{C2. AgriFM has \pct{13.2} distinct rows on DACIA.} \texttt{UNEXPLAINED} $\cdot$ medium.
+Recorded in \texttt{DACIA\_EXCLUDED} as ``unexpected for a pixel model, needs investigation''. Still not
+investigated. AgriFM is 1024-dim and is \emph{in} the Rabi roster, where it is \pct{100} distinct and best
+of seven.
+
+\paragraph{C3. AgriFM at \pct{7.09} (LogReg) against \pct{32.89} (XGBoost) on the same fold.}
+partially explained $\cdot$ medium. The probe sweep shows linear probes understate non-linearly-encoded
+backbones badly (AgriFM $+25.81$, Prithvi $+22.98$). That explains the gap but not why AgriFM sits at
+chance ($\kappa = -0.007$) under LogReg on DACIA5 while reaching \pct{60.04} on Rabi. Interacts with C2.
+
+\paragraph{C4. \texttt{Stacking\_L1} does not converge on some folds.} explained, unresolved $\cdot$ low.
+Structural, not a budget problem: each model's block of probability columns sums to 1, so the meta-features
+are exactly collinear and the $\ell_1$ optimum is a flat ridge. 20{,}000 \texttt{saga} steps fixed zero
+folds and doubled runtime. Accuracy is unaffected; \textbf{the printed per-model meta-weights are not
+trustworthy} on flagged folds. A warning now names them.
+
+%==============================================================================
+\section{D. Latent risks - believed correct, never tested}
+%==============================================================================
+
+\paragraph{D0. ``Baseline'' means three different things across the UDA scripts.}
+\texttt{RETIRED} (comparability) $\cdot$ high. DISC/EviPU/OpenMatch use the student's own frozen DISC
+head (CROMA temporal \pct{58.90}--\pct{61.66}); ZeroMatch uses \texttt{argmax} of the ensemble teacher
+(\pct{25.12}); Chapter~\ref{ch:frozen} uses a frozen \texttt{WeightedMLPProbe} (\pct{58.93}). ZeroMatch's
+``$+\pct{22.10}$ for CROMA'' is a gain over a \pct{25} ensemble vote; against the correct anchor it
+\textbf{loses $14.44$ points}. Do not compare absolutes across UDA method rows.
+
+\paragraph{D1. \texttt{reset\_dora} nested inside \texttt{if freeze\_base:}.}
+\texttt{UNVERIFIED} $\cdot$ medium $\cdot$ \file{17\_dora\_cv.py}. \texttt{reset\_dora=True} is silently
+ignored whenever \texttt{freeze\_base=False} - exactly the trap true Fisher-DoRA falls into, since that
+needs \texttt{freeze\_base=False} \textbf{plus} fresh adapters. Harmless at current call sites. Noted
+4~August, still not fixed.
+
+\paragraph{D2. \file{01d} resume logic loses data after a partial chunk.}
+\texttt{UNVERIFIED} / dangerous by design $\cdot$ high if re-used.
+\texttt{cid = max(existing\_chunk)+1; start\_idx = cid * CHUNK\_SIZE} is correct only if every chunk is
+full. A \texttt{--limit 20} smoke test wrote a 20-row chunk, after which the next run would have started
+at polygon \textbf{500}, silently skipping 20--499. The smoke chunks were deleted before the real run, so
+no data was lost - the trap is still in the code.
+
+\paragraph{D3. \texttt{sys.path} double-insert not propagated.} \texttt{UNVERIFIED} $\cdot$ low.
+\file{18\_ensemble\_fusion\_cv.py} was fixed to insert both \texttt{parent} and \texttt{parent.parent} so
+the \texttt{config\_v4} import works under both the local \file{scripts/} layout and the flat server
+layout. The same latent issue remains in \file{17\_dora\_cv.py} and siblings; it works only because Python
+happens to put the script's own directory first.
+
+\paragraph{D4. \texttt{RABI\_PENDING\_MODELS} is stale.} documentation error $\cdot$ low but actively
+misleading. Lists \texttt{croma}, \texttt{tessera}, \texttt{universat} as unextracted. CROMA and UniverSat
+were extracted 4~August and appear in the Rabi results tables. This stale list caused incorrect advice
+during the writing of this report.
+
+\paragraph{D5. The ``NAS mount'' comment is false.} documentation error $\cdot$ medium (operational).
+\texttt{/home/priyanka/nas} is a plain directory on the same \texttt{/dev/sda5} as \texttt{/home} (both
+device 2053; only \texttt{/tmp} on \texttt{/dev/sda4} is separate). Writing embeddings there is exactly as
+dangerous as writing to \texttt{/home}; this assumption caused a mid-run \texttt{[Errno 28]}.
+
+\paragraph{D6. \texttt{embeddings\_dir} is \texttt{null} in three DACIA PEFT JSONs.} provenance gap
+$\cdot$ low. \file{peft\_comparison\_dacia\_g\{1,2,3\}\_20260804\_195556.json} - the guard was added
+after those groups launched. All three logs show the NAS path, so the numbers are traceable, but only via
+the logs.
+
+%==============================================================================
+\section{E. Open methodological decisions}
+%==============================================================================
+
+\paragraph{E1. Which metric does the Rabi result commit to?} \texttt{DECISION} $\cdot$ high - changes
+which method ``wins''. On the 8-model roster, Top-$K$ and Weighted raise accuracy ($+0.67$, $+1.13$) while
+lowering $\kappa$ ($0.301 \rightarrow 0.262$, $0.269$) and macro-$F_1$ ($26.39 \rightarrow 22.88$). They
+gain accuracy by shifting predictions toward Wheat. Stacking is the mirror image: $-10.8$ accuracy points
+but the \textbf{best macro-$F_1$ ($28.43$) and best $\kappa$ ($0.307$) of any method}, beating the best
+single model. Ranked by $\kappa$, stacking wins; by accuracy, second-worst. This report resolves the
+decision explicitly (Chapter~\ref{ch:protocol}): a sign disagreement between accuracy and $\kappa$ is not
+an improvement.
+
+\paragraph{E2. Rabi accuracy is only $+3.2$ points over always-guessing-Wheat.} \texttt{DECISION} $\cdot$
+high - framing. Wheat is \pct{56.84} of the filtered data; the best model scores \pct{60.04}, macro-$F_1$
+\pct{19}--\pct{24}, $\kappa$ $0.20$--$0.29$. Measured baselines under identical folds: majority \pct{56.84}
+acc / \pct{10.00} balanced / \pct{7.25} macro-$F_1$ / $\kappa = 0.000$; stratified-random \pct{38.23}. The
+pipeline is sound - label permutation gives $-\pct{0.14}$ excess over majority - but the headline must
+be reported against the floor. Resolved: it is, throughout.
+
+\paragraph{E3. $\lambda = 1000$ was asserted, never tuned.} \texttt{DECISION} / \texttt{PENDING} $\cdot$
+high for a Fisher-centred claim. Given A3 shows the penalty is negative on temporal and positive on
+spatial at this $\lambda$, that is the signature of a mis-set regularisation strength.
+\texttt{--lambda-ewc} now exists; the sweep has not been run.
+
+\paragraph{E4. The handicap threshold is located on one dataset only.} \texttt{DECISION} $\cdot$ medium.
+The rule's direction replicates on both datasets and decays monotonically across eight rosters, but Rabi's
+handicaps span $1.59$--$4.28$ pt against DACIA5's $2.4$--$18.6$, so \textbf{Rabi confirms the ``win'' side
+and never locates its own sign flip.} Stating that the threshold transfers would overclaim. Resolved: it
+is not claimed.
+
+\paragraph{E5. Paired $t$-tests over 5 folds are underpowered.} \texttt{DECISION} $\cdot$ medium. With the
+larger Rabi rosters Top-$K$'s paired $p$ rises to $0.11$--$0.32$ while win counts stay 4/5. The 5-model
+run's $p = 0.0156$ is the strongest evidence available. Mean delta and win/loss are the defensible claim;
+$p$-values are not, and the scripts log a warning saying so.
+
+%==============================================================================
+\section{F. Superseded artefacts still on disk}
+%==============================================================================
+
+\begin{longtable}{p{5.4cm}p{4.6cm}p{3.4cm}}
+\caption{Retained for traceability, not for quotation.}\label{tab:reg-superseded}\\
+\toprule
+Artefact & Why superseded & Action \\
+\midrule
+\endfirsthead
+\bottomrule
+\endfoot
+\file{results\_tables/ensemble\_master\_table.md} & headlined LogReg-probe numbers & already deleted \\
+All Rabi tables before the satmae/scalemae drop & include dropped models & superseded by the 5-model re-run \\
+\file{15\_ia3\_cv.py}, \file{16\_adalora\_cv.py} results & old protocol with the A1 selection leak & \textbf{not comparable} to the current PEFT table; never place side by side \\
+\file{fisher\_lora\_full\_table.md} & produced with \texttt{freeze\_base=True}, where EWC is provably $0$ & is standard LoRA; relabelled, not deleted \\
+June MLLS / EDL / GTCR / nnPU numbers & predate the probe fix, the metadata-alignment fix and A6 & directionally valid as negative results; absolutes stale \\
+Duplicate \texttt{top5mlp\_v2} runs (5 Aug) & same script launched twice, 7 min apart & one killed; keep the surviving \texttt{RUN\_ID} only \\
+Ten \file{dora\_grid\_cv\_results\_...\_20260629\_07*.json} & written within 90 min during a debugging session & intermediates; none quotable \\
+\end{longtable}
+
+%==============================================================================
+\section{G. Work not started}
+%==============================================================================
+
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item Propagate \texttt{--spatial-group centroid} to scripts 13--17, 19--22 (A6).
+\item Re-run the CKA/SVCCA audit without \texttt{gse}/\texttt{tessera}: ``no pair above $0.70$'' currently
+      rests partly on embeddings with $\sim$\pct{6} distinct rows. The headline maximum ($0.674$,
+      Prithvi--CROMA) is between two clean models and stands.
+\item Multi-temporal re-extraction for the non-AlphaEarth models - \textbf{the largest known headroom}.
+      AlphaEarth wins Rabi partly because it is the only model receiving a time series while every other
+      receives a single median composite, so part of what is called ``model quality'' is an input
+      difference.
+\item DISC applied to Rabi as a \emph{method row}, not a baseline. It succeeded on DACIA5 spatial
+      ($+5.36$) and Rabi's protocol is purely spatial, so it is better matched to Rabi than it ever was to
+      DACIA5's headline problem. Feasible because \file{/tmp/rabi\_patch\_backup} retains the spectral
+      patch statistics DISC needs.
+\item Port AdaLoRA into \file{peft\_methods.py}; its rank-allocation schedule does not fit the shared
+      \texttt{finetune()} signature.
+\item[] \emph{No longer pending:} IA\textsuperscript{3} under the corrected harness - all three of its
+      arms (\texttt{ia3}, \texttt{unfrozen\_ia3}, \texttt{fisher\_ia3}) are in the 5~August relaunch.
+\item Prior-matched support sampling on Rabi (A5). \textbf{Not} covered by the relaunch.
+\item $\lambda$ sweep (E3). \textbf{Not} covered by the relaunch, which fixes $\lambda = 1000$. Still
+      the highest-value remaining experiment.
+\item Joint temporal-and-spatial holdout - no experiment tests both shifts together.
+\item Investigate C1 and C2. Fix D1, D2, D3; correct D4, D5.
+\item Connect a trained head to the web application; it currently uses a fixed random projection.
+\end{itemize}
+
+%==============================================================================
+\section{H. What is well supported}
+%==============================================================================
+
+Recorded so the register is not read as ``nothing works''.
+
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item \textbf{Neither CKA nor SVCCA predicts ensemble benefit.} Errors co-occur $1.65$--$2.15\times$ more
+      than chance. Two datasets, 64 pairs.
+\item \textbf{The competence handicap predicts the sign of the fusion result in advance}, from individual
+      scores alone, on two datasets and eight rosters, monotonically.
+\item \textbf{SVE reliably fails}: $0/5$ folds in \emph{every} configuration on \emph{both} datasets,
+      $-13.4$ to $-19.3$ points, despite retaining $\sim$\pct{89} explained variance.
+\item \textbf{Stacking's learned weights do not transfer under shift}: CROMA received $\sim$\pct{30} of
+      the meta-weight where it deserved $\sim$\pct{90}, because the meta-learner is fitted on the
+      pre-shift regime.
+\item \textbf{Backbone dominance does not transfer across datasets} (B2), and neither does pairwise
+      similarity.
+\item \textbf{Few-shot PEFT helps only under genuine shift} and actively harms without one, with the
+      deciding variables measurable in advance.
+\item \textbf{The temporal collapse is $28$--$40$ points}, uniform across five architecturally unrelated
+      backbones.
+\item \textbf{The shift is covariate, not label} (MLLS: $\le\!1.2$ points against a $28$--$40$ point
+      deficit, with $\kappa$ falling).
+\item \textbf{Uncertainty stops separating right from wrong under shift} - gap collapses
+      \pct{57}--\pct{82} and inverts on one backbone - which explains the pseudo-label failures
+      structurally.
+\item \textbf{The Rabi pipeline is leak-free}, established by label permutation, not by assertion.
+\item \textbf{PEFT cannot rescue degenerate embeddings} - all four methods return identical numbers when
+      inputs are duplicated. A clean negative control.
+\end{itemize}

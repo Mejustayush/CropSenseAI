@@ -1,0 +1,461 @@
+2026-07-01 06:26:34,077 | INFO | Starting DISC CV: disc_cv_20260701_062634
+2026-07-01 06:26:34,077 | INFO | Settings: models=['prithvi', 'dofa', 'croma'], n_runs=3, device=cuda
+2026-07-01 06:26:34,077 | INFO | Tuning mode: defaults (no tuning)
+2026-07-01 06:26:34,077 | INFO | Optuna trials: 10
+2026-07-01 06:26:34,077 | INFO | 
+################################################################################
+## PROCESSING MODEL: PRITHVI
+################################################################################
+2026-07-01 06:26:34,099 | INFO |   Data loaded: 4950 total samples, 8 classes
+2026-07-01 06:26:34,099 | INFO |   Class names: ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-07-01 06:26:34,099 | INFO |   Embedding dim: 768, Stats dim: 24
+2026-07-01 06:26:34,099 | INFO |   Unique years: [np.int32(2020), np.int32(2021), np.int32(2022), np.int32(2023), np.int32(2024)]
+2026-07-01 06:26:34,099 | INFO | 
+--- TEMPORAL CV: 5 years ---
+2026-07-01 06:26:34,105 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2020
+========================================
+2026-07-01 06:26:34,105 | INFO |   Train samples: 4149 | Test samples: 801
+2026-07-01 06:26:34,141 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:26:34,141 | INFO |   --> Run 1/3
+2026-07-01 06:26:56,300 | INFO |       Baseline Acc: 0.2584 F1: 0.0890 | DISC Acc: 0.2360 F1: 0.0983
+2026-07-01 06:26:56,301 | INFO |   --> Run 2/3
+2026-07-01 06:27:13,733 | INFO |       Baseline Acc: 0.2047 F1: 0.0723 | DISC Acc: 0.1798 F1: 0.0920
+2026-07-01 06:27:13,733 | INFO |   --> Run 3/3
+2026-07-01 06:27:28,340 | INFO |       Baseline Acc: 0.2534 F1: 0.0894 | DISC Acc: 0.2372 F1: 0.0959
+2026-07-01 06:27:28,344 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2021
+========================================
+2026-07-01 06:27:28,344 | INFO |   Train samples: 3969 | Test samples: 981
+2026-07-01 06:27:28,376 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:27:28,376 | INFO |   --> Run 1/3
+2026-07-01 06:27:47,575 | INFO |       Baseline Acc: 0.2497 F1: 0.1445 | DISC Acc: 0.2936 F1: 0.1739
+2026-07-01 06:27:47,575 | INFO |   --> Run 2/3
+2026-07-01 06:28:02,005 | INFO |       Baseline Acc: 0.2365 F1: 0.1349 | DISC Acc: 0.2661 F1: 0.1597
+2026-07-01 06:28:02,005 | INFO |   --> Run 3/3
+2026-07-01 06:28:19,171 | INFO |       Baseline Acc: 0.2599 F1: 0.1451 | DISC Acc: 0.2824 F1: 0.1673
+2026-07-01 06:28:19,175 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2022
+========================================
+2026-07-01 06:28:19,175 | INFO |   Train samples: 4215 | Test samples: 735
+2026-07-01 06:28:19,207 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:28:19,208 | INFO |   --> Run 1/3
+2026-07-01 06:28:41,958 | INFO |       Baseline Acc: 0.4653 F1: 0.3149 | DISC Acc: 0.5116 F1: 0.3377
+2026-07-01 06:28:41,958 | INFO |   --> Run 2/3
+2026-07-01 06:29:02,994 | INFO |       Baseline Acc: 0.4912 F1: 0.3329 | DISC Acc: 0.5034 F1: 0.3272
+2026-07-01 06:29:02,994 | INFO |   --> Run 3/3
+2026-07-01 06:29:20,299 | INFO |       Baseline Acc: 0.4503 F1: 0.2760 | DISC Acc: 0.5211 F1: 0.3391
+2026-07-01 06:29:20,303 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2023
+========================================
+2026-07-01 06:29:20,303 | INFO |   Train samples: 3540 | Test samples: 1410
+2026-07-01 06:29:20,329 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:29:20,329 | INFO |   --> Run 1/3
+2026-07-01 06:29:39,150 | INFO |       Baseline Acc: 0.5894 F1: 0.2927 | DISC Acc: 0.6709 F1: 0.3336
+2026-07-01 06:29:39,150 | INFO |   --> Run 2/3
+2026-07-01 06:29:55,643 | INFO |       Baseline Acc: 0.5780 F1: 0.3039 | DISC Acc: 0.6418 F1: 0.3190
+2026-07-01 06:29:55,643 | INFO |   --> Run 3/3
+2026-07-01 06:30:08,697 | INFO |       Baseline Acc: 0.6007 F1: 0.3076 | DISC Acc: 0.6759 F1: 0.3442
+2026-07-01 06:30:08,701 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2024
+========================================
+2026-07-01 06:30:08,701 | INFO |   Train samples: 3927 | Test samples: 1023
+2026-07-01 06:30:08,728 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:30:08,728 | INFO |   --> Run 1/3
+2026-07-01 06:30:29,615 | INFO |       Baseline Acc: 0.3930 F1: 0.3054 | DISC Acc: 0.4761 F1: 0.3584
+2026-07-01 06:30:29,615 | INFO |   --> Run 2/3
+2026-07-01 06:30:48,543 | INFO |       Baseline Acc: 0.3715 F1: 0.2884 | DISC Acc: 0.4145 F1: 0.3207
+2026-07-01 06:30:48,543 | INFO |   --> Run 3/3
+2026-07-01 06:31:08,697 | INFO |       Baseline Acc: 0.3783 F1: 0.2899 | DISC Acc: 0.4360 F1: 0.3490
+2026-07-01 06:31:08,697 | INFO | 
+
+### TEMPORAL Domain Shift (Zero-Shot Adaptation)
+
+2026-07-01 06:31:08,697 | INFO | | Foundation Model | Baseline Acc (Frozen) | Baseline F1 | DISC Acc | DISC F1 | DISC Kappa | $\Delta$ Accuracy | 60% Threshold | Verdict |
+2026-07-01 06:31:08,697 | INFO | |---|---|---|---|---|---|---|---|---|
+2026-07-01 06:31:08,697 | INFO | | **PRITHVI** | 38.54% | 22.58% | 42.31% | 25.44% | 26.92% | +3.77% | X Fail | FAILED |
+2026-07-01 06:31:08,697 | INFO | 
+
+2026-07-01 06:31:08,701 | INFO | 
+--- SPATIAL CV: 5-fold GroupKFold on 4950 valid patches ---
+2026-07-01 06:31:08,704 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_0
+========================================
+2026-07-01 06:31:08,704 | INFO |   Train samples: 3962 | Test samples: 988
+2026-07-01 06:31:08,733 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:31:08,733 | INFO |   --> Run 1/3
+2026-07-01 06:31:28,299 | INFO |       Baseline Acc: 0.6346 F1: 0.5049 | DISC Acc: 0.7065 F1: 0.5922
+2026-07-01 06:31:28,299 | INFO |   --> Run 2/3
+2026-07-01 06:31:49,094 | INFO |       Baseline Acc: 0.6275 F1: 0.5021 | DISC Acc: 0.7166 F1: 0.5805
+2026-07-01 06:31:49,094 | INFO |   --> Run 3/3
+2026-07-01 06:32:03,006 | INFO |       Baseline Acc: 0.6478 F1: 0.5062 | DISC Acc: 0.6964 F1: 0.5580
+2026-07-01 06:32:03,011 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_1
+========================================
+2026-07-01 06:32:03,011 | INFO |   Train samples: 3954 | Test samples: 996
+2026-07-01 06:32:03,039 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:32:03,039 | INFO |   --> Run 1/3
+2026-07-01 06:32:22,969 | INFO |       Baseline Acc: 0.6707 F1: 0.5403 | DISC Acc: 0.7490 F1: 0.6784
+2026-07-01 06:32:22,969 | INFO |   --> Run 2/3
+2026-07-01 06:32:37,601 | INFO |       Baseline Acc: 0.6707 F1: 0.5369 | DISC Acc: 0.7661 F1: 0.7048
+2026-07-01 06:32:37,602 | INFO |   --> Run 3/3
+2026-07-01 06:32:55,911 | INFO |       Baseline Acc: 0.6707 F1: 0.5627 | DISC Acc: 0.7369 F1: 0.6587
+2026-07-01 06:32:55,915 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_2
+========================================
+2026-07-01 06:32:55,915 | INFO |   Train samples: 3965 | Test samples: 985
+2026-07-01 06:32:55,942 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:32:55,942 | INFO |   --> Run 1/3
+2026-07-01 06:33:13,567 | INFO |       Baseline Acc: 0.6731 F1: 0.5023 | DISC Acc: 0.7320 F1: 0.5431
+2026-07-01 06:33:13,567 | INFO |   --> Run 2/3
+2026-07-01 06:33:33,757 | INFO |       Baseline Acc: 0.6812 F1: 0.5054 | DISC Acc: 0.7340 F1: 0.5553
+2026-07-01 06:33:33,757 | INFO |   --> Run 3/3
+2026-07-01 06:33:54,588 | INFO |       Baseline Acc: 0.6660 F1: 0.4927 | DISC Acc: 0.7350 F1: 0.5457
+2026-07-01 06:33:54,592 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_3
+========================================
+2026-07-01 06:33:54,592 | INFO |   Train samples: 3957 | Test samples: 993
+2026-07-01 06:33:54,619 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:33:54,619 | INFO |   --> Run 1/3
+2026-07-01 06:34:15,801 | INFO |       Baseline Acc: 0.7241 F1: 0.5190 | DISC Acc: 0.8338 F1: 0.6134
+2026-07-01 06:34:15,801 | INFO |   --> Run 2/3
+2026-07-01 06:34:34,818 | INFO |       Baseline Acc: 0.7271 F1: 0.5214 | DISC Acc: 0.8177 F1: 0.5857
+2026-07-01 06:34:34,819 | INFO |   --> Run 3/3
+2026-07-01 06:34:53,598 | INFO |       Baseline Acc: 0.7372 F1: 0.5361 | DISC Acc: 0.8016 F1: 0.5786
+2026-07-01 06:34:53,603 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_4
+========================================
+2026-07-01 06:34:53,603 | INFO |   Train samples: 3962 | Test samples: 988
+2026-07-01 06:34:53,631 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:34:53,631 | INFO |   --> Run 1/3
+2026-07-01 06:35:14,767 | INFO |       Baseline Acc: 0.7470 F1: 0.5358 | DISC Acc: 0.8128 F1: 0.5927
+2026-07-01 06:35:14,767 | INFO |   --> Run 2/3
+2026-07-01 06:35:32,607 | INFO |       Baseline Acc: 0.7439 F1: 0.5274 | DISC Acc: 0.8148 F1: 0.5957
+2026-07-01 06:35:32,608 | INFO |   --> Run 3/3
+2026-07-01 06:35:53,546 | INFO |       Baseline Acc: 0.7510 F1: 0.5373 | DISC Acc: 0.8097 F1: 0.5937
+2026-07-01 06:35:53,547 | INFO | 
+
+### SPATIAL Domain Shift (Zero-Shot Adaptation)
+
+2026-07-01 06:35:53,547 | INFO | | Foundation Model | Baseline Acc (Frozen) | Baseline F1 | DISC Acc | DISC F1 | DISC Kappa | $\Delta$ Accuracy | 60% Threshold | Verdict |
+2026-07-01 06:35:53,547 | INFO | |---|---|---|---|---|---|---|---|---|
+2026-07-01 06:35:53,547 | INFO | | **PRITHVI** | 69.15% | 52.20% | 76.42% | 59.84% | 69.39% | +7.27% | Pass | SUCCESS |
+2026-07-01 06:35:53,547 | INFO | 
+
+2026-07-01 06:35:53,547 | INFO | 
+################################################################################
+## PROCESSING MODEL: DOFA
+################################################################################
+2026-07-01 06:35:53,561 | INFO |   Data loaded: 4950 total samples, 8 classes
+2026-07-01 06:35:53,561 | INFO |   Class names: ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-07-01 06:35:53,561 | INFO |   Embedding dim: 768, Stats dim: 24
+2026-07-01 06:35:53,561 | INFO |   Unique years: [np.int32(2020), np.int32(2021), np.int32(2022), np.int32(2023), np.int32(2024)]
+2026-07-01 06:35:53,561 | INFO | 
+--- TEMPORAL CV: 5 years ---
+2026-07-01 06:35:53,564 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2020
+========================================
+2026-07-01 06:35:53,564 | INFO |   Train samples: 4149 | Test samples: 801
+2026-07-01 06:35:53,595 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:35:53,595 | INFO |   --> Run 1/3
+2026-07-01 06:36:13,023 | INFO |       Baseline Acc: 0.2285 F1: 0.1091 | DISC Acc: 0.2160 F1: 0.1050
+2026-07-01 06:36:13,023 | INFO |   --> Run 2/3
+2026-07-01 06:36:34,362 | INFO |       Baseline Acc: 0.2422 F1: 0.1037 | DISC Acc: 0.2197 F1: 0.1030
+2026-07-01 06:36:34,362 | INFO |   --> Run 3/3
+2026-07-01 06:36:54,893 | INFO |       Baseline Acc: 0.2447 F1: 0.1160 | DISC Acc: 0.1935 F1: 0.0949
+2026-07-01 06:36:54,897 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2021
+========================================
+2026-07-01 06:36:54,897 | INFO |   Train samples: 3969 | Test samples: 981
+2026-07-01 06:36:54,924 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:36:54,924 | INFO |   --> Run 1/3
+2026-07-01 06:37:14,571 | INFO |       Baseline Acc: 0.2915 F1: 0.1376 | DISC Acc: 0.3191 F1: 0.1623
+2026-07-01 06:37:14,572 | INFO |   --> Run 2/3
+2026-07-01 06:37:33,622 | INFO |       Baseline Acc: 0.2762 F1: 0.1271 | DISC Acc: 0.3028 F1: 0.1529
+2026-07-01 06:37:33,622 | INFO |   --> Run 3/3
+2026-07-01 06:37:49,095 | INFO |       Baseline Acc: 0.2793 F1: 0.1338 | DISC Acc: 0.2803 F1: 0.1441
+2026-07-01 06:37:49,098 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2022
+========================================
+2026-07-01 06:37:49,098 | INFO |   Train samples: 4215 | Test samples: 735
+2026-07-01 06:37:49,126 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:37:49,126 | INFO |   --> Run 1/3
+2026-07-01 06:38:10,093 | INFO |       Baseline Acc: 0.4095 F1: 0.2940 | DISC Acc: 0.4503 F1: 0.3580
+2026-07-01 06:38:10,094 | INFO |   --> Run 2/3
+2026-07-01 06:38:26,425 | INFO |       Baseline Acc: 0.4218 F1: 0.3023 | DISC Acc: 0.4367 F1: 0.3347
+2026-07-01 06:38:26,425 | INFO |   --> Run 3/3
+2026-07-01 06:38:45,162 | INFO |       Baseline Acc: 0.4313 F1: 0.3233 | DISC Acc: 0.4558 F1: 0.3234
+2026-07-01 06:38:45,166 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2023
+========================================
+2026-07-01 06:38:45,166 | INFO |   Train samples: 3540 | Test samples: 1410
+2026-07-01 06:38:45,190 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:38:45,190 | INFO |   --> Run 1/3
+2026-07-01 06:39:02,476 | INFO |       Baseline Acc: 0.4915 F1: 0.2610 | DISC Acc: 0.5660 F1: 0.2994
+2026-07-01 06:39:02,476 | INFO |   --> Run 2/3
+2026-07-01 06:39:18,544 | INFO |       Baseline Acc: 0.5113 F1: 0.2797 | DISC Acc: 0.5702 F1: 0.2891
+2026-07-01 06:39:18,544 | INFO |   --> Run 3/3
+2026-07-01 06:39:31,295 | INFO |       Baseline Acc: 0.4908 F1: 0.2511 | DISC Acc: 0.5894 F1: 0.2953
+2026-07-01 06:39:31,299 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2024
+========================================
+2026-07-01 06:39:31,299 | INFO |   Train samples: 3927 | Test samples: 1023
+2026-07-01 06:39:31,326 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:39:31,326 | INFO |   --> Run 1/3
+2026-07-01 06:39:42,410 | INFO |       Baseline Acc: 0.2493 F1: 0.2181 | DISC Acc: 0.2649 F1: 0.2192
+2026-07-01 06:39:42,410 | INFO |   --> Run 2/3
+2026-07-01 06:39:55,191 | INFO |       Baseline Acc: 0.2581 F1: 0.2254 | DISC Acc: 0.2815 F1: 0.2250
+2026-07-01 06:39:55,191 | INFO |   --> Run 3/3
+2026-07-01 06:40:09,864 | INFO |       Baseline Acc: 0.2590 F1: 0.2324 | DISC Acc: 0.2835 F1: 0.2243
+2026-07-01 06:40:09,865 | INFO | 
+
+### TEMPORAL Domain Shift (Zero-Shot Adaptation)
+
+2026-07-01 06:40:09,865 | INFO | | Foundation Model | Baseline Acc (Frozen) | Baseline F1 | DISC Acc | DISC F1 | DISC Kappa | $\Delta$ Accuracy | 60% Threshold | Verdict |
+2026-07-01 06:40:09,865 | INFO | |---|---|---|---|---|---|---|---|---|
+2026-07-01 06:40:09,865 | INFO | | **DOFA** | 33.90% | 20.76% | 36.20% | 22.20% | 20.09% | +2.30% | X Fail | FAILED |
+2026-07-01 06:40:09,865 | INFO | 
+
+2026-07-01 06:40:09,869 | INFO | 
+--- SPATIAL CV: 5-fold GroupKFold on 4950 valid patches ---
+2026-07-01 06:40:09,872 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_0
+========================================
+2026-07-01 06:40:09,872 | INFO |   Train samples: 3962 | Test samples: 988
+2026-07-01 06:40:09,899 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:40:09,899 | INFO |   --> Run 1/3
+2026-07-01 06:40:21,981 | INFO |       Baseline Acc: 0.6488 F1: 0.4980 | DISC Acc: 0.6417 F1: 0.4914
+2026-07-01 06:40:21,982 | INFO |   --> Run 2/3
+2026-07-01 06:40:38,346 | INFO |       Baseline Acc: 0.6619 F1: 0.5214 | DISC Acc: 0.6498 F1: 0.4977
+2026-07-01 06:40:38,346 | INFO |   --> Run 3/3
+2026-07-01 06:40:52,932 | INFO |       Baseline Acc: 0.6447 F1: 0.5016 | DISC Acc: 0.6579 F1: 0.5073
+2026-07-01 06:40:52,935 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_1
+========================================
+2026-07-01 06:40:52,935 | INFO |   Train samples: 3954 | Test samples: 996
+2026-07-01 06:40:52,963 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:40:52,963 | INFO |   --> Run 1/3
+2026-07-01 06:41:11,595 | INFO |       Baseline Acc: 0.6677 F1: 0.5108 | DISC Acc: 0.7189 F1: 0.5577
+2026-07-01 06:41:11,595 | INFO |   --> Run 2/3
+2026-07-01 06:41:30,601 | INFO |       Baseline Acc: 0.6757 F1: 0.5421 | DISC Acc: 0.7159 F1: 0.5450
+2026-07-01 06:41:30,601 | INFO |   --> Run 3/3
+2026-07-01 06:41:51,016 | INFO |       Baseline Acc: 0.6647 F1: 0.5097 | DISC Acc: 0.7108 F1: 0.5536
+2026-07-01 06:41:51,019 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_2
+========================================
+2026-07-01 06:41:51,019 | INFO |   Train samples: 3965 | Test samples: 985
+2026-07-01 06:41:51,046 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:41:51,046 | INFO |   --> Run 1/3
+2026-07-01 06:42:11,711 | INFO |       Baseline Acc: 0.6873 F1: 0.4927 | DISC Acc: 0.7299 F1: 0.5377
+2026-07-01 06:42:11,711 | INFO |   --> Run 2/3
+2026-07-01 06:42:30,915 | INFO |       Baseline Acc: 0.6995 F1: 0.4936 | DISC Acc: 0.7360 F1: 0.5422
+2026-07-01 06:42:30,915 | INFO |   --> Run 3/3
+2026-07-01 06:42:48,285 | INFO |       Baseline Acc: 0.6883 F1: 0.4936 | DISC Acc: 0.7228 F1: 0.5218
+2026-07-01 06:42:48,289 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_3
+========================================
+2026-07-01 06:42:48,289 | INFO |   Train samples: 3957 | Test samples: 993
+2026-07-01 06:42:48,315 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:42:48,315 | INFO |   --> Run 1/3
+2026-07-01 06:43:08,271 | INFO |       Baseline Acc: 0.7432 F1: 0.5223 | DISC Acc: 0.7664 F1: 0.5162
+2026-07-01 06:43:08,271 | INFO |   --> Run 2/3
+2026-07-01 06:43:26,667 | INFO |       Baseline Acc: 0.7623 F1: 0.5350 | DISC Acc: 0.7674 F1: 0.5185
+2026-07-01 06:43:26,667 | INFO |   --> Run 3/3
+2026-07-01 06:43:46,339 | INFO |       Baseline Acc: 0.7392 F1: 0.5255 | DISC Acc: 0.7644 F1: 0.5295
+2026-07-01 06:43:46,342 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_4
+========================================
+2026-07-01 06:43:46,342 | INFO |   Train samples: 3962 | Test samples: 988
+2026-07-01 06:43:46,369 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:43:46,369 | INFO |   --> Run 1/3
+2026-07-01 06:44:06,666 | INFO |       Baseline Acc: 0.7429 F1: 0.5379 | DISC Acc: 0.7662 F1: 0.5625
+2026-07-01 06:44:06,666 | INFO |   --> Run 2/3
+2026-07-01 06:44:24,921 | INFO |       Baseline Acc: 0.7247 F1: 0.5220 | DISC Acc: 0.7642 F1: 0.5663
+2026-07-01 06:44:24,922 | INFO |   --> Run 3/3
+2026-07-01 06:44:43,912 | INFO |       Baseline Acc: 0.7257 F1: 0.5251 | DISC Acc: 0.7672 F1: 0.5696
+2026-07-01 06:44:43,912 | INFO | 
+
+### SPATIAL Domain Shift (Zero-Shot Adaptation)
+
+2026-07-01 06:44:43,912 | INFO | | Foundation Model | Baseline Acc (Frozen) | Baseline F1 | DISC Acc | DISC F1 | DISC Kappa | $\Delta$ Accuracy | 60% Threshold | Verdict |
+2026-07-01 06:44:43,912 | INFO | |---|---|---|---|---|---|---|---|---|
+2026-07-01 06:44:43,912 | INFO | | **DOFA** | 69.84% | 51.54% | 72.53% | 53.45% | 64.26% | +2.69% | Pass | SUCCESS |
+2026-07-01 06:44:43,913 | INFO | 
+
+2026-07-01 06:44:43,913 | INFO | 
+################################################################################
+## PROCESSING MODEL: CROMA
+################################################################################
+2026-07-01 06:44:43,923 | INFO |   Data loaded: 4950 total samples, 8 classes
+2026-07-01 06:44:43,923 | INFO |   Class names: ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-07-01 06:44:43,924 | INFO |   Embedding dim: 768, Stats dim: 24
+2026-07-01 06:44:43,924 | INFO |   Unique years: [np.int32(2020), np.int32(2021), np.int32(2022), np.int32(2023), np.int32(2024)]
+2026-07-01 06:44:43,924 | INFO | 
+--- TEMPORAL CV: 5 years ---
+2026-07-01 06:44:43,927 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2020
+========================================
+2026-07-01 06:44:43,927 | INFO |   Train samples: 4149 | Test samples: 801
+2026-07-01 06:44:43,956 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:44:43,956 | INFO |   --> Run 1/3
+2026-07-01 06:44:54,415 | INFO |       Baseline Acc: 0.1573 F1: 0.0771 | DISC Acc: 0.1960 F1: 0.0920
+2026-07-01 06:44:54,415 | INFO |   --> Run 2/3
+2026-07-01 06:45:05,007 | INFO |       Baseline Acc: 0.1710 F1: 0.0900 | DISC Acc: 0.2122 F1: 0.0977
+2026-07-01 06:45:05,007 | INFO |   --> Run 3/3
+2026-07-01 06:45:17,895 | INFO |       Baseline Acc: 0.1710 F1: 0.0855 | DISC Acc: 0.1798 F1: 0.0861
+2026-07-01 06:45:17,898 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2021
+========================================
+2026-07-01 06:45:17,898 | INFO |   Train samples: 3969 | Test samples: 981
+2026-07-01 06:45:17,925 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:45:17,925 | INFO |   --> Run 1/3
+2026-07-01 06:45:30,939 | INFO |       Baseline Acc: 0.5240 F1: 0.2250 | DISC Acc: 0.5005 F1: 0.2365
+2026-07-01 06:45:30,939 | INFO |   --> Run 2/3
+2026-07-01 06:45:42,987 | INFO |       Baseline Acc: 0.5005 F1: 0.2194 | DISC Acc: 0.5331 F1: 0.2501
+2026-07-01 06:45:42,988 | INFO |   --> Run 3/3
+2026-07-01 06:46:00,570 | INFO |       Baseline Acc: 0.5148 F1: 0.2157 | DISC Acc: 0.5087 F1: 0.2370
+2026-07-01 06:46:00,573 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2022
+========================================
+2026-07-01 06:46:00,573 | INFO |   Train samples: 4215 | Test samples: 735
+2026-07-01 06:46:00,601 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:46:00,601 | INFO |   --> Run 1/3
+2026-07-01 06:46:18,878 | INFO |       Baseline Acc: 0.5510 F1: 0.3187 | DISC Acc: 0.6068 F1: 0.3583
+2026-07-01 06:46:18,878 | INFO |   --> Run 2/3
+2026-07-01 06:46:28,519 | INFO |       Baseline Acc: 0.5551 F1: 0.3251 | DISC Acc: 0.5959 F1: 0.3551
+2026-07-01 06:46:28,520 | INFO |   --> Run 3/3
+2026-07-01 06:46:45,864 | INFO |       Baseline Acc: 0.5497 F1: 0.3245 | DISC Acc: 0.6218 F1: 0.3711
+2026-07-01 06:46:45,867 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2023
+========================================
+2026-07-01 06:46:45,867 | INFO |   Train samples: 3540 | Test samples: 1410
+2026-07-01 06:46:45,891 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:46:45,892 | INFO |   --> Run 1/3
+2026-07-01 06:46:59,853 | INFO |       Baseline Acc: 0.5943 F1: 0.3248 | DISC Acc: 0.6404 F1: 0.3462
+2026-07-01 06:46:59,854 | INFO |   --> Run 2/3
+2026-07-01 06:47:10,650 | INFO |       Baseline Acc: 0.6113 F1: 0.3209 | DISC Acc: 0.6277 F1: 0.3335
+2026-07-01 06:47:10,650 | INFO |   --> Run 3/3
+2026-07-01 06:47:24,918 | INFO |       Baseline Acc: 0.5894 F1: 0.3099 | DISC Acc: 0.6447 F1: 0.3571
+2026-07-01 06:47:24,921 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2024
+========================================
+2026-07-01 06:47:24,921 | INFO |   Train samples: 3927 | Test samples: 1023
+2026-07-01 06:47:24,947 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:47:24,947 | INFO |   --> Run 1/3
+2026-07-01 06:47:38,167 | INFO |       Baseline Acc: 0.4575 F1: 0.3582 | DISC Acc: 0.4497 F1: 0.3495
+2026-07-01 06:47:38,167 | INFO |   --> Run 2/3
+2026-07-01 06:47:47,990 | INFO |       Baseline Acc: 0.4409 F1: 0.3457 | DISC Acc: 0.4585 F1: 0.3609
+2026-07-01 06:47:47,990 | INFO |   --> Run 3/3
+2026-07-01 06:47:58,683 | INFO |       Baseline Acc: 0.4614 F1: 0.3578 | DISC Acc: 0.4438 F1: 0.3543
+2026-07-01 06:47:58,683 | INFO | 
+
+### TEMPORAL Domain Shift (Zero-Shot Adaptation)
+
+2026-07-01 06:47:58,683 | INFO | | Foundation Model | Baseline Acc (Frozen) | Baseline F1 | DISC Acc | DISC F1 | DISC Kappa | $\Delta$ Accuracy | 60% Threshold | Verdict |
+2026-07-01 06:47:58,683 | INFO | |---|---|---|---|---|---|---|---|---|
+2026-07-01 06:47:58,683 | INFO | | **CROMA** | 45.66% | 25.99% | 48.13% | 27.90% | 32.41% | +2.47% | X Fail | FAILED |
+2026-07-01 06:47:58,683 | INFO | 
+
+2026-07-01 06:47:58,686 | INFO | 
+--- SPATIAL CV: 5-fold GroupKFold on 4950 valid patches ---
+2026-07-01 06:47:58,690 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_0
+========================================
+2026-07-01 06:47:58,690 | INFO |   Train samples: 3962 | Test samples: 988
+2026-07-01 06:47:58,718 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:47:58,718 | INFO |   --> Run 1/3
+2026-07-01 06:48:08,712 | INFO |       Baseline Acc: 0.8067 F1: 0.6747 | DISC Acc: 0.8219 F1: 0.6937
+2026-07-01 06:48:08,712 | INFO |   --> Run 2/3
+2026-07-01 06:48:18,695 | INFO |       Baseline Acc: 0.8097 F1: 0.6734 | DISC Acc: 0.8320 F1: 0.7021
+2026-07-01 06:48:18,695 | INFO |   --> Run 3/3
+2026-07-01 06:48:31,758 | INFO |       Baseline Acc: 0.8148 F1: 0.6871 | DISC Acc: 0.8360 F1: 0.7115
+2026-07-01 06:48:31,761 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_1
+========================================
+2026-07-01 06:48:31,761 | INFO |   Train samples: 3954 | Test samples: 996
+2026-07-01 06:48:31,789 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:48:31,789 | INFO |   --> Run 1/3
+2026-07-01 06:48:41,684 | INFO |       Baseline Acc: 0.8062 F1: 0.7581 | DISC Acc: 0.8454 F1: 0.8142
+2026-07-01 06:48:41,684 | INFO |   --> Run 2/3
+2026-07-01 06:48:51,004 | INFO |       Baseline Acc: 0.8012 F1: 0.7660 | DISC Acc: 0.8424 F1: 0.8022
+2026-07-01 06:48:51,004 | INFO |   --> Run 3/3
+2026-07-01 06:48:59,991 | INFO |       Baseline Acc: 0.8143 F1: 0.7805 | DISC Acc: 0.8353 F1: 0.7813
+2026-07-01 06:48:59,995 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_2
+========================================
+2026-07-01 06:48:59,995 | INFO |   Train samples: 3965 | Test samples: 985
+2026-07-01 06:49:00,022 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:49:00,023 | INFO |   --> Run 1/3
+2026-07-01 06:49:09,754 | INFO |       Baseline Acc: 0.8132 F1: 0.6443 | DISC Acc: 0.8325 F1: 0.7012
+2026-07-01 06:49:09,754 | INFO |   --> Run 2/3
+2026-07-01 06:49:18,946 | INFO |       Baseline Acc: 0.8193 F1: 0.6999 | DISC Acc: 0.8376 F1: 0.6889
+2026-07-01 06:49:18,947 | INFO |   --> Run 3/3
+2026-07-01 06:49:31,759 | INFO |       Baseline Acc: 0.8122 F1: 0.6824 | DISC Acc: 0.8396 F1: 0.7179
+2026-07-01 06:49:31,762 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_3
+========================================
+2026-07-01 06:49:31,762 | INFO |   Train samples: 3957 | Test samples: 993
+2026-07-01 06:49:31,791 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:49:31,791 | INFO |   --> Run 1/3
+2026-07-01 06:49:44,157 | INFO |       Baseline Acc: 0.8933 F1: 0.7477 | DISC Acc: 0.9174 F1: 0.7754
+2026-07-01 06:49:44,157 | INFO |   --> Run 2/3
+2026-07-01 06:49:53,496 | INFO |       Baseline Acc: 0.8832 F1: 0.7380 | DISC Acc: 0.9094 F1: 0.7648
+2026-07-01 06:49:53,496 | INFO |   --> Run 3/3
+2026-07-01 06:50:04,765 | INFO |       Baseline Acc: 0.8882 F1: 0.7442 | DISC Acc: 0.9114 F1: 0.7597
+2026-07-01 06:50:04,768 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_4
+========================================
+2026-07-01 06:50:04,769 | INFO |   Train samples: 3962 | Test samples: 988
+2026-07-01 06:50:04,796 | INFO |   Using default params: lr_base=0.001, lr_shift=0.0001, wd=0.0001
+2026-07-01 06:50:04,796 | INFO |   --> Run 1/3
+2026-07-01 06:50:14,473 | INFO |       Baseline Acc: 0.8715 F1: 0.6325 | DISC Acc: 0.8917 F1: 0.6501
+2026-07-01 06:50:14,474 | INFO |   --> Run 2/3
+2026-07-01 06:50:25,091 | INFO |       Baseline Acc: 0.8674 F1: 0.6215 | DISC Acc: 0.8836 F1: 0.6460
+2026-07-01 06:50:25,091 | INFO |   --> Run 3/3
+2026-07-01 06:50:34,780 | INFO |       Baseline Acc: 0.8553 F1: 0.6054 | DISC Acc: 0.9038 F1: 0.6611
+2026-07-01 06:50:34,781 | INFO | 
+
+### SPATIAL Domain Shift (Zero-Shot Adaptation)
+
+2026-07-01 06:50:34,781 | INFO | | Foundation Model | Baseline Acc (Frozen) | Baseline F1 | DISC Acc | DISC F1 | DISC Kappa | $\Delta$ Accuracy | 60% Threshold | Verdict |
+2026-07-01 06:50:34,781 | INFO | |---|---|---|---|---|---|---|---|---|
+2026-07-01 06:50:34,781 | INFO | | **CROMA** | 83.71% | 69.70% | 86.27% | 72.47% | 82.31% | +2.56% | Pass | SUCCESS |
+2026-07-01 06:50:34,781 | INFO | 
+
+2026-07-01 06:50:34,782 | INFO | 
+Total runtime: 1440.7s (24.0 min)
+2026-07-01 06:50:34,782 | INFO | Saved complete multi-model DISC results to /home/priyanka/crop_ml_experiments/results/disc_cv_results_disc_cv_20260701_062634.json
+
+
+
+// in this run we use the default hyperparameters insted of by using the optuna.

@@ -1,0 +1,511 @@
+{
+  "run_id": "20260804_090031",
+  "cv_type": "spatial",
+  "runs": [
+    {
+      "file": "results/results_json/ensemble_results_mlp_pair_20260803_124655.json",
+      "run_id": "20260803_124655",
+      "dataset": "dacia",
+      "models": [
+        "prithvi",
+        "dofa"
+      ],
+      "probe": "mlp",
+      "spatial_group_key": null,
+      "n_samples": null,
+      "cv_type": "spatial",
+      "folds": [
+        {
+          "fold": "Fold_0",
+          "handicap": 0.03643724696356271,
+          "n_models": 2,
+          "best_model_acc": 0.6912955465587044,
+          "mean_model_acc": 0.6548582995951417,
+          "best_single_acc": 0.618421052631579,
+          "deltas": {
+            "TopK": 0.09514170040485825,
+            "Weighted": 0.030364372469635637,
+            "SVE": -0.04048582995951422,
+            "Stacking": 0.0748987854251012
+          }
+        },
+        {
+          "fold": "Fold_1",
+          "handicap": 0.029116465863453844,
+          "n_models": 2,
+          "best_model_acc": 0.7339357429718876,
+          "mean_model_acc": 0.7048192771084337,
+          "best_single_acc": 0.6757028112449799,
+          "deltas": {
+            "TopK": 0.09839357429718876,
+            "Weighted": 0.05722891566265065,
+            "SVE": -0.03514056224899598,
+            "Stacking": 0.08333333333333337
+          }
+        },
+        {
+          "fold": "Fold_2",
+          "handicap": 0.006091370558375608,
+          "n_models": 2,
+          "best_model_acc": 0.6761421319796954,
+          "mean_model_acc": 0.6700507614213198,
+          "best_single_acc": 0.6639593908629442,
+          "deltas": {
+            "TopK": 0.060913705583756306,
+            "Weighted": 0.0548223350253807,
+            "SVE": -0.029441624365482255,
+            "Stacking": 0.03350253807106596
+          }
+        },
+        {
+          "fold": "Fold_3",
+          "handicap": 0.012588116817724093,
+          "n_models": 2,
+          "best_model_acc": 0.7401812688821753,
+          "mean_model_acc": 0.7275931520644512,
+          "best_single_acc": 0.7150050352467271,
+          "deltas": {
+            "TopK": 0.06847935548841888,
+            "Weighted": 0.05740181268882172,
+            "SVE": -0.009063444108761365,
+            "Stacking": 0.06243705941591138
+          }
+        },
+        {
+          "fold": "Fold_4",
+          "handicap": 0.03593117408906882,
+          "n_models": 2,
+          "best_model_acc": 0.7773279352226721,
+          "mean_model_acc": 0.7413967611336032,
+          "best_single_acc": 0.7054655870445344,
+          "deltas": {
+            "TopK": 0.10222672064777327,
+            "Weighted": 0.041497975708502,
+            "SVE": -0.06983805668016196,
+            "Stacking": 0.08198380566801622
+          }
+        }
+      ],
+      "mean_handicap": 0.024032874858437015,
+      "mean_deltas": {
+        "TopK": 0.08503101128439909,
+        "Weighted": 0.04826308231099814,
+        "SVE": -0.036793903472583156,
+        "Stacking": 0.06723110438268562
+      },
+      "wins": {
+        "TopK": 5,
+        "Weighted": 5,
+        "SVE": 0,
+        "Stacking": 5
+      },
+      "n_folds": 5
+    },
+    {
+      "file": "results/results_json/ensemble_results_mlp_trio_20260803_125131.json",
+      "run_id": "20260803_125131",
+      "dataset": "dacia",
+      "models": [
+        "universat",
+        "prithvi",
+        "dofa"
+      ],
+      "probe": "mlp",
+      "spatial_group_key": null,
+      "n_samples": null,
+      "cv_type": "spatial",
+      "folds": [
+        {
+          "fold": "Fold_0",
+          "handicap": 0.05060728744939269,
+          "n_models": 3,
+          "best_model_acc": 0.7307692307692307,
+          "mean_model_acc": 0.6801619433198379,
+          "best_single_acc": 0.618421052631579,
+          "deltas": {
+            "TopK": 0.13157894736842102,
+            "Weighted": 0.04352226720647767,
+            "SVE": -0.010121457489878583,
+            "Stacking": 0.09919028340080971
+          }
+        },
+        {
+          "fold": "Fold_1",
+          "handicap": 0.06358768406961174,
+          "n_models": 3,
+          "best_model_acc": 0.8002008032128514,
+          "mean_model_acc": 0.7366131191432396,
+          "best_single_acc": 0.6757028112449799,
+          "deltas": {
+            "TopK": 0.14156626506024095,
+            "Weighted": 0.11044176706827313,
+            "SVE": 0.015060240963855498,
+            "Stacking": 0.13453815261044177
+          }
+        },
+        {
+          "fold": "Fold_2",
+          "handicap": 0.07038917089678515,
+          "n_models": 3,
+          "best_model_acc": 0.7756345177664975,
+          "mean_model_acc": 0.7052453468697125,
+          "best_single_acc": 0.6639593908629442,
+          "deltas": {
+            "TopK": 0.11065989847715729,
+            "Weighted": 0.07411167512690353,
+            "SVE": -0.025380710659898553,
+            "Stacking": 0.07208121827411162
+          }
+        },
+        {
+          "fold": "Fold_3",
+          "handicap": 0.0708291372943941,
+          "n_models": 3,
+          "best_model_acc": 0.8338368580060423,
+          "mean_model_acc": 0.7630077207116482,
+          "best_single_acc": 0.7150050352467271,
+          "deltas": {
+            "TopK": 0.13091641490433026,
+            "Weighted": 0.08862034239677741,
+            "SVE": 0.028197381671701938,
+            "Stacking": 0.10775427995971798
+          }
+        },
+        {
+          "fold": "Fold_4",
+          "handicap": 0.038124156545209176,
+          "n_models": 3,
+          "best_model_acc": 0.798582995951417,
+          "mean_model_acc": 0.7604588394062078,
+          "best_single_acc": 0.7054655870445344,
+          "deltas": {
+            "TopK": 0.14574898785425094,
+            "Weighted": 0.05870445344129549,
+            "SVE": -0.022267206477732837,
+            "Stacking": 0.11234817813765174
+          }
+        }
+      ],
+      "mean_handicap": 0.05870748725107857,
+      "mean_deltas": {
+        "TopK": 0.13209410273288008,
+        "Weighted": 0.07508010104794545,
+        "SVE": -0.0029023503983905074,
+        "Stacking": 0.10518242247654656
+      },
+      "wins": {
+        "TopK": 5,
+        "Weighted": 5,
+        "SVE": 2,
+        "Stacking": 5
+      },
+      "n_folds": 5
+    },
+    {
+      "file": "results/results_json/ensemble_results_mlp_quad_20260803_125901.json",
+      "run_id": "20260803_125901",
+      "dataset": "dacia",
+      "models": [
+        "universat",
+        "prithvi",
+        "dofa",
+        "terrafm"
+      ],
+      "probe": "mlp",
+      "spatial_group_key": null,
+      "n_samples": null,
+      "cv_type": "spatial",
+      "folds": [
+        {
+          "fold": "Fold_0",
+          "handicap": 0.08451417004048578,
+          "n_models": 4,
+          "best_model_acc": 0.7307692307692307,
+          "mean_model_acc": 0.6462550607287448,
+          "best_single_acc": 0.618421052631579,
+          "deltas": {
+            "TopK": 0.13157894736842102,
+            "Weighted": 0.04352226720647767,
+            "SVE": -0.03441295546558709,
+            "Stacking": 0.11133603238866396
+          }
+        },
+        {
+          "fold": "Fold_1",
+          "handicap": 0.0968875502008032,
+          "n_models": 4,
+          "best_model_acc": 0.8002008032128514,
+          "mean_model_acc": 0.7033132530120482,
+          "best_single_acc": 0.6757028112449799,
+          "deltas": {
+            "TopK": 0.14156626506024095,
+            "Weighted": 0.11044176706827313,
+            "SVE": 0.032128514056224966,
+            "Stacking": 0.13955823293172698
+          }
+        },
+        {
+          "fold": "Fold_2",
+          "handicap": 0.1147208121827411,
+          "n_models": 4,
+          "best_model_acc": 0.7756345177664975,
+          "mean_model_acc": 0.6609137055837564,
+          "best_single_acc": 0.6639593908629442,
+          "deltas": {
+            "TopK": 0.11065989847715729,
+            "Weighted": 0.07411167512690353,
+            "SVE": -0.03147208121827416,
+            "Stacking": 0.08121827411167504
+          }
+        },
+        {
+          "fold": "Fold_3",
+          "handicap": 0.11505538771399804,
+          "n_models": 4,
+          "best_model_acc": 0.8338368580060423,
+          "mean_model_acc": 0.7187814702920443,
+          "best_single_acc": 0.7150050352467271,
+          "deltas": {
+            "TopK": 0.13091641490433026,
+            "Weighted": 0.08862034239677741,
+            "SVE": -0.012084592145015116,
+            "Stacking": 0.10674723061430014
+          }
+        },
+        {
+          "fold": "Fold_4",
+          "handicap": 0.06831983805668018,
+          "n_models": 4,
+          "best_model_acc": 0.798582995951417,
+          "mean_model_acc": 0.7302631578947368,
+          "best_single_acc": 0.7054655870445344,
+          "deltas": {
+            "TopK": 0.14574898785425094,
+            "Weighted": 0.05870445344129549,
+            "SVE": -0.04048582995951422,
+            "Stacking": 0.11842105263157887
+          }
+        }
+      ],
+      "mean_handicap": 0.09589955163894166,
+      "mean_deltas": {
+        "TopK": 0.13209410273288008,
+        "Weighted": 0.07508010104794545,
+        "SVE": -0.017265388946433126,
+        "Stacking": 0.111456164535589
+      },
+      "wins": {
+        "TopK": 5,
+        "Weighted": 5,
+        "SVE": 1,
+        "Stacking": 5
+      },
+      "n_folds": 5
+    },
+    {
+      "file": "results/results_json/ensemble_results_top5mlp_20260803_121555.json",
+      "run_id": "20260803_121555",
+      "dataset": "dacia",
+      "models": [
+        "croma",
+        "universat",
+        "prithvi",
+        "dofa",
+        "terrafm"
+      ],
+      "probe": "mlp",
+      "spatial_group_key": null,
+      "n_samples": null,
+      "cv_type": "spatial",
+      "folds": [
+        {
+          "fold": "Fold_0",
+          "handicap": 0.18987854251012148,
+          "n_models": 5,
+          "best_model_acc": 0.8836032388663968,
+          "mean_model_acc": 0.6937246963562752,
+          "best_single_acc": 0.8836032388663968,
+          "deltas": {
+            "TopK": -0.06376518218623484,
+            "Weighted": 0.0,
+            "SVE": -0.17206477732793524,
+            "Stacking": -0.014170040485830038
+          }
+        },
+        {
+          "fold": "Fold_1",
+          "handicap": 0.18674698795180722,
+          "n_models": 5,
+          "best_model_acc": 0.9367469879518072,
+          "mean_model_acc": 0.75,
+          "best_single_acc": 0.9367469879518072,
+          "deltas": {
+            "TopK": -0.0612449799196787,
+            "Weighted": -0.003012048192771122,
+            "SVE": -0.15160642570281124,
+            "Stacking": -0.03514056224899598
+          }
+        },
+        {
+          "fold": "Fold_2",
+          "handicap": 0.17624365482233495,
+          "n_models": 5,
+          "best_model_acc": 0.8812182741116751,
+          "mean_model_acc": 0.70497461928934,
+          "best_single_acc": 0.8812182741116751,
+          "deltas": {
+            "TopK": -0.04873096446700498,
+            "Weighted": -0.0010152284263958977,
+            "SVE": -0.14010152284263955,
+            "Stacking": -0.030456852791878153
+          }
+        },
+        {
+          "fold": "Fold_3",
+          "handicap": 0.19274924471299087,
+          "n_models": 5,
+          "best_model_acc": 0.959718026183283,
+          "mean_model_acc": 0.766968781470292,
+          "best_single_acc": 0.959718026183283,
+          "deltas": {
+            "TopK": -0.04934541792547831,
+            "Weighted": 0.0,
+            "SVE": -0.1651560926485397,
+            "Stacking": -0.02618328298086603
+          }
+        },
+        {
+          "fold": "Fold_4",
+          "handicap": 0.18421052631578944,
+          "n_models": 5,
+          "best_model_acc": 0.9605263157894737,
+          "mean_model_acc": 0.7763157894736843,
+          "best_single_acc": 0.9605263157894737,
+          "deltas": {
+            "TopK": -0.037449392712550544,
+            "Weighted": 0.0010121457489878916,
+            "SVE": -0.16194331983805665,
+            "Stacking": -0.028340080971659853
+          }
+        }
+      ],
+      "mean_handicap": 0.1859657912626088,
+      "mean_deltas": {
+        "TopK": -0.05210718744218947,
+        "Weighted": -0.0006030261740358256,
+        "SVE": -0.15817442767199646,
+        "Stacking": -0.02685816389584601
+      },
+      "wins": {
+        "TopK": 0,
+        "Weighted": 1,
+        "SVE": 0,
+        "Stacking": 0
+      },
+      "n_folds": 5
+    },
+    {
+      "file": "results/results_json/ensemble_results_top5mlp_centroid_20260803_202539.json",
+      "run_id": "20260803_202539",
+      "dataset": "dacia",
+      "models": [
+        "croma",
+        "universat",
+        "prithvi",
+        "dofa",
+        "terrafm"
+      ],
+      "probe": "mlp",
+      "spatial_group_key": null,
+      "n_samples": null,
+      "cv_type": "spatial",
+      "folds": [
+        {
+          "fold": "Fold_0",
+          "handicap": 0.18483316481294237,
+          "n_models": 5,
+          "best_model_acc": 0.9514661274014156,
+          "mean_model_acc": 0.7666329625884731,
+          "best_single_acc": 0.9514661274014156,
+          "deltas": {
+            "TopK": -0.06572295247724969,
+            "Weighted": 0.0010111223458038054,
+            "SVE": -0.17290192113245706,
+            "Stacking": -0.02831142568250755
+          }
+        },
+        {
+          "fold": "Fold_1",
+          "handicap": 0.17979797979797985,
+          "n_models": 5,
+          "best_model_acc": 0.8868686868686869,
+          "mean_model_acc": 0.7070707070707071,
+          "best_single_acc": 0.8868686868686869,
+          "deltas": {
+            "TopK": -0.04444444444444451,
+            "Weighted": -0.0010101010101010166,
+            "SVE": -0.16262626262626267,
+            "Stacking": -0.013131313131313216
+          }
+        },
+        {
+          "fold": "Fold_2",
+          "handicap": 0.1995983935742972,
+          "n_models": 5,
+          "best_model_acc": 0.9307228915662651,
+          "mean_model_acc": 0.731124497991968,
+          "best_single_acc": 0.9307228915662651,
+          "deltas": {
+            "TopK": -0.05923694779116473,
+            "Weighted": 0.002008032128514081,
+            "SVE": -0.16465863453815266,
+            "Stacking": -0.024096385542168752
+          }
+        },
+        {
+          "fold": "Fold_3",
+          "handicap": 0.16963562753036443,
+          "n_models": 5,
+          "best_model_acc": 0.9078947368421053,
+          "mean_model_acc": 0.738259109311741,
+          "best_single_acc": 0.9078947368421053,
+          "deltas": {
+            "TopK": -0.022267206477732837,
+            "Weighted": 0.0010121457489877805,
+            "SVE": -0.11336032388663975,
+            "Stacking": 0.0010121457489877805
+          }
+        },
+        {
+          "fold": "Fold_4",
+          "handicap": 0.1969604863221884,
+          "n_models": 5,
+          "best_model_acc": 0.9473150962512664,
+          "mean_model_acc": 0.750354609929078,
+          "best_single_acc": 0.9473150962512664,
+          "deltas": {
+            "TopK": -0.04761904761904756,
+            "Weighted": 0.0,
+            "SVE": -0.13981762917933127,
+            "Stacking": -0.03140830800405259
+          }
+        }
+      ],
+      "mean_handicap": 0.18616513040755445,
+      "mean_deltas": {
+        "TopK": -0.047858119761927866,
+        "Weighted": 0.0006042398426409301,
+        "SVE": -0.1506729542725687,
+        "Stacking": -0.019187057322210866
+      },
+      "wins": {
+        "TopK": 0,
+        "Weighted": 3,
+        "SVE": 0,
+        "Stacking": 1
+      },
+      "n_folds": 5
+    }
+  ],
+  "cooccurrence": null
+}

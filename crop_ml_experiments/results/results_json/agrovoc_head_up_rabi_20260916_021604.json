@@ -1,0 +1,106 @@
+{
+ "site": "up_rabi",
+ "protocol": "spatial GroupKFold 5 folds, 0.1 deg",
+ "classes": [
+  "Barseem_Fodder",
+  "Cauliflower",
+  "Chickpea/Lentil",
+  "Fallow",
+  "Mango Orchard",
+  "Mustard",
+  "Pea",
+  "Pigeon pea",
+  "Potato",
+  "Scrub",
+  "Sugarcane",
+  "Vegetable",
+  "Wheat"
+ ],
+ "families": {
+  "Barseem_Fodder": "feed crops",
+  "Cauliflower": "vegetable crops",
+  "Chickpea/Lentil": "grain legumes",
+  "Fallow": "fallow",
+  "Mango Orchard": "fruit crops",
+  "Mustard": "oil crops",
+  "Pea": "grain legumes",
+  "Pigeon pea": "grain legumes",
+  "Potato": "vegetable crops",
+  "Scrub": "scrublands",
+  "Sugarcane": "sugar crops",
+  "Vegetable": "vegetable crops",
+  "Wheat": "cereal crops"
+ },
+ "methods": {
+  "baseline": {
+   "accuracy": 0.6300862921920973,
+   "kappa": 0.3343867764235019,
+   "macro_f1": 0.2929814635462266,
+   "family_accuracy": 0.6344136789086999,
+   "family_macro_f1": 0.3654110774343365,
+   "family_accuracy_summed": 0.6351430025928908,
+   "family_macro_f1_summed": 0.3694739556473662,
+   "cross_family_error_share": 0.98832025608252,
+   "error_severity": 0.8568078128018956
+  },
+  "numpy_control": {
+   "accuracy": 0.6297945579905351,
+   "kappa": 0.333808913868272,
+   "macro_f1": 0.29050339214990983,
+   "family_accuracy": 0.6341219447071376,
+   "family_macro_f1": 0.3617918362156672,
+   "family_accuracy_summed": 0.634948485545848,
+   "family_macro_f1_summed": 0.3659919480345269,
+   "cross_family_error_share": 0.9883282662212016,
+   "error_severity": 0.8568262615031015
+  },
+  "soft_a0.1": {
+   "accuracy": 0.6294055002570197,
+   "kappa": 0.32552981960890104,
+   "macro_f1": 0.25706179374255445,
+   "family_accuracy": 0.6331008277228103,
+   "family_macro_f1": 0.336491396360622,
+   "family_accuracy_summed": 0.634753909400231,
+   "family_macro_f1_summed": 0.34403262393951295,
+   "cross_family_error_share": 0.9900460625455864,
+   "error_severity": 0.8572570389848784
+  },
+  "soft_a0.2": {
+   "accuracy": 0.6289680289715394,
+   "kappa": 0.32171503929097856,
+   "macro_f1": 0.24777676584688585,
+   "family_accuracy": 0.6325661156433807,
+   "family_macro_f1": 0.33050321350922807,
+   "family_accuracy_summed": 0.634608255054317,
+   "family_macro_f1_summed": 0.3425776192459515,
+   "cross_family_error_share": 0.9903032543635018,
+   "error_severity": 0.8572473396223753
+  },
+  "soft_a0.3": {
+   "accuracy": 0.6278498012101261,
+   "kappa": 0.31711870986532553,
+   "macro_f1": 0.24221743437294782,
+   "family_accuracy": 0.6313020326009011,
+   "family_macro_f1": 0.32522036372445245,
+   "family_accuracy_summed": 0.6332955102458607,
+   "family_macro_f1_summed": 0.34047885650510884,
+   "cross_family_error_share": 0.9907362750618425,
+   "error_severity": 0.8573115406656738
+  },
+  "hierarchical": {
+   "accuracy": 0.6287737010399339,
+   "kappa": 0.3317488654424964,
+   "macro_f1": 0.28149168721099,
+   "family_accuracy": 0.633587315365712,
+   "family_macro_f1": 0.3568575867165755,
+   "family_accuracy_summed": 0.6337817614944659,
+   "family_macro_f1_summed": 0.36062381712782277,
+   "cross_family_error_share": 0.9870426087893023,
+   "error_severity": 0.8566012953441625
+  }
+ },
+ "family_only": {
+  "family_accuracy": 0.6337817614944659,
+  "family_macro_f1": 0.36062381712782277
+ }
+}

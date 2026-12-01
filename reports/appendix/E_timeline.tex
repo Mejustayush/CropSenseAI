@@ -1,0 +1,212 @@
+\chapter{Development Timeline}
+\label{app:timeline}
+
+Condensed from \file{docs/daily\_changes.md} (3{,}160 lines, 47 dated entries). The purpose is to show
+how the project's questions changed - and, in three places, why an apparently settled conclusion was
+reopened weeks later.
+
+%==============================================================================
+\section{Week 1: two pivots before the first result}
+%==============================================================================
+
+\begin{table}[h]
+\centering
+\small
+\caption{15--20 June: getting to a dataset.}
+\label{tab:timeline-w1}
+\begin{tabular}{p{2.0cm}p{11.6cm}}
+\toprule
+Date & Event \\
+\midrule
+15 Jun & \textbf{Initial pipeline} built from scratch: config, extraction, LogReg/XGB/KNN baselines,
+         ProtoNet, report generation. First run: Prithvi embeddings, 4{,}361 samples $\times$ 768 dims
+         from an AgriFieldNet shapefile over local UP GeoTIFFs. \\
+15 Jun & Hyperparameter tuning added (\texttt{RandomizedSearchCV}, balanced sample weights). Best result
+         KNN at $\approx$\pct{58}; \textbf{rare crops at $0.00$ $F_1$}, which is what first motivated
+         meta-learning. \\
+15 Jun & \textbf{Pivot 1 abandoned.} Microsoft Planetary Computer STAC integration written
+         (\texttt{pystac-client} $+$ \texttt{stackstac}) to fix a temporal mismatch between 2021 labels
+         and 2024 rasters, then dropped on supervisor direction. \\
+15 Jun & \textbf{Pivot 2 executed.} The UP Rabi data was lost from the NAS drive, so the project moved
+         to AI4AGRI DACIA5 from Zenodo: pre-extracted $32\times32$ patches, five years, predefined split.
+         Complete pipeline rewrite in one day. DER++/EWC and Captum XAI scripts added. \\
+20--22 Jun & Domain-adaptation debugging; GTCR architecture fixes (GELU, LayerNorm);
+         $\ell_{2,1}$ group sparsity. First DA results. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Rabi data loss is worth noting, because Rabi returns in August as the second dataset - and its
+absence in June is why the entire methodological arc was developed on DACIA5, whose $\sim\!108$-field
+geometry then caused two of the eight retractions.
+
+%==============================================================================
+\section{Weeks 2--3: PEFT, and accuracy that would not reproduce}
+%==============================================================================
+
+\begin{table}[h]
+\centering
+\small
+\caption{23--30 June.}
+\label{tab:timeline-w23}
+\begin{tabular}{p{2.0cm}p{11.6cm}}
+\toprule
+Date & Event \\
+\midrule
+23 Jun & Spatial splitting introduced (\texttt{GroupKFold}) - \textbf{keyed on \texttt{patch\_id}},
+         the defect not identified until 4~August. Rank adaptation work begins. \\
+24 Jun & PEFT validation; AdaLoRA architecture fix. \\
+25 Jun & \textbf{``CV accuracy degradation'' investigated} and EWC settings adjusted. In hindsight this
+         is the first symptom of the zero-Fisher bug, diagnosed as a tuning problem. \\
+26 Jun & \textbf{Embedding pipeline v5}: multi-model expansion to the full roster. \\
+27 Jun & Inference benchmarking ($7.1$--$11.0$ ms/patch); results compilation. Performance optimisation
+         and dependency resolution. \\
+29 Jun & Four bug fixes from a code audit; UniverSat API fixed (14-band S1-first order); DACIA5
+         embeddings completed; \textbf{DoRA implemented}; DISC zero-shot fixes. \\
+30 Jun & Rabi extraction restarted; DISC improvements. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==============================================================================
+\section{Weeks 4--6: the unsupervised campaign}
+%==============================================================================
+
+\begin{table}[h]
+\centering
+\small
+\caption{1--30 July. Twelve methods, one success.}
+\label{tab:timeline-w456}
+\begin{tabular}{p{2.0cm}p{11.6cm}}
+\toprule
+Date & Event \\
+\midrule
+1 Jul & Global Optuna tuning adopted; full code audit; Rabi workflow fixed. The three-way tuning
+        comparison (default / per-fold / global) is set up here. \\
+2 Jul & OlmoEarth purged from the roster; logging refactor; \textbf{CKA audit fixes}. \\
+3 Jul & Advanced DA and critical bug fixes. \\
+7 Jul & \textbf{EviPU} mathematical fixes; DISC results analysed; documentation overhaul. \\
+9--10 Jul & EviPU Phase 2 fixes. \textbf{CKA/SVCCA audit mathematical bug fixes} - the run that
+        produced the verified similarity numbers. \\
+13 Jul & \textbf{OpenMatch pipeline overhaul}, critical bug fixes. This becomes the only positive
+        unsupervised method. \\
+14 Jul & OpenMatch results finalised; ``FM anomalies resolved'' - \textbf{this is where AlphaEarth was
+        declared dead and Tessera declared to be leaking GPS coordinates}. Both diagnoses were wrong and
+        stood for three weeks. \\
+14--17 Jul & \textbf{ZeroMatch}: full bug audit, ensemble-collapse fix, KD maths correction, dead
+        \texttt{loss\_em} gradient fix, Optuna integration, patch-ID alignment, multi-student refactor.
+        Four days of debugging on a method that ultimately fails by $-14.44$ points. \\
+22--23 Jul & ZeroMatch ensemble-poisoning defence; final verdict: drop it. \\
+23--24 Jul & \textbf{Optimal transport} script audit and rewrite; CV bug fixes. \\
+30 Jul & OT executed and concluded: catastrophic negative transfer, worst method tested. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lessonbox}
+Four days (14--17 July) went into making ZeroMatch execute correctly, and it does - a clean 4.4-hour
+run, 5{,}686 log lines, zero errors - while being the worst-performing unsupervised method in the
+project. The EDL diagnostic that predicts this failure (Chapter~\ref{ch:ood}) was already on disk from
+early July and was not consulted. \textbf{The diagnosis existed before the four days of implementation.}
+\end{lessonbox}
+
+%==============================================================================
+\section{Weeks 7--9: the corrections}
+%==============================================================================
+
+\begin{table}[h]
+\centering
+\small
+\caption{1--5 August. Every retraction in Chapter~\ref{ch:corrections} happens here.}
+\label{tab:timeline-w789}
+\begin{tabular}{p{2.0cm}p{11.6cm}}
+\toprule
+Date & Event \\
+\midrule
+1 Aug & \textbf{Fisher-DoRA bug fixes, Fisher-LoRA audit, ``true Fisher-LoRA'' implementation.} The audit
+        finds that \file{12\_fisher\_lora.py}'s EWC target set was empty, so the penalty had been exactly
+        $0.0$. Conclusion recorded that day: ``the Fisher contribution is around half a point, and
+        negative in one case'' - itself later retired, because it was measuring the zero penalty. \\
+1 Aug & Fisher-LoRA checklist compliance and tuning; ensemble fusion script written; a methodology bug
+        fixed. AGU abstract revised. \\
+3 Aug & \textbf{Ensemble script correctness audit} - four bugs found including the
+        \texttt{argmax(predict\_proba)} column-index bug (180 of 200 rows mislabelled in the test case).
+        Positive and negative synthetic controls built. AGU abstract rescoped around the handicap
+        finding. \\
+4 Aug & \textbf{Rabi onboarding}: chunk concatenation, cross-model alignment
+        (\file{build\_aligned\_index.py}), and ``two corrected diagnoses'' - AlphaEarth and Tessera
+        re-explained by the distinct-row audit. \textbf{The \texttt{patch\_id} defect is identified.} \\
+4 Aug & Session 2: GEE unblocked, Rabi CV branch, full runs launched. Rabi results arrive: CROMA
+        seventh of eight, AlphaEarth first. \\
+5 Aug & \textbf{Ensemble v2 methods} implemented; the PEFT harness leak and confound found and fixed
+        (per-fold scaler, \texttt{--adapt-steps}); the \texttt{unfrozen\_*} ablation added and run,
+        overturning the $+7.97$ Fisher attribution. Server disk exhaustion resolved (9.5~GB freed). \\
+5 Aug & \textbf{This report assembled}, during which the \texttt{patch\_id} inflation claim was tested
+        against a run already on disk and found unsupported (register~A6). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==============================================================================
+\section{Three reopened conclusions}
+%==============================================================================
+
+The timeline's most instructive feature is that three conclusions were declared settled and then
+reopened, each time by a different mechanism.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Conclusions that were settled, then reopened.}
+\label{tab:timeline-reopened}
+\begin{tabular}{p{3.2cm}p{2.0cm}p{2.0cm}p{5.4cm}}
+\toprule
+Conclusion & Settled & Reopened & Reopened by \\
+\midrule
+AlphaEarth cannot classify crops; Tessera memorises coordinates & 14 Jul & 4 Aug & distinct-row audit, built for a different purpose \\
+\addlinespace
+The Fisher contribution is $\approx0.5$ points & 1 Aug & 4 Aug & finding the zero penalty - then \emph{re}-reopened 5 Aug by the ablation, which showed the $+7.97$ replacement was also wrong \\
+\addlinespace
+\texttt{patch\_id} leakage inflated DACIA spatial accuracy & 4 Aug & 5 Aug & comparing two existing runs while writing this report \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lessonbox}
+The Fisher row was reopened \emph{twice in four days}, and the second reopening overturned the fix for
+the first. The stable version - Fisher as damage limitation, negative under strong shift - only
+emerged once the intermediate configuration existed. Three weeks separated the AlphaEarth misdiagnosis
+from its correction, and the correction came from a three-line audit written for an unrelated reason.
+
+Neither pattern is unusual, and both argue the same thing:
+\textbf{the interval between ``this is settled'' and ``this was wrong'' is set by when the verifying tool
+gets built, not by when the error was made.}
+\end{lessonbox}
+
+%==============================================================================
+\section{Effort distribution}
+%==============================================================================
+
+\begin{table}[h]
+\centering
+\small
+\caption{Approximate allocation of nine weeks, by lines of code and by calendar time. The mismatch in
+the last two rows is the report's central process observation.}
+\label{tab:timeline-effort}
+\begin{tabular}{p{4.4cm}rrp{4.4cm}}
+\toprule
+Strand & Lines & Weeks & Outcome \\
+\midrule
+Extraction and data prep & $\approx4{,}400$ & 2.5 & 12 backbones, 2 datasets, both indices \\
+Unsupervised DA & $\approx7{,}200$ & 3.0 & 11 failures, 1 success \\
+PEFT and meta-learning & $\approx6{,}200$ & 2.0 & the largest positive effect in the report \\
+Ensemble fusion & $\approx2{,}200$ & 1.0 & \textbf{the principal contribution} \\
+Diagnostics and controls & $\approx2{,}800$ & 0.5 & \textbf{8 retractions; enabled every defensible claim} \\
+Web application & $\approx2{,}600$ & - & prototype, developed in parallel \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two smallest allocations produced the report's principal contribution and every one of its
+corrections. The largest produced eleven negative results with identified mechanisms - genuinely
+useful, and not what three weeks were budgeted for.

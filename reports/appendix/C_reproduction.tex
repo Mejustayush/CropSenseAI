@@ -1,0 +1,243 @@
+\chapter{Reproduction}
+\label{app:repro}
+
+%==============================================================================
+\section{Environment}
+%==============================================================================
+
+All experiments ran on \texttt{amgpus} (\texttt{10.71.9.15}): one NVIDIA A40 (46~GB), 48 CPU cores,
+shared with approximately 27 other users.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Software environment, conda env \texttt{web\_ui}.}
+\label{tab:repro-env}
+\begin{tabular}{ll}
+\toprule
+Component & Version \\
+\midrule
+Python & 3.12.13 \\
+NumPy & 2.4.6 \\
+SciPy & 1.17.1 \\
+scikit-learn & \textbf{1.8.0} \\
+PyTorch & CUDA 12.4 build \\
+\midrule
+Working directory & \texttt{/home/priyanka/crop\_ml\_experiments} \\
+DACIA5 embeddings & \texttt{/home/priyanka/nas/crop\_ml\_experiments\_extension/embeddings\_dacia} \\
+Rabi embeddings & \texttt{/home/priyanka/nas/crop\_ml\_experiments\_extension/embeddings\_rabi} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The scikit-learn version is load-bearing in one place. \texttt{LogisticRegression} moved from
+\texttt{penalty="l1"} to \texttt{l1\_ratio=1.0} for the \texttt{saga} solver, so the $\ell_1$ stacking
+meta-learner is version-gated:
+
+\begin{lstlisting}[language=Python]
+def make_l1_logreg(C, seed, max_iter):
+    kwargs = dict(solver="saga", C=C, max_iter=max_iter,
+                  class_weight="balanced", random_state=seed)
+    if SKLEARN_VERSION >= (1, 9):
+        kwargs["l1_ratio"] = 1.0
+    else:
+        kwargs["penalty"] = "l1"
+    return LogisticRegression(**kwargs)
+\end{lstlisting}
+
+%==============================================================================
+\section{Two operational constraints that shaped the runs}
+%==============================================================================
+
+\subsection{Thread capping is mandatory, and it is also faster}
+
+The frozen-probe and fusion experiments are pure CPU (scikit-learn and \texttt{TruncatedSVD}).
+Unconstrained, scikit-learn's BLAS backend consumed \textbf{\pct{4632} CPU} - 46 of 48 cores - and
+starved every other user on a shared machine.
+
+Counter-intuitively, the throttled run was also \emph{faster}: 4.6 minutes end to end against a slower
+unconstrained run, because 46 oversubscribed cores thrash on $4950\times768$ matrices where 16 do not.
+Every CPU job is therefore launched as:
+
+\begin{lstlisting}[style=sh]
+export OMP_NUM_THREADS=16 OPENBLAS_NUM_THREADS=16 \
+       MKL_NUM_THREADS=16 NUMEXPR_NUM_THREADS=16
+nice -n 10 python 18_ensemble_fusion_cv.py ...
+\end{lstlisting}
+
+\subsection{The ``NAS mount'' is not a mount}
+
+\begin{retiredbox}
+\file{config\_v4.py} states: \emph{``On Linux server: embeddings go to the NAS mount to avoid filling
+/home''}. \textbf{This is false.} \texttt{/home/priyanka/nas} is a plain directory on the same block
+device as \texttt{/home}:
+
+\begin{lstlisting}[style=sh]
+$ stat -c '%d  %n' /home /home/priyanka/nas /tmp
+2053  /home
+2053  /home/priyanka/nas     <- SAME device (/dev/sda5)
+2052  /tmp                   <- /dev/sda4, genuinely separate
+\end{lstlisting}
+
+Writing embeddings there is exactly as dangerous as writing to \texttt{/home}, and this assumption caused
+a mid-run \texttt{[Errno 28] No space left on device} failure when \texttt{/dev/sda5} reached
+\pct{100}. Only \texttt{/dev/sda4} (\texttt{/tmp}) has real headroom. Register~D5.
+\end{retiredbox}
+
+Disk pressure was relieved by removing 9.5~GB of regenerable artefacts - plot PNGs reproducible from
+the retained results JSON, and stale caches - after a dry run and explicit approval, on a machine
+shared with 27 other users. No results JSON, log, embedding or shapefile was deleted.
+
+%==============================================================================
+\section{Commands}
+%==============================================================================
+
+\subsection{Session setup}
+
+\begin{lstlisting}[style=sh]
+ssh priyanka@10.71.9.15
+source /home/priyanka/anaconda3/etc/profile.d/conda.sh && conda activate web_ui
+cd /home/priyanka/crop_ml_experiments
+export OMP_NUM_THREADS=16 OPENBLAS_NUM_THREADS=16 MKL_NUM_THREADS=16
+\end{lstlisting}
+
+\textbf{The server layout is flat.} Every script sits directly in
+\texttt{/home/priyanka/crop\_ml\_experiments/}; there is no \file{scripts/} subdirectory, unlike the
+local repository. Prefixing a command with \texttt{scripts/} on the server gives
+\texttt{[Errno 2] No such file or directory}. This is also the reason the \texttt{sys.path}
+double-insert of register~D3 exists: the same module must import under both layouts.
+
+Long jobs run detached under \texttt{screen} (\texttt{screen -S <name>}; \texttt{Ctrl-A D} to detach;
+\texttt{screen -r <name>} to reattach). Three notes learned the hard way: the terminal in use does not
+preserve backslash line continuations, so \textbf{every command must be a single line}; piping to
+\texttt{tail} buffers the output so a running job looks hung, and \texttt{tee} should be used instead;
+and \texttt{100}--\pct{150} CPU in \texttt{top} is \emph{normal} for a GPU job here, since one core
+feeds the device - only \pct{1000}$+$ indicates a CPU-bound run. The \texttt{nvidia-smi} process
+list is the only proof of GPU residency.
+
+\subsection{Chapter~\ref{ch:frozen} - frozen benchmark}
+
+\begin{lstlisting}[style=sh]
+python 02_run_baselines_v4.py --dataset dacia
+python 02c_probe_sweep.py --dataset rabi --exp-name heads
+python 02b_embedding_sanity_checks.py --dataset rabi --exp-name rabi_sanity
+\end{lstlisting}
+
+\subsection{Chapter~\ref{ch:complementarity} - similarity audit}
+
+\begin{lstlisting}[style=sh]
+python 16_cka_svcca_audit.py --dataset dacia
+python 16_cka_svcca_audit.py --dataset rabi --n-samples 2000
+\end{lstlisting}
+
+\subsection{Chapter~\ref{ch:fusion} - fusion, and the peer-group controls}
+
+\begin{lstlisting}[style=sh]
+# Main DACIA5 result (Table 12.2)
+python 18_ensemble_fusion_cv.py --models croma universat prithvi dofa terrafm --top-k 3 --probe mlp --exp-name top5mlp
+
+# Peer-group control: the same method on comparable models (Chapter 13)
+python 18_ensemble_fusion_cv.py --models universat prithvi dofa --top-k 3 --probe mlp --exp-name mlp_trio
+
+# Corrected spatial group key
+python 18_ensemble_fusion_cv.py --models croma universat prithvi dofa terrafm --top-k 3 --probe mlp --spatial-group centroid --exp-name top5mlp_centroid
+
+# Rabi, full roster
+python 18_ensemble_fusion_cv.py --dataset rabi --models gse agrifm universat terramind terrafm prithvi croma dofa --top-k 3 --probe mlp --rabi-clean-index --exp-name rabi_full8
+
+# v2 methods
+python 18_ensemble_fusion_cv.py --dataset rabi --models agrifm universat terramind prithvi terrafm --top-k 3 --probe mlp --enable-v2 --conf-auto --exp-name rabi_v2
+\end{lstlisting}
+
+Runtime $\approx$11 minutes per 5-model DACIA5 run, CPU only.
+
+\subsection{Chapter~\ref{ch:peft} - PEFT}
+
+\begin{lstlisting}[style=sh]
+# The ablation that carries the chapter's argument
+python 23_peft_comparison_cv.py --dataset dacia --models croma dofa prithvi --methods lora unfrozen_lora fisher_lora dora unfrozen_dora fisher_dora --ranks 8 --shots 0 5 10 20 --n-runs 3 --adapt-steps 200 --exp-name dacia_ablation_r8
+
+# Full corrected grid, DACIA5
+python 23_peft_comparison_cv.py --dataset dacia --models croma universat prithvi dofa terrafm terramind --methods lora fisher_lora dora fisher_dora --ranks 4 8 16 --shots 0 1 5 10 15 20 --n-runs 3 --adapt-steps 200 --exp-name dacia_grid
+
+# Full corrected grid, Rabi (no --balanced-source-loss: measured harmful)
+python 23_peft_comparison_cv.py --dataset rabi --models gse agrifm universat prithvi terramind croma terrafm dofa --methods lora fisher_lora dora fisher_dora --ranks 4 8 16 --shots 0 1 5 10 15 20 --n-runs 3 --adapt-steps 200 --exp-name rabi_grid
+
+# Property tests (43 assertions) - run AFTER pasting peft_methods.py
+python test_peft.py
+\end{lstlisting}
+
+\subsection{Chapter~\ref{ch:uda} - unsupervised adaptation}
+
+\begin{lstlisting}[style=sh]
+python 07_mlls_correction.py
+python 08_edl_uncertainty.py
+python 09_gtcr_laplacian.py
+python 10_group_sparse.py
+python 11_nnpu_realignment.py
+python 10_disc_domain_adapt_cv.py --tuning global
+python 20_evipu_cv.py --tuning global
+python 21_openmatch_socr_cv.py --tuning global
+python 22_zeromatch_stub_cv.py --tuning global
+python 20_optimal_transport_cv.py --tuning global
+\end{lstlisting}
+
+Runtimes: OpenMatch and EviPU $\approx$1--2 h; ZeroMatch 4.4 h; OT 1.8 h. GPU.
+
+%==============================================================================
+\section{Dataset choice, and why the flag is pre-parsed}
+%==============================================================================
+
+Early runs selected the dataset by editing a constant in \file{config\_v4.py} - a reproducibility
+hazard, because the JSON records the metrics while the configuration that produced them lives in the
+working tree. The \texttt{--dataset} flag must be resolved \emph{before} the configuration module is
+imported, since that module reads the environment at import time:
+
+\begin{lstlisting}[language=Python]
+def _preparse_dataset():
+    """Resolve --dataset into the environment before config_v4 is imported."""
+    for i, a in enumerate(sys.argv[1:]):
+        if a == "--dataset" and i + 2 <= len(sys.argv[1:]):
+            os.environ["CROP_DATASET"] = sys.argv[i + 2]
+        elif a.startswith("--dataset="):
+            os.environ["CROP_DATASET"] = a.split("=", 1)[1]
+_preparse_dataset()
+import config_v4 as cfg
+\end{lstlisting}
+
+The helper is duplicated byte-identically in each entry point rather than imported, because importing it
+would require importing a module - which is the ordering problem it exists to solve. Every results
+JSON echoes the resolved dataset.
+
+%==============================================================================
+\section{Determinism and provenance}
+%==============================================================================
+
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item \textbf{Seed 42} for KMeans blocking, probe initialisation and fold shuffling; multi-run variants
+      use $\{0,1,2\}$.
+\item \textbf{Fold caches} for the Rabi KMeans blocking, so re-runs reproduce byte-identical partitions - a requirement, since fusion compares methods run by different scripts on the same folds.
+\item \textbf{Temporal folds are deterministic by construction} (one year each, no random component), so
+      per-fold paired comparison across scripts is legitimate.
+\item \textbf{Every run writes JSON} into \file{results/results\_json/} with per-fold metrics, a
+      configuration echo, library versions and a timestamp. Tables in this report are generated from
+      those files.
+\end{itemize}
+
+Two provenance gaps are known and recorded rather than papered over:
+\texttt{embeddings\_dir} is \texttt{null} in \file{peft\_comparison\_dacia\_g\{1,2,3\}\_20260804\_195556.json}
+(the guard was added after those groups launched; all three logs show the NAS path), and
+\texttt{spatial\_group\_key} is \texttt{null} in both \file{top5mlp} ensemble JSONs (the field was added
+later; the key is recoverable from the log line \texttt{Spatial group key: ...}).
+
+%==============================================================================
+\section{Monitoring}
+%==============================================================================
+
+\begin{lstlisting}[style=sh]
+nvidia-smi                 # GPU utilisation
+htop                       # CPU / RAM - check no job exceeds its thread cap
+df -h /home /tmp           # disk; /dev/sda5 has hit 100% before
+tail -f execution_log.txt  # live output
+screen -ls                 # detached sessions
+\end{lstlisting}

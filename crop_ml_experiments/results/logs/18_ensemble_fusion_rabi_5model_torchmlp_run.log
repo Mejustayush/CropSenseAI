@@ -1,0 +1,279 @@
+2026-08-04 14:14:00 | INFO | Run ID: 20260804_141400 | Log: /home/priyanka/crop_ml_experiments/results/logs/18_ensemble_fusion_rabi_5model_torchmlp_20260804_141400.log
+2026-08-04 14:14:00 | INFO | Starting Ensemble CV: rabi_5model_torchmlp_20260804_141400
+2026-08-04 14:14:00 | INFO | Dataset: rabi | Embeddings dir: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi
+2026-08-04 14:14:00 | INFO | Models requested: ['agrifm', 'dofa', 'prithvi', 'terrafm', 'terramind']
+2026-08-04 14:14:00 | INFO | Probe: torchmlp | Top-K: 3 | SVE dims: 128 | Weight temp: 0.02 | Seed: 42 | Inner CV folds: 5
+2026-08-04 14:14:00 | INFO | Spatial group key: kmeans_blocks (k=20) | clean index: False | top-N classes: all (10)
+2026-08-04 14:14:00 | INFO | Temporal CV is UNDEFINED on Rabi (single season Nov 2023 - Mar 2024) and will be skipped -- see RABI_HAS_TEMPORAL_SPLIT in config_v4.py.
+2026-08-04 14:14:00 | INFO | Loading agrifm...
+2026-08-04 14:14:00 | INFO |   Reference model 'agrifm': 23910 rows, dim=1024.
+2026-08-04 14:14:00 | INFO | Loading dofa...
+2026-08-04 14:14:00 | INFO | Loading prithvi...
+2026-08-04 14:14:00 | INFO | Loading terrafm...
+2026-08-04 14:14:00 | INFO | Loading terramind...
+2026-08-04 14:14:00 | INFO | Spatial grouping: KMeans over lon/lat centroids, 20 blocks requested 20.
+2026-08-04 14:14:00 | INFO |   block  0 | n=  1681 | centre (81.828, 27.382) | extent (146.4, 152.9) km
+2026-08-04 14:14:00 | INFO |   block  1 | n=  1356 | centre (79.182, 27.97) | extent (117.6, 102.8) km
+2026-08-04 14:14:00 | INFO |   block  2 | n=   884 | centre (82.436, 25.409) | extent (115.9, 128.4) km
+2026-08-04 14:14:00 | INFO |   block  3 | n=  1107 | centre (77.521, 29.663) | extent (72.6, 91.5) km
+2026-08-04 14:14:00 | INFO |   block  4 | n=  1077 | centre (81.279, 25.631) | extent (131.4, 137.8) km
+2026-08-04 14:14:00 | INFO |   block  5 | n=  2164 | centre (82.896, 26.938) | extent (127.2, 137.8) km
+2026-08-04 14:14:00 | INFO |   block  6 | n=  2015 | centre (78.717, 28.538) | extent (92.1, 99.4) km
+2026-08-04 14:14:00 | INFO |   block  7 | n=  1525 | centre (79.721, 26.656) | extent (117.2, 101.4) km
+2026-08-04 14:14:00 | INFO |   block  8 | n=  1144 | centre (79.704, 28.44) | extent (131.3, 97.6) km
+2026-08-04 14:14:00 | INFO |   block  9 | n=  1102 | centre (80.334, 27.535) | extent (122.4, 150.1) km
+2026-08-04 14:14:00 | INFO |   block 10 | n=  1058 | centre (77.816, 28.233) | extent (61.1, 101.1) km
+2026-08-04 14:14:00 | INFO |   block 11 | n=   304 | centre (78.536, 24.93) | extent (46.3, 114.6) km
+2026-08-04 14:14:00 | INFO |   block 12 | n=  1021 | centre (82.004, 26.23) | extent (108.9, 111.2) km
+2026-08-04 14:14:00 | INFO |   block 13 | n=  1361 | centre (77.518, 28.971) | extent (83.8, 79.5) km
+2026-08-04 14:14:00 | INFO |   block 14 | n=   712 | centre (83.161, 24.937) | extent (76.6, 138.2) km
+2026-08-04 14:14:00 | INFO |   block 15 | n=   960 | centre (79.478, 25.664) | extent (135.8, 119.4) km
+2026-08-04 14:14:00 | INFO |   block 16 | n=  1089 | centre (78.452, 29.163) | extent (84.8, 95.4) km
+2026-08-04 14:14:00 | INFO |   block 17 | n=  1176 | centre (80.495, 26.097) | extent (122.9, 167.8) km
+2026-08-04 14:14:00 | INFO |   block 18 | n=   982 | centre (77.948, 27.371) | extent (107.8, 103.9) km
+2026-08-04 14:14:00 | INFO |   block 19 | n=  1192 | centre (79.072, 27.105) | extent (105.7, 113.3) km
+2026-08-04 14:14:00 | INFO | Models used: ['agrifm', 'dofa', 'prithvi', 'terrafm', 'terramind']
+2026-08-04 14:14:00 | INFO | Total samples: 23910 | Classes: 10 | Class names: ['Chickpea/Lentil', 'Fallow', 'Mango Orchard', 'Mustard', 'Pea', 'Pigeon pea', 'Potato', 'Sugarcane', 'Vegetable', 'Wheat']
+2026-08-04 14:14:00 | INFO | Class distribution: {'Chickpea/Lentil': 231, 'Fallow': 104, 'Mango Orchard': 129, 'Mustard': 5381, 'Pea': 480, 'Pigeon pea': 381, 'Potato': 1151, 'Sugarcane': 2326, 'Vegetable': 137, 'Wheat': 13590}
+2026-08-04 14:14:00 | INFO | Embedding dims: {'agrifm': 1024, 'dofa': 768, 'prithvi': 768, 'terrafm': 768, 'terramind': 384}
+2026-08-04 14:14:00 | INFO | 
+##################################################
+## TEMPORAL CV SKIPPED
+##################################################
+2026-08-04 14:14:00 | INFO | Dataset 'rabi' has a single season, so leave-one-year-out CV is undefined -- there is no second year to hold out. All temporal rows in the tables below will read NO DATA. Spatial CV is the only protocol here.
+2026-08-04 14:14:00 | INFO | 
+==============================================================================================================
+2026-08-04 14:14:00 | INFO | TEMPORAL MASTER SUMMARY TABLE (mean +/- std across folds)
+2026-08-04 14:14:00 | INFO | ==============================================================================================================
+2026-08-04 14:14:00 | INFO | | Method        | Folds | Target Acc       | Macro F1         | Weighted F1 | Kappa  | Verdict |
+2026-08-04 14:14:00 | INFO | |---------------|-------|------------------|------------------|-------------|--------|---------|
+2026-08-04 14:14:00 | INFO | | agrifm        |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 14:14:00 | INFO | | dofa          |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 14:14:00 | INFO | | prithvi       |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 14:14:00 | INFO | | terrafm       |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 14:14:00 | INFO | | terramind     |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 14:14:00 | INFO | | Best_Single   |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 14:14:00 | INFO | | Oracle_Single |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 14:14:00 | INFO | | TopK          |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 14:14:00 | INFO | | Weighted      |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 14:14:00 | INFO | | SVE           |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 14:14:00 | INFO | | Stacking      |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 14:14:00 | INFO | ==============================================================================================================
+2026-08-04 14:14:00 | INFO | 
+TEMPORAL FUSION vs BEST_SINGLE (paired, per fold, accuracy)
+2026-08-04 14:14:00 | INFO | ----------------------------------------------------------------------------------------------------
+2026-08-04 14:14:00 | INFO | | Method   | Folds | Mean Delta | Std Delta | Win/Tie/Loss | Paired t p-value |
+2026-08-04 14:14:00 | INFO | |----------|-------|------------|-----------|--------------|------------------|
+2026-08-04 14:14:00 | INFO | | TopK     |     0 |        N/A |       N/A |          N/A |              N/A |
+2026-08-04 14:14:00 | INFO | | Weighted |     0 |        N/A |       N/A |          N/A |              N/A |
+2026-08-04 14:14:00 | INFO | | SVE      |     0 |        N/A |       N/A |          N/A |              N/A |
+2026-08-04 14:14:00 | INFO | | Stacking |     0 |        N/A |       N/A |          N/A |              N/A |
+2026-08-04 14:14:00 | INFO | ----------------------------------------------------------------------------------------------------
+2026-08-04 14:14:00 | INFO | NOTE: with ~5 folds these tests are underpowered; read win/loss and mean delta, not the p-value, as the primary evidence.
+2026-08-04 14:14:00 | INFO | 
+##################################################
+## STARTING SPATIAL CV
+##################################################
+2026-08-04 14:14:00 | INFO | Spatial CV: 23910 rows with a known kmeans block, 20 unique groups.
+2026-08-04 14:14:00 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_0
+========================================
+2026-08-04 14:14:00 | INFO |   Train samples: 19314 | Test samples: 4596 | Models: ['agrifm', 'dofa', 'prithvi', 'terrafm', 'terramind']
+2026-08-04 14:14:00 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] | in test: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-08-04 14:19:15 | INFO |   [Source CV] scores: {'agrifm': 0.3748, 'dofa': 0.4602, 'prithvi': 0.5209, 'terrafm': 0.5441, 'terramind': 0.5395}
+2026-08-04 14:19:31 | INFO |   [Baseline] agrifm     | Target Acc: 0.4587 | Source CV Acc: 0.3748
+2026-08-04 14:19:39 | INFO |   [Baseline] dofa       | Target Acc: 0.5222 | Source CV Acc: 0.4602
+2026-08-04 14:19:48 | INFO |   [Baseline] prithvi    | Target Acc: 0.5165 | Source CV Acc: 0.5209
+2026-08-04 14:19:56 | INFO |   [Baseline] terrafm    | Target Acc: 0.5892 | Source CV Acc: 0.5441
+2026-08-04 14:20:07 | INFO |   [Baseline] terramind  | Target Acc: 0.6208 | Source CV Acc: 0.5395
+2026-08-04 14:20:07 | INFO |   --> Best Single (honest, source CV): terrafm | Target Acc: 0.5892
+2026-08-04 14:20:07 | INFO |   --> Oracle Single (cheating): terramind | Target Acc: 0.6208 | selection regret: +0.0315
+2026-08-04 14:20:07 | INFO |   [Ensemble] Top-3 Models: ['terrafm', 'terramind', 'prithvi']
+2026-08-04 14:20:07 | INFO |   --> Top-3 Target Acc: 0.6473
+2026-08-04 14:20:07 | INFO |   --> Weighted Target Acc: 0.6460 (T=0.02, weights: {'agrifm': np.float64(0.0), 'dofa': np.float64(0.007), 'prithvi': np.float64(0.148), 'terrafm': np.float64(0.471), 'terramind': np.float64(0.374)})
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+2026-08-04 14:20:17 | INFO |   --> SVE Target Acc: 0.5024 (dims: 128/3712, explained var: 0.899)
+2026-08-04 14:20:17 | INFO |   --> Stacking Target Acc: 0.5289 (meta-weight share: {'agrifm': 0.243, 'dofa': 0.166, 'prithvi': 0.238, 'terrafm': 0.164, 'terramind': 0.189})
+2026-08-04 14:20:18 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_1
+========================================
+2026-08-04 14:20:18 | INFO |   Train samples: 18981 | Test samples: 4929 | Models: ['agrifm', 'dofa', 'prithvi', 'terrafm', 'terramind']
+2026-08-04 14:20:18 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] | in test: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-08-04 14:24:22 | INFO |   [Source CV] scores: {'agrifm': 0.4339, 'dofa': 0.4861, 'prithvi': 0.5338, 'terrafm': 0.5431, 'terramind': 0.538}
+2026-08-04 14:24:28 | INFO |   [Baseline] agrifm     | Target Acc: 0.2704 | Source CV Acc: 0.4339
+2026-08-04 14:24:42 | INFO |   [Baseline] dofa       | Target Acc: 0.4179 | Source CV Acc: 0.4861
+2026-08-04 14:24:55 | INFO |   [Baseline] prithvi    | Target Acc: 0.4616 | Source CV Acc: 0.5338
+2026-08-04 14:25:04 | INFO |   [Baseline] terrafm    | Target Acc: 0.4729 | Source CV Acc: 0.5431
+2026-08-04 14:25:14 | INFO |   [Baseline] terramind  | Target Acc: 0.4382 | Source CV Acc: 0.5380
+2026-08-04 14:25:14 | INFO |   --> Best Single (honest, source CV): terrafm | Target Acc: 0.4729
+2026-08-04 14:25:14 | INFO |   --> Oracle Single (cheating): terrafm | Target Acc: 0.4729 | selection regret: +0.0000
+2026-08-04 14:25:14 | INFO |   [Ensemble] Top-3 Models: ['terrafm', 'terramind', 'prithvi']
+2026-08-04 14:25:14 | INFO |   --> Top-3 Target Acc: 0.4940
+2026-08-04 14:25:14 | INFO |   --> Weighted Target Acc: 0.4918 (T=0.02, weights: {'agrifm': np.float64(0.002), 'dofa': np.float64(0.024), 'prithvi': np.float64(0.255), 'terrafm': np.float64(0.406), 'terramind': np.float64(0.314)})
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+2026-08-04 14:25:24 | INFO |   --> SVE Target Acc: 0.3266 (dims: 128/3712, explained var: 0.901)
+2026-08-04 14:25:24 | INFO |   --> Stacking Target Acc: 0.4362 (meta-weight share: {'agrifm': 0.241, 'dofa': 0.174, 'prithvi': 0.227, 'terrafm': 0.169, 'terramind': 0.19})
+2026-08-04 14:25:24 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_2
+========================================
+2026-08-04 14:25:24 | INFO |   Train samples: 19092 | Test samples: 4818 | Models: ['agrifm', 'dofa', 'prithvi', 'terrafm', 'terramind']
+2026-08-04 14:25:24 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] | in test: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-08-04 14:31:06 | INFO |   [Source CV] scores: {'agrifm': 0.41, 'dofa': 0.492, 'prithvi': 0.5399, 'terrafm': 0.5744, 'terramind': 0.5528}
+2026-08-04 14:31:33 | INFO |   [Baseline] agrifm     | Target Acc: 0.3059 | Source CV Acc: 0.4100
+2026-08-04 14:32:00 | INFO |   [Baseline] dofa       | Target Acc: 0.4514 | Source CV Acc: 0.4920
+2026-08-04 14:32:23 | INFO |   [Baseline] prithvi    | Target Acc: 0.4265 | Source CV Acc: 0.5399
+2026-08-04 14:32:39 | INFO |   [Baseline] terrafm    | Target Acc: 0.5122 | Source CV Acc: 0.5744
+2026-08-04 14:32:56 | INFO |   [Baseline] terramind  | Target Acc: 0.5035 | Source CV Acc: 0.5528
+2026-08-04 14:32:56 | INFO |   --> Best Single (honest, source CV): terrafm | Target Acc: 0.5122
+2026-08-04 14:32:56 | INFO |   --> Oracle Single (cheating): terrafm | Target Acc: 0.5122 | selection regret: +0.0000
+2026-08-04 14:32:56 | INFO |   [Ensemble] Top-3 Models: ['terrafm', 'terramind', 'prithvi']
+2026-08-04 14:32:56 | INFO |   --> Top-3 Target Acc: 0.5386
+2026-08-04 14:32:56 | INFO |   --> Weighted Target Acc: 0.5262 (T=0.02, weights: {'agrifm': np.float64(0.0), 'dofa': np.float64(0.011), 'prithvi': np.float64(0.116), 'terrafm': np.float64(0.652), 'terramind': np.float64(0.222)})
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+2026-08-04 14:33:07 | INFO |   --> SVE Target Acc: 0.2837 (dims: 128/3712, explained var: 0.900)
+2026-08-04 14:33:07 | INFO |   --> Stacking Target Acc: 0.3564 (meta-weight share: {'agrifm': 0.232, 'dofa': 0.185, 'prithvi': 0.253, 'terrafm': 0.155, 'terramind': 0.176})
+2026-08-04 14:33:08 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_3
+========================================
+2026-08-04 14:33:08 | INFO |   Train samples: 19131 | Test samples: 4779 | Models: ['agrifm', 'dofa', 'prithvi', 'terrafm', 'terramind']
+2026-08-04 14:33:08 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] | in test: [0, 1, 3, 4, 5, 6, 7, 8, 9]
+2026-08-04 14:39:30 | INFO |   [Source CV] scores: {'agrifm': 0.3802, 'dofa': 0.4841, 'prithvi': 0.5333, 'terrafm': 0.5692, 'terramind': 0.5498}
+2026-08-04 14:39:43 | INFO |   [Baseline] agrifm     | Target Acc: 0.2913 | Source CV Acc: 0.3802
+2026-08-04 14:39:55 | INFO |   [Baseline] dofa       | Target Acc: 0.4045 | Source CV Acc: 0.4841
+2026-08-04 14:40:07 | INFO |   [Baseline] prithvi    | Target Acc: 0.4317 | Source CV Acc: 0.5333
+2026-08-04 14:40:17 | INFO |   [Baseline] terrafm    | Target Acc: 0.4959 | Source CV Acc: 0.5692
+2026-08-04 14:40:31 | INFO |   [Baseline] terramind  | Target Acc: 0.4823 | Source CV Acc: 0.5498
+2026-08-04 14:40:31 | INFO |   --> Best Single (honest, source CV): terrafm | Target Acc: 0.4959
+2026-08-04 14:40:31 | INFO |   --> Oracle Single (cheating): terrafm | Target Acc: 0.4959 | selection regret: +0.0000
+2026-08-04 14:40:31 | INFO |   [Ensemble] Top-3 Models: ['terrafm', 'terramind', 'prithvi']
+2026-08-04 14:40:31 | INFO |   --> Top-3 Target Acc: 0.5338
+2026-08-04 14:40:31 | INFO |   --> Weighted Target Acc: 0.5214 (T=0.02, weights: {'agrifm': np.float64(0.0), 'dofa': np.float64(0.009), 'prithvi': np.float64(0.106), 'terrafm': np.float64(0.642), 'terramind': np.float64(0.243)})
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+2026-08-04 14:40:41 | INFO |   --> SVE Target Acc: 0.3015 (dims: 128/3712, explained var: 0.901)
+2026-08-04 14:40:42 | INFO |   --> Stacking Target Acc: 0.3771 (meta-weight share: {'agrifm': 0.244, 'dofa': 0.183, 'prithvi': 0.227, 'terrafm': 0.154, 'terramind': 0.192})
+2026-08-04 14:40:42 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_4
+========================================
+2026-08-04 14:40:42 | INFO |   Train samples: 19122 | Test samples: 4788 | Models: ['agrifm', 'dofa', 'prithvi', 'terrafm', 'terramind']
+2026-08-04 14:40:42 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] | in test: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-08-04 14:46:32 | INFO |   [Source CV] scores: {'agrifm': 0.4131, 'dofa': 0.4862, 'prithvi': 0.5342, 'terrafm': 0.5517, 'terramind': 0.5426}
+2026-08-04 14:46:46 | INFO |   [Baseline] agrifm     | Target Acc: 0.4336 | Source CV Acc: 0.4131
+2026-08-04 14:47:00 | INFO |   [Baseline] dofa       | Target Acc: 0.4367 | Source CV Acc: 0.4862
+2026-08-04 14:47:15 | INFO |   [Baseline] prithvi    | Target Acc: 0.4515 | Source CV Acc: 0.5342
+2026-08-04 14:47:30 | INFO |   [Baseline] terrafm    | Target Acc: 0.4879 | Source CV Acc: 0.5517
+2026-08-04 14:47:47 | INFO |   [Baseline] terramind  | Target Acc: 0.4787 | Source CV Acc: 0.5426
+2026-08-04 14:47:47 | INFO |   --> Best Single (honest, source CV): terrafm | Target Acc: 0.4879
+2026-08-04 14:47:47 | INFO |   --> Oracle Single (cheating): terrafm | Target Acc: 0.4879 | selection regret: +0.0000
+2026-08-04 14:47:47 | INFO |   [Ensemble] Top-3 Models: ['terrafm', 'terramind', 'prithvi']
+2026-08-04 14:47:47 | INFO |   --> Top-3 Target Acc: 0.5075
+2026-08-04 14:47:47 | INFO |   --> Weighted Target Acc: 0.5111 (T=0.02, weights: {'agrifm': np.float64(0.0), 'dofa': np.float64(0.018), 'prithvi': np.float64(0.199), 'terrafm': np.float64(0.479), 'terramind': np.float64(0.304)})
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+2026-08-04 14:47:57 | INFO |   --> SVE Target Acc: 0.4029 (dims: 128/3712, explained var: 0.899)
+2026-08-04 14:47:58 | INFO |   --> Stacking Target Acc: 0.4334 (meta-weight share: {'agrifm': 0.222, 'dofa': 0.197, 'prithvi': 0.243, 'terrafm': 0.166, 'terramind': 0.172})
+2026-08-04 14:47:58 | INFO | 
+==============================================================================================================
+2026-08-04 14:47:58 | INFO | SPATIAL MASTER SUMMARY TABLE (mean +/- std across folds)
+2026-08-04 14:47:58 | INFO | ==============================================================================================================
+2026-08-04 14:47:58 | INFO | | Method        | Folds | Target Acc       | Macro F1         | Weighted F1 | Kappa  | Verdict |
+2026-08-04 14:47:58 | INFO | |---------------|-------|------------------|------------------|-------------|--------|---------|
+2026-08-04 14:47:58 | INFO | | agrifm        |     5 | 35.20% +/- 7.81% | 17.25% +/- 2.24% |      39.30% |  0.162 | FAILED  |
+2026-08-04 14:47:58 | INFO | | dofa          |     5 | 44.66% +/- 4.11% | 20.94% +/- 1.60% |      46.24% |  0.175 | FAILED  |
+2026-08-04 14:47:58 | INFO | | prithvi       |     5 | 45.76% +/- 3.21% | 23.73% +/- 1.19% |      47.12% |  0.223 | FAILED  |
+2026-08-04 14:47:58 | INFO | | terrafm       |     5 | 51.16% +/- 4.08% | 24.73% +/- 2.26% |      52.32% |  0.248 | FAILED  |
+2026-08-04 14:47:58 | INFO | | terramind     |     5 | 50.47% +/- 6.18% | 23.93% +/- 1.81% |      51.69% |  0.243 | FAILED  |
+2026-08-04 14:47:58 | INFO | | Best_Single   |     5 | 51.16% +/- 4.08% | 24.73% +/- 2.26% |      52.32% |  0.248 | FAILED  |
+2026-08-04 14:47:58 | INFO | | Oracle_Single |     5 | 51.79% +/- 5.30% | 24.42% +/- 1.92% |      52.71% |  0.250 | FAILED  |
+2026-08-04 14:47:58 | INFO | | TopK          |     5 | 54.42% +/- 5.41% | 27.31% +/- 2.66% |      55.17% |  0.299 | FAILED  |
+2026-08-04 14:47:58 | INFO | | Weighted      |     5 | 53.93% +/- 5.46% | 26.31% +/- 2.27% |      54.65% |  0.283 | FAILED  |
+2026-08-04 14:47:58 | INFO | | SVE           |     5 | 36.34% +/- 8.05% | 19.51% +/- 1.59% |      40.21% |  0.185 | FAILED  |
+2026-08-04 14:47:58 | INFO | | Stacking      |     5 | 42.64% +/- 6.00% | 23.23% +/- 1.34% |      46.68% |  0.229 | FAILED  |
+2026-08-04 14:47:58 | INFO | ==============================================================================================================
+2026-08-04 14:47:58 | INFO | 
+SPATIAL FUSION vs BEST_SINGLE (paired, per fold, accuracy)
+2026-08-04 14:47:58 | INFO | ----------------------------------------------------------------------------------------------------
+2026-08-04 14:47:58 | INFO | | Method   | Folds | Mean Delta | Std Delta | Win/Tie/Loss | Paired t p-value |
+2026-08-04 14:47:58 | INFO | |----------|-------|------------|-----------|--------------|------------------|
+2026-08-04 14:47:58 | INFO | | TopK     |     5 |     +3.26% |     1.59% |        5/0/0 |           0.0102 |
+2026-08-04 14:47:58 | INFO | | Weighted |     5 |     +2.77% |     1.69% |        5/0/0 |           0.0215 |
+2026-08-04 14:47:58 | INFO | | SVE      |     5 |    -14.82% |     6.39% |        0/0/5 |           0.0066 |
+2026-08-04 14:47:58 | INFO | | Stacking |     5 |     -8.52% |     5.01% |        0/0/5 |           0.0190 |
+2026-08-04 14:47:58 | INFO | ----------------------------------------------------------------------------------------------------
+2026-08-04 14:47:58 | INFO | NOTE: with ~5 folds these tests are underpowered; read win/loss and mean delta, not the p-value, as the primary evidence.
+2026-08-04 14:47:58 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_agrifm_Spatial_20260804_141400.png
+2026-08-04 14:47:59 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_dofa_Spatial_20260804_141400.png
+2026-08-04 14:47:59 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_prithvi_Spatial_20260804_141400.png
+2026-08-04 14:48:00 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_terrafm_Spatial_20260804_141400.png
+2026-08-04 14:48:00 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_terramind_Spatial_20260804_141400.png
+2026-08-04 14:48:01 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_Best_Single_Spatial_20260804_141400.png
+2026-08-04 14:48:01 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_Oracle_Single_Spatial_20260804_141400.png
+2026-08-04 14:48:01 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_TopK_Spatial_20260804_141400.png
+2026-08-04 14:48:02 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_Weighted_Spatial_20260804_141400.png
+2026-08-04 14:48:02 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_SVE_Spatial_20260804_141400.png
+2026-08-04 14:48:03 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_Stacking_Spatial_20260804_141400.png
+2026-08-04 14:48:03 | INFO | 
+SPATIAL PER-CLASS F1 SCORE SUMMARY
+2026-08-04 14:48:03 | INFO | -----------------------------------------------------------------------------------------------
+2026-08-04 14:48:03 | INFO | | Method        | Chickpe |  Fallow | Mango O | Mustard |     Pea | Pigeon  |  Potato | Sugarca | Vegetab |   Wheat |
+2026-08-04 14:48:03 | INFO | ---------------------------------------------------------------------------------------------------------------------
+2026-08-04 14:48:03 | INFO | | agrifm        |   7.30% |   4.26% |   8.25% |  18.75% |  22.19% |  10.85% |  34.06% |  46.39% |   2.78% |  49.60% | 
+2026-08-04 14:48:03 | INFO | | dofa          |   6.22% |  12.36% |  37.15% |  37.14% |  27.73% |   6.47% |  26.63% |  43.27% |   0.00% |  55.00% | 
+2026-08-04 14:48:03 | INFO | | prithvi       |   7.85% |  16.67% |  35.66% |  39.09% |  35.67% |  23.33% |  29.08% |  49.47% |   0.00% |  54.30% | 
+2026-08-04 14:48:03 | INFO | | terrafm       |   9.45% |   4.57% |  38.43% |  40.68% |  31.42% |  21.49% |  28.27% |  49.90% |   0.00% |  62.61% | 
+2026-08-04 14:48:03 | INFO | | terramind     |   8.44% |   9.01% |  33.72% |  38.29% |  35.21% |  18.84% |  31.35% |  48.30% |   1.95% |  62.55% | 
+2026-08-04 14:48:03 | INFO | | Best_Single   |   9.45% |   4.57% |  38.43% |  40.68% |  31.42% |  21.49% |  28.27% |  49.90% |   0.00% |  62.61% | 
+2026-08-04 14:48:03 | INFO | | Oracle_Single |  11.54% |   3.55% |  37.67% |  40.58% |  30.36% |  20.16% |  28.13% |  49.98% |   0.00% |  63.59% | 
+2026-08-04 14:48:03 | INFO | | TopK          |   7.41% |  11.32% |  43.56% |  43.49% |  40.08% |  28.49% |  34.33% |  54.27% |   1.33% |  65.01% | 
+2026-08-04 14:48:03 | INFO | | Weighted      |  10.83% |   5.26% |  43.05% |  42.36% |  34.64% |  24.12% |  31.32% |  53.49% |   0.00% |  65.14% | 
+2026-08-04 14:48:03 | INFO | | SVE           |   6.55% |   6.35% |  17.02% |  28.47% |  30.97% |  18.12% |  28.23% |  49.96% |   1.17% |  47.37% | 
+2026-08-04 14:48:03 | INFO | | Stacking      |  13.00% |   4.91% |  18.18% |  33.04% |  30.85% |  17.71% |  39.08% |  53.70% |   2.17% |  55.02% | 
+2026-08-04 14:48:03 | INFO | ---------------------------------------------------------------------------------------------------------------------
+2026-08-04 14:48:03 | INFO | 
+Saved ensemble results to /home/priyanka/crop_ml_experiments/results/results_json/ensemble_results_rabi_5model_torchmlp_20260804_141400.json
+2026-08-04 14:48:03 | INFO | Saved pooled predictions (11 method/CV series) to /home/priyanka/crop_ml_experiments/results/results_json/ensemble_preds_rabi_5model_torchmlp_20260804_141400.npz
+2026-08-04 14:48:03 | INFO | Saved markdown summary to /home/priyanka/crop_ml_experiments/results_tables/ensemble_table_rabi_5model_torchmlp_20260804_141400.md
+2026-08-04 14:48:03 | INFO | Ensemble completed in 2043.4s (34.1 min)

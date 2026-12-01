@@ -1,0 +1,91 @@
+2026-08-04 08:55:37,383 | INFO | ============================================================
+2026-08-04 08:55:37,383 | INFO | CKA + SVCCA Audit | Run ID: 20260804_085537
+2026-08-04 08:55:37,383 | INFO | Models : ['agrifm', 'dofa', 'prithvi', 'satmae', 'scalemae', 'terrafm', 'terramind']
+2026-08-04 08:55:37,383 | INFO | Split  : train | Max samples: 2000
+2026-08-04 08:55:37,383 | INFO | Require aligned lengths: True
+2026-08-04 08:55:37,383 | INFO | ============================================================
+2026-08-04 08:55:37,823 | INFO | Loaded agrifm: (2000, 1024)  (from v5 layout, raw n=24582)
+2026-08-04 08:55:37,838 | INFO | Loaded dofa: (2000, 768)  (from v5 layout, raw n=24582)
+2026-08-04 08:55:37,849 | INFO | Loaded prithvi: (2000, 768)  (from v5 layout, raw n=24582)
+2026-08-04 08:55:37,867 | INFO | Loaded satmae: (2000, 1024)  (from v5 layout, raw n=24582)
+2026-08-04 08:55:37,886 | INFO | Loaded scalemae: (2000, 1024)  (from v5 layout, raw n=24582)
+2026-08-04 08:55:37,899 | INFO | Loaded terrafm: (2000, 768)  (from v5 layout, raw n=24582)
+2026-08-04 08:55:37,901 | INFO | Loaded terramind: (2000, 384)  (from v5 layout, raw n=24582)
+2026-08-04 08:55:37,903 | INFO | Computing pairwise CKA + SVCCA for 7 models (21 unique pairs)...
+2026-08-04 08:55:37,904 | INFO |   [1/21] CKA + SVCCA: agrifm vs dofa ...
+2026-08-04 08:57:13,247 | INFO |     CKA=0.0286  SVCCA=0.5755  (95.3s)
+2026-08-04 08:57:13,248 | INFO |   [2/21] CKA + SVCCA: agrifm vs prithvi ...
+2026-08-04 08:58:58,099 | INFO |     CKA=0.0687  SVCCA=0.5465  (104.9s)
+2026-08-04 08:58:58,100 | INFO |   [3/21] CKA + SVCCA: agrifm vs satmae ...
+2026-08-04 09:01:12,515 | INFO |     CKA=0.0453  SVCCA=0.3313  (134.4s)
+2026-08-04 09:01:12,516 | INFO |   [4/21] CKA + SVCCA: agrifm vs scalemae ...
+2026-08-04 09:02:48,818 | INFO |     CKA=0.0618  SVCCA=0.5275  (96.3s)
+2026-08-04 09:02:48,818 | INFO |   [5/21] CKA + SVCCA: agrifm vs terrafm ...
+2026-08-04 09:03:59,183 | INFO |     CKA=0.0632  SVCCA=0.6653  (70.4s)
+2026-08-04 09:03:59,183 | INFO |   [6/21] CKA + SVCCA: agrifm vs terramind ...
+2026-08-04 09:04:49,446 | INFO |     CKA=0.0842  SVCCA=0.6055  (50.3s)
+2026-08-04 09:04:49,447 | INFO |   [7/21] CKA + SVCCA: dofa vs prithvi ...
+2026-08-04 09:05:36,167 | INFO |     CKA=0.1563  SVCCA=0.5452  (46.7s)
+2026-08-04 09:05:36,168 | INFO |   [8/21] CKA + SVCCA: dofa vs satmae ...
+2026-08-04 09:06:44,283 | INFO |     CKA=0.1460  SVCCA=0.7309  (68.1s)
+2026-08-04 09:06:44,283 | INFO |   [9/21] CKA + SVCCA: dofa vs scalemae ...
+2026-08-04 09:07:52,804 | INFO |     CKA=0.2210  SVCCA=0.4454  (68.5s)
+2026-08-04 09:07:52,804 | INFO |   [10/21] CKA + SVCCA: dofa vs terrafm ...
+2026-08-04 09:08:45,273 | INFO |     CKA=0.3667  SVCCA=0.5051  (52.5s)
+2026-08-04 09:08:45,273 | INFO |   [11/21] CKA + SVCCA: dofa vs terramind ...
+2026-08-04 09:09:18,712 | INFO |     CKA=0.3424  SVCCA=0.4733  (33.4s)
+2026-08-04 09:09:18,713 | INFO |   [12/21] CKA + SVCCA: prithvi vs satmae ...
+2026-08-04 09:10:18,519 | INFO |     CKA=0.1888  SVCCA=0.6890  (59.8s)
+2026-08-04 09:10:18,519 | INFO |   [13/21] CKA + SVCCA: prithvi vs scalemae ...
+2026-08-04 09:11:23,089 | INFO |     CKA=0.3313  SVCCA=0.4960  (64.6s)
+2026-08-04 09:11:23,089 | INFO |   [14/21] CKA + SVCCA: prithvi vs terrafm ...
+2026-08-04 09:12:15,123 | INFO |     CKA=0.2002  SVCCA=0.6610  (52.0s)
+2026-08-04 09:12:15,123 | INFO |   [15/21] CKA + SVCCA: prithvi vs terramind ...
+2026-08-04 09:12:43,389 | INFO |     CKA=0.4277  SVCCA=0.5500  (28.3s)
+2026-08-04 09:12:43,389 | INFO |   [16/21] CKA + SVCCA: satmae vs scalemae ...
+2026-08-04 09:14:06,083 | INFO |     CKA=0.4546  SVCCA=0.8376  (82.7s)
+2026-08-04 09:14:06,083 | INFO |   [17/21] CKA + SVCCA: satmae vs terrafm ...
+2026-08-04 09:15:09,622 | INFO |     CKA=0.1907  SVCCA=0.7880  (63.5s)
+2026-08-04 09:15:09,622 | INFO |   [18/21] CKA + SVCCA: satmae vs terramind ...
+2026-08-04 09:15:49,986 | INFO |     CKA=0.3509  SVCCA=0.7740  (40.4s)
+2026-08-04 09:15:49,986 | INFO |   [19/21] CKA + SVCCA: scalemae vs terrafm ...
+2026-08-04 09:17:01,013 | INFO |     CKA=0.3773  SVCCA=0.4916  (71.0s)
+2026-08-04 09:17:01,014 | INFO |   [20/21] CKA + SVCCA: scalemae vs terramind ...
+2026-08-04 09:17:51,976 | INFO |     CKA=0.5374  SVCCA=0.3968  (51.0s)
+2026-08-04 09:17:51,977 | INFO |   [21/21] CKA + SVCCA: terrafm vs terramind ...
+2026-08-04 09:18:28,088 | INFO |     CKA=0.5908  SVCCA=0.6092  (36.1s)
+2026-08-04 09:18:28,503 | INFO | Saved: cka_heatmap_20260804_085537.png
+2026-08-04 09:18:28,774 | INFO | Saved: svcca_heatmap_20260804_085537.png
+2026-08-04 09:18:28,775 | INFO | No baseline_results_v4.json found at /home/priyanka/crop_ml_experiments/results/results_json/baseline_results_v4.json; using 0.0 for all accuracies.
+2026-08-04 09:18:28,775 | INFO | 
+── Fusion Recommendations (sorted by CKA, high=redundant) ──
+2026-08-04 09:18:28,775 | INFO |   Pair                            CKA  Recommendation
+2026-08-04 09:18:28,775 | INFO |   --------------------------------------------------------------------------------
+2026-08-04 09:18:28,775 | INFO |   terrafm vs terramind         0.5908  EARLY FUSION or Mixture-of-Experts (complementary but correlated)
+2026-08-04 09:18:28,775 | INFO |   scalemae vs terramind        0.5374  EARLY FUSION or Mixture-of-Experts (complementary but correlated)
+2026-08-04 09:18:28,775 | INFO |   satmae vs scalemae           0.4546  STRONG FUSION candidate (each model carries unique signal) | ⚠️ SVCCA suggests more shared structure than CKA implies
+2026-08-04 09:18:28,775 | INFO |   prithvi vs terramind         0.4277  STRONG FUSION candidate (each model carries unique signal)
+2026-08-04 09:18:28,775 | INFO |   scalemae vs terrafm          0.3773  STRONG FUSION candidate (each model carries unique signal)
+2026-08-04 09:18:28,775 | INFO |   dofa vs terrafm              0.3667  STRONG FUSION candidate (each model carries unique signal)
+2026-08-04 09:18:28,775 | INFO |   satmae vs terramind          0.3509  STRONG FUSION candidate (each model carries unique signal) | ⚠️ SVCCA suggests more shared structure than CKA implies
+2026-08-04 09:18:28,775 | INFO |   dofa vs terramind            0.3424  STRONG FUSION candidate (each model carries unique signal)
+2026-08-04 09:18:28,775 | INFO |   prithvi vs scalemae          0.3313  STRONG FUSION candidate (each model carries unique signal)
+2026-08-04 09:18:28,775 | INFO |   dofa vs scalemae             0.2210  STRONG FUSION candidate (each model carries unique signal)
+2026-08-04 09:18:28,775 | INFO |   prithvi vs terrafm           0.2002  STRONG FUSION candidate (each model carries unique signal) | ⚠️ SVCCA suggests more shared structure than CKA implies
+2026-08-04 09:18:28,775 | INFO |   satmae vs terrafm            0.1907  STRONG FUSION candidate (each model carries unique signal) | ⚠️ SVCCA suggests more shared structure than CKA implies
+2026-08-04 09:18:28,775 | INFO |   prithvi vs satmae            0.1888  STRONG FUSION candidate (each model carries unique signal) | ⚠️ SVCCA suggests more shared structure than CKA implies
+2026-08-04 09:18:28,775 | INFO |   dofa vs prithvi              0.1563  STRONG FUSION candidate (each model carries unique signal)
+2026-08-04 09:18:28,775 | INFO |   dofa vs satmae               0.1460  STRONG FUSION candidate (each model carries unique signal) | ⚠️ SVCCA suggests more shared structure than CKA implies
+2026-08-04 09:18:28,775 | INFO |   agrifm vs terramind          0.0842  STRONG FUSION candidate (each model carries unique signal) | ⚠️ SVCCA suggests more shared structure than CKA implies
+2026-08-04 09:18:28,775 | INFO |   agrifm vs prithvi            0.0687  STRONG FUSION candidate (each model carries unique signal)
+2026-08-04 09:18:28,775 | INFO |   agrifm vs terrafm            0.0632  STRONG FUSION candidate (each model carries unique signal) | ⚠️ SVCCA suggests more shared structure than CKA implies
+2026-08-04 09:18:28,775 | INFO |   agrifm vs scalemae           0.0618  STRONG FUSION candidate (each model carries unique signal)
+2026-08-04 09:18:28,775 | INFO |   agrifm vs satmae             0.0453  STRONG FUSION candidate (each model carries unique signal)
+2026-08-04 09:18:28,775 | INFO |   agrifm vs dofa               0.0286  STRONG FUSION candidate (each model carries unique signal)
+2026-08-04 09:18:28,776 | INFO | 
+Saved: /home/priyanka/crop_ml_experiments/results/results_json/cka_svcca_audit_20260804_085537.json
+2026-08-04 09:18:28,777 | INFO | 
+[DONE] Total time: 1371.4s
+2026-08-04 09:18:28,777 | INFO | Heatmaps: /home/priyanka/crop_ml_experiments/results/plots/cka_heatmap_20260804_085537.png
+2026-08-04 09:18:28,777 | INFO | 
+[OK] No highly redundant pairs found (all CKA <= 0.7).

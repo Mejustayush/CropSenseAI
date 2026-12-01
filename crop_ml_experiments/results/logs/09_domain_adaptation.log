@@ -1,0 +1,60 @@
+2026-06-22 11:16:47,838 | INFO | ============================================================
+2026-06-22 11:16:47,838 | INFO | Step 9: Domain Adaptation (OOD Realignment)
+2026-06-22 11:16:47,838 | INFO |   Techniques: nnPU Loss, GTCR Laplacian, L2,1 Sparsity, Fisher-LoRA
+2026-06-22 11:16:47,838 | INFO | ============================================================
+2026-06-22 11:16:47,838 | INFO | 
+============================================================
+2026-06-22 11:16:47,838 | INFO | Domain Adaptation -- PRITHVI
+2026-06-22 11:16:47,838 | INFO | ============================================================
+2026-06-22 11:16:48,013 | INFO |   Anchor Class: Corn (Internal index: 3)
+2026-06-22 11:16:48,179 | INFO |   [Pre-training] Training on source data (2020-2023)...
+2026-06-22 11:16:51,779 | INFO |   Zero-Shot Baseline Acc (Before Adaptation): 0.3392
+2026-06-22 11:16:51,779 | INFO |   Computing Fisher Information Matrix on source data...
+2026-06-22 11:16:51,897 | INFO |   Starting Domain Adaptation Training Loop...
+2026-06-22 11:16:52,204 | INFO |     [Adaptation] ep 01 | loss=2.5913
+2026-06-22 11:16:52,626 | INFO |     [Adaptation] ep 05 | loss=2.0747
+2026-06-22 11:16:53,265 | INFO |     [Adaptation] ep 10 | loss=1.7321
+2026-06-22 11:16:53,904 | INFO |     [Adaptation] ep 15 | loss=1.6374
+2026-06-22 11:16:53,909 | INFO |   Post-Adaptation Acc (2024 Test Set): 0.2874
+2026-06-22 11:16:53,909 | INFO |   Net Improvement: -0.0518
+2026-06-22 11:16:53,910 | INFO | 
+============================================================
+2026-06-22 11:16:53,910 | INFO | Domain Adaptation -- DOFA
+2026-06-22 11:16:53,910 | INFO | ============================================================
+2026-06-22 11:16:53,959 | INFO |   Anchor Class: Corn (Internal index: 3)
+2026-06-22 11:16:53,961 | INFO |   [Pre-training] Training on source data (2020-2023)...
+2026-06-22 11:16:56,585 | INFO |   Zero-Shot Baseline Acc (Before Adaptation): 0.2600
+2026-06-22 11:16:56,585 | INFO |   Computing Fisher Information Matrix on source data...
+2026-06-22 11:16:56,675 | INFO |   Starting Domain Adaptation Training Loop...
+2026-06-22 11:16:56,770 | INFO |     [Adaptation] ep 01 | loss=1.0536
+2026-06-22 11:16:57,246 | INFO |     [Adaptation] ep 05 | loss=1.0179
+2026-06-22 11:16:57,891 | INFO |     [Adaptation] ep 10 | loss=1.0173
+2026-06-22 11:16:58,532 | INFO |     [Adaptation] ep 15 | loss=0.9409
+2026-06-22 11:16:58,536 | INFO |   Post-Adaptation Acc (2024 Test Set): 0.2688
+2026-06-22 11:16:58,536 | INFO |   Net Improvement: +0.0088
+2026-06-22 11:16:58,537 | INFO | 
+============================================================
+2026-06-22 11:16:58,537 | INFO | Domain Adaptation -- CROMA
+2026-06-22 11:16:58,537 | INFO | ============================================================
+2026-06-22 11:16:58,584 | INFO |   Anchor Class: Corn (Internal index: 3)
+2026-06-22 11:16:58,587 | INFO |   [Pre-training] Training on source data (2020-2023)...
+2026-06-22 11:17:01,439 | INFO |   Zero-Shot Baseline Acc (Before Adaptation): 0.4585
+2026-06-22 11:17:01,439 | INFO |   Computing Fisher Information Matrix on source data...
+2026-06-22 11:17:01,532 | INFO |   Starting Domain Adaptation Training Loop...
+2026-06-22 11:17:01,627 | INFO |     [Adaptation] ep 01 | loss=0.9568
+2026-06-22 11:17:02,099 | INFO |     [Adaptation] ep 05 | loss=0.9589
+2026-06-22 11:17:02,740 | INFO |     [Adaptation] ep 10 | loss=0.9894
+2026-06-22 11:17:03,380 | INFO |     [Adaptation] ep 15 | loss=0.9962
+2026-06-22 11:17:03,383 | INFO |   Post-Adaptation Acc (2024 Test Set): 0.4399
+2026-06-22 11:17:03,383 | INFO |   Net Improvement: -0.0186
+============================================================
+DOMAIN ADAPTATION SUMMARY
+============================================================
+Model          Zero-Shot Acc     Adapted Acc     Improvement
+------------------------------------------------------------
+prithvi               0.3392          0.2874         -0.0518
+dofa                  0.2600          0.2688          0.0088
+croma                 0.4585          0.4399         -0.0186
+============================================================
+
+(web_ui) priyanka@amgpus:~/crop_ml_experiments$ 

@@ -1,0 +1,214 @@
+2026-08-04 09:39:07 | INFO | Run ID: 20260804_093907 | Log: /home/priyanka/crop_ml_experiments/results/logs/18_ensemble_fusion_rabi_trio_20260804_093907.log
+2026-08-04 09:39:07 | INFO | Starting Ensemble CV: rabi_trio_20260804_093907
+2026-08-04 09:39:07 | INFO | Dataset: rabi | Embeddings dir: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi
+2026-08-04 09:39:07 | INFO | Models requested: ['agrifm', 'prithvi', 'terramind']
+2026-08-04 09:39:07 | INFO | Probe: mlp | Top-K: 3 | SVE dims: 128 | Weight temp: 0.02 | Seed: 42 | Inner CV folds: 5
+2026-08-04 09:39:07 | INFO | Spatial group key: kmeans_blocks (k=20) | clean index: False
+2026-08-04 09:39:07 | INFO | Temporal CV is UNDEFINED on Rabi (single season Nov 2023 - Mar 2024) and will be skipped -- see RABI_HAS_TEMPORAL_SPLIT in config_v4.py.
+2026-08-04 09:39:07 | INFO | Loading agrifm...
+2026-08-04 09:39:07 | INFO |   Reference model 'agrifm': 23910 rows, dim=1024.
+2026-08-04 09:39:07 | INFO | Loading prithvi...
+2026-08-04 09:39:07 | INFO | Loading terramind...
+2026-08-04 09:39:07 | INFO | Spatial grouping: KMeans over lon/lat centroids, 20 blocks requested 20.
+2026-08-04 09:39:07 | INFO |   block  0 | n=  1681 | centre (81.828, 27.382) | extent (146.4, 152.9) km
+2026-08-04 09:39:07 | INFO |   block  1 | n=  1356 | centre (79.182, 27.97) | extent (117.6, 102.8) km
+2026-08-04 09:39:07 | INFO |   block  2 | n=   884 | centre (82.436, 25.409) | extent (115.9, 128.4) km
+2026-08-04 09:39:07 | INFO |   block  3 | n=  1107 | centre (77.521, 29.663) | extent (72.6, 91.5) km
+2026-08-04 09:39:07 | INFO |   block  4 | n=  1077 | centre (81.279, 25.631) | extent (131.4, 137.8) km
+2026-08-04 09:39:07 | INFO |   block  5 | n=  2164 | centre (82.896, 26.938) | extent (127.2, 137.8) km
+2026-08-04 09:39:07 | INFO |   block  6 | n=  2015 | centre (78.717, 28.538) | extent (92.1, 99.4) km
+2026-08-04 09:39:07 | INFO |   block  7 | n=  1525 | centre (79.721, 26.656) | extent (117.2, 101.4) km
+2026-08-04 09:39:07 | INFO |   block  8 | n=  1144 | centre (79.704, 28.44) | extent (131.3, 97.6) km
+2026-08-04 09:39:07 | INFO |   block  9 | n=  1102 | centre (80.334, 27.535) | extent (122.4, 150.1) km
+2026-08-04 09:39:07 | INFO |   block 10 | n=  1058 | centre (77.816, 28.233) | extent (61.1, 101.1) km
+2026-08-04 09:39:07 | INFO |   block 11 | n=   304 | centre (78.536, 24.93) | extent (46.3, 114.6) km
+2026-08-04 09:39:07 | INFO |   block 12 | n=  1021 | centre (82.004, 26.23) | extent (108.9, 111.2) km
+2026-08-04 09:39:07 | INFO |   block 13 | n=  1361 | centre (77.518, 28.971) | extent (83.8, 79.5) km
+2026-08-04 09:39:07 | INFO |   block 14 | n=   712 | centre (83.161, 24.937) | extent (76.6, 138.2) km
+2026-08-04 09:39:07 | INFO |   block 15 | n=   960 | centre (79.478, 25.664) | extent (135.8, 119.4) km
+2026-08-04 09:39:07 | INFO |   block 16 | n=  1089 | centre (78.452, 29.163) | extent (84.8, 95.4) km
+2026-08-04 09:39:07 | INFO |   block 17 | n=  1176 | centre (80.495, 26.097) | extent (122.9, 167.8) km
+2026-08-04 09:39:07 | INFO |   block 18 | n=   982 | centre (77.948, 27.371) | extent (107.8, 103.9) km
+2026-08-04 09:39:07 | INFO |   block 19 | n=  1192 | centre (79.072, 27.105) | extent (105.7, 113.3) km
+2026-08-04 09:39:07 | INFO | Models used: ['agrifm', 'prithvi', 'terramind']
+2026-08-04 09:39:07 | INFO | Total samples: 23910 | Classes: 10 | Class names: ['Chickpea/Lentil', 'Fallow', 'Mango Orchard', 'Mustard', 'Pea', 'Pigeon pea', 'Potato', 'Sugarcane', 'Vegetable', 'Wheat']
+2026-08-04 09:39:07 | INFO | Class distribution: {'Chickpea/Lentil': 231, 'Fallow': 104, 'Mango Orchard': 129, 'Mustard': 5381, 'Pea': 480, 'Pigeon pea': 381, 'Potato': 1151, 'Sugarcane': 2326, 'Vegetable': 137, 'Wheat': 13590}
+2026-08-04 09:39:07 | INFO | Embedding dims: {'agrifm': 1024, 'prithvi': 768, 'terramind': 384}
+2026-08-04 09:39:07 | INFO | 
+##################################################
+## TEMPORAL CV SKIPPED
+##################################################
+2026-08-04 09:39:07 | INFO | Dataset 'rabi' has a single season, so leave-one-year-out CV is undefined -- there is no second year to hold out. All temporal rows in the tables below will read NO DATA. Spatial CV is the only protocol here.
+2026-08-04 09:39:07 | INFO | 
+==============================================================================================================
+2026-08-04 09:39:07 | INFO | TEMPORAL MASTER SUMMARY TABLE (mean +/- std across folds)
+2026-08-04 09:39:07 | INFO | ==============================================================================================================
+2026-08-04 09:39:07 | INFO | | Method        | Folds | Target Acc       | Macro F1         | Weighted F1 | Kappa  | Verdict |
+2026-08-04 09:39:07 | INFO | |---------------|-------|------------------|------------------|-------------|--------|---------|
+2026-08-04 09:39:07 | INFO | | agrifm        |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 09:39:07 | INFO | | prithvi       |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 09:39:07 | INFO | | terramind     |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 09:39:07 | INFO | | Best_Single   |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 09:39:07 | INFO | | Oracle_Single |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 09:39:07 | INFO | | TopK          |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 09:39:07 | INFO | | Weighted      |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 09:39:07 | INFO | | SVE           |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 09:39:07 | INFO | | Stacking      |     0 |              N/A |              N/A |         N/A |    N/A | NO DATA |
+2026-08-04 09:39:07 | INFO | ==============================================================================================================
+2026-08-04 09:39:07 | INFO | 
+TEMPORAL FUSION vs BEST_SINGLE (paired, per fold, accuracy)
+2026-08-04 09:39:07 | INFO | ----------------------------------------------------------------------------------------------------
+2026-08-04 09:39:07 | INFO | | Method   | Folds | Mean Delta | Std Delta | Win/Tie/Loss | Paired t p-value |
+2026-08-04 09:39:07 | INFO | |----------|-------|------------|-----------|--------------|------------------|
+2026-08-04 09:39:07 | INFO | | TopK     |     0 |        N/A |       N/A |          N/A |              N/A |
+2026-08-04 09:39:07 | INFO | | Weighted |     0 |        N/A |       N/A |          N/A |              N/A |
+2026-08-04 09:39:07 | INFO | | SVE      |     0 |        N/A |       N/A |          N/A |              N/A |
+2026-08-04 09:39:07 | INFO | | Stacking |     0 |        N/A |       N/A |          N/A |              N/A |
+2026-08-04 09:39:07 | INFO | ----------------------------------------------------------------------------------------------------
+2026-08-04 09:39:07 | INFO | NOTE: with ~5 folds these tests are underpowered; read win/loss and mean delta, not the p-value, as the primary evidence.
+2026-08-04 09:39:07 | INFO | 
+##################################################
+## STARTING SPATIAL CV
+##################################################
+2026-08-04 09:39:07 | INFO | Spatial CV: 23910 rows with a known kmeans block, 20 unique groups.
+2026-08-04 09:39:07 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_0
+========================================
+2026-08-04 09:39:07 | INFO |   Train samples: 19314 | Test samples: 4596 | Models: ['agrifm', 'prithvi', 'terramind']
+2026-08-04 09:39:07 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] | in test: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-08-04 09:40:39 | INFO |   [Source CV] scores: {'agrifm': 0.6062, 'prithvi': 0.5886, 'terramind': 0.5912}
+2026-08-04 09:40:53 | INFO |   [Baseline] agrifm     | Target Acc: 0.7178 | Source CV Acc: 0.6062
+2026-08-04 09:41:00 | INFO |   [Baseline] prithvi    | Target Acc: 0.6862 | Source CV Acc: 0.5886
+2026-08-04 09:41:03 | INFO |   [Baseline] terramind  | Target Acc: 0.6954 | Source CV Acc: 0.5912
+2026-08-04 09:41:03 | INFO |   --> Best Single (honest, source CV): agrifm | Target Acc: 0.7178
+2026-08-04 09:41:03 | INFO |   --> Oracle Single (cheating): agrifm | Target Acc: 0.7178 | selection regret: +0.0000
+2026-08-04 09:41:03 | INFO |   [Ensemble] Top-3 Models: ['agrifm', 'terramind', 'prithvi']
+2026-08-04 09:41:03 | INFO |   --> Top-3 Target Acc: 0.7372
+2026-08-04 09:41:03 | INFO |   --> Weighted Target Acc: 0.7332 (T=0.02, weights: {'agrifm': np.float64(0.53), 'prithvi': np.float64(0.22), 'terramind': np.float64(0.25)})
+2026-08-04 09:41:12 | INFO |   --> SVE Target Acc: 0.5553 (dims: 128/2176, explained var: 0.962)
+2026-08-04 09:41:13 | INFO |   --> Stacking Target Acc: 0.6521 (meta-weight share: {'agrifm': 0.35, 'prithvi': 0.307, 'terramind': 0.343})
+2026-08-04 09:41:13 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_1
+========================================
+2026-08-04 09:41:13 | INFO |   Train samples: 18981 | Test samples: 4929 | Models: ['agrifm', 'prithvi', 'terramind']
+2026-08-04 09:41:13 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] | in test: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-08-04 09:42:45 | INFO |   [Source CV] scores: {'agrifm': 0.6288, 'prithvi': 0.6164, 'terramind': 0.6098}
+2026-08-04 09:43:01 | INFO |   [Baseline] agrifm     | Target Acc: 0.5906 | Source CV Acc: 0.6288
+2026-08-04 09:43:08 | INFO |   [Baseline] prithvi    | Target Acc: 0.5955 | Source CV Acc: 0.6164
+2026-08-04 09:43:11 | INFO |   [Baseline] terramind  | Target Acc: 0.5524 | Source CV Acc: 0.6098
+2026-08-04 09:43:11 | INFO |   --> Best Single (honest, source CV): agrifm | Target Acc: 0.5906
+2026-08-04 09:43:11 | INFO |   --> Oracle Single (cheating): prithvi | Target Acc: 0.5955 | selection regret: +0.0049
+2026-08-04 09:43:11 | INFO |   [Ensemble] Top-3 Models: ['agrifm', 'prithvi', 'terramind']
+2026-08-04 09:43:11 | INFO |   --> Top-3 Target Acc: 0.6230
+2026-08-04 09:43:11 | INFO |   --> Weighted Target Acc: 0.6210 (T=0.02, weights: {'agrifm': np.float64(0.521), 'prithvi': np.float64(0.279), 'terramind': np.float64(0.201)})
+2026-08-04 09:43:20 | INFO |   --> SVE Target Acc: 0.3272 (dims: 128/2176, explained var: 0.964)
+2026-08-04 09:43:20 | INFO |   --> Stacking Target Acc: 0.4900 (meta-weight share: {'agrifm': 0.346, 'prithvi': 0.356, 'terramind': 0.298})
+2026-08-04 09:43:21 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_2
+========================================
+2026-08-04 09:43:21 | INFO |   Train samples: 19092 | Test samples: 4818 | Models: ['agrifm', 'prithvi', 'terramind']
+2026-08-04 09:43:21 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] | in test: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-08-04 09:44:53 | INFO |   [Source CV] scores: {'agrifm': 0.6316, 'prithvi': 0.6178, 'terramind': 0.6218}
+2026-08-04 09:45:08 | INFO |   [Baseline] agrifm     | Target Acc: 0.5751 | Source CV Acc: 0.6316
+2026-08-04 09:45:14 | INFO |   [Baseline] prithvi    | Target Acc: 0.5724 | Source CV Acc: 0.6178
+2026-08-04 09:45:18 | INFO |   [Baseline] terramind  | Target Acc: 0.5718 | Source CV Acc: 0.6218
+2026-08-04 09:45:18 | INFO |   --> Best Single (honest, source CV): agrifm | Target Acc: 0.5751
+2026-08-04 09:45:18 | INFO |   --> Oracle Single (cheating): agrifm | Target Acc: 0.5751 | selection regret: +0.0000
+2026-08-04 09:45:18 | INFO |   [Ensemble] Top-3 Models: ['agrifm', 'terramind', 'prithvi']
+2026-08-04 09:45:18 | INFO |   --> Top-3 Target Acc: 0.5946
+2026-08-04 09:45:18 | INFO |   --> Weighted Target Acc: 0.5969 (T=0.02, weights: {'agrifm': np.float64(0.473), 'prithvi': np.float64(0.237), 'terramind': np.float64(0.289)})
+2026-08-04 09:45:29 | INFO |   --> SVE Target Acc: 0.2864 (dims: 128/2176, explained var: 0.963)
+2026-08-04 09:45:29 | INFO |   --> Stacking Target Acc: 0.4726 (meta-weight share: {'agrifm': 0.31, 'prithvi': 0.347, 'terramind': 0.343})
+2026-08-04 09:45:29 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_3
+========================================
+2026-08-04 09:45:29 | INFO |   Train samples: 19131 | Test samples: 4779 | Models: ['agrifm', 'prithvi', 'terramind']
+2026-08-04 09:45:29 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] | in test: [0, 1, 3, 4, 5, 6, 7, 8, 9]
+2026-08-04 09:46:46 | INFO |   [Source CV] scores: {'agrifm': 0.629, 'prithvi': 0.6254, 'terramind': 0.6235}
+2026-08-04 09:46:58 | INFO |   [Baseline] agrifm     | Target Acc: 0.5673 | Source CV Acc: 0.6290
+2026-08-04 09:47:02 | INFO |   [Baseline] prithvi    | Target Acc: 0.5160 | Source CV Acc: 0.6254
+2026-08-04 09:47:06 | INFO |   [Baseline] terramind  | Target Acc: 0.5367 | Source CV Acc: 0.6235
+2026-08-04 09:47:06 | INFO |   --> Best Single (honest, source CV): agrifm | Target Acc: 0.5673
+2026-08-04 09:47:06 | INFO |   --> Oracle Single (cheating): agrifm | Target Acc: 0.5673 | selection regret: +0.0000
+2026-08-04 09:47:06 | INFO |   [Ensemble] Top-3 Models: ['agrifm', 'prithvi', 'terramind']
+2026-08-04 09:47:06 | INFO |   --> Top-3 Target Acc: 0.5700
+2026-08-04 09:47:06 | INFO |   --> Weighted Target Acc: 0.5744 (T=0.02, weights: {'agrifm': np.float64(0.386), 'prithvi': np.float64(0.321), 'terramind': np.float64(0.293)})
+2026-08-04 09:47:15 | INFO |   --> SVE Target Acc: 0.3007 (dims: 128/2176, explained var: 0.964)
+2026-08-04 09:47:16 | INFO |   --> Stacking Target Acc: 0.4815 (meta-weight share: {'agrifm': 0.347, 'prithvi': 0.346, 'terramind': 0.306})
+2026-08-04 09:47:16 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_4
+========================================
+2026-08-04 09:47:16 | INFO |   Train samples: 19122 | Test samples: 4788 | Models: ['agrifm', 'prithvi', 'terramind']
+2026-08-04 09:47:16 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] | in test: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-08-04 09:48:41 | INFO |   [Source CV] scores: {'agrifm': 0.6377, 'prithvi': 0.6284, 'terramind': 0.628}
+2026-08-04 09:48:51 | INFO |   [Baseline] agrifm     | Target Acc: 0.5512 | Source CV Acc: 0.6377
+2026-08-04 09:48:56 | INFO |   [Baseline] prithvi    | Target Acc: 0.5599 | Source CV Acc: 0.6284
+2026-08-04 09:48:59 | INFO |   [Baseline] terramind  | Target Acc: 0.5201 | Source CV Acc: 0.6280
+2026-08-04 09:48:59 | INFO |   --> Best Single (honest, source CV): agrifm | Target Acc: 0.5512
+2026-08-04 09:48:59 | INFO |   --> Oracle Single (cheating): prithvi | Target Acc: 0.5599 | selection regret: +0.0088
+2026-08-04 09:48:59 | INFO |   [Ensemble] Top-3 Models: ['agrifm', 'prithvi', 'terramind']
+2026-08-04 09:48:59 | INFO |   --> Top-3 Target Acc: 0.5746
+2026-08-04 09:49:00 | INFO |   --> Weighted Target Acc: 0.5723 (T=0.02, weights: {'agrifm': np.float64(0.445), 'prithvi': np.float64(0.28), 'terramind': np.float64(0.274)})
+2026-08-04 09:49:12 | INFO |   --> SVE Target Acc: 0.4091 (dims: 128/2176, explained var: 0.963)
+2026-08-04 09:49:12 | INFO |   --> Stacking Target Acc: 0.4760 (meta-weight share: {'agrifm': 0.356, 'prithvi': 0.351, 'terramind': 0.292})
+2026-08-04 09:49:12 | INFO | 
+==============================================================================================================
+2026-08-04 09:49:12 | INFO | SPATIAL MASTER SUMMARY TABLE (mean +/- std across folds)
+2026-08-04 09:49:12 | INFO | ==============================================================================================================
+2026-08-04 09:49:12 | INFO | | Method        | Folds | Target Acc       | Macro F1         | Weighted F1 | Kappa  | Verdict |
+2026-08-04 09:49:12 | INFO | |---------------|-------|------------------|------------------|-------------|--------|---------|
+2026-08-04 09:49:12 | INFO | | agrifm        |     5 | 60.04% +/- 6.01% | 19.54% +/- 2.38% |      54.26% |  0.203 | SUCCESS |
+2026-08-04 09:49:12 | INFO | | prithvi       |     5 | 58.60% +/- 5.64% | 21.35% +/- 3.43% |      53.23% |  0.216 | FAILED  |
+2026-08-04 09:49:12 | INFO | | terramind     |     5 | 57.53% +/- 6.24% | 23.30% +/- 2.13% |      54.99% |  0.228 | FAILED  |
+2026-08-04 09:49:12 | INFO | | Best_Single   |     5 | 60.04% +/- 6.01% | 19.54% +/- 2.38% |      54.26% |  0.203 | SUCCESS |
+2026-08-04 09:49:12 | INFO | | Oracle_Single |     5 | 60.31% +/- 5.86% | 20.21% +/- 1.76% |      54.69% |  0.221 | SUCCESS |
+2026-08-04 09:49:12 | INFO | | TopK          |     5 | 61.99% +/- 6.16% | 22.53% +/- 2.73% |      55.50% |  0.237 | SUCCESS |
+2026-08-04 09:49:12 | INFO | | Weighted      |     5 | 61.96% +/- 5.95% | 21.74% +/- 2.71% |      55.08% |  0.226 | SUCCESS |
+2026-08-04 09:49:12 | INFO | | SVE           |     5 | 37.58% +/- 9.93% | 20.01% +/- 1.38% |      41.14% |  0.191 | FAILED  |
+2026-08-04 09:49:12 | INFO | | Stacking      |     5 | 51.44% +/- 6.91% | 25.36% +/- 2.92% |      53.56% |  0.281 | FAILED  |
+2026-08-04 09:49:12 | INFO | ==============================================================================================================
+2026-08-04 09:49:12 | INFO | 
+SPATIAL FUSION vs BEST_SINGLE (paired, per fold, accuracy)
+2026-08-04 09:49:12 | INFO | ----------------------------------------------------------------------------------------------------
+2026-08-04 09:49:12 | INFO | | Method   | Folds | Mean Delta | Std Delta | Win/Tie/Loss | Paired t p-value |
+2026-08-04 09:49:12 | INFO | |----------|-------|------------|-----------|--------------|------------------|
+2026-08-04 09:49:12 | INFO | | TopK     |     5 |     +1.95% |     1.08% |        5/0/0 |           0.0156 |
+2026-08-04 09:49:12 | INFO | | Weighted |     5 |     +1.92% |     0.86% |        5/0/0 |           0.0076 |
+2026-08-04 09:49:12 | INFO | | SVE      |     5 |    -22.46% |     6.72% |        0/0/5 |           0.0017 |
+2026-08-04 09:49:12 | INFO | | Stacking |     5 |     -8.60% |     1.59% |        0/0/5 |           0.0003 |
+2026-08-04 09:49:12 | INFO | ----------------------------------------------------------------------------------------------------
+2026-08-04 09:49:12 | INFO | NOTE: with ~5 folds these tests are underpowered; read win/loss and mean delta, not the p-value, as the primary evidence.
+2026-08-04 09:49:13 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_agrifm_Spatial_20260804_093907.png
+2026-08-04 09:49:13 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_prithvi_Spatial_20260804_093907.png
+2026-08-04 09:49:14 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_terramind_Spatial_20260804_093907.png
+2026-08-04 09:49:15 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_Best_Single_Spatial_20260804_093907.png
+2026-08-04 09:49:15 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_Oracle_Single_Spatial_20260804_093907.png
+2026-08-04 09:49:16 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_TopK_Spatial_20260804_093907.png
+2026-08-04 09:49:16 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_Weighted_Spatial_20260804_093907.png
+2026-08-04 09:49:17 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_SVE_Spatial_20260804_093907.png
+2026-08-04 09:49:17 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_Stacking_Spatial_20260804_093907.png
+2026-08-04 09:49:17 | INFO | 
+SPATIAL PER-CLASS F1 SCORE SUMMARY
+2026-08-04 09:49:17 | INFO | -----------------------------------------------------------------------------------------------
+2026-08-04 09:49:17 | INFO | | Method        | Chickpe |  Fallow | Mango O | Mustard |     Pea | Pigeon  |  Potato | Sugarca | Vegetab |   Wheat |
+2026-08-04 09:49:17 | INFO | ---------------------------------------------------------------------------------------------------------------------
+2026-08-04 09:49:17 | INFO | | agrifm        |   2.21% |   3.23% |  17.45% |  26.98% |  30.11% |   2.34% |  35.78% |  39.61% |   0.00% |  74.25% | 
+2026-08-04 09:49:17 | INFO | | prithvi       |   2.44% |   6.50% |  36.27% |  26.87% |  25.15% |  12.42% |   7.03% |  52.02% |   0.00% |  72.23% | 
+2026-08-04 09:49:17 | INFO | | terramind     |   9.49% |   8.20% |  32.09% |  32.78% |  35.92% |  10.17% |  31.36% |  41.63% |   0.00% |  71.81% | 
+2026-08-04 09:49:17 | INFO | | Best_Single   |   2.21% |   3.23% |  17.45% |  26.98% |  30.11% |   2.34% |  35.78% |  39.61% |   0.00% |  74.25% | 
+2026-08-04 09:49:17 | INFO | | Oracle_Single |   2.47% |   7.52% |  26.97% |  27.78% |  30.50% |   5.74% |  31.69% |  49.34% |   0.00% |  74.05% | 
+2026-08-04 09:49:17 | INFO | | TopK          |   1.72% |   3.51% |  32.10% |  26.53% |  33.91% |   6.39% |  25.33% |  50.36% |   0.00% |  75.06% | 
+2026-08-04 09:49:17 | INFO | | Weighted      |   0.00% |   3.48% |  28.93% |  25.53% |  33.77% |   5.06% |  26.73% |  48.68% |   0.00% |  75.07% | 
+2026-08-04 09:49:17 | INFO | | SVE           |   5.92% |   5.88% |  14.84% |  27.98% |  30.33% |  19.64% |  29.12% |  51.25% |   1.72% |  49.25% | 
+2026-08-04 09:49:17 | INFO | | Stacking      |  13.60% |   7.71% |  28.73% |  34.53% |  38.07% |  20.18% |  41.22% |  54.85% |   3.82% |  66.25% | 
+2026-08-04 09:49:17 | INFO | ---------------------------------------------------------------------------------------------------------------------
+2026-08-04 09:49:17 | INFO | 
+Saved ensemble results to /home/priyanka/crop_ml_experiments/results/results_json/ensemble_results_rabi_trio_20260804_093907.json
+2026-08-04 09:49:18 | INFO | Saved pooled predictions (9 method/CV series) to /home/priyanka/crop_ml_experiments/results/results_json/ensemble_preds_rabi_trio_20260804_093907.npz
+2026-08-04 09:49:18 | INFO | Saved markdown summary to /home/priyanka/crop_ml_experiments/results_tables/ensemble_table_rabi_trio_20260804_093907.md
+2026-08-04 09:49:18 | INFO | Ensemble completed in 610.6s (10.2 min)

@@ -1,0 +1,27 @@
+=== XGBoost | model=prithvi ===
+Params: {'subsample': 0.7, 'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.1, 'colsample_bytree': 0.7}
+
+--- RAW (all 12 classes) ---
+Accuracy : 0.2590
+F1 macro : 0.1661
+Kappa    : 0.1790
+
+--- MASKED (8 classes present in 2024 test set) ---
+Accuracy : 0.3089
+F1 macro : 0.2640
+Kappa    : 0.2139
+
+              precision    recall  f1-score   support
+
+     Alfalfa       0.11      0.50      0.18        72
+       Beans       0.00      0.00      0.00        48
+      Clover       0.00      0.00      0.00        52
+        Corn       0.00      0.00      0.00        16
+     Pasture       1.00      0.97      0.99        71
+    Rapeseed       0.82      0.03      0.06       303
+     Soybean       0.84      0.43      0.57       329
+       Wheat       0.25      0.46      0.32       132
+
+    accuracy                           0.31      1023
+   macro avg       0.38      0.30      0.26      1023
+weighted avg       0.62      0.31      0.32      1023

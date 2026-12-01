@@ -1,0 +1,181 @@
+\chapter{Introduction}
+\label{ch:intro}
+
+%==============================================================================
+\section{Motivation}
+%==============================================================================
+
+Crop-type maps derived from satellite imagery are an input to food-security monitoring, subsidy
+verification, yield forecasting and irrigation planning. In India specifically, per-parcel crop
+identity at the scale of a district is the quantity that agricultural policy instruments need and
+rarely have.
+
+The last four years have produced a class of models that appear to solve the representation half of
+this problem. Remote-sensing foundation models (RSFMs) - Prithvi-100M, CROMA, DOFA, TerraFM,
+TerraMind, AgriFM, UniverSat, SatMAE, ScaleMAE, AlphaEarth, Tessera - are pre-trained on
+millions of satellite observations and expose a fixed-length embedding per location. The
+operational promise is that a practitioner can extract embeddings once and fit a small head, rather
+than training a segmentation network from scratch on scarce labels.
+
+That promise is almost always evaluated on independent and identically distributed splits. An
+i.i.d.\ split of an agricultural dataset is close to meaningless, because the two shifts that
+actually break deployed crop classifiers are both excluded by construction:
+
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Temporal shift.} A model fitted on 2020--2023 is deployed in 2024. Weather,
+      sowing dates and crop rotation all differ. The spectral--temporal signature of ``wheat''
+      is not stable across years.
+\item \textbf{Spatial shift.} A model fitted in one region is deployed in another, where soil
+      background, parcel geometry and management practice differ.
+\end{itemize}
+
+This project set out to measure how much those shifts actually cost, and then to test the two most
+commonly proposed remedies: combining several foundation models into an ensemble, and adapting one
+model with a small number of labelled target examples.
+
+%==============================================================================
+\section{Objectives}
+%==============================================================================
+
+The internship was scoped around four questions.
+
+\begin{enumerate}[leftmargin=2.2em,label=\textbf{Q\arabic*.}]
+\item \textbf{How well do frozen RSFM embeddings classify crops, and how much does distribution
+      shift cost?} Establish a benchmark with an identical probe across every backbone, under both
+      a temporal and a spatial protocol, on two independent datasets.
+\item \textbf{Are these models representationally complementary, and does complementarity predict
+      that fusing them will help?} Quantify pairwise similarity with CKA and SVCCA, then actually
+      fuse them and compare.
+\item \textbf{When target labels are scarce but not absent, which parameter-efficient adaptation
+      method works, and under what conditions?} Compare LoRA, DoRA, IA\textsuperscript{3},
+      AdaLoRA and Fisher-regularised variants under one protocol.
+\item \textbf{Can the shift be corrected without any target labels at all?} Survey unsupervised
+      domain adaptation across statistical correction, geometric alignment, graph regularisation,
+      pseudo-labelling and consistency regularisation.
+\end{enumerate}
+
+A fifth, engineering objective ran alongside: expose the pipeline through a web interface so that
+a non-programmer can select a field and obtain a prediction (Chapter~\ref{ch:webapp}).
+
+%==============================================================================
+\section{Contributions}
+%==============================================================================
+
+\begin{enumerate}[leftmargin=2.2em,label=\textbf{C\arabic*.}]
+
+\item \textbf{A two-dataset frozen benchmark under shift.} Twelve backbones on DACIA5 and eight on
+      UP Rabi, probed identically, under leave-one-year-out temporal CV and blocked spatial CV.
+      The headline quantity is a $28$--$40$ point accuracy collapse from spatial to temporal
+      holdout, which establishes crop year rather than location as the dominant error source.
+      (Chapter~\ref{ch:frozen})
+
+\item \textbf{A demonstration that representational diversity does not predict ensemble benefit,
+      and a quantitative replacement.} Neither CKA nor SVCCA predicts fusion outcome; errors
+      co-occur $1.65$--$2.15\times$ more than chance. The \emph{competence handicap}
+      $H=\bar{E}-E_{\text{best}}$, computable from individual scores before any ensemble is built,
+      predicts the sign of the outcome on two datasets across eight rosters, monotonically.
+      This is the principal contribution. (Chapter~\ref{ch:handicap})
+
+\item \textbf{A regime characterisation of few-shot PEFT.} Adaptation is not uniformly beneficial:
+      it gains up to $+29$ points where genuine shift exists and \emph{costs} up to $24$ points
+      where it does not. An ablation isolating trainable capacity from the Fisher penalty shows the
+      penalty's value is damage limitation, not improvement - and is negative under strong shift.
+      (Chapter~\ref{ch:peft})
+
+\item \textbf{A systematic negative-result survey of unsupervised adaptation}, with an identified
+      mechanism per method rather than a table of failures. Includes the finding that
+      pseudo-label frameworks fail under shift specifically because the teacher is
+      \emph{confidently} wrong, which defeats confidence-based gating.
+      (Chapter~\ref{ch:uda})
+
+\item \textbf{A demonstration that backbone dominance does not transfer across datasets.} CROMA
+      leads DACIA5 by 34 points and ranks seventh of eight on Rabi. Selecting a foundation model on
+      published reputation is unsafe. (Chapter~\ref{ch:frozen})
+
+\item \textbf{A methodological audit of the author's own results.} Eight conclusions withdrawn with
+      causes identified, including a leak quantified by controlled experiment rather than assumed,
+      and two capability claims that were artefacts of dataset geometry.
+      (Chapter~\ref{ch:corrections})
+\end{enumerate}
+
+%==============================================================================
+\section{What this report deliberately does not claim}
+%==============================================================================
+
+Stated here so that a reader can calibrate before reaching the evidence.
+
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Not} that fusing foundation models improves crop classification. It does not on
+      DACIA5, and on Rabi the accuracy gain is small, statistically unconfirmed
+      ($p=0.11$--$0.32$ on the larger rosters) and accompanied by a \emph{fall} in $\kappa$.
+\item \textbf{Not} that the handicap threshold generalises numerically. Its \emph{direction}
+      replicates on two datasets; the $\approx\!10$-point constant is measured on one.
+\item \textbf{Not} that any absolute accuracy here is comparable with published smallholder
+      crop-mapping figures of \pct{85}--\pct{97}. Those are obtained under random CV with fewer
+      classes over smaller areas. The methods literature notes that random CV can be up to
+      \pct{40} more optimistic than spatial CV; this work sits at the hard end of every axis.
+\item \textbf{Not} that Rabi accuracy of \pct{60} represents competent classification. Wheat is
+      \pct{56.8} of that dataset. The honest statement is a $+3.2$ point lift over always guessing
+      Wheat, with $\kappa=0.20$--$0.30$, and it is reported that way throughout.
+\item \textbf{Not} that the web application is a deployed system. It is a prototype
+      (Chapter~\ref{ch:webapp}).
+\end{itemize}
+
+%==============================================================================
+\section{How to read this report}
+%==============================================================================
+
+The report is organised so that the two audiences it must serve can both use it. For assessment,
+the narrative runs front to back and Chapter~\ref{ch:corrections} carries the reflective content.
+For later paper writing, each chapter is self-contained: it restates its own protocol, carries its
+own tables, and ends with a provenance table mapping every number to the file that produced it.
+
+\begin{table}[h]
+\centering
+\caption{Chapter map.}
+\label{tab:chapter-map}
+\small
+\begin{tabular}{clp{8.6cm}}
+\toprule
+Part & Chapters & Content \\
+\midrule
+I   & \ref{ch:intro}--\ref{ch:protocol} & Problem formalisation, the two datasets and their
+      defects, cross-validation design, and what ``honest evaluation'' was taken to mean. \\
+II  & \ref{ch:fm}--\ref{ch:ood} & The twelve backbones and their input contracts; frozen
+      baselines; whether the failure is label shift or covariate shift. \\
+III & \ref{ch:uda}--\ref{ch:meta} & Adaptation: unsupervised, parameter-efficient few-shot, and
+      metric-based meta-learning. \\
+IV  & \ref{ch:complementarity}--\ref{ch:handicap} & Multi-model: similarity, fusion, and the
+      handicap rule. \emph{The principal contribution is Chapter~\ref{ch:handicap}.} \\
+V   & \ref{ch:webapp} & The web application, at the level of detail its prototype state warrants. \\
+VI  & \ref{ch:corrections}--\ref{ch:future} & Corrections, conclusions, and the continuation
+      roadmap. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A reader with limited time is best served by Chapter~\ref{ch:handicap} (the contribution),
+Chapter~\ref{ch:corrections} (the methodology), and Chapter~\ref{ch:future} (what remains).
+
+%==============================================================================
+\section{Infrastructure}
+%==============================================================================
+
+All experiments ran on \texttt{amgpus} (\texttt{10.71.9.15}), one NVIDIA A40 (46~GB) with 48 CPU
+cores, shared with approximately 27 other users. Conda environment \texttt{web\_ui}
+(Python 3.12.13, NumPy 2.4.6, SciPy 1.17.1, scikit-learn 1.8.0, PyTorch with CUDA 12.4).
+Long jobs run detached under \texttt{screen}.
+
+Two operational constraints shaped the work enough to be worth recording. The frozen-probe and
+fusion experiments are pure CPU (scikit-learn and \texttt{TruncatedSVD}); left unconstrained,
+scikit-learn's BLAS backend consumed \pct{4632} CPU - 46 of 48 cores - and starved every other
+user on a shared machine. All CPU-heavy jobs are therefore launched with the four
+\texttt{*\_NUM\_THREADS} variables capped and prefixed with \texttt{nice}. Counter-intuitively the
+throttled run was also \emph{faster} (4.6 minutes end to end), because 46 oversubscribed cores
+thrash on $4950\times768$ matrices where 16 do not.
+
+Second, the \pct{100}-full \texttt{/home} partition caused a mid-run failure and revealed that
+\texttt{/home/priyanka/nas} - named as a NAS mount in the project configuration and documented
+as existing to keep embeddings off \texttt{/home} - is a plain directory on the same
+\texttt{/dev/sda5} device. Writing embeddings there is exactly as dangerous as writing to
+\texttt{/home}. Details in Appendix~\ref{app:repro} and register~D5.

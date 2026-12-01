@@ -1,0 +1,198 @@
+\chapter{Diagnosing the Shift}
+\label{ch:ood}
+
+Chapter~\ref{ch:frozen} established that temporal holdout costs $28$--$40$ accuracy points. This
+chapter identifies \emph{which kind} of shift that is, because the answer determines which family of
+remedies can possibly work. It is short, and it is the most decision-relevant chapter in the report:
+its result rules out an entire class of methods before any of them is implemented, and its second
+result explains in advance why most of Chapter~\ref{ch:uda} fails.
+
+%==============================================================================
+\section{Is it label shift? Maximum-likelihood label-shift correction}
+%==============================================================================
+
+If the 2024 collapse were label shift - the crop \emph{mix} changed, but wheat still looks like
+wheat - it would be correctable with no weight updates at all. Estimate the target prior
+$\hat p_{\mathcal{T}}(y)$ from the source classifier's output distribution, then reweight the
+posterior:
+\begin{equation}
+p_{\mathcal{T}}(y\mid x) \;\propto\; p_{\mathcal{S}}(y\mid x)\,\frac{\hat p_{\mathcal{T}}(y)}{p_{\mathcal{S}}(y)}.
+\label{eq:mlls}
+\end{equation}
+
+This is Maximum-Likelihood Label Shift (MLLS), implemented with a non-negative least-squares
+estimate of the target prior. It is cheap, has closed-form guarantees under the label-shift
+assumption, and would have been the ideal outcome.
+
+\begin{table}[h]
+\centering
+\caption{MLLS on the DACIA5 2024 holdout (train 3{,}927 / test 1{,}023, 8 classes). $\Delta$ is
+corrected minus raw accuracy. Source: \file{mlls\_correction\_results.json}.}
+\label{tab:mlls}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Raw} & \multicolumn{3}{c}{MLLS-corrected} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Model & Acc & Macro $F_1$ & $\kappa$ & Acc & Macro $F_1$ & $\kappa$ & $\Delta$ acc \\
+\midrule
+CROMA   & $46.43$ & $37.45$ & $0.365$ & $45.26$ & $35.05$ & $0.350$ & $\mathbf{-1.17}$ \\
+Prithvi & $36.36$ & $29.32$ & $0.259$ & $37.05$ & $28.26$ & $0.258$ & $+0.69$ \\
+DOFA    & $28.05$ & $22.39$ & $0.177$ & $27.86$ & $22.45$ & $0.175$ & $-0.19$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{findingbox}
+\textbf{The DACIA5 temporal collapse is covariate shift, not label shift.} MLLS moves accuracy by
+$-1.17$ to $+0.69$ points against a $28$--$40$ point deficit, and it \emph{lowers} macro-$F_1$ and
+$\kappa$ on all three backbones including the one case where accuracy rises. The NNLS residual is
+$0.0$, so the estimator converged - the method ran correctly and the assumption it rests on is
+false. $p(x\mid y)$ has changed: 2024 wheat does not look like 2020--2023 wheat.
+\end{findingbox}
+
+The estimated priors confirm this from a second direction. For Prithvi, MLLS estimates the 2024
+Clover prior at $0.0001$ and Rapeseed at $0.0011$, against source priors of $0.0046$ and $0.0509$ - it concludes those classes have essentially vanished. They have not; the classifier has simply
+stopped recognising them, and MLLS cannot distinguish ``this class is rare now'' from ``this class is
+now unrecognisable''. Reweighting on such an estimate then \emph{suppresses} the classes the model is
+already failing on, which is exactly why $\kappa$ falls.
+
+\begin{lessonbox}
+This is a negative result with high leverage. One cheap experiment eliminated every prior-correction
+and importance-weighting method from consideration, and redirected the project to representation-level
+adaptation - where all of the eventual positive results (Chapter~\ref{ch:peft}) live. Diagnosing
+the shift before choosing a remedy saved more time than any single method implementation.
+\end{lessonbox}
+
+%==============================================================================
+\section{Does the model know it is failing? Evidential uncertainty
+\label{sec:edl}}
+%==============================================================================
+
+Having established covariate shift, the next question is operational: \emph{does the model signal its
+own failure?} If it did, a deployed system could abstain, and every confidence-gated adaptation
+method - pseudo-labelling, self-training, OpenMatch, ZeroMatch - would have a reliable gate.
+
+An evidential deep learning (EDL) head was fitted on frozen embeddings. EDL predicts Dirichlet
+parameters rather than a point distribution, so total uncertainty
+$u = K/\sum_k \alpha_k$ is available per sample, and the head was evaluated on an internal
+(in-distribution) split and on the 2024 holdout.
+
+\begin{table}[h]
+\centering
+\caption{EDL uncertainty, DACIA5. \emph{Internal} is an in-distribution split; \emph{2024} is the
+temporal holdout. $u_{\text{corr}}$ and $u_{\text{wrong}}$ are mean uncertainty on correctly and
+incorrectly classified samples; the \emph{gap} $u_{\text{wrong}}-u_{\text{corr}}$ is what makes
+uncertainty usable as a gate. Source: \file{edl\_uncertainty\_results.json}.}
+\label{tab:edl}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Model & Split & Acc & $\bar u$ & $u_{\text{corr}}$ & $u_{\text{wrong}}$ & \textbf{gap} \\
+\midrule
+\multirow{2}{*}{CROMA}
+ & internal & $87.28$ & $0.437$ & $0.378$ & $0.840$ & $\mathbf{+0.461}$ \\
+ & 2024     & $39.59$ & $0.645$ & $0.525$ & $0.725$ & $\mathbf{+0.200}$ \\
+\addlinespace
+\multirow{2}{*}{DOFA}
+ & internal & $80.79$ & $0.617$ & $0.549$ & $0.903$ & $\mathbf{+0.354}$ \\
+ & 2024     & $19.65$ & $0.727$ & $0.675$ & $0.740$ & $\mathbf{+0.065}$ \\
+\addlinespace
+\multirow{2}{*}{Prithvi}
+ & internal & $62.60$ & $0.829$ & $0.777$ & $0.916$ & $\mathbf{+0.139}$ \\
+ & 2024     & $29.72$ & $0.857$ & $0.871$ & $0.852$ & $\mathbf{-0.019}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The mean-uncertainty column alone gives an ambiguous picture: it rises under shift, but only slightly
+(Prithvi $0.829 \rightarrow 0.857$, a ratio of $1.03$, against CROMA's $1.48$). Read that way, one
+would conclude CROMA ``knows it does not know'' and Prithvi is ``confidently wrong''.
+
+The gap column is the one that matters, and it tells a single consistent story across all three
+models.
+
+\begin{findingbox}
+\textbf{Under covariate shift, uncertainty loses its ability to separate correct from incorrect
+predictions.} The gap collapses on every backbone - CROMA $0.461\rightarrow0.200$ (a \pct{57} loss),
+DOFA $0.354\rightarrow0.065$ (\pct{82}), and Prithvi \textbf{inverts} to $-0.019$, meaning its
+\emph{correct} predictions carry \emph{higher} uncertainty than its wrong ones. The absolute
+uncertainty level rising is beside the point; what breaks is the \emph{ranking}.
+\end{findingbox}
+
+\subsection{Why this result governs Chapter~\ref{ch:uda}}
+
+Every confidence-gated adaptation method rests on one assumption: that a threshold on confidence
+selects predictions more likely to be correct. Formally, that the gap is positive and large enough
+that thresholding raises precision.
+
+Table~\ref{tab:edl} measures that assumption directly, on the exact distribution shift these methods
+would be deployed against, and finds it \emph{fails}. On DOFA a gate retains almost no signal
+($0.065$); on Prithvi a gate is \textbf{actively harmful}, since selecting low-uncertainty samples
+preferentially selects errors.
+
+This predicts, before any of them is implemented, that pseudo-labelling, self-training, FixMatch-style
+consistency, OpenMatch and ZeroMatch will all fail on this problem - and not because of tuning, but
+because the quantity they gate on is uninformative under the shift they exist to correct.
+Chapter~\ref{ch:uda} reports that they do fail, which makes it a confirmation rather than a
+surprise.
+
+\begin{lessonbox}
+The teacher is not merely wrong; it is \emph{confidently} wrong, and confidence is the only signal a
+pseudo-label framework has. This is a structural objection to a whole method family under strong
+covariate shift, and it is measurable in one afternoon with an EDL head on cached embeddings - considerably cheaper than implementing five semi-supervised frameworks and tuning each.
+\end{lessonbox}
+
+\subsection{A caveat on the EDL numbers}
+
+The EDL head's internal accuracies (CROMA \pct{87.28}, DOFA \pct{80.79}, Prithvi \pct{62.60}) are not
+the frozen-probe accuracies of Chapter~\ref{ch:frozen}, because the head, the split and the loss all
+differ - EDL optimises a Dirichlet evidence objective, not cross-entropy. A second run under a
+different split (\file{edl\_uncertainty\_results\_prithvi\_odd.json}) puts Prithvi's internal accuracy
+at \pct{84.86} rather than \pct{62.60}, with an internal gap of $+0.444$ and a 2024 gap of $+0.143$.
+
+The absolute accuracies are therefore split-dependent and \textbf{should not be quoted}
+(register~D3). The gap collapse is not: it reproduces in both runs, on all three backbones, in the
+same direction, with the same interpretation. The conclusion rests on the direction and the
+consistency, not on the levels.
+
+%==============================================================================
+\section{What the diagnosis implies}
+%==============================================================================
+
+\begin{table}[h]
+\centering
+\caption{Method families, and whether the diagnosis admits them.}
+\label{tab:diagnosis-implications}
+\small
+\begin{tabular}{p{4.6cm}p{2.4cm}p{6.4cm}}
+\toprule
+Family & Admissible? & Reason \\
+\midrule
+Prior correction / importance weighting (MLLS, BBSE)
+& \textbf{No}
+& Assumes label shift. Measured: $\le\!1.2$ points against a $28$--$40$ point deficit, and
+  $\kappa$ falls. \\
+\addlinespace
+Confidence-gated pseudo-labelling (self-training, FixMatch, OpenMatch, ZeroMatch)
+& \textbf{Doubtful}
+& The gate signal degrades by \pct{57}--\pct{82} and inverts on one backbone. Implemented anyway
+  in Chapter~\ref{ch:uda}; results match the prediction. \\
+\addlinespace
+Geometric / distribution alignment (optimal transport, subspace alignment)
+& \textbf{Plausible}
+& Operates on $p(x)$ directly and needs no confidence estimate. Tested in
+  Chapter~\ref{ch:uda}. \\
+\addlinespace
+Representation adaptation with a few labels (LoRA, DoRA, IA\textsuperscript{3}, AdaLoRA)
+& \textbf{Yes}
+& Changes $f_\theta$ itself, which is what covariate shift requires. This is where the report's
+  positive results are (Chapter~\ref{ch:peft}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The diagnosis is what turned an open-ended search for adaptation methods into an ordered one. It also
+supplies the report's clearest example of a cheap experiment with a large decision payoff: two
+scripts, both running on cached embeddings in minutes, jointly determined that the project's effort
+belonged in parameter-efficient fine-tuning rather than in posterior correction or self-training.

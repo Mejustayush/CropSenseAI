@@ -1,0 +1,328 @@
+2026-06-20 12:48:15,940 | INFO | ============================================================
+2026-06-20 12:48:15,940 | INFO | Step 9: GTCR Laplacian (Patch-Topology Graph Smoothing)
+2026-06-20 12:48:15,940 | INFO |   lambda_gtcr = 0.01
+2026-06-20 12:48:15,940 | INFO |   60% discard threshold = 0.6
+2026-06-20 12:48:15,940 | INFO |   Variants: Baseline MLP | GTCR MLP | GTCR-Centroid
+2026-06-20 12:48:15,940 | INFO |   Question: Does graph-based smoothing improve 2024 classification?
+2026-06-20 12:48:15,940 | INFO | ============================================================
+2026-06-20 12:48:15,941 | INFO | Auto-detected: ['prithvi', 'dofa', 'satmae', 'scalemae', 'croma']
+2026-06-20 12:48:15,941 | INFO | 
+============================================================
+2026-06-20 12:48:15,941 | INFO | GTCR Laplacian -- PRITHVI
+2026-06-20 12:48:15,941 | INFO | ============================================================
+2026-06-20 12:48:16,085 | INFO |   Train: (3927, 768), Test: (1023, 768), Classes: 8
+2026-06-20 12:48:16,124 | INFO | 
+  Training Baseline MLP (no GTCR)...
+2026-06-20 12:48:17,312 | INFO |     [Baseline-prithvi] ep 001 | ce=1.4009 | val_acc=0.6628
+2026-06-20 12:48:18,636 | INFO |     [Baseline-prithvi] ep 020 | ce=0.3681 | val_acc=0.8601
+2026-06-20 12:48:20,040 | INFO |     [Baseline-prithvi] ep 040 | ce=0.2006 | val_acc=0.8957
+2026-06-20 12:48:21,442 | INFO |     [Baseline-prithvi] ep 060 | ce=0.1280 | val_acc=0.9173
+2026-06-20 12:48:22,852 | INFO |     [Baseline-prithvi] ep 080 | ce=0.0731 | val_acc=0.9300
+2026-06-20 12:48:24,249 | INFO |     [Baseline-prithvi] ep 100 | ce=0.0726 | val_acc=0.9288
+2026-06-20 12:48:24,250 | INFO |     [Baseline-prithvi] Best val acc: 0.9364
+2026-06-20 12:48:24,270 | INFO |   Baseline Internal: Acc=0.9364 F1=0.9321
+2026-06-20 12:48:24,290 | INFO |   Baseline 2024 Test: Acc=0.3959 F1=0.3024 Kappa=0.2808
+2026-06-20 12:48:24,290 | INFO | 
+  Training GTCR MLP (lambda=0.01)...
+2026-06-20 12:48:24,840 | INFO |     [GTCR-prithvi] ep 001 | ce=1.3591 gtcr=2.4452 | val_acc=0.6590
+2026-06-20 12:48:26,695 | INFO |     [GTCR-prithvi] ep 020 | ce=0.3399 gtcr=4.6340 | val_acc=0.8702
+2026-06-20 12:48:28,633 | INFO |     [GTCR-prithvi] ep 040 | ce=0.2089 gtcr=4.5294 | val_acc=0.8893
+2026-06-20 12:48:30,568 | INFO |     [GTCR-prithvi] ep 060 | ce=0.1097 gtcr=3.6327 | val_acc=0.9186
+2026-06-20 12:48:32,502 | INFO |     [GTCR-prithvi] ep 080 | ce=0.0577 gtcr=2.9707 | val_acc=0.9351
+2026-06-20 12:48:33,176 | INFO |     [GTCR-prithvi] Early stop at epoch 87
+2026-06-20 12:48:33,176 | INFO |     [GTCR-prithvi] Best val acc: 0.9364
+2026-06-20 12:48:33,194 | INFO |   GTCR Internal: Acc=0.9364 F1=0.9343
+2026-06-20 12:48:33,213 | INFO |   GTCR 2024 Test: Acc=0.3773 F1=0.2847 Kappa=0.2582
+2026-06-20 12:48:33,213 | INFO | 
+  Computing GTCR-Centroid (Nearest Centroid in GTCR hidden space)...
+2026-06-20 12:48:33,242 | INFO |     Centroids shape: (8, 256)
+2026-06-20 12:48:33,242 | INFO |     Class Alfalfa        : centroid L2 norm = 3.5917
+2026-06-20 12:48:33,242 | INFO |     Class Beans          : centroid L2 norm = 10.3418
+2026-06-20 12:48:33,242 | INFO |     Class Clover         : centroid L2 norm = 13.5543
+2026-06-20 12:48:33,242 | INFO |     Class Corn           : centroid L2 norm = 6.9151
+2026-06-20 12:48:33,242 | INFO |     Class Pasture        : centroid L2 norm = 7.6858
+2026-06-20 12:48:33,243 | INFO |     Class Rapeseed       : centroid L2 norm = 9.4675
+2026-06-20 12:48:33,243 | INFO |     Class Soybean        : centroid L2 norm = 4.1130
+2026-06-20 12:48:33,243 | INFO |     Class Wheat          : centroid L2 norm = 3.9122
+2026-06-20 12:48:33,260 | INFO |   GTCR-Centroid Internal: Acc=0.5483 F1=0.4532
+2026-06-20 12:48:33,277 | INFO |   GTCR-Centroid 2024 Test: Acc=0.1632 F1=0.1952 Kappa=0.0330
+2026-06-20 12:48:33,278 | INFO | 
+  ────────────────────────────────────────────────────────────
+2026-06-20 12:48:33,278 | INFO |   DELTA SUMMARY (vs Baseline):
+2026-06-20 12:48:33,278 | INFO |     GTCR MLP            : ΔAcc=-0.0186  ΔF1=-0.0177
+2026-06-20 12:48:33,278 | INFO |     GTCR-Centroid       : ΔAcc=-0.2327  ΔF1=-0.1072
+2026-06-20 12:48:33,278 | INFO | 
+  Per-class F1 (Baseline → GTCR MLP → GTCR-Centroid):
+2026-06-20 12:48:33,278 | INFO |     Alfalfa        : 0.340 → 0.311 → 0.408  (best=0.408)
+2026-06-20 12:48:33,278 | INFO |     Beans          : 0.255 → 0.230 → 0.172  (best=0.255)
+2026-06-20 12:48:33,278 | INFO |     Clover         : 0.000 → 0.000 → 0.278  (best=0.278)
+2026-06-20 12:48:33,278 | INFO |     Corn           : 0.000 → 0.000 → 0.000  (best=0.000)
+2026-06-20 12:48:33,278 | INFO |     Pasture        : 0.683 → 0.643 → 0.206  (best=0.683)
+2026-06-20 12:48:33,278 | INFO |     Rapeseed       : 0.043 → 0.044 → 0.055  (best=0.055)
+2026-06-20 12:48:33,278 | INFO |     Soybean        : 0.631 → 0.620 → 0.138  (best=0.631)
+2026-06-20 12:48:33,278 | INFO |     Wheat          : 0.467 → 0.430 → 0.305  (best=0.467)
+2026-06-20 12:48:33,278 | INFO |   [✗] Baseline            : Acc=39.6% F1=0.302 → DISCARD (below 60%)
+2026-06-20 12:48:33,278 | INFO |   [✗] GTCR MLP            : Acc=37.7% F1=0.285 → DISCARD (below 60%)
+2026-06-20 12:48:33,278 | INFO |   [✗] GTCR-Centroid       : Acc=16.3% F1=0.195 → DISCARD (below 60%)
+2026-06-20 12:48:33,278 | INFO | 
+  *******************************************************
+2026-06-20 12:48:33,278 | INFO |   GTCR_HARMFUL: GTCR hurt performance (-1.9%). The graph constraint may be over-smoothing discriminative features. Try reducing lambda_gtcr or skip GTCR for this model.
+2026-06-20 12:48:33,278 | INFO |   *******************************************************
+2026-06-20 12:48:33,642 | INFO |   Comparison plot saved: /home/priyanka/crop_ml_experiments/results/plots/gtcr_comparison_prithvi.png
+2026-06-20 12:48:33,643 | INFO | 
+============================================================
+2026-06-20 12:48:33,643 | INFO | GTCR Laplacian -- DOFA
+2026-06-20 12:48:33,643 | INFO | ============================================================
+2026-06-20 12:48:33,652 | INFO |   Train: (3927, 768), Test: (1023, 768), Classes: 8
+2026-06-20 12:48:33,686 | INFO | 
+  Training Baseline MLP (no GTCR)...
+2026-06-20 12:48:33,756 | INFO |     [Baseline-dofa] ep 001 | ce=1.2215 | val_acc=0.6718
+2026-06-20 12:48:35,079 | INFO |     [Baseline-dofa] ep 020 | ce=0.1443 | val_acc=0.9275
+2026-06-20 12:48:36,477 | INFO |     [Baseline-dofa] ep 040 | ce=0.0615 | val_acc=0.9529
+2026-06-20 12:48:37,874 | INFO |     [Baseline-dofa] ep 060 | ce=0.0331 | val_acc=0.9478
+2026-06-20 12:48:38,710 | INFO |     [Baseline-dofa] Early stop at epoch 72
+2026-06-20 12:48:38,711 | INFO |     [Baseline-dofa] Best val acc: 0.9567
+2026-06-20 12:48:38,728 | INFO |   Baseline Internal: Acc=0.9567 F1=0.9303
+2026-06-20 12:48:38,747 | INFO |   Baseline 2024 Test: Acc=0.2590 F1=0.2244 Kappa=0.1510
+2026-06-20 12:48:38,748 | INFO | 
+  Training GTCR MLP (lambda=0.01)...
+2026-06-20 12:48:38,844 | INFO |     [GTCR-dofa] ep 001 | ce=1.2693 gtcr=1.9484 | val_acc=0.6628
+2026-06-20 12:48:40,677 | INFO |     [GTCR-dofa] ep 020 | ce=0.1508 gtcr=2.5469 | val_acc=0.9338
+2026-06-20 12:48:42,611 | INFO |     [GTCR-dofa] ep 040 | ce=0.0665 gtcr=2.4477 | val_acc=0.9453
+2026-06-20 12:48:44,545 | INFO |     [GTCR-dofa] ep 060 | ce=0.0292 gtcr=1.9411 | val_acc=0.9542
+2026-06-20 12:48:46,094 | INFO |     [GTCR-dofa] Early stop at epoch 76
+2026-06-20 12:48:46,094 | INFO |     [GTCR-dofa] Best val acc: 0.9555
+2026-06-20 12:48:46,112 | INFO |   GTCR Internal: Acc=0.9555 F1=0.9321
+2026-06-20 12:48:46,131 | INFO |   GTCR 2024 Test: Acc=0.2737 F1=0.2309 Kappa=0.1632
+2026-06-20 12:48:46,131 | INFO | 
+  Computing GTCR-Centroid (Nearest Centroid in GTCR hidden space)...
+2026-06-20 12:48:46,160 | INFO |     Centroids shape: (8, 256)
+2026-06-20 12:48:46,160 | INFO |     Class Alfalfa        : centroid L2 norm = 3.5518
+2026-06-20 12:48:46,160 | INFO |     Class Beans          : centroid L2 norm = 8.0441
+2026-06-20 12:48:46,160 | INFO |     Class Clover         : centroid L2 norm = 10.8058
+2026-06-20 12:48:46,160 | INFO |     Class Corn           : centroid L2 norm = 6.2949
+2026-06-20 12:48:46,160 | INFO |     Class Pasture        : centroid L2 norm = 7.8914
+2026-06-20 12:48:46,160 | INFO |     Class Rapeseed       : centroid L2 norm = 8.9836
+2026-06-20 12:48:46,160 | INFO |     Class Soybean        : centroid L2 norm = 4.7219
+2026-06-20 12:48:46,160 | INFO |     Class Wheat          : centroid L2 norm = 4.5315
+2026-06-20 12:48:46,179 | INFO |   GTCR-Centroid Internal: Acc=0.6972 F1=0.5865
+2026-06-20 12:48:46,197 | INFO |   GTCR-Centroid 2024 Test: Acc=0.2317 F1=0.2003 Kappa=0.1315
+2026-06-20 12:48:46,197 | INFO | 
+  ────────────────────────────────────────────────────────────
+2026-06-20 12:48:46,197 | INFO |   DELTA SUMMARY (vs Baseline):
+2026-06-20 12:48:46,197 | INFO |     GTCR MLP            : ΔAcc=+0.0147  ΔF1=+0.0065
+2026-06-20 12:48:46,197 | INFO |     GTCR-Centroid       : ΔAcc=-0.0273  ΔF1=-0.0241
+2026-06-20 12:48:46,197 | INFO | 
+  Per-class F1 (Baseline → GTCR MLP → GTCR-Centroid):
+2026-06-20 12:48:46,197 | INFO |     Alfalfa        : 0.167 → 0.164 → 0.136  (best=0.167)
+2026-06-20 12:48:46,197 | INFO |     Beans          : 0.155 → 0.121 → 0.188  (best=0.188)
+2026-06-20 12:48:46,197 | INFO |     Clover         : 0.000 → 0.000 → 0.016  (best=0.016)
+2026-06-20 12:48:46,197 | INFO |     Corn           : 0.086 → 0.072 → 0.091  (best=0.091)
+2026-06-20 12:48:46,197 | INFO |     Pasture        : 0.645 → 0.680 → 0.477  (best=0.680)
+2026-06-20 12:48:46,197 | INFO |     Rapeseed       : 0.013 → 0.013 → 0.071  (best=0.071)
+2026-06-20 12:48:46,197 | INFO |     Soybean        : 0.380 → 0.401 → 0.327  (best=0.401)
+2026-06-20 12:48:46,198 | INFO |     Wheat          : 0.350 → 0.396 → 0.297  (best=0.396)
+2026-06-20 12:48:46,198 | INFO |   [✗] Baseline            : Acc=25.9% F1=0.224 → DISCARD (below 60%)
+2026-06-20 12:48:46,198 | INFO |   [✗] GTCR MLP            : Acc=27.4% F1=0.231 → DISCARD (below 60%)
+2026-06-20 12:48:46,198 | INFO |   [✗] GTCR-Centroid       : Acc=23.2% F1=0.200 → DISCARD (below 60%)
+2026-06-20 12:48:46,198 | INFO | 
+  *******************************************************
+2026-06-20 12:48:46,198 | INFO |   GTCR_MARGINAL: GTCR MLP gave a small improvement (+1.5%). Graph structure helps slightly but the shift is too large for topology-only smoothing. Layer on nnPU and Fisher-LoRA.
+2026-06-20 12:48:46,198 | INFO |   *******************************************************
+2026-06-20 12:48:46,546 | INFO |   Comparison plot saved: /home/priyanka/crop_ml_experiments/results/plots/gtcr_comparison_dofa.png
+2026-06-20 12:48:46,546 | INFO | 
+============================================================
+2026-06-20 12:48:46,546 | INFO | GTCR Laplacian -- SATMAE
+2026-06-20 12:48:46,547 | INFO | ============================================================
+2026-06-20 12:48:46,559 | INFO |   Train: (3927, 1024), Test: (1023, 1024), Classes: 8
+2026-06-20 12:48:46,605 | INFO | 
+  Training Baseline MLP (no GTCR)...
+2026-06-20 12:48:46,679 | INFO |     [Baseline-satmae] ep 001 | ce=1.8024 | val_acc=0.3728
+2026-06-20 12:48:48,035 | INFO |     [Baseline-satmae] ep 020 | ce=0.0514 | val_acc=0.3232
+2026-06-20 12:48:48,106 | INFO |     [Baseline-satmae] Early stop at epoch 21
+2026-06-20 12:48:48,107 | INFO |     [Baseline-satmae] Best val acc: 0.3728
+2026-06-20 12:48:48,124 | INFO |   Baseline Internal: Acc=0.3728 F1=0.0862
+2026-06-20 12:48:48,143 | INFO |   Baseline 2024 Test: Acc=0.0909 F1=0.0379 Kappa=-0.0120
+2026-06-20 12:48:48,143 | INFO | 
+  Training GTCR MLP (lambda=0.01)...
+2026-06-20 12:48:48,242 | INFO |     [GTCR-satmae] ep 001 | ce=1.8509 gtcr=1.7412 | val_acc=0.3664
+2026-06-20 12:48:50,113 | INFO |     [GTCR-satmae] ep 020 | ce=0.0550 gtcr=2.0968 | val_acc=0.3155
+2026-06-20 12:48:50,408 | INFO |     [GTCR-satmae] Early stop at epoch 23
+2026-06-20 12:48:50,408 | INFO |     [GTCR-satmae] Best val acc: 0.3791
+2026-06-20 12:48:50,426 | INFO |   GTCR Internal: Acc=0.3791 F1=0.1132
+2026-06-20 12:48:50,445 | INFO |   GTCR 2024 Test: Acc=0.1046 F1=0.0547 Kappa=-0.0055
+2026-06-20 12:48:50,445 | INFO | 
+  Computing GTCR-Centroid (Nearest Centroid in GTCR hidden space)...
+2026-06-20 12:48:50,479 | INFO |     Centroids shape: (8, 256)
+2026-06-20 12:48:50,479 | INFO |     Class Alfalfa        : centroid L2 norm = 0.8965
+2026-06-20 12:48:50,479 | INFO |     Class Beans          : centroid L2 norm = 2.8866
+2026-06-20 12:48:50,480 | INFO |     Class Clover         : centroid L2 norm = 3.9891
+2026-06-20 12:48:50,480 | INFO |     Class Corn           : centroid L2 norm = 2.1204
+2026-06-20 12:48:50,480 | INFO |     Class Pasture        : centroid L2 norm = 2.4663
+2026-06-20 12:48:50,480 | INFO |     Class Rapeseed       : centroid L2 norm = 2.1925
+2026-06-20 12:48:50,480 | INFO |     Class Soybean        : centroid L2 norm = 1.5457
+2026-06-20 12:48:50,480 | INFO |     Class Wheat          : centroid L2 norm = 1.6309
+2026-06-20 12:48:50,496 | INFO |   GTCR-Centroid Internal: Acc=0.1183 F1=0.1000
+2026-06-20 12:48:50,515 | INFO |   GTCR-Centroid 2024 Test: Acc=0.1193 F1=0.1002 Kappa=-0.0007
+2026-06-20 12:48:50,515 | INFO | 
+  ────────────────────────────────────────────────────────────
+2026-06-20 12:48:50,515 | INFO |   DELTA SUMMARY (vs Baseline):
+2026-06-20 12:48:50,515 | INFO |     GTCR MLP            : ΔAcc=+0.0137  ΔF1=+0.0168
+2026-06-20 12:48:50,515 | INFO |     GTCR-Centroid       : ΔAcc=+0.0284  ΔF1=+0.0623
+2026-06-20 12:48:50,515 | INFO | 
+  Per-class F1 (Baseline → GTCR MLP → GTCR-Centroid):
+2026-06-20 12:48:50,515 | INFO |     Alfalfa        : 0.122 → 0.120 → 0.046  (best=0.122)
+2026-06-20 12:48:50,515 | INFO |     Beans          : 0.000 → 0.000 → 0.151  (best=0.151)
+2026-06-20 12:48:50,515 | INFO |     Clover         : 0.000 → 0.000 → 0.078  (best=0.078)
+2026-06-20 12:48:50,515 | INFO |     Corn           : 0.000 → 0.000 → 0.029  (best=0.029)
+2026-06-20 12:48:50,515 | INFO |     Pasture        : 0.000 → 0.000 → 0.043  (best=0.043)
+2026-06-20 12:48:50,515 | INFO |     Rapeseed       : 0.000 → 0.000 → 0.148  (best=0.148)
+2026-06-20 12:48:50,515 | INFO |     Soybean        : 0.142 → 0.160 → 0.183  (best=0.183)
+2026-06-20 12:48:50,515 | INFO |     Wheat          : 0.040 → 0.158 → 0.123  (best=0.158)
+2026-06-20 12:48:50,515 | INFO |   [✗] Baseline            : Acc=9.1% F1=0.038 → DISCARD (below 60%)
+2026-06-20 12:48:50,515 | INFO |   [✗] GTCR MLP            : Acc=10.5% F1=0.055 → DISCARD (below 60%)
+2026-06-20 12:48:50,515 | INFO |   [✗] GTCR-Centroid       : Acc=11.9% F1=0.100 → DISCARD (below 60%)
+2026-06-20 12:48:50,515 | INFO | 
+  *******************************************************
+2026-06-20 12:48:50,515 | INFO |   GTCR_MARGINAL: GTCR-Centroid gave a small improvement (+2.8%). Graph structure helps slightly but the shift is too large for topology-only smoothing. Layer on nnPU and Fisher-LoRA.
+2026-06-20 12:48:50,516 | INFO |   *******************************************************
+2026-06-20 12:48:50,861 | INFO |   Comparison plot saved: /home/priyanka/crop_ml_experiments/results/plots/gtcr_comparison_satmae.png
+2026-06-20 12:48:50,861 | INFO | 
+============================================================
+2026-06-20 12:48:50,861 | INFO | GTCR Laplacian -- SCALEMAE
+2026-06-20 12:48:50,861 | INFO | ============================================================
+2026-06-20 12:48:50,873 | INFO |   Train: (3927, 1024), Test: (1023, 1024), Classes: 8
+2026-06-20 12:48:50,912 | INFO | 
+  Training Baseline MLP (no GTCR)...
+2026-06-20 12:48:50,983 | INFO |     [Baseline-scalemae] ep 001 | ce=2.0590 | val_acc=0.3995
+2026-06-20 12:48:52,340 | INFO |     [Baseline-scalemae] ep 020 | ce=1.5903 | val_acc=0.3995
+2026-06-20 12:48:52,411 | INFO |     [Baseline-scalemae] Early stop at epoch 21
+2026-06-20 12:48:52,412 | INFO |     [Baseline-scalemae] Best val acc: 0.3995
+2026-06-20 12:48:52,429 | INFO |   Baseline Internal: Acc=0.3995 F1=0.0714
+2026-06-20 12:48:52,448 | INFO |   Baseline 2024 Test: Acc=0.0704 F1=0.0164 Kappa=0.0000
+2026-06-20 12:48:52,448 | INFO | 
+  Training GTCR MLP (lambda=0.01)...
+2026-06-20 12:48:52,550 | INFO |     [GTCR-scalemae] ep 001 | ce=2.0577 gtcr=-0.0000 | val_acc=0.3995
+2026-06-20 12:48:54,423 | INFO |     [GTCR-scalemae] ep 020 | ce=1.5897 gtcr=0.0000 | val_acc=0.3995
+2026-06-20 12:48:54,522 | INFO |     [GTCR-scalemae] Early stop at epoch 21
+2026-06-20 12:48:54,522 | INFO |     [GTCR-scalemae] Best val acc: 0.3995
+2026-06-20 12:48:54,540 | INFO |   GTCR Internal: Acc=0.3995 F1=0.0714
+2026-06-20 12:48:54,559 | INFO |   GTCR 2024 Test: Acc=0.0704 F1=0.0164 Kappa=0.0000
+2026-06-20 12:48:54,559 | INFO | 
+  Computing GTCR-Centroid (Nearest Centroid in GTCR hidden space)...
+2026-06-20 12:48:54,589 | INFO |     Centroids shape: (8, 256)
+2026-06-20 12:48:54,589 | INFO |     Class Alfalfa        : centroid L2 norm = 0.2908
+2026-06-20 12:48:54,589 | INFO |     Class Beans          : centroid L2 norm = 0.2908
+2026-06-20 12:48:54,589 | INFO |     Class Clover         : centroid L2 norm = 0.2908
+2026-06-20 12:48:54,589 | INFO |     Class Corn           : centroid L2 norm = 0.2908
+2026-06-20 12:48:54,589 | INFO |     Class Pasture        : centroid L2 norm = 0.2908
+2026-06-20 12:48:54,590 | INFO |     Class Rapeseed       : centroid L2 norm = 0.2908
+2026-06-20 12:48:54,590 | INFO |     Class Soybean        : centroid L2 norm = 0.2908
+2026-06-20 12:48:54,590 | INFO |     Class Wheat          : centroid L2 norm = 0.2908
+2026-06-20 12:48:54,606 | INFO |   GTCR-Centroid Internal: Acc=0.0293 F1=0.0071
+2026-06-20 12:48:54,624 | INFO |   GTCR-Centroid 2024 Test: Acc=0.0469 F1=0.0112 Kappa=0.0000
+2026-06-20 12:48:54,624 | INFO | 
+  ────────────────────────────────────────────────────────────
+2026-06-20 12:48:54,624 | INFO |   DELTA SUMMARY (vs Baseline):
+2026-06-20 12:48:54,624 | INFO |     GTCR MLP            : ΔAcc=+0.0000  ΔF1=+0.0000
+2026-06-20 12:48:54,624 | INFO |     GTCR-Centroid       : ΔAcc=-0.0235  ΔF1=-0.0052
+2026-06-20 12:48:54,625 | INFO | 
+  Per-class F1 (Baseline → GTCR MLP → GTCR-Centroid):
+2026-06-20 12:48:54,625 | INFO |     Alfalfa        : 0.132 → 0.132 → 0.000  (best=0.132)
+2026-06-20 12:48:54,625 | INFO |     Beans          : 0.000 → 0.000 → 0.090  (best=0.090)
+2026-06-20 12:48:54,625 | INFO |     Clover         : 0.000 → 0.000 → 0.000  (best=0.000)
+2026-06-20 12:48:54,625 | INFO |     Corn           : 0.000 → 0.000 → 0.000  (best=0.000)
+2026-06-20 12:48:54,625 | INFO |     Pasture        : 0.000 → 0.000 → 0.000  (best=0.000)
+2026-06-20 12:48:54,625 | INFO |     Rapeseed       : 0.000 → 0.000 → 0.000  (best=0.000)
+2026-06-20 12:48:54,625 | INFO |     Soybean        : 0.000 → 0.000 → 0.000  (best=0.000)
+2026-06-20 12:48:54,625 | INFO |     Wheat          : 0.000 → 0.000 → 0.000  (best=0.000)
+2026-06-20 12:48:54,625 | INFO |   [✗] Baseline            : Acc=7.0% F1=0.016 → DISCARD (below 60%)
+2026-06-20 12:48:54,625 | INFO |   [✗] GTCR MLP            : Acc=7.0% F1=0.016 → DISCARD (below 60%)
+2026-06-20 12:48:54,625 | INFO |   [✗] GTCR-Centroid       : Acc=4.7% F1=0.011 → DISCARD (below 60%)
+2026-06-20 12:48:54,625 | INFO | 
+  *******************************************************
+2026-06-20 12:48:54,625 | INFO |   GTCR_NEUTRAL: GTCR had no significant effect (+0.0%). The FM patch topology may already be smooth, or the shift affects dimensions orthogonal to the graph structure.
+2026-06-20 12:48:54,625 | INFO |   *******************************************************
+2026-06-20 12:48:54,965 | INFO |   Comparison plot saved: /home/priyanka/crop_ml_experiments/results/plots/gtcr_comparison_scalemae.png
+2026-06-20 12:48:54,966 | INFO | 
+============================================================
+2026-06-20 12:48:54,966 | INFO | GTCR Laplacian -- CROMA
+2026-06-20 12:48:54,966 | INFO | ============================================================
+2026-06-20 12:48:54,974 | INFO |   Train: (3927, 768), Test: (1023, 768), Classes: 8
+2026-06-20 12:48:55,002 | INFO | 
+  Training Baseline MLP (no GTCR)...
+2026-06-20 12:48:55,070 | INFO |     [Baseline-croma] ep 001 | ce=1.1356 | val_acc=0.7494
+2026-06-20 12:48:56,394 | INFO |     [Baseline-croma] ep 020 | ce=0.0288 | val_acc=0.9656
+2026-06-20 12:48:57,801 | INFO |     [Baseline-croma] ep 040 | ce=0.0183 | val_acc=0.9695
+2026-06-20 12:48:58,476 | INFO |     [Baseline-croma] Early stop at epoch 50
+2026-06-20 12:48:58,477 | INFO |     [Baseline-croma] Best val acc: 0.9746
+2026-06-20 12:48:58,493 | INFO |   Baseline Internal: Acc=0.9746 F1=0.9483
+2026-06-20 12:48:58,661 | INFO |   Baseline 2024 Test: Acc=0.4721 F1=0.3506 Kappa=0.3720
+2026-06-20 12:48:58,661 | INFO | 
+  Training GTCR MLP (lambda=0.01)...
+2026-06-20 12:48:58,742 | INFO |     [GTCR-croma] ep 001 | ce=1.1964 gtcr=1.7450 | val_acc=0.7455
+2026-06-20 12:49:00,441 | INFO |     [GTCR-croma] ep 020 | ce=0.0522 gtcr=2.0292 | val_acc=0.9606
+2026-06-20 12:49:02,374 | INFO |     [GTCR-croma] ep 040 | ce=0.0040 gtcr=1.3992 | val_acc=0.9720
+2026-06-20 12:49:02,954 | INFO |     [GTCR-croma] Early stop at epoch 46
+2026-06-20 12:49:02,954 | INFO |     [GTCR-croma] Best val acc: 0.9720
+2026-06-20 12:49:02,974 | INFO |   GTCR Internal: Acc=0.9720 F1=0.9482
+2026-06-20 12:49:02,991 | INFO |   GTCR 2024 Test: Acc=0.4321 F1=0.3339 Kappa=0.3289
+2026-06-20 12:49:02,991 | INFO | 
+  Computing GTCR-Centroid (Nearest Centroid in GTCR hidden space)...
+2026-06-20 12:49:03,022 | INFO |     Centroids shape: (8, 256)
+2026-06-20 12:49:03,022 | INFO |     Class Alfalfa        : centroid L2 norm = 3.8837
+2026-06-20 12:49:03,022 | INFO |     Class Beans          : centroid L2 norm = 7.5392
+2026-06-20 12:49:03,022 | INFO |     Class Clover         : centroid L2 norm = 8.9588
+2026-06-20 12:49:03,022 | INFO |     Class Corn           : centroid L2 norm = 6.3166
+2026-06-20 12:49:03,022 | INFO |     Class Pasture        : centroid L2 norm = 7.5405
+2026-06-20 12:49:03,022 | INFO |     Class Rapeseed       : centroid L2 norm = 8.3067
+2026-06-20 12:49:03,022 | INFO |     Class Soybean        : centroid L2 norm = 5.0946
+2026-06-20 12:49:03,022 | INFO |     Class Wheat          : centroid L2 norm = 4.3209
+2026-06-20 12:49:03,036 | INFO |   GTCR-Centroid Internal: Acc=0.8410 F1=0.7388
+2026-06-20 12:49:03,051 | INFO |   GTCR-Centroid 2024 Test: Acc=0.3949 F1=0.3517 Kappa=0.3017
+2026-06-20 12:49:03,051 | INFO | 
+  ────────────────────────────────────────────────────────────
+2026-06-20 12:49:03,051 | INFO |   DELTA SUMMARY (vs Baseline):
+2026-06-20 12:49:03,052 | INFO |     GTCR MLP            : ΔAcc=-0.0400  ΔF1=-0.0167
+2026-06-20 12:49:03,052 | INFO |     GTCR-Centroid       : ΔAcc=-0.0772  ΔF1=+0.0011
+2026-06-20 12:49:03,052 | INFO | 
+  Per-class F1 (Baseline → GTCR MLP → GTCR-Centroid):
+2026-06-20 12:49:03,052 | INFO |     Alfalfa        : 0.486 → 0.471 → 0.508  (best=0.508)
+2026-06-20 12:49:03,052 | INFO |     Beans          : 0.363 → 0.323 → 0.293  (best=0.363)
+2026-06-20 12:49:03,052 | INFO |     Clover         : 0.000 → 0.000 → 0.139  (best=0.139)
+2026-06-20 12:49:03,052 | INFO |     Corn           : 0.056 → 0.044 → 0.118  (best=0.118)
+2026-06-20 12:49:03,052 | INFO |     Pasture        : 0.486 → 0.515 → 0.449  (best=0.515)
+2026-06-20 12:49:03,052 | INFO |     Rapeseed       : 0.224 → 0.242 → 0.309  (best=0.309)
+2026-06-20 12:49:03,052 | INFO |     Soybean        : 0.736 → 0.646 → 0.544  (best=0.736)
+2026-06-20 12:49:03,052 | INFO |     Wheat          : 0.456 → 0.430 → 0.455  (best=0.456)
+2026-06-20 12:49:03,052 | INFO |   [✗] Baseline            : Acc=47.2% F1=0.351 → DISCARD (below 60%)
+2026-06-20 12:49:03,052 | INFO |   [✗] GTCR MLP            : Acc=43.2% F1=0.334 → DISCARD (below 60%)
+2026-06-20 12:49:03,052 | INFO |   [✗] GTCR-Centroid       : Acc=39.5% F1=0.352 → DISCARD (below 60%)
+2026-06-20 12:49:03,052 | INFO | 
+  *******************************************************
+2026-06-20 12:49:03,052 | INFO |   GTCR_HARMFUL: GTCR hurt performance (-4.0%). The graph constraint may be over-smoothing discriminative features. Try reducing lambda_gtcr or skip GTCR for this model.
+2026-06-20 12:49:03,052 | INFO |   *******************************************************
+2026-06-20 12:49:03,398 | INFO |   Comparison plot saved: /home/priyanka/crop_ml_experiments/results/plots/gtcr_comparison_croma.png
+2026-06-20 12:49:03,411 | INFO | 
+Results saved: /home/priyanka/crop_ml_experiments/results/gtcr_laplacian_results.json
+========================================================================================================================
+GTCR LAPLACIAN SUMMARY (2024 Test Set)
+========================================================================================================================
+Model         Base Acc   Base F1  GTCR Acc   GTCR F1  Cent Acc   Cent F1   Δ GTCR   Δ Cent  60% Check            Verdict
+------------------------------------------------------------------------------------------------------------------------
+prithvi         0.3959    0.3024    0.3773    0.2847    0.1632    0.1952  -0.0186  -0.2327  GTCR:✗ GTCR:✗        GTCR_HARMFUL
+dofa            0.2590    0.2244    0.2737    0.2309    0.2317    0.2003  +0.0147  -0.0273  GTCR:✗ GTCR:✗        GTCR_MARGINAL
+satmae          0.0909    0.0379    0.1046    0.0547    0.1193    0.1002  +0.0137  +0.0284  GTCR:✗ GTCR:✗        GTCR_MARGINAL
+scalemae        0.0704    0.0164    0.0704    0.0164    0.0469    0.0112  +0.0000  -0.0235  GTCR:✗ GTCR:✗        GTCR_NEUTRAL
+croma           0.4721    0.3506    0.4321    0.3339    0.3949    0.3517  -0.0400  -0.0772  GTCR:✗ GTCR:✗        GTCR_HARMFUL
+========================================================================================================================
+lambda_gtcr = 0.01 | 60% threshold = 0.6
+GTCR_EFFECTIVE : Δ Acc > +5%  -> graph smoothing helps, add L2,1 next
+GTCR_MARGINAL  : Δ Acc 1-5%   -> helps slightly, needs more techniques
+GTCR_NEUTRAL   : Δ Acc ≈ 0    -> no effect from topology smoothing
+GTCR_HARMFUL   : Δ Acc < -1%  -> over-smoothing, reduce lambda or skip
+60% check: ✓ = KEEP (above threshold) | ✗ = DISCARD (below threshold)
+========================================================================================================================
+(web_ui) priyanka@amgpus:~/crop_ml_experiments$ 
+
+

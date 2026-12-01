@@ -1,0 +1,27 @@
+=== KNN_k20 | model=prithvi ===
+Params: {'weights': 'distance', 'p': 1}
+
+--- RAW (all 12 classes) ---
+Accuracy : 0.2102
+F1 macro : 0.1277
+Kappa    : 0.0922
+
+--- MASKED (8 classes present in 2024 test set) ---
+Accuracy : 0.2151
+F1 macro : 0.1921
+Kappa    : 0.0868
+
+              precision    recall  f1-score   support
+
+     Alfalfa       0.05      0.22      0.08        72
+       Beans       0.00      0.00      0.00        48
+      Clover       0.00      0.00      0.00        52
+        Corn       0.00      0.00      0.00        16
+     Pasture       0.86      0.99      0.92        71
+    Rapeseed       0.00      0.00      0.00       303
+     Soybean       0.36      0.26      0.30       329
+       Wheat       0.17      0.36      0.24       132
+
+    accuracy                           0.22      1023
+   macro avg       0.18      0.23      0.19      1023
+weighted avg       0.20      0.22      0.20      1023

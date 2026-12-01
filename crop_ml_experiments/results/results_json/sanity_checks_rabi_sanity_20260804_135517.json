@@ -1,0 +1,205 @@
+{
+  "run_id": "20260804_135517",
+  "probe": "mlp",
+  "models": {
+    "agrifm": {
+      "structure": {
+        "n_rows": 23910,
+        "n_dims": 1024,
+        "n_distinct_rows": 23910,
+        "distinct_frac": 1.0,
+        "n_constant_dims": 0,
+        "n_near_zero_var_dims": 0,
+        "n_nonfinite_rows": 0,
+        "feature_mean_abs": 0.7948880791664124,
+        "feature_std": 0.9938120245933533
+      },
+      "real": {
+        "accuracy": 0.5993726474278545,
+        "balanced_accuracy": 0.20323217367322344,
+        "f1_macro": 0.23196102108398398,
+        "kappa": 0.22469889382764607
+      },
+      "lift_over_majority": 0.030991217063989995,
+      "logreg_balanced": {
+        "accuracy": 0.38828941865328315,
+        "balanced_accuracy": 0.38185962103976834,
+        "f1_macro": 0.23487877728100232,
+        "kappa": 0.21885947412841755
+      },
+      "permuted": {
+        "accuracy": 0.5669594312003345,
+        "balanced_accuracy": 0.10022128933473855,
+        "f1_macro": 0.07389669316200595,
+        "kappa": 0.001984954872442213
+      }
+    },
+    "dofa": {
+      "structure": {
+        "n_rows": 23910,
+        "n_dims": 768,
+        "n_distinct_rows": 23910,
+        "distinct_frac": 1.0,
+        "n_constant_dims": 0,
+        "n_near_zero_var_dims": 0,
+        "n_nonfinite_rows": 0,
+        "feature_mean_abs": 0.8404884338378906,
+        "feature_std": 1.133227825164795
+      },
+      "real": {
+        "accuracy": 0.5490589711417817,
+        "balanced_accuracy": 0.1723326168632106,
+        "f1_macro": 0.18865336071354433,
+        "kappa": 0.1102176282121794
+      },
+      "lift_over_majority": -0.019322459222082755,
+      "logreg_balanced": {
+        "accuracy": 0.36491007946465914,
+        "balanced_accuracy": 0.30030977338868786,
+        "f1_macro": 0.21797507253722523,
+        "kappa": 0.16807751958443085
+      },
+      "permuted": {
+        "accuracy": 0.5434127979924718,
+        "balanced_accuracy": 0.09857751801253026,
+        "f1_macro": 0.07841237917738833,
+        "kappa": -0.011245807962192433
+      }
+    },
+    "prithvi": {
+      "structure": {
+        "n_rows": 23910,
+        "n_dims": 768,
+        "n_distinct_rows": 23910,
+        "distinct_frac": 1.0,
+        "n_constant_dims": 0,
+        "n_near_zero_var_dims": 0,
+        "n_nonfinite_rows": 0,
+        "feature_mean_abs": 0.24918605387210846,
+        "feature_std": 0.8892195224761963
+      },
+      "real": {
+        "accuracy": 0.5852781263069845,
+        "balanced_accuracy": 0.22132841497640157,
+        "f1_macro": 0.24092763246766696,
+        "kappa": 0.22509175415098992
+      },
+      "lift_over_majority": 0.016896695943120044,
+      "logreg_balanced": {
+        "accuracy": 0.431409452112087,
+        "balanced_accuracy": 0.38316572270882976,
+        "f1_macro": 0.27017364628998897,
+        "kappa": 0.24507864269993163
+      },
+      "permuted": {
+        "accuracy": 0.5582183186951066,
+        "balanced_accuracy": 0.0998138006015902,
+        "f1_macro": 0.07618302380179728,
+        "kappa": -0.001531944013548614
+      }
+    },
+    "terrafm": {
+      "structure": {
+        "n_rows": 23910,
+        "n_dims": 768,
+        "n_distinct_rows": 23910,
+        "distinct_frac": 1.0,
+        "n_constant_dims": 0,
+        "n_near_zero_var_dims": 0,
+        "n_nonfinite_rows": 0,
+        "feature_mean_abs": 0.9926120638847351,
+        "feature_std": 1.2622230052947998
+      },
+      "real": {
+        "accuracy": 0.5639063153492263,
+        "balanced_accuracy": 0.2179558257321174,
+        "f1_macro": 0.24117588693398484,
+        "kappa": 0.22781476892426278
+      },
+      "lift_over_majority": -0.0044751150146381535,
+      "logreg_balanced": {
+        "accuracy": 0.4480970305311585,
+        "balanced_accuracy": 0.32114214276246067,
+        "f1_macro": 0.2563785610155363,
+        "kappa": 0.24122632140744915
+      },
+      "permuted": {
+        "accuracy": 0.5393559180259305,
+        "balanced_accuracy": 0.0990247784824975,
+        "f1_macro": 0.08084573325533528,
+        "kappa": -0.0022682199598362818
+      }
+    },
+    "terramind": {
+      "structure": {
+        "n_rows": 23910,
+        "n_dims": 384,
+        "n_distinct_rows": 23910,
+        "distinct_frac": 1.0,
+        "n_constant_dims": 0,
+        "n_near_zero_var_dims": 0,
+        "n_nonfinite_rows": 0,
+        "feature_mean_abs": 0.3758080005645752,
+        "feature_std": 0.8100638389587402
+      },
+      "real": {
+        "accuracy": 0.5741948975324133,
+        "balanced_accuracy": 0.2455764748613209,
+        "f1_macro": 0.27343827408713206,
+        "kappa": 0.24333105198022353
+      },
+      "lift_over_majority": 0.005813467168548803,
+      "logreg_balanced": {
+        "accuracy": 0.3981597657883731,
+        "balanced_accuracy": 0.34237983038330283,
+        "f1_macro": 0.23793703506328817,
+        "kappa": 0.21735617687517617
+      },
+      "permuted": {
+        "accuracy": 0.5503136762860728,
+        "balanced_accuracy": 0.09913417422263973,
+        "f1_macro": 0.07758019976170644,
+        "kappa": -0.005376237654816096
+      }
+    }
+  },
+  "class_names": [
+    "Chickpea/Lentil",
+    "Fallow",
+    "Mango Orchard",
+    "Mustard",
+    "Pea",
+    "Pigeon pea",
+    "Potato",
+    "Sugarcane",
+    "Vegetable",
+    "Wheat"
+  ],
+  "class_counts": [
+    231,
+    104,
+    129,
+    5381,
+    480,
+    381,
+    1151,
+    2326,
+    137,
+    13590
+  ],
+  "majority_fraction": 0.5683814303638645,
+  "dummy_baselines": {
+    "most_frequent": {
+      "accuracy": 0.5683814303638645,
+      "balanced_accuracy": 0.1,
+      "f1_macro": 0.07248,
+      "kappa": 0.0
+    },
+    "stratified": {
+      "accuracy": 0.3822668339606859,
+      "balanced_accuracy": 0.09598771988767853,
+      "f1_macro": 0.09603454281771238,
+      "kappa": -0.00583985789770991
+    }
+  }
+}

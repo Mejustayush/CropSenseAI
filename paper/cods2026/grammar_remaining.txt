@@ -1,0 +1,249 @@
+============================================================================
+PARA 0
+  ...
+    - 'abstract'
+    + 'Abstract'
+  ...cross-validation, and an in-house Uttar Pradesh Rabi
+    - ''
+    + '2024'
+============================================================================
+PARA 1
+  ...gain and of the risk. Both signs
+    - 'hold over'
+    + 'exhibit'
+  ...Both signs hold over a thousandfold range
+    - 'of'
+    + 'in'
+  ...a thousandfold range of penalty strength and
+    - ''
+    + 'are'
+============================================================================
+PARA 15
+  ...Crop mapping and foundation
+    - 'models..'
+    + 'models.'
+  ...and partitions its parcels by NUTS-3 department
+    - '[ref], and ZueriCrop'
+    + '[ref]. Zuericrop'
+============================================================================
+PARA 16
+  ...conservative of the three [ref]. It rescales
+    - 'activations element-wise,'
+    + 'activation elements-wise,'
+============================================================================
+PARA 17
+  ...quadratic pull toward an earlier solution, weighted
+    - 'for each parameter'
+    + ''
+  ...each parameter by the diagonal Fisher information
+    - ''
+    + 'for each parameter'
+============================================================================
+PARA 20
+  ...Measuring distribution
+    - 'shift..'
+    + 'shift.'
+============================================================================
+PARA 22
+  ...A note on the Fisher used
+    - 'here..'
+    + 'here.'
+============================================================================
+PARA 29
+  ...Romania. It provides x~px Sentinel patches at
+    - '10,m'
+    + '10 m'
+============================================================================
+PARA 32
+  ...What the Rabi protocol
+    - 'tests..'
+    + 'tests.'
+============================================================================
+PARA 34
+  ...UP Rabi in Figure X(c). A fixed
+    - 'x grid'
+    + 'x-grid'
+  ...a grid border can place two fields
+    - '200,m'
+    + '200 m'
+============================================================================
+PARA 35
+  ...Grouping by the dataset's patch_id alone is
+    - 'not sufficient,'
+    + 'insufficient'
+============================================================================
+PARA 37
+  ...Residual spatial autocorrelation,
+    - 'quantified..'
+    + 'quantified.'
+  ...protocol, the random control is flat at
+    - '92.7 to 93.2%,'
+    + '92.7-93.2%,'
+  ...while the buffer costs 0.9-1.0 points at
+    - '200,m'
+    + '200 m'
+  ...points at 200,m and 3.0-7.3 points at
+    - '500,m.'
+    + '500 m.'
+  ...more gracefully here, losing 3.0 points at
+    - '500,m,'
+    + '500 m,'
+============================================================================
+PARA 38
+  ...Baselines to read
+    - 'against..'
+    + 'against.'
+============================================================================
+PARA 42
+  ...is predominantly covariate rather than a label
+    - 'shift..'
+    + 'shift.'
+============================================================================
+PARA 44
+  ...estimated target-prior ratio. xacc and x are
+    - 'Corrected'
+    + 'corrected'
+============================================================================
+PARA 45
+  ...Confidence stops being
+    - 'informative..'
+    + 'informative.'
+============================================================================
+PARA 46
+  ...Which label-free scores are
+    - 'usable?.'
+    + 'usable?'
+============================================================================
+PARA 51
+  ...Three adapters, spanning a twentyfold range of
+    - 'capacity..'
+    + 'capacity.'
+============================================================================
+PARA 52
+  ...Three treatments of the head, on one
+    - 'axis..'
+    + 'axis.'
+  ...EQUATION matching the form EWC minimises [ref].
+    - 'Here'
+    + 'Here,'
+  ...the form EWC minimises [ref]. Here x
+    - 'is'
+    + 'denotes'
+  ...split before any target label is seen,
+    - 'EQUATION'
+    + 'EQUATION,'
+============================================================================
+PARA 56
+  ...Why is a middle arm
+    - 'necessary?.'
+    + 'necessary?'
+============================================================================
+PARA 59
+  ...the diagonal empirical Fisher of Eq. X
+    - ''
+    + 'is'
+  ...Eq. X estimated from x source examples,
+    - ''
+    + 'where'
+  ...budget at 200 gradient steps, regardless of
+    - 'x stops'
+    + 'x, prevents'
+============================================================================
+PARA 60
+  ...At
+    - 'x'
+    + 'x,'
+============================================================================
+PARA 64
+  ...a skewed target is itself the hazard.
+    - 'Otherwise'
+    + 'Otherwise,'
+============================================================================
+PARA 66
+  ...CAPTION: All three regimes in one format.
+    - ''
+    + 'The'
+  ...the best entry in each row. The
+    - 'three column'
+    + 'three-column'
+  ...head's base weights: adapter only holds them
+    - 'fixed, adapter,+,head'
+    + 'fixed; adapter + head'
+  ...them fixed, adapter,+,head updates them freely; and
+    - 'adapter,+,anchored'
+    + 'adapter + anchored'
+============================================================================
+PARA 68
+  ...With a strong shift, updating the head
+    - 'works..'
+    + 'works.'
+============================================================================
+PARA 69
+  ...Under mild shift, the anchored low-capacity adapter
+    - 'wins..'
+    + 'wins.'
+============================================================================
+PARA 70
+  ...Under a skewed prior, adaptation must be
+    - 'declined..'
+    + 'declined.'
+============================================================================
+PARA 76
+  ...the central result of Section X. Under
+    - ''
+    + 'a'
+============================================================================
+PARA 81
+  ...Both shifts at
+    - 'once..'
+    + 'once.'
+============================================================================
+PARA 82
+  ...Validation of the
+    - 'decomposition..'
+    + 'decomposition.'
+  ...that the effect in Figure X is
+    - ''
+    + 'due to'
+============================================================================
+PARA 86
+  ...The sign does not depend on
+    - 'x..'
+    + 'x.'
+  ...sign does not depend on x.. Under
+    - ''
+    + 'a'
+  ...cost at every strength tested, and at
+    - 'x'
+    + 'x,'
+  ...prior, it is a benefit at x,
+    - ''
+    + 'x, and'
+  ...it is a benefit at x, x
+    - 'and x, on'
+    + 'across'
+  ...show. Two limiting cases also hold as
+    - ''
+    + 'required by'
+  ...Two limiting cases also hold as the
+    - 'construction requires.'
+    + 'construction.'
+  ...a tenth of a point, and at
+    - 'x'
+    + 'x,'
+============================================================================
+PARA 87
+  ...location of the optimum is itself a
+    - 'result..'
+    + 'result.'
+============================================================================
+PARA 88
+  ...Where the importance weighting earns its
+    - 'place.. A'
+    + 'place, a'
+  ...contributes most of the gain, and where
+    - ''
+    + 'importance-weighted'
+  ...most of the gain, and where weighting
+    - 'by importance'
+    + ''

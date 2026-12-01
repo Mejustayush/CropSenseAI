@@ -1,0 +1,117 @@
+2026-08-04 19:52:10 | INFO | Run ID: 20260804_195210 | Log: /home/priyanka/crop_ml_experiments/results/logs/23_peft_comparison_smoke_20260804_195210.log
+2026-08-04 19:52:10 | INFO | Dataset: dacia | device: cuda | embeddings: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_dacia
+2026-08-04 19:52:10 | INFO | Models: ['croma']
+2026-08-04 19:52:10 | INFO | Methods: ['lora', 'fisher_lora', 'dora', 'fisher_dora'] | ranks [8] | shots [0, 20] | runs 1
+2026-08-04 19:52:10 | INFO |    lora         layer=lora  base_trainable=False ewc=False
+2026-08-04 19:52:10 | INFO |    fisher_lora  layer=lora  base_trainable=True ewc=True
+2026-08-04 19:52:10 | INFO |    dora         layer=dora  base_trainable=False ewc=False
+2026-08-04 19:52:10 | INFO |    fisher_dora  layer=dora  base_trainable=True ewc=True
+2026-08-04 19:52:10 | INFO | Samples: 4950 | classes: 8 | ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-08-04 19:52:10 | INFO | Class distribution: [1640, 164, 70, 225, 231, 503, 1235, 882]
+2026-08-04 19:52:10 | INFO | 
+##############################################################################
+## MODEL: CROMA
+##############################################################################
+2026-08-04 19:52:10 | INFO | 
+================================================================
+Fold: croma/temporal/Year_2020 | source 4149 | target 801
+================================================================
+2026-08-04 19:52:20 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-04 19:52:33 | INFO |   [rank 8] source model + Fisher ready (dora)
+2026-08-04 19:52:33 | INFO |   [rank 8]  0-shot lora         acc 0.4282
+2026-08-04 19:52:33 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.4282
+2026-08-04 19:52:33 | INFO |   [rank 8]  0-shot dora         acc 0.4057
+2026-08-04 19:52:33 | INFO |   [rank 8]  0-shot fisher_dora  acc 0.4057
+2026-08-04 19:52:35 | INFO |   [rank 8] 20-shot lora         acc 0.7434
+2026-08-04 19:52:35 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.8377
+2026-08-04 19:52:35 | INFO |   [rank 8] 20-shot dora         acc 0.7989
+2026-08-04 19:52:35 | INFO |   [rank 8] 20-shot fisher_dora  acc 0.8558
+2026-08-04 19:52:35 | INFO | 
+================================================================
+Fold: croma/temporal/Year_2021 | source 3969 | target 981
+================================================================
+2026-08-04 19:52:45 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-04 19:53:02 | INFO |   [rank 8] source model + Fisher ready (dora)
+2026-08-04 19:53:02 | INFO |   [rank 8]  0-shot lora         acc 0.5668
+2026-08-04 19:53:02 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.5668
+2026-08-04 19:53:02 | INFO |   [rank 8]  0-shot dora         acc 0.6188
+2026-08-04 19:53:02 | INFO |   [rank 8]  0-shot fisher_dora  acc 0.6188
+2026-08-04 19:53:05 | INFO |   [rank 8] 20-shot lora         acc 0.7483
+2026-08-04 19:53:05 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.8431
+2026-08-04 19:53:05 | INFO |   [rank 8] 20-shot dora         acc 0.7777
+2026-08-04 19:53:05 | INFO |   [rank 8] 20-shot fisher_dora  acc 0.8544
+2026-08-04 19:53:05 | INFO | 
+================================================================
+Fold: croma/temporal/Year_2022 | source 4215 | target 735
+================================================================
+2026-08-04 19:53:16 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-04 19:53:33 | INFO |   [rank 8] source model + Fisher ready (dora)
+2026-08-04 19:53:33 | INFO |   [rank 8]  0-shot lora         acc 0.8014
+2026-08-04 19:53:33 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.8014
+2026-08-04 19:53:33 | INFO |   [rank 8]  0-shot dora         acc 0.8122
+2026-08-04 19:53:33 | INFO |   [rank 8]  0-shot fisher_dora  acc 0.8122
+2026-08-04 19:53:38 | INFO |   [rank 8] 20-shot lora         acc 0.9021
+2026-08-04 19:53:38 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.9486
+2026-08-04 19:53:38 | INFO |   [rank 8] 20-shot dora         acc 0.9149
+2026-08-04 19:53:38 | INFO |   [rank 8] 20-shot fisher_dora  acc 0.9583
+2026-08-04 19:53:38 | INFO | 
+================================================================
+Fold: croma/temporal/Year_2023 | source 3540 | target 1410
+================================================================
+2026-08-04 19:53:44 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-04 19:53:51 | INFO |   [rank 8] source model + Fisher ready (dora)
+2026-08-04 19:53:51 | INFO |   [rank 8]  0-shot lora         acc 0.8298
+2026-08-04 19:53:51 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.8298
+2026-08-04 19:53:51 | INFO |   [rank 8]  0-shot dora         acc 0.8220
+2026-08-04 19:53:51 | INFO |   [rank 8]  0-shot fisher_dora  acc 0.8220
+2026-08-04 19:53:56 | INFO |   [rank 8] 20-shot lora         acc 0.7916
+2026-08-04 19:53:56 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.9204
+2026-08-04 19:53:56 | INFO |   [rank 8] 20-shot dora         acc 0.8197
+2026-08-04 19:53:56 | INFO |   [rank 8] 20-shot fisher_dora  acc 0.9290
+2026-08-04 19:53:56 | INFO | 
+================================================================
+Fold: croma/temporal/Year_2024 | source 3927 | target 1023
+================================================================
+2026-08-04 19:54:04 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-04 19:54:16 | INFO |   [rank 8] source model + Fisher ready (dora)
+2026-08-04 19:54:16 | INFO |   [rank 8]  0-shot lora         acc 0.6422
+2026-08-04 19:54:16 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.6422
+2026-08-04 19:54:16 | INFO |   [rank 8]  0-shot dora         acc 0.6364
+2026-08-04 19:54:16 | INFO |   [rank 8]  0-shot fisher_dora  acc 0.6364
+2026-08-04 19:54:21 | INFO |   [rank 8] 20-shot lora         acc 0.8674
+2026-08-04 19:54:21 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.9146
+2026-08-04 19:54:21 | INFO |   [rank 8] 20-shot dora         acc 0.8997
+2026-08-04 19:54:21 | INFO |   [rank 8] 20-shot fisher_dora  acc 0.9250
+2026-08-04 19:54:21 | INFO | 
+================================================================
+Fold: croma/spatial/Fold_0 | source 3962 | target 988
+================================================================
+2026-08-04 19:54:26 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-04 19:54:43 | INFO |   [rank 8] source model + Fisher ready (dora)
+2026-08-04 19:54:43 | INFO |   [rank 8]  0-shot lora         acc 0.8836
+2026-08-04 19:54:43 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.8836
+2026-08-04 19:54:43 | INFO |   [rank 8]  0-shot dora         acc 0.8998
+2026-08-04 19:54:43 | INFO |   [rank 8]  0-shot fisher_dora  acc 0.8998
+2026-08-04 19:54:48 | INFO |   [rank 8] 20-shot lora         acc 0.8925
+2026-08-04 19:54:48 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.9263
+2026-08-04 19:54:48 | INFO |   [rank 8] 20-shot dora         acc 0.9130
+2026-08-04 19:54:48 | INFO |   [rank 8] 20-shot fisher_dora  acc 0.9227
+2026-08-04 19:54:48 | INFO | 
+================================================================
+Fold: croma/spatial/Fold_1 | source 3954 | target 996
+================================================================
+2026-08-04 19:54:57 | INFO |   [rank 8] source model + Fisher ready (lora)
+2026-08-04 19:55:09 | INFO |   [rank 8] source model + Fisher ready (dora)
+2026-08-04 19:55:09 | INFO |   [rank 8]  0-shot lora         acc 0.9518
+2026-08-04 19:55:09 | INFO |   [rank 8]  0-shot fisher_lora  acc 0.9518
+2026-08-04 19:55:09 | INFO |   [rank 8]  0-shot dora         acc 0.9388
+2026-08-04 19:55:09 | INFO |   [rank 8]  0-shot fisher_dora  acc 0.9388
+2026-08-04 19:55:14 | INFO |   [rank 8] 20-shot lora         acc 0.9442
+2026-08-04 19:55:14 | INFO |   [rank 8] 20-shot fisher_lora  acc 0.9442
+2026-08-04 19:55:14 | INFO |   [rank 8] 20-shot dora         acc 0.9371
+2026-08-04 19:55:14 | INFO |   [rank 8] 20-shot fisher_dora  acc 0.9336
+2026-08-04 19:55:14 | INFO | 
+================================================================
+Fold: croma/spatial/Fold_2 | source 3965 | target 985
+================================================================
+2026-08-04 19:55:25 | INFO |   [rank 8] source model + Fisher ready (lora)

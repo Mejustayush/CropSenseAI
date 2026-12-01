@@ -1,0 +1,41 @@
+# CropSense AI — backend dependencies
+#
+# The v1 serving path is AlphaEarth via Earth Engine (see docs/EXECUTION_PLAN.md
+# §1), which needs no GPU and no imagery download. torch, transformers and
+# rasterio are therefore NOT required to run the API; they return only if the
+# Prithvi/CROMA route is added in Phase 7.
+
+# ── Web framework ────────────────────────────────────────────────────────────
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+pydantic>=2.7.1
+pydantic-settings>=2.2.0
+
+# ── Geospatial ───────────────────────────────────────────────────────────────
+shapely>=2.0.4
+pyproj>=3.6.1
+
+# ── Model serving ────────────────────────────────────────────────────────────
+numpy>=1.26.4
+scikit-learn>=1.5.0
+joblib>=1.4.0
+
+# ── Google Earth Engine — Dynamic World land cover AND AlphaEarth embeddings ──
+# One credential serves both layers.
+earthengine-api>=1.1.0
+
+# ── Utilities ────────────────────────────────────────────────────────────────
+python-dotenv>=1.0.1
+requests>=2.32.3
+
+# ── Tests ────────────────────────────────────────────────────────────────────
+pytest>=8.0.0
+httpx>=0.27.0
+
+# ── Persistence and similarity ───────────────────────────────────────────────
+# Both are optional at RUNTIME: the API degrades and still serves predictions
+# when POSTGIS_DSN / QDRANT_URL are unset or the services are down. Installed
+# here so a deployment that does configure them needs no extra step.
+psycopg[binary]>=3.1.18
+psycopg-pool>=3.2.0
+qdrant-client>=1.9.0

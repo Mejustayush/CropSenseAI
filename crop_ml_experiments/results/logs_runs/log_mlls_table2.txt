@@ -1,0 +1,578 @@
+2026-08-10 00:18:58,239 | INFO | ============================================================
+2026-08-10 00:18:58,239 | INFO | ============================================================
+2026-08-10 00:18:58,239 | INFO | Step 7: Post-hoc Diagnosis - MLLS Label Shift Correction
+2026-08-10 00:18:58,239 | INFO | Step 7: Post-hoc Diagnosis - MLLS Label Shift Correction
+2026-08-10 00:18:58,239 | INFO |   Method: BBSE (Lipton et al. 2018)
+2026-08-10 00:18:58,239 | INFO |   Method: BBSE (Lipton et al. 2018)
+2026-08-10 00:18:58,240 | INFO |   Question: Is the 2024 accuracy drop explained by P(Y) shift?
+2026-08-10 00:18:58,240 | INFO |   Question: Is the 2024 accuracy drop explained by P(Y) shift?
+2026-08-10 00:18:58,240 | INFO | ============================================================
+2026-08-10 00:18:58,240 | INFO | ============================================================
+2026-08-10 00:18:58,240 | INFO | 
+============================================================
+2026-08-10 00:18:58,240 | INFO | 
+============================================================
+2026-08-10 00:18:58,240 | INFO | MLLS Correction -- CROMA
+2026-08-10 00:18:58,240 | INFO | MLLS Correction -- CROMA
+2026-08-10 00:18:58,240 | INFO | ============================================================
+2026-08-10 00:18:58,240 | INFO | ============================================================
+2026-08-10 00:18:58,257 | INFO |   Train: (3927, 768), 3927 labels
+2026-08-10 00:18:58,257 | INFO |   Train: (3927, 768), 3927 labels
+2026-08-10 00:18:58,257 | INFO |   Test:  (1023, 768), 1023 labels
+2026-08-10 00:18:58,257 | INFO |   Test:  (1023, 768), 1023 labels
+2026-08-10 00:18:58,257 | INFO |   Classes (8): ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-08-10 00:18:58,257 | INFO |   Classes (8): ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-08-10 00:18:58,291 | INFO |   Fitting LogReg on full training data...
+2026-08-10 00:18:58,291 | INFO |   Fitting LogReg on full training data...
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+2026-08-10 00:20:00,171 | INFO |   Fit done in 61.9s
+2026-08-10 00:20:00,171 | INFO |   Fit done in 61.9s
+2026-08-10 00:20:00,204 | INFO |   Raw 2024 accuracy:  0.6373  F1=0.5092
+2026-08-10 00:20:00,204 | INFO |   Raw 2024 accuracy:  0.6373  F1=0.5092
+2026-08-10 00:20:00,204 | INFO |   Estimating confusion matrix via 5-fold CV on source data...
+2026-08-10 00:20:00,204 | INFO |   Estimating confusion matrix via 5-fold CV on source data...
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+2026-08-10 00:24:20,498 | INFO |   CV source accuracy: 0.9682
+2026-08-10 00:24:20,498 | INFO |   CV source accuracy: 0.9682
+2026-08-10 00:24:20,498 | INFO |   mu_target (mean test softmax): [0.154 0.104 0.005 0.034 0.067 0.15  0.275 0.21 ]
+2026-08-10 00:24:20,498 | INFO |   mu_target (mean test softmax): [0.154 0.104 0.005 0.034 0.067 0.15  0.275 0.21 ]
+2026-08-10 00:24:20,512 | INFO |   NNLS residual: 0.000000
+2026-08-10 00:24:20,512 | INFO |   NNLS residual: 0.000000
+2026-08-10 00:24:20,512 | INFO |   Importance weights w (clipped to 4 dec):
+2026-08-10 00:24:20,512 | INFO |   Importance weights w (clipped to 4 dec):
+2026-08-10 00:24:20,512 | INFO |     Alfalfa             : w=0.1528  [DOWN]
+2026-08-10 00:24:20,512 | INFO |     Alfalfa             : w=0.1528  [DOWN]
+2026-08-10 00:24:20,512 | INFO |     Beans               : w=0.1042  [DOWN]
+2026-08-10 00:24:20,512 | INFO |     Beans               : w=0.1042  [DOWN]
+2026-08-10 00:24:20,513 | INFO |     Clover              : w=0.0051  [DOWN]
+2026-08-10 00:24:20,513 | INFO |     Clover              : w=0.0051  [DOWN]
+2026-08-10 00:24:20,513 | INFO |     Corn                : w=0.0297  [DOWN]
+2026-08-10 00:24:20,513 | INFO |     Corn                : w=0.0297  [DOWN]
+2026-08-10 00:24:20,513 | INFO |     Pasture             : w=0.0631  [DOWN]
+2026-08-10 00:24:20,513 | INFO |     Pasture             : w=0.0631  [DOWN]
+2026-08-10 00:24:20,513 | INFO |     Rapeseed            : w=0.1577  [DOWN]
+2026-08-10 00:24:20,513 | INFO |     Rapeseed            : w=0.1577  [DOWN]
+2026-08-10 00:24:20,513 | INFO |     Soybean             : w=0.2742  [DOWN]
+2026-08-10 00:24:20,513 | INFO |     Soybean             : w=0.2742  [DOWN]
+2026-08-10 00:24:20,513 | INFO |     Wheat               : w=0.2133  [DOWN]
+2026-08-10 00:24:20,513 | INFO |     Wheat               : w=0.2133  [DOWN]
+2026-08-10 00:24:20,513 | INFO |   Source vs estimated target distribution:
+2026-08-10 00:24:20,513 | INFO |   Source vs estimated target distribution:
+2026-08-10 00:24:20,513 | INFO |     Alfalfa             : source=0.399  target_est=0.338  w=0.153
+2026-08-10 00:24:20,513 | INFO |     Alfalfa             : source=0.399  target_est=0.338  w=0.153
+2026-08-10 00:24:20,513 | INFO |     Beans               : source=0.030  target_est=0.017  w=0.104
+2026-08-10 00:24:20,513 | INFO |     Beans               : source=0.030  target_est=0.017  w=0.104
+2026-08-10 00:24:20,513 | INFO |     Clover              : source=0.005  target_est=0.000  w=0.005
+2026-08-10 00:24:20,513 | INFO |     Clover              : source=0.005  target_est=0.000  w=0.005
+2026-08-10 00:24:20,513 | INFO |     Corn                : source=0.053  target_est=0.009  w=0.030
+2026-08-10 00:24:20,513 | INFO |     Corn                : source=0.053  target_est=0.009  w=0.030
+2026-08-10 00:24:20,513 | INFO |     Pasture             : source=0.041  target_est=0.014  w=0.063
+2026-08-10 00:24:20,513 | INFO |     Pasture             : source=0.041  target_est=0.014  w=0.063
+2026-08-10 00:24:20,513 | INFO |     Rapeseed            : source=0.051  target_est=0.045  w=0.158
+2026-08-10 00:24:20,513 | INFO |     Rapeseed            : source=0.051  target_est=0.045  w=0.158
+2026-08-10 00:24:20,513 | INFO |     Soybean             : source=0.231  target_est=0.351  w=0.274
+2026-08-10 00:24:20,513 | INFO |     Soybean             : source=0.231  target_est=0.351  w=0.274
+2026-08-10 00:24:20,513 | INFO |     Wheat               : source=0.191  target_est=0.226  w=0.213
+2026-08-10 00:24:20,513 | INFO |     Wheat               : source=0.191  target_est=0.226  w=0.213
+2026-08-10 00:24:20,518 | INFO |   MLLS-corrected acc: 0.6500  F1=0.4923
+2026-08-10 00:24:20,518 | INFO |   MLLS-corrected acc: 0.6500  F1=0.4923
+2026-08-10 00:24:20,518 | INFO |   Delta accuracy:     +0.0127
+2026-08-10 00:24:20,518 | INFO |   Delta accuracy:     +0.0127
+2026-08-10 00:24:20,518 | INFO | 
+  *******************************************************
+2026-08-10 00:24:20,518 | INFO | 
+  *******************************************************
+2026-08-10 00:24:20,518 | INFO |   VERDICT: Mixed shift. MLLS correction improves from 63.7% to 65.0%. Both P(Y) and P(X|Y) contribute. Proceed to EDL uncertainty head to quantify P(X|Y) shift component.
+2026-08-10 00:24:20,518 | INFO |   VERDICT: Mixed shift. MLLS correction improves from 63.7% to 65.0%. Both P(Y) and P(X|Y) contribute. Proceed to EDL uncertainty head to quantify P(X|Y) shift component.
+2026-08-10 00:24:20,519 | INFO |   *******************************************************
+2026-08-10 00:24:20,519 | INFO |   *******************************************************
+2026-08-10 00:24:20,896 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/mlls_label_shift_croma.png
+2026-08-10 00:24:20,896 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/mlls_label_shift_croma.png
+2026-08-10 00:24:20,897 | INFO | 
+============================================================
+2026-08-10 00:24:20,897 | INFO | 
+============================================================
+2026-08-10 00:24:20,897 | INFO | MLLS Correction -- PRITHVI
+2026-08-10 00:24:20,897 | INFO | MLLS Correction -- PRITHVI
+2026-08-10 00:24:20,897 | INFO | ============================================================
+2026-08-10 00:24:20,897 | INFO | ============================================================
+2026-08-10 00:24:20,908 | INFO |   Train: (3927, 768), 3927 labels
+2026-08-10 00:24:20,908 | INFO |   Train: (3927, 768), 3927 labels
+2026-08-10 00:24:20,909 | INFO |   Test:  (1023, 768), 1023 labels
+2026-08-10 00:24:20,909 | INFO |   Test:  (1023, 768), 1023 labels
+2026-08-10 00:24:20,909 | INFO |   Classes (8): ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-08-10 00:24:20,909 | INFO |   Classes (8): ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-08-10 00:24:20,937 | INFO |   Fitting LogReg on full training data...
+2026-08-10 00:24:20,937 | INFO |   Fitting LogReg on full training data...
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+2026-08-10 00:26:53,411 | INFO |   Fit done in 152.5s
+2026-08-10 00:26:53,411 | INFO |   Fit done in 152.5s
+2026-08-10 00:26:53,431 | INFO |   Raw 2024 accuracy:  0.3646  F1=0.2942
+2026-08-10 00:26:53,431 | INFO |   Raw 2024 accuracy:  0.3646  F1=0.2942
+2026-08-10 00:26:53,431 | INFO |   Estimating confusion matrix via 5-fold CV on source data...
+2026-08-10 00:26:53,431 | INFO |   Estimating confusion matrix via 5-fold CV on source data...
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+2026-08-10 00:36:45,012 | INFO |   CV source accuracy: 0.7899
+2026-08-10 00:36:45,012 | INFO |   CV source accuracy: 0.7899
+2026-08-10 00:36:45,014 | INFO |   mu_target (mean test softmax): [0.199 0.167 0.006 0.118 0.078 0.035 0.248 0.149]
+2026-08-10 00:36:45,014 | INFO |   mu_target (mean test softmax): [0.199 0.167 0.006 0.118 0.078 0.035 0.248 0.149]
+2026-08-10 00:36:45,014 | INFO |   NNLS residual: 0.000000
+2026-08-10 00:36:45,014 | INFO |   NNLS residual: 0.000000
+2026-08-10 00:36:45,014 | INFO |   Importance weights w (clipped to 4 dec):
+2026-08-10 00:36:45,014 | INFO |   Importance weights w (clipped to 4 dec):
+2026-08-10 00:36:45,014 | INFO |     Alfalfa             : w=0.1855  [DOWN]
+2026-08-10 00:36:45,014 | INFO |     Alfalfa             : w=0.1855  [DOWN]
+2026-08-10 00:36:45,014 | INFO |     Beans               : w=0.1934  [DOWN]
+2026-08-10 00:36:45,014 | INFO |     Beans               : w=0.1934  [DOWN]
+2026-08-10 00:36:45,014 | INFO |     Clover              : w=0.0050  [DOWN]
+2026-08-10 00:36:45,014 | INFO |     Clover              : w=0.0050  [DOWN]
+2026-08-10 00:36:45,015 | INFO |     Corn                : w=0.1283  [DOWN]
+2026-08-10 00:36:45,015 | INFO |     Corn                : w=0.1283  [DOWN]
+2026-08-10 00:36:45,015 | INFO |     Pasture             : w=0.0676  [DOWN]
+2026-08-10 00:36:45,015 | INFO |     Pasture             : w=0.0676  [DOWN]
+2026-08-10 00:36:45,015 | INFO |     Rapeseed            : w=0.0041  [DOWN]
+2026-08-10 00:36:45,015 | INFO |     Rapeseed            : w=0.0041  [DOWN]
+2026-08-10 00:36:45,015 | INFO |     Soybean             : w=0.2768  [DOWN]
+2026-08-10 00:36:45,015 | INFO |     Soybean             : w=0.2768  [DOWN]
+2026-08-10 00:36:45,015 | INFO |     Wheat               : w=0.1392  [DOWN]
+2026-08-10 00:36:45,015 | INFO |     Wheat               : w=0.1392  [DOWN]
+2026-08-10 00:36:45,015 | INFO |   Source vs estimated target distribution:
+2026-08-10 00:36:45,015 | INFO |   Source vs estimated target distribution:
+2026-08-10 00:36:45,015 | INFO |     Alfalfa             : source=0.399  target_est=0.411  w=0.186
+2026-08-10 00:36:45,015 | INFO |     Alfalfa             : source=0.399  target_est=0.411  w=0.186
+2026-08-10 00:36:45,015 | INFO |     Beans               : source=0.030  target_est=0.032  w=0.193
+2026-08-10 00:36:45,015 | INFO |     Beans               : source=0.030  target_est=0.032  w=0.193
+2026-08-10 00:36:45,015 | INFO |     Clover              : source=0.005  target_est=0.000  w=0.005
+2026-08-10 00:36:45,015 | INFO |     Clover              : source=0.005  target_est=0.000  w=0.005
+2026-08-10 00:36:45,015 | INFO |     Corn                : source=0.053  target_est=0.038  w=0.128
+2026-08-10 00:36:45,015 | INFO |     Corn                : source=0.053  target_est=0.038  w=0.128
+2026-08-10 00:36:45,015 | INFO |     Pasture             : source=0.041  target_est=0.015  w=0.068
+2026-08-10 00:36:45,015 | INFO |     Pasture             : source=0.041  target_est=0.015  w=0.068
+2026-08-10 00:36:45,016 | INFO |     Rapeseed            : source=0.051  target_est=0.001  w=0.004
+2026-08-10 00:36:45,016 | INFO |     Rapeseed            : source=0.051  target_est=0.001  w=0.004
+2026-08-10 00:36:45,016 | INFO |     Soybean             : source=0.231  target_est=0.355  w=0.277
+2026-08-10 00:36:45,016 | INFO |     Soybean             : source=0.231  target_est=0.355  w=0.277
+2026-08-10 00:36:45,016 | INFO |     Wheat               : source=0.191  target_est=0.148  w=0.139
+2026-08-10 00:36:45,016 | INFO |     Wheat               : source=0.191  target_est=0.148  w=0.139
+2026-08-10 00:36:45,020 | INFO |   MLLS-corrected acc: 0.3666  F1=0.2810
+2026-08-10 00:36:45,020 | INFO |   MLLS-corrected acc: 0.3666  F1=0.2810
+2026-08-10 00:36:45,021 | INFO |   Delta accuracy:     +0.0020
+2026-08-10 00:36:45,021 | INFO |   Delta accuracy:     +0.0020
+2026-08-10 00:36:45,021 | INFO | 
+  *******************************************************
+2026-08-10 00:36:45,021 | INFO | 
+  *******************************************************
+2026-08-10 00:36:45,021 | INFO |   VERDICT: P(X|Y) failure. MLLS barely helps (36.7%). 2024 spectral phenology is OOD. Proceed to EDL uncertainty head to characterize the OOD regions, then use Fisher-LoRA adaptation.
+2026-08-10 00:36:45,021 | INFO |   VERDICT: P(X|Y) failure. MLLS barely helps (36.7%). 2024 spectral phenology is OOD. Proceed to EDL uncertainty head to characterize the OOD regions, then use Fisher-LoRA adaptation.
+2026-08-10 00:36:45,021 | INFO |   *******************************************************
+2026-08-10 00:36:45,021 | INFO |   *******************************************************
+2026-08-10 00:36:45,396 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/mlls_label_shift_prithvi.png
+2026-08-10 00:36:45,396 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/mlls_label_shift_prithvi.png
+2026-08-10 00:36:45,396 | INFO | 
+============================================================
+2026-08-10 00:36:45,396 | INFO | 
+============================================================
+2026-08-10 00:36:45,396 | INFO | MLLS Correction -- DOFA
+2026-08-10 00:36:45,396 | INFO | MLLS Correction -- DOFA
+2026-08-10 00:36:45,396 | INFO | ============================================================
+2026-08-10 00:36:45,396 | INFO | ============================================================
+2026-08-10 00:36:45,408 | INFO |   Train: (3927, 768), 3927 labels
+2026-08-10 00:36:45,408 | INFO |   Train: (3927, 768), 3927 labels
+2026-08-10 00:36:45,408 | INFO |   Test:  (1023, 768), 1023 labels
+2026-08-10 00:36:45,408 | INFO |   Test:  (1023, 768), 1023 labels
+2026-08-10 00:36:45,408 | INFO |   Classes (8): ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-08-10 00:36:45,408 | INFO |   Classes (8): ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-08-10 00:36:45,434 | INFO |   Fitting LogReg on full training data...
+2026-08-10 00:36:45,434 | INFO |   Fitting LogReg on full training data...
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+2026-08-10 00:37:55,646 | INFO |   Fit done in 70.2s
+2026-08-10 00:37:55,646 | INFO |   Fit done in 70.2s
+2026-08-10 00:37:55,658 | INFO |   Raw 2024 accuracy:  0.2766  F1=0.2205
+2026-08-10 00:37:55,658 | INFO |   Raw 2024 accuracy:  0.2766  F1=0.2205
+2026-08-10 00:37:55,658 | INFO |   Estimating confusion matrix via 5-fold CV on source data...
+2026-08-10 00:37:55,658 | INFO |   Estimating confusion matrix via 5-fold CV on source data...
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+2026-08-10 00:42:40,343 | INFO |   CV source accuracy: 0.9216
+2026-08-10 00:42:40,343 | INFO |   CV source accuracy: 0.9216
+2026-08-10 00:42:40,343 | INFO |   mu_target (mean test softmax): [0.227 0.129 0.007 0.086 0.123 0.014 0.193 0.221]
+2026-08-10 00:42:40,343 | INFO |   mu_target (mean test softmax): [0.227 0.129 0.007 0.086 0.123 0.014 0.193 0.221]
+2026-08-10 00:42:40,344 | INFO |   NNLS residual: 0.000000
+2026-08-10 00:42:40,344 | INFO |   NNLS residual: 0.000000
+2026-08-10 00:42:40,344 | INFO |   Importance weights w (clipped to 4 dec):
+2026-08-10 00:42:40,344 | INFO |   Importance weights w (clipped to 4 dec):
+2026-08-10 00:42:40,344 | INFO |     Alfalfa             : w=0.2227  [DOWN]
+2026-08-10 00:42:40,344 | INFO |     Alfalfa             : w=0.2227  [DOWN]
+2026-08-10 00:42:40,344 | INFO |     Beans               : w=0.1513  [DOWN]
+2026-08-10 00:42:40,344 | INFO |     Beans               : w=0.1513  [DOWN]
+2026-08-10 00:42:40,344 | INFO |     Clover              : w=0.0060  [DOWN]
+2026-08-10 00:42:40,344 | INFO |     Clover              : w=0.0060  [DOWN]
+2026-08-10 00:42:40,344 | INFO |     Corn                : w=0.0892  [DOWN]
+2026-08-10 00:42:40,344 | INFO |     Corn                : w=0.0892  [DOWN]
+2026-08-10 00:42:40,344 | INFO |     Pasture             : w=0.1291  [DOWN]
+2026-08-10 00:42:40,344 | INFO |     Pasture             : w=0.1291  [DOWN]
+2026-08-10 00:42:40,344 | INFO |     Rapeseed            : w=0.0071  [DOWN]
+2026-08-10 00:42:40,344 | INFO |     Rapeseed            : w=0.0071  [DOWN]
+2026-08-10 00:42:40,344 | INFO |     Soybean             : w=0.1739  [DOWN]
+2026-08-10 00:42:40,344 | INFO |     Soybean             : w=0.1739  [DOWN]
+2026-08-10 00:42:40,345 | INFO |     Wheat               : w=0.2208  [DOWN]
+2026-08-10 00:42:40,345 | INFO |     Wheat               : w=0.2208  [DOWN]
+2026-08-10 00:42:40,345 | INFO |   Source vs estimated target distribution:
+2026-08-10 00:42:40,345 | INFO |   Source vs estimated target distribution:
+2026-08-10 00:42:40,345 | INFO |     Alfalfa             : source=0.399  target_est=0.478  w=0.223
+2026-08-10 00:42:40,345 | INFO |     Alfalfa             : source=0.399  target_est=0.478  w=0.223
+2026-08-10 00:42:40,345 | INFO |     Beans               : source=0.030  target_est=0.024  w=0.151
+2026-08-10 00:42:40,345 | INFO |     Beans               : source=0.030  target_est=0.024  w=0.151
+2026-08-10 00:42:40,345 | INFO |     Clover              : source=0.005  target_est=0.000  w=0.006
+2026-08-10 00:42:40,345 | INFO |     Clover              : source=0.005  target_est=0.000  w=0.006
+2026-08-10 00:42:40,345 | INFO |     Corn                : source=0.053  target_est=0.026  w=0.089
+2026-08-10 00:42:40,345 | INFO |     Corn                : source=0.053  target_est=0.026  w=0.089
+2026-08-10 00:42:40,345 | INFO |     Pasture             : source=0.041  target_est=0.028  w=0.129
+2026-08-10 00:42:40,345 | INFO |     Pasture             : source=0.041  target_est=0.028  w=0.129
+2026-08-10 00:42:40,345 | INFO |     Rapeseed            : source=0.051  target_est=0.002  w=0.007
+2026-08-10 00:42:40,345 | INFO |     Rapeseed            : source=0.051  target_est=0.002  w=0.007
+2026-08-10 00:42:40,345 | INFO |     Soybean             : source=0.231  target_est=0.216  w=0.174
+2026-08-10 00:42:40,345 | INFO |     Soybean             : source=0.231  target_est=0.216  w=0.174
+2026-08-10 00:42:40,345 | INFO |     Wheat               : source=0.191  target_est=0.227  w=0.221
+2026-08-10 00:42:40,345 | INFO |     Wheat               : source=0.191  target_est=0.227  w=0.221
+2026-08-10 00:42:40,350 | INFO |   MLLS-corrected acc: 0.2786  F1=0.2244
+2026-08-10 00:42:40,350 | INFO |   MLLS-corrected acc: 0.2786  F1=0.2244
+2026-08-10 00:42:40,350 | INFO |   Delta accuracy:     +0.0020
+2026-08-10 00:42:40,350 | INFO |   Delta accuracy:     +0.0020
+2026-08-10 00:42:40,350 | INFO | 
+  *******************************************************
+2026-08-10 00:42:40,350 | INFO | 
+  *******************************************************
+2026-08-10 00:42:40,350 | INFO |   VERDICT: P(X|Y) failure. MLLS barely helps (27.9%). 2024 spectral phenology is OOD. Proceed to EDL uncertainty head to characterize the OOD regions, then use Fisher-LoRA adaptation.
+2026-08-10 00:42:40,350 | INFO |   VERDICT: P(X|Y) failure. MLLS barely helps (27.9%). 2024 spectral phenology is OOD. Proceed to EDL uncertainty head to characterize the OOD regions, then use Fisher-LoRA adaptation.
+2026-08-10 00:42:40,350 | INFO |   *******************************************************
+2026-08-10 00:42:40,350 | INFO |   *******************************************************
+2026-08-10 00:42:40,724 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/mlls_label_shift_dofa.png
+2026-08-10 00:42:40,724 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/mlls_label_shift_dofa.png
+2026-08-10 00:42:40,724 | INFO | 
+============================================================
+2026-08-10 00:42:40,724 | INFO | 
+============================================================
+2026-08-10 00:42:40,724 | INFO | MLLS Correction -- TERRAFM
+2026-08-10 00:42:40,724 | INFO | MLLS Correction -- TERRAFM
+2026-08-10 00:42:40,724 | INFO | ============================================================
+2026-08-10 00:42:40,724 | INFO | ============================================================
+2026-08-10 00:42:40,734 | INFO |   Train: (3927, 768), 3927 labels
+2026-08-10 00:42:40,734 | INFO |   Train: (3927, 768), 3927 labels
+2026-08-10 00:42:40,734 | INFO |   Test:  (1023, 768), 1023 labels
+2026-08-10 00:42:40,734 | INFO |   Test:  (1023, 768), 1023 labels
+2026-08-10 00:42:40,734 | INFO |   Classes (8): ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-08-10 00:42:40,734 | INFO |   Classes (8): ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-08-10 00:42:40,760 | INFO |   Fitting LogReg on full training data...
+2026-08-10 00:42:40,760 | INFO |   Fitting LogReg on full training data...
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+2026-08-10 00:43:50,142 | INFO |   Fit done in 69.4s
+2026-08-10 00:43:50,142 | INFO |   Fit done in 69.4s
+2026-08-10 00:43:50,154 | INFO |   Raw 2024 accuracy:  0.2678  F1=0.2234
+2026-08-10 00:43:50,154 | INFO |   Raw 2024 accuracy:  0.2678  F1=0.2234
+2026-08-10 00:43:50,154 | INFO |   Estimating confusion matrix via 5-fold CV on source data...
+2026-08-10 00:43:50,154 | INFO |   Estimating confusion matrix via 5-fold CV on source data...
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+2026-08-10 00:48:31,437 | INFO |   CV source accuracy: 0.6437
+2026-08-10 00:48:31,437 | INFO |   CV source accuracy: 0.6437
+2026-08-10 00:48:31,438 | INFO |   mu_target (mean test softmax): [0.247 0.095 0.008 0.079 0.073 0.07  0.234 0.194]
+2026-08-10 00:48:31,438 | INFO |   mu_target (mean test softmax): [0.247 0.095 0.008 0.079 0.073 0.07  0.234 0.194]
+2026-08-10 00:48:31,438 | INFO |   NNLS residual: 0.000000
+2026-08-10 00:48:31,438 | INFO |   NNLS residual: 0.000000
+2026-08-10 00:48:31,438 | INFO |   Importance weights w (clipped to 4 dec):
+2026-08-10 00:48:31,438 | INFO |   Importance weights w (clipped to 4 dec):
+2026-08-10 00:48:31,438 | INFO |     Alfalfa             : w=0.2277  [DOWN]
+2026-08-10 00:48:31,438 | INFO |     Alfalfa             : w=0.2277  [DOWN]
+2026-08-10 00:48:31,438 | INFO |     Beans               : w=0.1575  [DOWN]
+2026-08-10 00:48:31,438 | INFO |     Beans               : w=0.1575  [DOWN]
+2026-08-10 00:48:31,438 | INFO |     Clover              : w=0.0118  [DOWN]
+2026-08-10 00:48:31,438 | INFO |     Clover              : w=0.0118  [DOWN]
+2026-08-10 00:48:31,438 | INFO |     Corn                : w=0.0533  [DOWN]
+2026-08-10 00:48:31,438 | INFO |     Corn                : w=0.0533  [DOWN]
+2026-08-10 00:48:31,438 | INFO |     Pasture             : w=0.0915  [DOWN]
+2026-08-10 00:48:31,438 | INFO |     Pasture             : w=0.0915  [DOWN]
+2026-08-10 00:48:31,439 | INFO |     Rapeseed            : w=0.0750  [DOWN]
+2026-08-10 00:48:31,439 | INFO |     Rapeseed            : w=0.0750  [DOWN]
+2026-08-10 00:48:31,439 | INFO |     Soybean             : w=0.2032  [DOWN]
+2026-08-10 00:48:31,439 | INFO |     Soybean             : w=0.2032  [DOWN]
+2026-08-10 00:48:31,439 | INFO |     Wheat               : w=0.1800  [DOWN]
+2026-08-10 00:48:31,439 | INFO |     Wheat               : w=0.1800  [DOWN]
+2026-08-10 00:48:31,439 | INFO |   Source vs estimated target distribution:
+2026-08-10 00:48:31,439 | INFO |   Source vs estimated target distribution:
+2026-08-10 00:48:31,439 | INFO |     Alfalfa             : source=0.399  target_est=0.486  w=0.228
+2026-08-10 00:48:31,439 | INFO |     Alfalfa             : source=0.399  target_est=0.486  w=0.228
+2026-08-10 00:48:31,439 | INFO |     Beans               : source=0.030  target_est=0.025  w=0.157
+2026-08-10 00:48:31,439 | INFO |     Beans               : source=0.030  target_est=0.025  w=0.157
+2026-08-10 00:48:31,439 | INFO |     Clover              : source=0.005  target_est=0.000  w=0.012
+2026-08-10 00:48:31,439 | INFO |     Clover              : source=0.005  target_est=0.000  w=0.012
+2026-08-10 00:48:31,439 | INFO |     Corn                : source=0.053  target_est=0.015  w=0.053
+2026-08-10 00:48:31,439 | INFO |     Corn                : source=0.053  target_est=0.015  w=0.053
+2026-08-10 00:48:31,439 | INFO |     Pasture             : source=0.041  target_est=0.020  w=0.092
+2026-08-10 00:48:31,439 | INFO |     Pasture             : source=0.041  target_est=0.020  w=0.092
+2026-08-10 00:48:31,439 | INFO |     Rapeseed            : source=0.051  target_est=0.020  w=0.075
+2026-08-10 00:48:31,439 | INFO |     Rapeseed            : source=0.051  target_est=0.020  w=0.075
+2026-08-10 00:48:31,439 | INFO |     Soybean             : source=0.231  target_est=0.250  w=0.203
+2026-08-10 00:48:31,439 | INFO |     Soybean             : source=0.231  target_est=0.250  w=0.203
+2026-08-10 00:48:31,440 | INFO |     Wheat               : source=0.191  target_est=0.184  w=0.180
+2026-08-10 00:48:31,440 | INFO |     Wheat               : source=0.191  target_est=0.184  w=0.180
+2026-08-10 00:48:31,444 | INFO |   MLLS-corrected acc: 0.2698  F1=0.2126
+2026-08-10 00:48:31,444 | INFO |   MLLS-corrected acc: 0.2698  F1=0.2126
+2026-08-10 00:48:31,444 | INFO |   Delta accuracy:     +0.0020
+2026-08-10 00:48:31,444 | INFO |   Delta accuracy:     +0.0020
+2026-08-10 00:48:31,444 | INFO | 
+  *******************************************************
+2026-08-10 00:48:31,444 | INFO | 
+  *******************************************************
+2026-08-10 00:48:31,444 | INFO |   VERDICT: P(X|Y) failure. MLLS barely helps (27.0%). 2024 spectral phenology is OOD. Proceed to EDL uncertainty head to characterize the OOD regions, then use Fisher-LoRA adaptation.
+2026-08-10 00:48:31,444 | INFO |   VERDICT: P(X|Y) failure. MLLS barely helps (27.0%). 2024 spectral phenology is OOD. Proceed to EDL uncertainty head to characterize the OOD regions, then use Fisher-LoRA adaptation.
+2026-08-10 00:48:31,444 | INFO |   *******************************************************
+2026-08-10 00:48:31,444 | INFO |   *******************************************************
+2026-08-10 00:48:31,818 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/mlls_label_shift_terrafm.png
+2026-08-10 00:48:31,818 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/mlls_label_shift_terrafm.png
+2026-08-10 00:48:31,819 | INFO | 
+============================================================
+2026-08-10 00:48:31,819 | INFO | 
+============================================================
+2026-08-10 00:48:31,819 | INFO | MLLS Correction -- TERRAMIND
+2026-08-10 00:48:31,819 | INFO | MLLS Correction -- TERRAMIND
+2026-08-10 00:48:31,819 | INFO | ============================================================
+2026-08-10 00:48:31,819 | INFO | ============================================================
+2026-08-10 00:48:31,825 | INFO |   Train: (3927, 384), 3927 labels
+2026-08-10 00:48:31,825 | INFO |   Train: (3927, 384), 3927 labels
+2026-08-10 00:48:31,825 | INFO |   Test:  (1023, 384), 1023 labels
+2026-08-10 00:48:31,825 | INFO |   Test:  (1023, 384), 1023 labels
+2026-08-10 00:48:31,825 | INFO |   Classes (8): ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-08-10 00:48:31,825 | INFO |   Classes (8): ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-08-10 00:48:31,838 | INFO |   Fitting LogReg on full training data...
+2026-08-10 00:48:31,838 | INFO |   Fitting LogReg on full training data...
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+2026-08-10 00:48:33,944 | INFO |   Fit done in 2.1s
+2026-08-10 00:48:33,944 | INFO |   Fit done in 2.1s
+2026-08-10 00:48:33,949 | INFO |   Raw 2024 accuracy:  0.6931  F1=0.5309
+2026-08-10 00:48:33,949 | INFO |   Raw 2024 accuracy:  0.6931  F1=0.5309
+2026-08-10 00:48:33,950 | INFO |   Estimating confusion matrix via 5-fold CV on source data...
+2026-08-10 00:48:33,950 | INFO |   Estimating confusion matrix via 5-fold CV on source data...
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+2026-08-10 00:48:34,790 | INFO |   CV source accuracy: 0.9919
+2026-08-10 00:48:34,790 | INFO |   CV source accuracy: 0.9919
+2026-08-10 00:48:34,791 | INFO |   mu_target (mean test softmax): [0.14  0.113 0.035 0.018 0.045 0.165 0.277 0.206]
+2026-08-10 00:48:34,791 | INFO |   mu_target (mean test softmax): [0.14  0.113 0.035 0.018 0.045 0.165 0.277 0.206]
+2026-08-10 00:48:34,791 | INFO |   NNLS residual: 0.000000
+2026-08-10 00:48:34,791 | INFO |   NNLS residual: 0.000000
+2026-08-10 00:48:34,791 | INFO |   Importance weights w (clipped to 4 dec):
+2026-08-10 00:48:34,791 | INFO |   Importance weights w (clipped to 4 dec):
+2026-08-10 00:48:34,791 | INFO |     Alfalfa             : w=0.1390  [DOWN]
+2026-08-10 00:48:34,791 | INFO |     Alfalfa             : w=0.1390  [DOWN]
+2026-08-10 00:48:34,791 | INFO |     Beans               : w=0.1129  [DOWN]
+2026-08-10 00:48:34,791 | INFO |     Beans               : w=0.1129  [DOWN]
+2026-08-10 00:48:34,791 | INFO |     Clover              : w=0.0376  [DOWN]
+2026-08-10 00:48:34,791 | INFO |     Clover              : w=0.0376  [DOWN]
+2026-08-10 00:48:34,791 | INFO |     Corn                : w=0.0171  [DOWN]
+2026-08-10 00:48:34,791 | INFO |     Corn                : w=0.0171  [DOWN]
+2026-08-10 00:48:34,791 | INFO |     Pasture             : w=0.0451  [DOWN]
+2026-08-10 00:48:34,791 | INFO |     Pasture             : w=0.0451  [DOWN]
+2026-08-10 00:48:34,791 | INFO |     Rapeseed            : w=0.1661  [DOWN]
+2026-08-10 00:48:34,791 | INFO |     Rapeseed            : w=0.1661  [DOWN]
+2026-08-10 00:48:34,791 | INFO |     Soybean             : w=0.2750  [DOWN]
+2026-08-10 00:48:34,791 | INFO |     Soybean             : w=0.2750  [DOWN]
+2026-08-10 00:48:34,791 | INFO |     Wheat               : w=0.2072  [DOWN]
+2026-08-10 00:48:34,791 | INFO |     Wheat               : w=0.2072  [DOWN]
+2026-08-10 00:48:34,791 | INFO |   Source vs estimated target distribution:
+2026-08-10 00:48:34,791 | INFO |   Source vs estimated target distribution:
+2026-08-10 00:48:34,791 | INFO |     Alfalfa             : source=0.399  target_est=0.320  w=0.139
+2026-08-10 00:48:34,791 | INFO |     Alfalfa             : source=0.399  target_est=0.320  w=0.139
+2026-08-10 00:48:34,791 | INFO |     Beans               : source=0.030  target_est=0.019  w=0.113
+2026-08-10 00:48:34,791 | INFO |     Beans               : source=0.030  target_est=0.019  w=0.113
+2026-08-10 00:48:34,791 | INFO |     Clover              : source=0.005  target_est=0.001  w=0.038
+2026-08-10 00:48:34,791 | INFO |     Clover              : source=0.005  target_est=0.001  w=0.038
+2026-08-10 00:48:34,791 | INFO |     Corn                : source=0.053  target_est=0.005  w=0.017
+2026-08-10 00:48:34,791 | INFO |     Corn                : source=0.053  target_est=0.005  w=0.017
+2026-08-10 00:48:34,792 | INFO |     Pasture             : source=0.041  target_est=0.011  w=0.045
+2026-08-10 00:48:34,792 | INFO |     Pasture             : source=0.041  target_est=0.011  w=0.045
+2026-08-10 00:48:34,792 | INFO |     Rapeseed            : source=0.051  target_est=0.049  w=0.166
+2026-08-10 00:48:34,792 | INFO |     Rapeseed            : source=0.051  target_est=0.049  w=0.166
+2026-08-10 00:48:34,792 | INFO |     Soybean             : source=0.231  target_est=0.366  w=0.275
+2026-08-10 00:48:34,792 | INFO |     Soybean             : source=0.231  target_est=0.366  w=0.275
+2026-08-10 00:48:34,792 | INFO |     Wheat               : source=0.191  target_est=0.228  w=0.207
+2026-08-10 00:48:34,792 | INFO |     Wheat               : source=0.191  target_est=0.228  w=0.207
+2026-08-10 00:48:34,795 | INFO |   MLLS-corrected acc: 0.7253  F1=0.5539
+2026-08-10 00:48:34,795 | INFO |   MLLS-corrected acc: 0.7253  F1=0.5539
+2026-08-10 00:48:34,795 | INFO |   Delta accuracy:     +0.0322
+2026-08-10 00:48:34,795 | INFO |   Delta accuracy:     +0.0322
+2026-08-10 00:48:34,795 | INFO | 
+  *******************************************************
+2026-08-10 00:48:34,795 | INFO | 
+  *******************************************************
+2026-08-10 00:48:34,795 | INFO |   VERDICT: Pure P(Y) shift. MLLS correction recovers 72.5% accuracy. Crop planting mix changed in 2024, but spectral signatures are stable. Document this as a key finding: label shift explains the 2024 accuracy gap.
+2026-08-10 00:48:34,795 | INFO |   VERDICT: Pure P(Y) shift. MLLS correction recovers 72.5% accuracy. Crop planting mix changed in 2024, but spectral signatures are stable. Document this as a key finding: label shift explains the 2024 accuracy gap.
+2026-08-10 00:48:34,795 | INFO |   *******************************************************
+2026-08-10 00:48:34,795 | INFO |   *******************************************************
+2026-08-10 00:48:35,137 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/mlls_label_shift_terramind.png
+2026-08-10 00:48:35,137 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/mlls_label_shift_terramind.png
+2026-08-10 00:48:35,137 | INFO | 
+============================================================
+2026-08-10 00:48:35,137 | INFO | 
+============================================================
+2026-08-10 00:48:35,137 | INFO | MLLS Correction -- AGRIFM
+2026-08-10 00:48:35,137 | INFO | MLLS Correction -- AGRIFM
+2026-08-10 00:48:35,137 | INFO | ============================================================
+2026-08-10 00:48:35,137 | INFO | ============================================================
+2026-08-10 00:48:35,148 | INFO |   Train: (3927, 1024), 3927 labels
+2026-08-10 00:48:35,148 | INFO |   Train: (3927, 1024), 3927 labels
+2026-08-10 00:48:35,148 | INFO |   Test:  (1023, 1024), 1023 labels
+2026-08-10 00:48:35,148 | INFO |   Test:  (1023, 1024), 1023 labels
+2026-08-10 00:48:35,148 | INFO |   Classes (8): ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-08-10 00:48:35,148 | INFO |   Classes (8): ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-08-10 00:48:35,189 | INFO |   Fitting LogReg on full training data...
+2026-08-10 00:48:35,189 | INFO |   Fitting LogReg on full training data...
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+2026-08-10 00:51:29,971 | INFO |   Fit done in 174.8s
+2026-08-10 00:51:29,971 | INFO |   Fit done in 174.8s
+2026-08-10 00:51:29,991 | INFO |   Raw 2024 accuracy:  0.4995  F1=0.4482
+2026-08-10 00:51:29,991 | INFO |   Raw 2024 accuracy:  0.4995  F1=0.4482
+2026-08-10 00:51:29,992 | INFO |   Estimating confusion matrix via 5-fold CV on source data...
+2026-08-10 00:51:29,992 | INFO |   Estimating confusion matrix via 5-fold CV on source data...
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1184: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=-1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+2026-08-10 01:06:04,165 | INFO |   CV source accuracy: 0.8994
+2026-08-10 01:06:04,165 | INFO |   CV source accuracy: 0.8994
+2026-08-10 01:06:04,166 | INFO |   mu_target (mean test softmax): [0.244 0.067 0.04  0.031 0.06  0.143 0.2   0.214]
+2026-08-10 01:06:04,166 | INFO |   mu_target (mean test softmax): [0.244 0.067 0.04  0.031 0.06  0.143 0.2   0.214]
+2026-08-10 01:06:04,166 | INFO |   NNLS residual: 0.000000
+2026-08-10 01:06:04,166 | INFO |   NNLS residual: 0.000000
+2026-08-10 01:06:04,166 | INFO |   Importance weights w (clipped to 4 dec):
+2026-08-10 01:06:04,166 | INFO |   Importance weights w (clipped to 4 dec):
+2026-08-10 01:06:04,166 | INFO |     Alfalfa             : w=0.2542  [DOWN]
+2026-08-10 01:06:04,166 | INFO |     Alfalfa             : w=0.2542  [DOWN]
+2026-08-10 01:06:04,166 | INFO |     Beans               : w=0.0615  [DOWN]
+2026-08-10 01:06:04,166 | INFO |     Beans               : w=0.0615  [DOWN]
+2026-08-10 01:06:04,166 | INFO |     Clover              : w=0.0463  [DOWN]
+2026-08-10 01:06:04,166 | INFO |     Clover              : w=0.0463  [DOWN]
+2026-08-10 01:06:04,166 | INFO |     Corn                : w=0.0154  [DOWN]
+2026-08-10 01:06:04,166 | INFO |     Corn                : w=0.0154  [DOWN]
+2026-08-10 01:06:04,167 | INFO |     Pasture             : w=0.0490  [DOWN]
+2026-08-10 01:06:04,167 | INFO |     Pasture             : w=0.0490  [DOWN]
+2026-08-10 01:06:04,167 | INFO |     Rapeseed            : w=0.1344  [DOWN]
+2026-08-10 01:06:04,167 | INFO |     Rapeseed            : w=0.1344  [DOWN]
+2026-08-10 01:06:04,167 | INFO |     Soybean             : w=0.2177  [DOWN]
+2026-08-10 01:06:04,167 | INFO |     Soybean             : w=0.2177  [DOWN]
+2026-08-10 01:06:04,167 | INFO |     Wheat               : w=0.2216  [DOWN]
+2026-08-10 01:06:04,167 | INFO |     Wheat               : w=0.2216  [DOWN]
+2026-08-10 01:06:04,167 | INFO |   Source vs estimated target distribution:
+2026-08-10 01:06:04,167 | INFO |   Source vs estimated target distribution:
+2026-08-10 01:06:04,167 | INFO |     Alfalfa             : source=0.399  target_est=0.493  w=0.254
+2026-08-10 01:06:04,167 | INFO |     Alfalfa             : source=0.399  target_est=0.493  w=0.254
+2026-08-10 01:06:04,167 | INFO |     Beans               : source=0.030  target_est=0.009  w=0.061
+2026-08-10 01:06:04,167 | INFO |     Beans               : source=0.030  target_est=0.009  w=0.061
+2026-08-10 01:06:04,167 | INFO |     Clover              : source=0.005  target_est=0.001  w=0.046
+2026-08-10 01:06:04,167 | INFO |     Clover              : source=0.005  target_est=0.001  w=0.046
+2026-08-10 01:06:04,167 | INFO |     Corn                : source=0.053  target_est=0.004  w=0.015
+2026-08-10 01:06:04,167 | INFO |     Corn                : source=0.053  target_est=0.004  w=0.015
+2026-08-10 01:06:04,167 | INFO |     Pasture             : source=0.041  target_est=0.010  w=0.049
+2026-08-10 01:06:04,167 | INFO |     Pasture             : source=0.041  target_est=0.010  w=0.049
+2026-08-10 01:06:04,168 | INFO |     Rapeseed            : source=0.051  target_est=0.033  w=0.134
+2026-08-10 01:06:04,168 | INFO |     Rapeseed            : source=0.051  target_est=0.033  w=0.134
+2026-08-10 01:06:04,168 | INFO |     Soybean             : source=0.231  target_est=0.244  w=0.218
+2026-08-10 01:06:04,168 | INFO |     Soybean             : source=0.231  target_est=0.244  w=0.218
+2026-08-10 01:06:04,168 | INFO |     Wheat               : source=0.191  target_est=0.206  w=0.222
+2026-08-10 01:06:04,168 | INFO |     Wheat               : source=0.191  target_est=0.206  w=0.222
+2026-08-10 01:06:04,172 | INFO |   MLLS-corrected acc: 0.5112  F1=0.4347
+2026-08-10 01:06:04,172 | INFO |   MLLS-corrected acc: 0.5112  F1=0.4347
+2026-08-10 01:06:04,172 | INFO |   Delta accuracy:     +0.0117
+2026-08-10 01:06:04,172 | INFO |   Delta accuracy:     +0.0117
+2026-08-10 01:06:04,173 | INFO | 
+  *******************************************************
+2026-08-10 01:06:04,173 | INFO | 
+  *******************************************************
+2026-08-10 01:06:04,173 | INFO |   VERDICT: Mixed shift. MLLS correction improves from 50.0% to 51.1%. Both P(Y) and P(X|Y) contribute. Proceed to EDL uncertainty head to quantify P(X|Y) shift component.
+2026-08-10 01:06:04,173 | INFO |   VERDICT: Mixed shift. MLLS correction improves from 50.0% to 51.1%. Both P(Y) and P(X|Y) contribute. Proceed to EDL uncertainty head to quantify P(X|Y) shift component.
+2026-08-10 01:06:04,173 | INFO |   *******************************************************
+2026-08-10 01:06:04,173 | INFO |   *******************************************************
+2026-08-10 01:06:04,645 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/mlls_label_shift_agrifm.png
+2026-08-10 01:06:04,645 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/mlls_label_shift_agrifm.png
+2026-08-10 01:06:04,646 | INFO | 
+Results saved: /home/priyanka/crop_ml_experiments/results/results_json/mlls_correction_results.json
+2026-08-10 01:06:04,646 | INFO | 
+Results saved: /home/priyanka/crop_ml_experiments/results/results_json/mlls_correction_results.json
+2026-08-10 01:06:04,846 | INFO | Comparison plot saved: /home/priyanka/crop_ml_experiments/results/plots/mlls_accuracy_comparison.png
+2026-08-10 01:06:04,846 | INFO | Comparison plot saved: /home/priyanka/crop_ml_experiments/results/plots/mlls_accuracy_comparison.png
+
+===========================================================================
+MLLS CORRECTION SUMMARY -- 2024 Test Set
+===========================================================================
+Model          Raw Acc   MLLS Acc    Delta   F1 Raw   F1 MLLS Verdict
+---------------------------------------------------------------------------
+croma           0.6373     0.6500  +0.0127   0.5092    0.4923 PARTIAL_SHIFT
+prithvi         0.3646     0.3666  +0.0020   0.2942    0.2810 COVARIATE_SHIFT
+dofa            0.2766     0.2786  +0.0020   0.2205    0.2244 COVARIATE_SHIFT
+terrafm         0.2678     0.2698  +0.0020   0.2234    0.2126 COVARIATE_SHIFT
+terramind       0.6931     0.7253  +0.0322   0.5309    0.5539 PURE_LABEL_SHIFT
+agrifm          0.4995     0.5112  +0.0117   0.4482    0.4347 PARTIAL_SHIFT
+---------------------------------------------------------------------------
+
+VERDICT KEY:
+  PURE_LABEL_SHIFT  : corrected >= 70% -> crop mix changed, spectral stable
+  PARTIAL_SHIFT     : 50-70% -> both P(Y) and P(X|Y) contribute
+  COVARIATE_SHIFT   : < 50% -> 2024 spectral phenology is OOD
+===========================================================================
+
+2026-08-10 01:06:04,846 | INFO | Total time: 2826.6s
+2026-08-10 01:06:04,846 | INFO | Total time: 2826.6s

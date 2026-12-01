@@ -1,0 +1,1841 @@
+{
+  "run_id": "20260803_112415",
+  "models_requested": [
+    "prithvi",
+    "terrafm"
+  ],
+  "models_used": [
+    "prithvi",
+    "terrafm"
+  ],
+  "reference_model": "prithvi",
+  "n_classes": 8,
+  "class_names": [
+    "Alfalfa",
+    "Beans",
+    "Clover",
+    "Corn",
+    "Pasture",
+    "Rapeseed",
+    "Soybean",
+    "Wheat"
+  ],
+  "seed": 42,
+  "top_k": 2,
+  "sve_dim": 128,
+  "weight_temp": 0.02,
+  "discard_threshold": 0.6,
+  "inner_cv_folds": 5,
+  "temporal": {
+    "Year_2020": {
+      "Best_Single": {
+        "accuracy": 0.19850187265917604,
+        "f1_macro": 0.09148896767693569,
+        "f1_weighted": 0.2442818790414673,
+        "kappa": 0.020806635578261345
+      },
+      "Oracle_Single": {
+        "accuracy": 0.2209737827715356,
+        "f1_macro": 0.10372934257036115,
+        "f1_weighted": 0.2635719854864464,
+        "kappa": 0.061097137404221735
+      },
+      "TopK": {
+        "accuracy": 0.21722846441947566,
+        "f1_macro": 0.1012941769956758,
+        "f1_weighted": 0.25998191933473097,
+        "kappa": 0.04300892914988241
+      },
+      "Weighted": {
+        "accuracy": 0.19850187265917604,
+        "f1_macro": 0.09155658397697175,
+        "f1_weighted": 0.24439668324627262,
+        "kappa": 0.021123503109420683
+      },
+      "SVE": {
+        "accuracy": 0.19850187265917604,
+        "f1_macro": 0.08788495338530844,
+        "f1_weighted": 0.2395272550918849,
+        "kappa": 0.010254633639355526
+      },
+      "source_scores": {
+        "prithvi": 0.8271812460941474,
+        "terrafm": 0.6948618599851759
+      },
+      "best_single_model": "prithvi",
+      "oracle_single_model": "terrafm",
+      "selection_regret": 0.02247191011235955,
+      "top_k_models": [
+        "prithvi",
+        "terrafm"
+      ],
+      "top_k_effective": 2,
+      "weights": {
+        "prithvi": 0.998662973588127,
+        "terrafm": 0.0013370264118730284
+      },
+      "sve_dim_used": 128,
+      "sve_explained_variance": 0.9599932432174683,
+      "usable_models": [
+        "prithvi",
+        "terrafm"
+      ],
+      "prithvi": {
+        "accuracy": 0.19850187265917604,
+        "f1_macro": 0.09148896767693569,
+        "f1_weighted": 0.2442818790414673,
+        "kappa": 0.020806635578261345
+      },
+      "terrafm": {
+        "accuracy": 0.2209737827715356,
+        "f1_macro": 0.10372934257036115,
+        "f1_weighted": 0.2635719854864464,
+        "kappa": 0.061097137404221735
+      }
+    },
+    "Year_2021": {
+      "Best_Single": {
+        "accuracy": 0.17533129459734964,
+        "f1_macro": 0.09012280129075631,
+        "f1_weighted": 0.22339738379757745,
+        "kappa": 0.03556937121080472
+      },
+      "Oracle_Single": {
+        "accuracy": 0.2640163098878695,
+        "f1_macro": 0.131347742841471,
+        "f1_weighted": 0.3174839912921902,
+        "kappa": 0.08521426910856811
+      },
+      "TopK": {
+        "accuracy": 0.23139653414882771,
+        "f1_macro": 0.11122332371922569,
+        "f1_weighted": 0.288371288610861,
+        "kappa": 0.06471603517711844
+      },
+      "Weighted": {
+        "accuracy": 0.17533129459734964,
+        "f1_macro": 0.09012280129075631,
+        "f1_weighted": 0.22339738379757745,
+        "kappa": 0.03556937121080472
+      },
+      "SVE": {
+        "accuracy": 0.18042813455657492,
+        "f1_macro": 0.1071879382797384,
+        "f1_weighted": 0.2197515665878,
+        "kappa": 0.050664586786259735
+      },
+      "source_scores": {
+        "prithvi": 0.8178339437331055,
+        "terrafm": 0.659356904399643
+      },
+      "best_single_model": "prithvi",
+      "oracle_single_model": "terrafm",
+      "selection_regret": 0.08868501529051986,
+      "top_k_models": [
+        "prithvi",
+        "terrafm"
+      ],
+      "top_k_effective": 2,
+      "weights": {
+        "prithvi": 0.999638125794942,
+        "terrafm": 0.0003618742050579619
+      },
+      "sve_dim_used": 128,
+      "sve_explained_variance": 0.9599505662918091,
+      "usable_models": [
+        "prithvi",
+        "terrafm"
+      ],
+      "prithvi": {
+        "accuracy": 0.17533129459734964,
+        "f1_macro": 0.09012280129075631,
+        "f1_weighted": 0.22339738379757745,
+        "kappa": 0.03556937121080472
+      },
+      "terrafm": {
+        "accuracy": 0.2640163098878695,
+        "f1_macro": 0.131347742841471,
+        "f1_weighted": 0.3174839912921902,
+        "kappa": 0.08521426910856811
+      }
+    },
+    "Year_2022": {
+      "Best_Single": {
+        "accuracy": 0.46530612244897956,
+        "f1_macro": 0.32467007783646507,
+        "f1_weighted": 0.5022275959924902,
+        "kappa": 0.34092599606638774
+      },
+      "Oracle_Single": {
+        "accuracy": 0.46530612244897956,
+        "f1_macro": 0.32467007783646507,
+        "f1_weighted": 0.5022275959924902,
+        "kappa": 0.34092599606638774
+      },
+      "TopK": {
+        "accuracy": 0.4965986394557823,
+        "f1_macro": 0.3406172165203607,
+        "f1_weighted": 0.5279187955114476,
+        "kappa": 0.3700325929083206
+      },
+      "Weighted": {
+        "accuracy": 0.46530612244897956,
+        "f1_macro": 0.32467007783646507,
+        "f1_weighted": 0.5022275959924902,
+        "kappa": 0.34092599606638774
+      },
+      "SVE": {
+        "accuracy": 0.4666666666666667,
+        "f1_macro": 0.36812041288576935,
+        "f1_weighted": 0.5045990504358849,
+        "kappa": 0.34406822491821343
+      },
+      "source_scores": {
+        "prithvi": 0.7997627520759194,
+        "terrafm": 0.6474495848161329
+      },
+      "best_single_model": "prithvi",
+      "oracle_single_model": "prithvi",
+      "selection_regret": 0.0,
+      "top_k_models": [
+        "prithvi",
+        "terrafm"
+      ],
+      "top_k_effective": 2,
+      "weights": {
+        "prithvi": 0.9995075663946342,
+        "terrafm": 0.0004924336053658372
+      },
+      "sve_dim_used": 128,
+      "sve_explained_variance": 0.9602988958358765,
+      "usable_models": [
+        "prithvi",
+        "terrafm"
+      ],
+      "prithvi": {
+        "accuracy": 0.46530612244897956,
+        "f1_macro": 0.32467007783646507,
+        "f1_weighted": 0.5022275959924902,
+        "kappa": 0.34092599606638774
+      },
+      "terrafm": {
+        "accuracy": 0.4312925170068027,
+        "f1_macro": 0.3172314095893216,
+        "f1_weighted": 0.4653214067208102,
+        "kappa": 0.28420321797518244
+      }
+    },
+    "Year_2023": {
+      "Best_Single": {
+        "accuracy": 0.44964539007092197,
+        "f1_macro": 0.2225769977072909,
+        "f1_weighted": 0.5199582953712418,
+        "kappa": 0.20151383682176016
+      },
+      "Oracle_Single": {
+        "accuracy": 0.44964539007092197,
+        "f1_macro": 0.2225769977072909,
+        "f1_weighted": 0.5199582953712418,
+        "kappa": 0.20151383682176016
+      },
+      "TopK": {
+        "accuracy": 0.4702127659574468,
+        "f1_macro": 0.22210958090666108,
+        "f1_weighted": 0.5408389519941329,
+        "kappa": 0.2117634908803535
+      },
+      "Weighted": {
+        "accuracy": 0.44964539007092197,
+        "f1_macro": 0.2225769977072909,
+        "f1_weighted": 0.5199582953712418,
+        "kappa": 0.20151383682176016
+      },
+      "SVE": {
+        "accuracy": 0.5198581560283688,
+        "f1_macro": 0.23218311225971267,
+        "f1_weighted": 0.5844065732302849,
+        "kappa": 0.2541005831575839
+      },
+      "source_scores": {
+        "prithvi": 0.803954802259887,
+        "terrafm": 0.6451977401129945
+      },
+      "best_single_model": "prithvi",
+      "oracle_single_model": "prithvi",
+      "selection_regret": 0.0,
+      "top_k_models": [
+        "prithvi",
+        "terrafm"
+      ],
+      "top_k_effective": 2,
+      "weights": {
+        "prithvi": 0.9996431553466917,
+        "terrafm": 0.0003568446533083504
+      },
+      "sve_dim_used": 128,
+      "sve_explained_variance": 0.9600313305854797,
+      "usable_models": [
+        "prithvi",
+        "terrafm"
+      ],
+      "prithvi": {
+        "accuracy": 0.44964539007092197,
+        "f1_macro": 0.2225769977072909,
+        "f1_weighted": 0.5199582953712418,
+        "kappa": 0.20151383682176016
+      },
+      "terrafm": {
+        "accuracy": 0.41418439716312055,
+        "f1_macro": 0.21156362443617674,
+        "f1_weighted": 0.49357456068174216,
+        "kappa": 0.16709813804604967
+      }
+    },
+    "Year_2024": {
+      "Best_Single": {
+        "accuracy": 0.364613880742913,
+        "f1_macro": 0.29419297740995964,
+        "f1_weighted": 0.3459313788016784,
+        "kappa": 0.25972724742554965
+      },
+      "Oracle_Single": {
+        "accuracy": 0.364613880742913,
+        "f1_macro": 0.29419297740995964,
+        "f1_weighted": 0.3459313788016784,
+        "kappa": 0.25972724742554965
+      },
+      "TopK": {
+        "accuracy": 0.34310850439882695,
+        "f1_macro": 0.27448891517329643,
+        "f1_weighted": 0.32346004193228073,
+        "kappa": 0.23128377675723
+      },
+      "Weighted": {
+        "accuracy": 0.364613880742913,
+        "f1_macro": 0.29419297740995964,
+        "f1_weighted": 0.3459313788016784,
+        "kappa": 0.25972724742554965
+      },
+      "SVE": {
+        "accuracy": 0.3333333333333333,
+        "f1_macro": 0.2731819124070725,
+        "f1_weighted": 0.3239149070091845,
+        "kappa": 0.2201854960757006
+      },
+      "source_scores": {
+        "prithvi": 0.7891547948979757,
+        "terrafm": 0.6432427351258488
+      },
+      "best_single_model": "prithvi",
+      "oracle_single_model": "prithvi",
+      "selection_regret": 0.0,
+      "top_k_models": [
+        "prithvi",
+        "terrafm"
+      ],
+      "top_k_effective": 2,
+      "weights": {
+        "prithvi": 0.9993219444045424,
+        "terrafm": 0.0006780555954577145
+      },
+      "sve_dim_used": 128,
+      "sve_explained_variance": 0.9604111313819885,
+      "usable_models": [
+        "prithvi",
+        "terrafm"
+      ],
+      "prithvi": {
+        "accuracy": 0.364613880742913,
+        "f1_macro": 0.29419297740995964,
+        "f1_weighted": 0.3459313788016784,
+        "kappa": 0.25972724742554965
+      },
+      "terrafm": {
+        "accuracy": 0.2678396871945259,
+        "f1_macro": 0.22341321205781176,
+        "f1_weighted": 0.25188111974090427,
+        "kappa": 0.139674947368421
+      }
+    }
+  },
+  "temporal_agg": {
+    "prithvi": {
+      "accuracy": 0.3306797121038681,
+      "f1_macro": 0.2046103643842815,
+      "f1_weighted": 0.367159306600891,
+      "kappa": 0.1717086174205527,
+      "accuracy_std": 0.12250121857340082,
+      "f1_macro_std": 0.0986570136987806,
+      "f1_weighted_std": 0.12474610321672616,
+      "kappa_std": 0.12535984528529714,
+      "n_folds": 5
+    },
+    "terrafm": {
+      "accuracy": 0.3196613388047708,
+      "f1_macro": 0.19745706629902843,
+      "f1_weighted": 0.3583666127844186,
+      "kappa": 0.1474575419804886,
+      "accuracy_std": 0.08592696322200513,
+      "f1_macro_std": 0.07533118695350854,
+      "f1_weighted_std": 0.10170259333364115,
+      "kappa_std": 0.07807438272869911,
+      "n_folds": 5
+    },
+    "Best_Single": {
+      "accuracy": 0.3306797121038681,
+      "f1_macro": 0.2046103643842815,
+      "f1_weighted": 0.367159306600891,
+      "kappa": 0.1717086174205527,
+      "accuracy_std": 0.12250121857340082,
+      "f1_macro_std": 0.0986570136987806,
+      "f1_weighted_std": 0.12474610321672616,
+      "kappa_std": 0.12535984528529714,
+      "n_folds": 5
+    },
+    "Oracle_Single": {
+      "accuracy": 0.35291109718444397,
+      "f1_macro": 0.21530342767310956,
+      "f1_weighted": 0.3898346493888094,
+      "kappa": 0.18969569736529748,
+      "accuracy_std": 0.09740314000120605,
+      "f1_macro_std": 0.08687331411744766,
+      "f1_weighted_std": 0.10263402250813428,
+      "kappa_std": 0.1052317900103419,
+      "n_folds": 5
+    },
+    "TopK": {
+      "accuracy": 0.3517089816760719,
+      "f1_macro": 0.20994664266304394,
+      "f1_weighted": 0.38811419947669057,
+      "kappa": 0.18416096497458098,
+      "accuracy_std": 0.1163359124101601,
+      "f1_macro_std": 0.09267156292907516,
+      "f1_weighted_std": 0.12117496826828503,
+      "kappa_std": 0.11976786661638263,
+      "n_folds": 5
+    },
+    "Weighted": {
+      "accuracy": 0.3306797121038681,
+      "f1_macro": 0.20462388764428874,
+      "f1_weighted": 0.3671822674418521,
+      "kappa": 0.17177199092678458,
+      "accuracy_std": 0.12250121857340082,
+      "f1_macro_std": 0.09864151024470136,
+      "f1_weighted_std": 0.1247234927285761,
+      "kappa_std": 0.12528360028106408,
+      "n_folds": 5
+    },
+    "SVE": {
+      "accuracy": 0.33975763264882397,
+      "f1_macro": 0.21371166584352025,
+      "f1_weighted": 0.3744398704710078,
+      "kappa": 0.17585470491542263,
+      "accuracy_std": 0.1370565224651523,
+      "f1_macro_std": 0.10478514381754465,
+      "f1_weighted_std": 0.14540294734031306,
+      "kappa_std": 0.12607884366724248,
+      "n_folds": 5
+    }
+  },
+  "temporal_fusion_stats": {
+    "TopK": {
+      "n_folds": 5,
+      "per_fold_delta": {
+        "Year_2020": 0.018726591760299616,
+        "Year_2021": 0.056065239551478074,
+        "Year_2022": 0.031292517006802745,
+        "Year_2023": 0.020567375886524852,
+        "Year_2024": -0.021505376344086058
+      },
+      "mean_delta": 0.021029269572203847,
+      "std_delta": 0.028051582907203602,
+      "wins": 4,
+      "ties": 0,
+      "losses": 1,
+      "t_stat": 1.6763002799581883,
+      "p_value_paired_t": 0.16898691246211522
+    },
+    "Weighted": {
+      "n_folds": 5,
+      "per_fold_delta": {
+        "Year_2020": 0.0,
+        "Year_2021": 0.0,
+        "Year_2022": 0.0,
+        "Year_2023": 0.0,
+        "Year_2024": 0.0
+      },
+      "mean_delta": 0.0,
+      "std_delta": 0.0,
+      "wins": 0,
+      "ties": 5,
+      "losses": 0
+    },
+    "SVE": {
+      "n_folds": 5,
+      "per_fold_delta": {
+        "Year_2020": 0.0,
+        "Year_2021": 0.0050968399592252744,
+        "Year_2022": 0.0013605442176871096,
+        "Year_2023": 0.07021276595744685,
+        "Year_2024": -0.031280547409579695
+      },
+      "mean_delta": 0.009077920544955908,
+      "std_delta": 0.0371621137742249,
+      "wins": 3,
+      "ties": 1,
+      "losses": 1,
+      "t_stat": 0.5462242421458364,
+      "p_value_paired_t": 0.6139494320327503
+    }
+  },
+  "temporal_per_class": {
+    "prithvi": {
+      "Alfalfa": {
+        "precision": 0.5715350223546944,
+        "recall": 0.4676829268292683,
+        "f1-score": 0.5144198524480215,
+        "support": 1640.0
+      },
+      "Beans": {
+        "precision": 0.18670886075949367,
+        "recall": 0.3597560975609756,
+        "f1-score": 0.24583333333333332,
+        "support": 164.0
+      },
+      "Clover": {
+        "precision": 0.05194805194805195,
+        "recall": 0.05714285714285714,
+        "f1-score": 0.05442176870748299,
+        "support": 70.0
+      },
+      "Corn": {
+        "precision": 0.012244897959183673,
+        "recall": 0.02666666666666667,
+        "f1-score": 0.016783216783216783,
+        "support": 225.0
+      },
+      "Pasture": {
+        "precision": 0.29314420803782504,
+        "recall": 0.5367965367965368,
+        "f1-score": 0.37920489296636084,
+        "support": 231.0
+      },
+      "Rapeseed": {
+        "precision": 0.06947890818858561,
+        "recall": 0.055666003976143144,
+        "f1-score": 0.06181015452538632,
+        "support": 503.0
+      },
+      "Soybean": {
+        "precision": 0.4128329297820823,
+        "recall": 0.2761133603238866,
+        "f1-score": 0.3309073265405143,
+        "support": 1235.0
+      },
+      "Wheat": {
+        "precision": 0.3271202236719478,
+        "recall": 0.3979591836734694,
+        "f1-score": 0.359079283887468,
+        "support": 882.0
+      },
+      "accuracy": 0.3393939393939394,
+      "macro avg": {
+        "precision": 0.24062663783773305,
+        "recall": 0.27222295412122544,
+        "f1-score": 0.245307478648973,
+        "support": 4950.0
+      },
+      "weighted avg": {
+        "precision": 0.37886102301789126,
+        "recall": 0.3393939393939394,
+        "f1-score": 0.3506295529161515,
+        "support": 4950.0
+      }
+    },
+    "terrafm": {
+      "Alfalfa": {
+        "precision": 0.5495495495495496,
+        "recall": 0.44634146341463415,
+        "f1-score": 0.49259757738896365,
+        "support": 1640.0
+      },
+      "Beans": {
+        "precision": 0.16304347826086957,
+        "recall": 0.27439024390243905,
+        "f1-score": 0.20454545454545456,
+        "support": 164.0
+      },
+      "Clover": {
+        "precision": 0.109375,
+        "recall": 0.1,
+        "f1-score": 0.1044776119402985,
+        "support": 70.0
+      },
+      "Corn": {
+        "precision": 0.026143790849673203,
+        "recall": 0.035555555555555556,
+        "f1-score": 0.030131826741996232,
+        "support": 225.0
+      },
+      "Pasture": {
+        "precision": 0.23976608187134502,
+        "recall": 0.354978354978355,
+        "f1-score": 0.2862129144851658,
+        "support": 231.0
+      },
+      "Rapeseed": {
+        "precision": 0.10672853828306264,
+        "recall": 0.09145129224652088,
+        "f1-score": 0.09850107066381156,
+        "support": 503.0
+      },
+      "Soybean": {
+        "precision": 0.36807511737089205,
+        "recall": 0.3174089068825911,
+        "f1-score": 0.3408695652173913,
+        "support": 1235.0
+      },
+      "Wheat": {
+        "precision": 0.263668430335097,
+        "recall": 0.33900226757369617,
+        "f1-score": 0.29662698412698413,
+        "support": 882.0
+      },
+      "accuracy": 0.32545454545454544,
+      "macro avg": {
+        "precision": 0.22829374831506113,
+        "recall": 0.24489101056922397,
+        "f1-score": 0.23174537563875822,
+        "support": 4950.0
+      },
+      "weighted avg": {
+        "precision": 0.3510581292554523,
+        "recall": 0.32545454545454544,
+        "f1-score": 0.3340926687170856,
+        "support": 4950.0
+      }
+    },
+    "Best_Single": {
+      "Alfalfa": {
+        "precision": 0.5715350223546944,
+        "recall": 0.4676829268292683,
+        "f1-score": 0.5144198524480215,
+        "support": 1640.0
+      },
+      "Beans": {
+        "precision": 0.18670886075949367,
+        "recall": 0.3597560975609756,
+        "f1-score": 0.24583333333333332,
+        "support": 164.0
+      },
+      "Clover": {
+        "precision": 0.05194805194805195,
+        "recall": 0.05714285714285714,
+        "f1-score": 0.05442176870748299,
+        "support": 70.0
+      },
+      "Corn": {
+        "precision": 0.012244897959183673,
+        "recall": 0.02666666666666667,
+        "f1-score": 0.016783216783216783,
+        "support": 225.0
+      },
+      "Pasture": {
+        "precision": 0.29314420803782504,
+        "recall": 0.5367965367965368,
+        "f1-score": 0.37920489296636084,
+        "support": 231.0
+      },
+      "Rapeseed": {
+        "precision": 0.06947890818858561,
+        "recall": 0.055666003976143144,
+        "f1-score": 0.06181015452538632,
+        "support": 503.0
+      },
+      "Soybean": {
+        "precision": 0.4128329297820823,
+        "recall": 0.2761133603238866,
+        "f1-score": 0.3309073265405143,
+        "support": 1235.0
+      },
+      "Wheat": {
+        "precision": 0.3271202236719478,
+        "recall": 0.3979591836734694,
+        "f1-score": 0.359079283887468,
+        "support": 882.0
+      },
+      "accuracy": 0.3393939393939394,
+      "macro avg": {
+        "precision": 0.24062663783773305,
+        "recall": 0.27222295412122544,
+        "f1-score": 0.245307478648973,
+        "support": 4950.0
+      },
+      "weighted avg": {
+        "precision": 0.37886102301789126,
+        "recall": 0.3393939393939394,
+        "f1-score": 0.3506295529161515,
+        "support": 4950.0
+      }
+    },
+    "Oracle_Single": {
+      "Alfalfa": {
+        "precision": 0.585511575802838,
+        "recall": 0.47804878048780486,
+        "f1-score": 0.5263511245384357,
+        "support": 1640.0
+      },
+      "Beans": {
+        "precision": 0.16857142857142857,
+        "recall": 0.3597560975609756,
+        "f1-score": 0.22957198443579765,
+        "support": 164.0
+      },
+      "Clover": {
+        "precision": 0.041237113402061855,
+        "recall": 0.05714285714285714,
+        "f1-score": 0.04790419161676647,
+        "support": 70.0
+      },
+      "Corn": {
+        "precision": 0.02654867256637168,
+        "recall": 0.04,
+        "f1-score": 0.031914893617021274,
+        "support": 225.0
+      },
+      "Pasture": {
+        "precision": 0.2719298245614035,
+        "recall": 0.5367965367965368,
+        "f1-score": 0.3609898107714702,
+        "support": 231.0
+      },
+      "Rapeseed": {
+        "precision": 0.0855614973262032,
+        "recall": 0.0636182902584493,
+        "f1-score": 0.07297605473204105,
+        "support": 503.0
+      },
+      "Soybean": {
+        "precision": 0.4261954261954262,
+        "recall": 0.3319838056680162,
+        "f1-score": 0.3732362312243969,
+        "support": 1235.0
+      },
+      "Wheat": {
+        "precision": 0.3514036786060019,
+        "recall": 0.41156462585034015,
+        "f1-score": 0.37911227154046995,
+        "support": 882.0
+      },
+      "accuracy": 0.3606060606060606,
+      "macro avg": {
+        "precision": 0.2446199021289669,
+        "recall": 0.28486387422062254,
+        "f1-score": 0.2527570703095499,
+        "support": 4950.0
+      },
+      "weighted avg": {
+        "precision": 0.39169441745021333,
+        "recall": 0.3606060606060606,
+        "f1-score": 0.36905437677712316,
+        "support": 4950.0
+      }
+    },
+    "TopK": {
+      "Alfalfa": {
+        "precision": 0.58004158004158,
+        "recall": 0.5103658536585366,
+        "f1-score": 0.5429776192020759,
+        "support": 1640.0
+      },
+      "Beans": {
+        "precision": 0.1702127659574468,
+        "recall": 0.34146341463414637,
+        "f1-score": 0.22718052738336714,
+        "support": 164.0
+      },
+      "Clover": {
+        "precision": 0.08771929824561403,
+        "recall": 0.07142857142857142,
+        "f1-score": 0.07874015748031496,
+        "support": 70.0
+      },
+      "Corn": {
+        "precision": 0.0113314447592068,
+        "recall": 0.017777777777777778,
+        "f1-score": 0.01384083044982699,
+        "support": 225.0
+      },
+      "Pasture": {
+        "precision": 0.2853333333333333,
+        "recall": 0.46320346320346323,
+        "f1-score": 0.35313531353135313,
+        "support": 231.0
+      },
+      "Rapeseed": {
+        "precision": 0.10079575596816977,
+        "recall": 0.07554671968190854,
+        "f1-score": 0.08636363636363636,
+        "support": 503.0
+      },
+      "Soybean": {
+        "precision": 0.4351648351648352,
+        "recall": 0.32064777327935223,
+        "f1-score": 0.36923076923076925,
+        "support": 1235.0
+      },
+      "Wheat": {
+        "precision": 0.3047016274864376,
+        "recall": 0.3820861678004535,
+        "f1-score": 0.33903420523138833,
+        "support": 882.0
+      },
+      "accuracy": 0.3595959595959596,
+      "macro avg": {
+        "precision": 0.24691258011957795,
+        "recall": 0.2728149676830262,
+        "f1-score": 0.2513128823590915,
+        "support": 4950.0
+      },
+      "weighted avg": {
+        "precision": 0.3859920571629951,
+        "recall": 0.3595959595959596,
+        "f1-score": 0.3669515627046154,
+        "support": 4950.0
+      }
+    },
+    "Weighted": {
+      "Alfalfa": {
+        "precision": 0.5715350223546944,
+        "recall": 0.4676829268292683,
+        "f1-score": 0.5144198524480215,
+        "support": 1640.0
+      },
+      "Beans": {
+        "precision": 0.18670886075949367,
+        "recall": 0.3597560975609756,
+        "f1-score": 0.24583333333333332,
+        "support": 164.0
+      },
+      "Clover": {
+        "precision": 0.05194805194805195,
+        "recall": 0.05714285714285714,
+        "f1-score": 0.05442176870748299,
+        "support": 70.0
+      },
+      "Corn": {
+        "precision": 0.012244897959183673,
+        "recall": 0.02666666666666667,
+        "f1-score": 0.016783216783216783,
+        "support": 225.0
+      },
+      "Pasture": {
+        "precision": 0.29245283018867924,
+        "recall": 0.5367965367965368,
+        "f1-score": 0.3786259541984733,
+        "support": 231.0
+      },
+      "Rapeseed": {
+        "precision": 0.06965174129353234,
+        "recall": 0.055666003976143144,
+        "f1-score": 0.061878453038674036,
+        "support": 503.0
+      },
+      "Soybean": {
+        "precision": 0.4128329297820823,
+        "recall": 0.2761133603238866,
+        "f1-score": 0.3309073265405143,
+        "support": 1235.0
+      },
+      "Wheat": {
+        "precision": 0.3271202236719478,
+        "recall": 0.3979591836734694,
+        "f1-score": 0.359079283887468,
+        "support": 882.0
+      },
+      "accuracy": 0.3393939393939394,
+      "macro avg": {
+        "precision": 0.2405618197447082,
+        "recall": 0.27222295412122544,
+        "f1-score": 0.24524364861714804,
+        "support": 4950.0
+      },
+      "weighted avg": {
+        "precision": 0.37884632135498936,
+        "recall": 0.3393939393939394,
+        "f1-score": 0.3506094760064145,
+        "support": 4950.0
+      }
+    },
+    "SVE": {
+      "Alfalfa": {
+        "precision": 0.61698956780924,
+        "recall": 0.5048780487804878,
+        "f1-score": 0.5553319919517102,
+        "support": 1640.0
+      },
+      "Beans": {
+        "precision": 0.19718309859154928,
+        "recall": 0.4268292682926829,
+        "f1-score": 0.2697495183044316,
+        "support": 164.0
+      },
+      "Clover": {
+        "precision": 0.11290322580645161,
+        "recall": 0.1,
+        "f1-score": 0.10606060606060606,
+        "support": 70.0
+      },
+      "Corn": {
+        "precision": 0.01937984496124031,
+        "recall": 0.044444444444444446,
+        "f1-score": 0.02699055330634278,
+        "support": 225.0
+      },
+      "Pasture": {
+        "precision": 0.2786458333333333,
+        "recall": 0.46320346320346323,
+        "f1-score": 0.34796747967479674,
+        "support": 231.0
+      },
+      "Rapeseed": {
+        "precision": 0.1187648456057007,
+        "recall": 0.09940357852882704,
+        "f1-score": 0.10822510822510822,
+        "support": 503.0
+      },
+      "Soybean": {
+        "precision": 0.43285371702637887,
+        "recall": 0.2923076923076923,
+        "f1-score": 0.3489608506524891,
+        "support": 1235.0
+      },
+      "Wheat": {
+        "precision": 0.3088803088803089,
+        "recall": 0.36281179138321995,
+        "f1-score": 0.33368091762252344,
+        "support": 882.0
+      },
+      "accuracy": 0.35414141414141415,
+      "macro avg": {
+        "precision": 0.26070005525177536,
+        "recall": 0.2867347858676022,
+        "f1-score": 0.26212087822475105,
+        "support": 4950.0
+      },
+      "weighted avg": {
+        "precision": 0.4015307652724396,
+        "recall": 0.35414141414141415,
+        "f1-score": 0.3694083720933128,
+        "support": 4950.0
+      }
+    }
+  },
+  "spatial": {
+    "Fold_0": {
+      "Best_Single": {
+        "accuracy": 0.4797570850202429,
+        "f1_macro": 0.3645542797602338,
+        "f1_weighted": 0.4693843321177146,
+        "kappa": 0.3428275270364527
+      },
+      "Oracle_Single": {
+        "accuracy": 0.5111336032388664,
+        "f1_macro": 0.4167040916578256,
+        "f1_weighted": 0.5046317796701201,
+        "kappa": 0.38683767909984623
+      },
+      "TopK": {
+        "accuracy": 0.555668016194332,
+        "f1_macro": 0.43855946494370396,
+        "f1_weighted": 0.5390680216665162,
+        "kappa": 0.4353300803524467
+      },
+      "Weighted": {
+        "accuracy": 0.4797570850202429,
+        "f1_macro": 0.3645542797602338,
+        "f1_weighted": 0.4693843321177146,
+        "kappa": 0.3428275270364527
+      },
+      "SVE": {
+        "accuracy": 0.5313765182186235,
+        "f1_macro": 0.41680487914326425,
+        "f1_weighted": 0.5266380559008517,
+        "kappa": 0.41618519979120483
+      },
+      "source_scores": {
+        "prithvi": 0.7993529239430879,
+        "terrafm": 0.6489157017845543
+      },
+      "best_single_model": "prithvi",
+      "oracle_single_model": "terrafm",
+      "selection_regret": 0.03137651821862347,
+      "top_k_models": [
+        "prithvi",
+        "terrafm"
+      ],
+      "top_k_effective": 2,
+      "weights": {
+        "prithvi": 0.9994591681204542,
+        "terrafm": 0.0005408318795458645
+      },
+      "sve_dim_used": 128,
+      "sve_explained_variance": 0.959661602973938,
+      "usable_models": [
+        "prithvi",
+        "terrafm"
+      ],
+      "prithvi": {
+        "accuracy": 0.4797570850202429,
+        "f1_macro": 0.3645542797602338,
+        "f1_weighted": 0.4693843321177146,
+        "kappa": 0.3428275270364527
+      },
+      "terrafm": {
+        "accuracy": 0.5111336032388664,
+        "f1_macro": 0.4167040916578256,
+        "f1_weighted": 0.5046317796701201,
+        "kappa": 0.38683767909984623
+      }
+    },
+    "Fold_1": {
+      "Best_Single": {
+        "accuracy": 0.5230923694779116,
+        "f1_macro": 0.4363460346756298,
+        "f1_weighted": 0.522810799012623,
+        "kappa": 0.4062909814207103
+      },
+      "Oracle_Single": {
+        "accuracy": 0.5502008032128514,
+        "f1_macro": 0.43901279270524046,
+        "f1_weighted": 0.5464716882568728,
+        "kappa": 0.42806531371888035
+      },
+      "TopK": {
+        "accuracy": 0.5953815261044176,
+        "f1_macro": 0.4832448417359219,
+        "f1_weighted": 0.5930174124074303,
+        "kappa": 0.4895321716260934
+      },
+      "Weighted": {
+        "accuracy": 0.5230923694779116,
+        "f1_macro": 0.4363460346756298,
+        "f1_weighted": 0.522810799012623,
+        "kappa": 0.4062909814207103
+      },
+      "SVE": {
+        "accuracy": 0.5672690763052208,
+        "f1_macro": 0.4879929476765237,
+        "f1_weighted": 0.5698565381273276,
+        "kappa": 0.46022640826165084
+      },
+      "source_scores": {
+        "prithvi": 0.7969165773176078,
+        "terrafm": 0.637069244186977
+      },
+      "best_single_model": "prithvi",
+      "oracle_single_model": "terrafm",
+      "selection_regret": 0.027108433734939763,
+      "top_k_models": [
+        "prithvi",
+        "terrafm"
+      ],
+      "top_k_effective": 2,
+      "weights": {
+        "prithvi": 0.9996620811001482,
+        "terrafm": 0.0003379188998517272
+      },
+      "sve_dim_used": 128,
+      "sve_explained_variance": 0.9602615237236023,
+      "usable_models": [
+        "prithvi",
+        "terrafm"
+      ],
+      "prithvi": {
+        "accuracy": 0.5230923694779116,
+        "f1_macro": 0.4363460346756298,
+        "f1_weighted": 0.522810799012623,
+        "kappa": 0.4062909814207103
+      },
+      "terrafm": {
+        "accuracy": 0.5502008032128514,
+        "f1_macro": 0.43901279270524046,
+        "f1_weighted": 0.5464716882568728,
+        "kappa": 0.42806531371888035
+      }
+    },
+    "Fold_2": {
+      "Best_Single": {
+        "accuracy": 0.5218274111675127,
+        "f1_macro": 0.368494261060324,
+        "f1_weighted": 0.5210429973516588,
+        "kappa": 0.3996405102735383
+      },
+      "Oracle_Single": {
+        "accuracy": 0.5248730964467005,
+        "f1_macro": 0.39878291126313714,
+        "f1_weighted": 0.5245960598406764,
+        "kappa": 0.4007456555424982
+      },
+      "TopK": {
+        "accuracy": 0.5898477157360406,
+        "f1_macro": 0.4114707355440522,
+        "f1_weighted": 0.580918931860539,
+        "kappa": 0.47971293605126253
+      },
+      "Weighted": {
+        "accuracy": 0.5228426395939086,
+        "f1_macro": 0.36913431088813475,
+        "f1_weighted": 0.5220236654318523,
+        "kappa": 0.400791868527562
+      },
+      "SVE": {
+        "accuracy": 0.5116751269035533,
+        "f1_macro": 0.3916542273221009,
+        "f1_weighted": 0.5261936615782656,
+        "kappa": 0.4002000240535254
+      },
+      "source_scores": {
+        "prithvi": 0.791172761664565,
+        "terrafm": 0.6252206809583859
+      },
+      "best_single_model": "prithvi",
+      "oracle_single_model": "terrafm",
+      "selection_regret": 0.003045685279187804,
+      "top_k_models": [
+        "prithvi",
+        "terrafm"
+      ],
+      "top_k_effective": 2,
+      "weights": {
+        "prithvi": 0.9997509490632762,
+        "terrafm": 0.0002490509367238829
+      },
+      "sve_dim_used": 128,
+      "sve_explained_variance": 0.9604535102844238,
+      "usable_models": [
+        "prithvi",
+        "terrafm"
+      ],
+      "prithvi": {
+        "accuracy": 0.5218274111675127,
+        "f1_macro": 0.368494261060324,
+        "f1_weighted": 0.5210429973516588,
+        "kappa": 0.3996405102735383
+      },
+      "terrafm": {
+        "accuracy": 0.5248730964467005,
+        "f1_macro": 0.39878291126313714,
+        "f1_weighted": 0.5245960598406764,
+        "kappa": 0.4007456555424982
+      }
+    },
+    "Fold_3": {
+      "Best_Single": {
+        "accuracy": 0.5548841893252769,
+        "f1_macro": 0.38562872572759843,
+        "f1_weighted": 0.5864132259666618,
+        "kappa": 0.4358781235781469
+      },
+      "Oracle_Single": {
+        "accuracy": 0.5548841893252769,
+        "f1_macro": 0.38562872572759843,
+        "f1_weighted": 0.5864132259666618,
+        "kappa": 0.4358781235781469
+      },
+      "TopK": {
+        "accuracy": 0.6243705941591138,
+        "f1_macro": 0.43885432140028746,
+        "f1_weighted": 0.6444870091586017,
+        "kappa": 0.5175480186838466
+      },
+      "Weighted": {
+        "accuracy": 0.5558912386706949,
+        "f1_macro": 0.3861359469008735,
+        "f1_weighted": 0.587197809775474,
+        "kappa": 0.43701548643554855
+      },
+      "SVE": {
+        "accuracy": 0.6143001007049346,
+        "f1_macro": 0.4240088425453016,
+        "f1_weighted": 0.6310897515682882,
+        "kappa": 0.5032159380951511
+      },
+      "source_scores": {
+        "prithvi": 0.7811525495153813,
+        "terrafm": 0.630274297973413
+      },
+      "best_single_model": "prithvi",
+      "oracle_single_model": "prithvi",
+      "selection_regret": 0.0,
+      "top_k_models": [
+        "prithvi",
+        "terrafm"
+      ],
+      "top_k_effective": 2,
+      "weights": {
+        "prithvi": 0.9994709574844132,
+        "terrafm": 0.0005290425155866828
+      },
+      "sve_dim_used": 128,
+      "sve_explained_variance": 0.9602065086364746,
+      "usable_models": [
+        "prithvi",
+        "terrafm"
+      ],
+      "prithvi": {
+        "accuracy": 0.5548841893252769,
+        "f1_macro": 0.38562872572759843,
+        "f1_weighted": 0.5864132259666618,
+        "kappa": 0.4358781235781469
+      },
+      "terrafm": {
+        "accuracy": 0.5488418932527693,
+        "f1_macro": 0.3726009601168079,
+        "f1_weighted": 0.5665911443294982,
+        "kappa": 0.4201354039307287
+      }
+    },
+    "Fold_4": {
+      "Best_Single": {
+        "accuracy": 0.5657894736842105,
+        "f1_macro": 0.40692826943717253,
+        "f1_weighted": 0.6035557590751909,
+        "kappa": 0.45510363073980087
+      },
+      "Oracle_Single": {
+        "accuracy": 0.5657894736842105,
+        "f1_macro": 0.40692826943717253,
+        "f1_weighted": 0.6035557590751909,
+        "kappa": 0.45510363073980087
+      },
+      "TopK": {
+        "accuracy": 0.6204453441295547,
+        "f1_macro": 0.43815579068389904,
+        "f1_weighted": 0.6494882572223476,
+        "kappa": 0.5147233333595291
+      },
+      "Weighted": {
+        "accuracy": 0.5657894736842105,
+        "f1_macro": 0.40692826943717253,
+        "f1_weighted": 0.6035557590751909,
+        "kappa": 0.45510363073980087
+      },
+      "SVE": {
+        "accuracy": 0.6032388663967612,
+        "f1_macro": 0.4314002426397349,
+        "f1_weighted": 0.6407992625572623,
+        "kappa": 0.5009271536832935
+      },
+      "source_scores": {
+        "prithvi": 0.7834298215445756,
+        "terrafm": 0.6317509903575477
+      },
+      "best_single_model": "prithvi",
+      "oracle_single_model": "prithvi",
+      "selection_regret": 0.0,
+      "top_k_models": [
+        "prithvi",
+        "terrafm"
+      ],
+      "top_k_effective": 2,
+      "weights": {
+        "prithvi": 0.9994917057180112,
+        "terrafm": 0.0005082942819889312
+      },
+      "sve_dim_used": 128,
+      "sve_explained_variance": 0.9601753950119019,
+      "usable_models": [
+        "prithvi",
+        "terrafm"
+      ],
+      "prithvi": {
+        "accuracy": 0.5657894736842105,
+        "f1_macro": 0.40692826943717253,
+        "f1_weighted": 0.6035557590751909,
+        "kappa": 0.45510363073980087
+      },
+      "terrafm": {
+        "accuracy": 0.548582995951417,
+        "f1_macro": 0.37792548102243795,
+        "f1_weighted": 0.5754815385720938,
+        "kappa": 0.42330504703622085
+      }
+    }
+  },
+  "spatial_agg": {
+    "prithvi": {
+      "accuracy": 0.529070105735031,
+      "f1_macro": 0.3923903141321917,
+      "f1_weighted": 0.5406414227047698,
+      "kappa": 0.40794815460972983,
+      "accuracy_std": 0.030115254810698832,
+      "f1_macro_std": 0.02658963238807907,
+      "f1_weighted_std": 0.048647454345073476,
+      "kappa_std": 0.03825227158892126,
+      "n_folds": 5
+    },
+    "terrafm": {
+      "accuracy": 0.5367264784205209,
+      "f1_macro": 0.4010052473530898,
+      "f1_weighted": 0.5435544421338523,
+      "kappa": 0.41181781986563487,
+      "accuracy_std": 0.015902299440069424,
+      "f1_macro_std": 0.024639176695561607,
+      "f1_weighted_std": 0.026202798981825457,
+      "kappa_std": 0.01556740122651791,
+      "n_folds": 5
+    },
+    "Best_Single": {
+      "accuracy": 0.529070105735031,
+      "f1_macro": 0.3923903141321917,
+      "f1_weighted": 0.5406414227047698,
+      "kappa": 0.40794815460972983,
+      "accuracy_std": 0.030115254810698832,
+      "f1_macro_std": 0.02658963238807907,
+      "f1_weighted_std": 0.048647454345073476,
+      "kappa_std": 0.03825227158892126,
+      "n_folds": 5
+    },
+    "Oracle_Single": {
+      "accuracy": 0.5413762331815811,
+      "f1_macro": 0.4094113581581949,
+      "f1_weighted": 0.5531337025619043,
+      "kappa": 0.42132608053583454,
+      "accuracy_std": 0.02021541201755818,
+      "f1_macro_std": 0.017967593647820784,
+      "f1_weighted_std": 0.03704355941850715,
+      "kappa_std": 0.024540194966211935,
+      "n_folds": 5
+    },
+    "TopK": {
+      "accuracy": 0.5971426392646918,
+      "f1_macro": 0.4420570308615729,
+      "f1_weighted": 0.601395926463087,
+      "kappa": 0.4873693080146356,
+      "accuracy_std": 0.02474202647089425,
+      "f1_macro_std": 0.023106999874665135,
+      "f1_weighted_std": 0.041337605658271534,
+      "kappa_std": 0.029767017003876784,
+      "n_folds": 5
+    },
+    "Weighted": {
+      "accuracy": 0.5294745612893937,
+      "f1_macro": 0.39261976833240886,
+      "f1_weighted": 0.540994473082571,
+      "kappa": 0.40840589883201484,
+      "accuracy_std": 0.030242869937815553,
+      "f1_macro_std": 0.026449944698244864,
+      "f1_weighted_std": 0.048717989821455907,
+      "kappa_std": 0.03837227084410427,
+      "n_folds": 5
+    },
+    "SVE": {
+      "accuracy": 0.5655719377058187,
+      "f1_macro": 0.4303722278653851,
+      "f1_weighted": 0.5789154539463992,
+      "kappa": 0.45615094477696516,
+      "accuracy_std": 0.03967443659149545,
+      "f1_macro_std": 0.03176429868918646,
+      "f1_weighted_std": 0.04928760654213513,
+      "kappa_std": 0.0423424094372215,
+      "n_folds": 5
+    }
+  },
+  "spatial_fusion_stats": {
+    "TopK": {
+      "n_folds": 5,
+      "per_fold_delta": {
+        "Fold_0": 0.07591093117408915,
+        "Fold_1": 0.07228915662650603,
+        "Fold_2": 0.06802030456852781,
+        "Fold_3": 0.06948640483383683,
+        "Fold_4": 0.054655870445344146
+      },
+      "mean_delta": 0.06807253352966079,
+      "std_delta": 0.008081290061312106,
+      "wins": 5,
+      "ties": 0,
+      "losses": 0,
+      "t_stat": 18.83545958852034,
+      "p_value_paired_t": 4.678742923789464e-05
+    },
+    "Weighted": {
+      "n_folds": 5,
+      "per_fold_delta": {
+        "Fold_0": 0.0,
+        "Fold_1": 0.0,
+        "Fold_2": 0.0010152284263958977,
+        "Fold_3": 0.001007049345417954,
+        "Fold_4": 0.0
+      },
+      "mean_delta": 0.0004044555543627704,
+      "std_delta": 0.0005538311260200489,
+      "wins": 2,
+      "ties": 3,
+      "losses": 0,
+      "t_stat": 1.6329709020358978,
+      "p_value_paired_t": 0.17781246386284447
+    },
+    "SVE": {
+      "n_folds": 5,
+      "per_fold_delta": {
+        "Fold_0": 0.05161943319838064,
+        "Fold_1": 0.04417670682730923,
+        "Fold_2": -0.010152284263959421,
+        "Fold_3": 0.05941591137965763,
+        "Fold_4": 0.037449392712550655
+      },
+      "mean_delta": 0.03650183197078775,
+      "std_delta": 0.02734046926764612,
+      "wins": 4,
+      "ties": 0,
+      "losses": 1,
+      "t_stat": 2.9853393074911057,
+      "p_value_paired_t": 0.04052432351011842
+    }
+  },
+  "spatial_per_class": {
+    "prithvi": {
+      "Alfalfa": {
+        "precision": 0.6802469135802469,
+        "recall": 0.6719512195121952,
+        "f1-score": 0.6760736196319018,
+        "support": 1640.0
+      },
+      "Beans": {
+        "precision": 0.3522727272727273,
+        "recall": 0.5670731707317073,
+        "f1-score": 0.43457943925233644,
+        "support": 164.0
+      },
+      "Clover": {
+        "precision": 0.0958904109589041,
+        "recall": 0.1,
+        "f1-score": 0.0979020979020979,
+        "support": 70.0
+      },
+      "Corn": {
+        "precision": 0.2037037037037037,
+        "recall": 0.39111111111111113,
+        "f1-score": 0.2678843226788432,
+        "support": 225.0
+      },
+      "Pasture": {
+        "precision": 0.09191176470588236,
+        "recall": 0.10822510822510822,
+        "f1-score": 0.09940357852882704,
+        "support": 231.0
+      },
+      "Rapeseed": {
+        "precision": 0.5452830188679245,
+        "recall": 0.5745526838966203,
+        "f1-score": 0.5595353339787028,
+        "support": 503.0
+      },
+      "Soybean": {
+        "precision": 0.6164948453608248,
+        "recall": 0.4842105263157895,
+        "f1-score": 0.5424036281179139,
+        "support": 1235.0
+      },
+      "Wheat": {
+        "precision": 0.5285171102661597,
+        "recall": 0.47278911564625853,
+        "f1-score": 0.4991023339317774,
+        "support": 882.0
+      },
+      "accuracy": 0.5290909090909091,
+      "macro avg": {
+        "precision": 0.3892900618395466,
+        "recall": 0.4212391169298488,
+        "f1-score": 0.3971105442528001,
+        "support": 4950.0
+      },
+      "weighted avg": {
+        "precision": 0.555344551324805,
+        "recall": 0.5290909090909091,
+        "f1-score": 0.5377058833483811,
+        "support": 4950.0
+      }
+    },
+    "terrafm": {
+      "Alfalfa": {
+        "precision": 0.6966220522625877,
+        "recall": 0.6664634146341464,
+        "f1-score": 0.6812090994079152,
+        "support": 1640.0
+      },
+      "Beans": {
+        "precision": 0.3963963963963964,
+        "recall": 0.5365853658536586,
+        "f1-score": 0.45595854922279794,
+        "support": 164.0
+      },
+      "Clover": {
+        "precision": 0.19230769230769232,
+        "recall": 0.14285714285714285,
+        "f1-score": 0.16393442622950818,
+        "support": 70.0
+      },
+      "Corn": {
+        "precision": 0.2175226586102719,
+        "recall": 0.32,
+        "f1-score": 0.2589928057553957,
+        "support": 225.0
+      },
+      "Pasture": {
+        "precision": 0.1971153846153846,
+        "recall": 0.1774891774891775,
+        "f1-score": 0.1867881548974943,
+        "support": 231.0
+      },
+      "Rapeseed": {
+        "precision": 0.5199240986717267,
+        "recall": 0.5447316103379721,
+        "f1-score": 0.5320388349514563,
+        "support": 503.0
+      },
+      "Soybean": {
+        "precision": 0.610726643598616,
+        "recall": 0.5716599190283401,
+        "f1-score": 0.5905478879130072,
+        "support": 1235.0
+      },
+      "Wheat": {
+        "precision": 0.4214689265536723,
+        "recall": 0.42290249433106575,
+        "f1-score": 0.422184493491794,
+        "support": 882.0
+      },
+      "accuracy": 0.5367676767676768,
+      "macro avg": {
+        "precision": 0.4065104816270435,
+        "recall": 0.4228361405664379,
+        "f1-score": 0.41145678148367115,
+        "support": 4950.0
+      },
+      "weighted avg": {
+        "precision": 0.5460427848305383,
+        "recall": 0.5367676767676768,
+        "f1-score": 0.540235531076117,
+        "support": 4950.0
+      }
+    },
+    "Best_Single": {
+      "Alfalfa": {
+        "precision": 0.6802469135802469,
+        "recall": 0.6719512195121952,
+        "f1-score": 0.6760736196319018,
+        "support": 1640.0
+      },
+      "Beans": {
+        "precision": 0.3522727272727273,
+        "recall": 0.5670731707317073,
+        "f1-score": 0.43457943925233644,
+        "support": 164.0
+      },
+      "Clover": {
+        "precision": 0.0958904109589041,
+        "recall": 0.1,
+        "f1-score": 0.0979020979020979,
+        "support": 70.0
+      },
+      "Corn": {
+        "precision": 0.2037037037037037,
+        "recall": 0.39111111111111113,
+        "f1-score": 0.2678843226788432,
+        "support": 225.0
+      },
+      "Pasture": {
+        "precision": 0.09191176470588236,
+        "recall": 0.10822510822510822,
+        "f1-score": 0.09940357852882704,
+        "support": 231.0
+      },
+      "Rapeseed": {
+        "precision": 0.5452830188679245,
+        "recall": 0.5745526838966203,
+        "f1-score": 0.5595353339787028,
+        "support": 503.0
+      },
+      "Soybean": {
+        "precision": 0.6164948453608248,
+        "recall": 0.4842105263157895,
+        "f1-score": 0.5424036281179139,
+        "support": 1235.0
+      },
+      "Wheat": {
+        "precision": 0.5285171102661597,
+        "recall": 0.47278911564625853,
+        "f1-score": 0.4991023339317774,
+        "support": 882.0
+      },
+      "accuracy": 0.5290909090909091,
+      "macro avg": {
+        "precision": 0.3892900618395466,
+        "recall": 0.4212391169298488,
+        "f1-score": 0.3971105442528001,
+        "support": 4950.0
+      },
+      "weighted avg": {
+        "precision": 0.555344551324805,
+        "recall": 0.5290909090909091,
+        "f1-score": 0.5377058833483811,
+        "support": 4950.0
+      }
+    },
+    "Oracle_Single": {
+      "Alfalfa": {
+        "precision": 0.6936416184971098,
+        "recall": 0.6585365853658537,
+        "f1-score": 0.6756334063184235,
+        "support": 1640.0
+      },
+      "Beans": {
+        "precision": 0.39748953974895396,
+        "recall": 0.5792682926829268,
+        "f1-score": 0.47146401985111663,
+        "support": 164.0
+      },
+      "Clover": {
+        "precision": 0.15254237288135594,
+        "recall": 0.12857142857142856,
+        "f1-score": 0.13953488372093023,
+        "support": 70.0
+      },
+      "Corn": {
+        "precision": 0.2005420054200542,
+        "recall": 0.3288888888888889,
+        "f1-score": 0.24915824915824916,
+        "support": 225.0
+      },
+      "Pasture": {
+        "precision": 0.16205533596837945,
+        "recall": 0.1774891774891775,
+        "f1-score": 0.16942148760330578,
+        "support": 231.0
+      },
+      "Rapeseed": {
+        "precision": 0.564638783269962,
+        "recall": 0.5904572564612326,
+        "f1-score": 0.577259475218659,
+        "support": 503.0
+      },
+      "Soybean": {
+        "precision": 0.6218721037998146,
+        "recall": 0.5433198380566802,
+        "f1-score": 0.5799481417458946,
+        "support": 1235.0
+      },
+      "Wheat": {
+        "precision": 0.47580645161290325,
+        "recall": 0.46825396825396826,
+        "f1-score": 0.472,
+        "support": 882.0
+      },
+      "accuracy": 0.5414141414141415,
+      "macro avg": {
+        "precision": 0.4085735263998166,
+        "recall": 0.4343481794712695,
+        "f1-score": 0.4168024579520724,
+        "support": 4950.0
+      },
+      "weighted avg": {
+        "precision": 0.5591276535927544,
+        "recall": 0.5414141414141415,
+        "f1-score": 0.5481262158113934,
+        "support": 4950.0
+      }
+    },
+    "TopK": {
+      "Alfalfa": {
+        "precision": 0.7138660399529965,
+        "recall": 0.7408536585365854,
+        "f1-score": 0.7271095152603232,
+        "support": 1640.0
+      },
+      "Beans": {
+        "precision": 0.4279835390946502,
+        "recall": 0.6341463414634146,
+        "f1-score": 0.5110565110565111,
+        "support": 164.0
+      },
+      "Clover": {
+        "precision": 0.14516129032258066,
+        "recall": 0.12857142857142856,
+        "f1-score": 0.13636363636363635,
+        "support": 70.0
+      },
+      "Corn": {
+        "precision": 0.24539877300613497,
+        "recall": 0.35555555555555557,
+        "f1-score": 0.29038112522686027,
+        "support": 225.0
+      },
+      "Pasture": {
+        "precision": 0.14492753623188406,
+        "recall": 0.12987012987012986,
+        "f1-score": 0.136986301369863,
+        "support": 231.0
+      },
+      "Rapeseed": {
+        "precision": 0.6123595505617978,
+        "recall": 0.6500994035785288,
+        "f1-score": 0.630665380906461,
+        "support": 503.0
+      },
+      "Soybean": {
+        "precision": 0.702167766258247,
+        "recall": 0.6032388663967612,
+        "f1-score": 0.6489547038327527,
+        "support": 1235.0
+      },
+      "Wheat": {
+        "precision": 0.5472392638036809,
+        "recall": 0.5056689342403629,
+        "f1-score": 0.525633470830878,
+        "support": 882.0
+      },
+      "accuracy": 0.5971717171717171,
+      "macro avg": {
+        "precision": 0.4423879699039965,
+        "recall": 0.4685005397765959,
+        "f1-score": 0.4508938306059107,
+        "support": 4950.0
+      },
+      "weighted avg": {
+        "precision": 0.60558443575542,
+        "recall": 0.5971717171717171,
+        "f1-score": 0.5990081582384582,
+        "support": 4950.0
+      }
+    },
+    "Weighted": {
+      "Alfalfa": {
+        "precision": 0.6802469135802469,
+        "recall": 0.6719512195121952,
+        "f1-score": 0.6760736196319018,
+        "support": 1640.0
+      },
+      "Beans": {
+        "precision": 0.3522727272727273,
+        "recall": 0.5670731707317073,
+        "f1-score": 0.43457943925233644,
+        "support": 164.0
+      },
+      "Clover": {
+        "precision": 0.0958904109589041,
+        "recall": 0.1,
+        "f1-score": 0.0979020979020979,
+        "support": 70.0
+      },
+      "Corn": {
+        "precision": 0.2037037037037037,
+        "recall": 0.39111111111111113,
+        "f1-score": 0.2678843226788432,
+        "support": 225.0
+      },
+      "Pasture": {
+        "precision": 0.09225092250922509,
+        "recall": 0.10822510822510822,
+        "f1-score": 0.099601593625498,
+        "support": 231.0
+      },
+      "Rapeseed": {
+        "precision": 0.5463137996219282,
+        "recall": 0.5745526838966203,
+        "f1-score": 0.560077519379845,
+        "support": 503.0
+      },
+      "Soybean": {
+        "precision": 0.6168898043254377,
+        "recall": 0.48502024291497975,
+        "f1-score": 0.543064369900272,
+        "support": 1235.0
+      },
+      "Wheat": {
+        "precision": 0.529113924050633,
+        "recall": 0.47392290249433106,
+        "f1-score": 0.5,
+        "support": 882.0
+      },
+      "accuracy": 0.5294949494949495,
+      "macro avg": {
+        "precision": 0.38958527575285073,
+        "recall": 0.4214820548607566,
+        "f1-score": 0.3973978702963493,
+        "support": 4950.0
+      },
+      "weighted avg": {
+        "precision": 0.5556700043048127,
+        "recall": 0.5294949494949495,
+        "f1-score": 0.5380950183620155,
+        "support": 4950.0
+      }
+    },
+    "SVE": {
+      "Alfalfa": {
+        "precision": 0.7793522267206477,
+        "recall": 0.7042682926829268,
+        "f1-score": 0.7399103139013453,
+        "support": 1640.0
+      },
+      "Beans": {
+        "precision": 0.44396551724137934,
+        "recall": 0.6280487804878049,
+        "f1-score": 0.5202020202020202,
+        "support": 164.0
+      },
+      "Clover": {
+        "precision": 0.16666666666666666,
+        "recall": 0.18571428571428572,
+        "f1-score": 0.17567567567567569,
+        "support": 70.0
+      },
+      "Corn": {
+        "precision": 0.19469026548672566,
+        "recall": 0.39111111111111113,
+        "f1-score": 0.25997045790251105,
+        "support": 225.0
+      },
+      "Pasture": {
+        "precision": 0.15789473684210525,
+        "recall": 0.16883116883116883,
+        "f1-score": 0.16317991631799164,
+        "support": 231.0
+      },
+      "Rapeseed": {
+        "precision": 0.5222405271828665,
+        "recall": 0.6302186878727635,
+        "f1-score": 0.5711711711711712,
+        "support": 503.0
+      },
+      "Soybean": {
+        "precision": 0.6395458845789972,
+        "recall": 0.5473684210526316,
+        "f1-score": 0.5898778359511344,
+        "support": 1235.0
+      },
+      "Wheat": {
+        "precision": 0.5144654088050314,
+        "recall": 0.463718820861678,
+        "f1-score": 0.4877757901013715,
+        "support": 882.0
+      },
+      "accuracy": 0.5656565656565656,
+      "macro avg": {
+        "precision": 0.42735265419055246,
+        "recall": 0.4649099460767963,
+        "f1-score": 0.43847039765290263,
+        "support": 4950.0
+      },
+      "weighted avg": {
+        "precision": 0.5957935960515629,
+        "recall": 0.5656565656565656,
+        "f1-score": 0.5764177233281446,
+        "support": 4950.0
+      }
+    }
+  }
+}

@@ -1,0 +1,232 @@
+################ agrifm ################
+Searching for chunks in /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/agrifm...
+Found 50 chunks. Starting concatenation...
+Loading X chunks (embeddings)...
+Loading Y chunks (raw string labels)...
+Loading Coord chunks (lon/lat)...
+
+Merging arrays in memory...
+
+Final Merged Shapes:
+   X          : (24682, 1024)
+   y_raw      : (24682,)
+   coords     : (24682, 2)
+
+Loaded class_names (45 classes) from: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/class_names.json
+   Classes: ['Amaranth seeds', 'Babool', 'Banana Orchard', 'Barley', 'Barseem_Fodder', 'Brinjal', 'Cabbage', 'Carrot', 'Cauliflower', 'Chickpea/Flaxseed', 'Chickpea/Lentil', 'Chilli', 'Corriander', 'Cucurbit', 'Eucalyptus', 'Fallow', 'Fennel', 'Flaxseed', 'Flower', 'Fodder', 'Garlic', 'Guava', 'Maize', 'Mango Orchard', 'Mustard', 'Orchard', 'Other Crop', 'Paddy', 'Papaya', 'Pea', 'Pigeon pea', 'Plantation', 'Potato', 'Scrub', 'Sugarcane', 'Til', 'Tobacco', 'Tomato', 'Vegetable', 'Wasteland', 'Water hycinth', 'Waterbody', 'Wheat', 'Zaid maize', 'cakori/coffe']
+
+Class distribution:
+
+Saving final merged files to /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/agrifm...
+   agrifm_train_X.npy (24682, 1024)
+   agrifm_train_labels_y.npy (24682,) (integer-encoded)
+   agrifm_train_labels_raw.npy (24682,) (raw strings)
+   agrifm_coords_lonlat.npy (24682, 2)
+
+   agrifm_metadata.json (metadata saved)
+
+Done in 0.1s! You can now safely delete the individual chunk files:
+   rm /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/agrifm/*_chunk_*.npy
+################ dofa ################
+Searching for chunks in /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/dofa...
+Found 50 chunks. Starting concatenation...
+Loading X chunks (embeddings)...
+Loading Y chunks (raw string labels)...
+Loading Coord chunks (lon/lat)...
+
+Merging arrays in memory...
+
+Final Merged Shapes:
+   X          : (24682, 768)
+   y_raw      : (24682,)
+   coords     : (24682, 2)
+
+Loaded class_names (45 classes) from: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/class_names.json
+   Classes: ['Amaranth seeds', 'Babool', 'Banana Orchard', 'Barley', 'Barseem_Fodder', 'Brinjal', 'Cabbage', 'Carrot', 'Cauliflower', 'Chickpea/Flaxseed', 'Chickpea/Lentil', 'Chilli', 'Corriander', 'Cucurbit', 'Eucalyptus', 'Fallow', 'Fennel', 'Flaxseed', 'Flower', 'Fodder', 'Garlic', 'Guava', 'Maize', 'Mango Orchard', 'Mustard', 'Orchard', 'Other Crop', 'Paddy', 'Papaya', 'Pea', 'Pigeon pea', 'Plantation', 'Potato', 'Scrub', 'Sugarcane', 'Til', 'Tobacco', 'Tomato', 'Vegetable', 'Wasteland', 'Water hycinth', 'Waterbody', 'Wheat', 'Zaid maize', 'cakori/coffe']
+
+Class distribution:
+
+Saving final merged files to /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/dofa...
+   dofa_train_X.npy (24682, 768)
+   dofa_train_labels_y.npy (24682,) (integer-encoded)
+   dofa_train_labels_raw.npy (24682,) (raw strings)
+   dofa_coords_lonlat.npy (24682, 2)
+
+   dofa_metadata.json (metadata saved)
+
+Done in 0.1s! You can now safely delete the individual chunk files:
+   rm /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/dofa/*_chunk_*.npy
+################ gse ################
+Searching for chunks in /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/gse...
+Found 50 chunks. Starting concatenation...
+Loading X chunks (embeddings)...
+Loading Y chunks (raw string labels)...
+Loading Coord chunks (lon/lat)...
+
+Merging arrays in memory...
+
+Final Merged Shapes:
+   X          : (24691, 64)
+   y_raw      : (24691,)
+   coords     : (24691, 2)
+
+Loaded class_names (45 classes) from: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/class_names.json
+   Classes: ['Amaranth seeds', 'Babool', 'Banana Orchard', 'Barley', 'Barseem_Fodder', 'Brinjal', 'Cabbage', 'Carrot', 'Cauliflower', 'Chickpea/Flaxseed', 'Chickpea/Lentil', 'Chilli', 'Corriander', 'Cucurbit', 'Eucalyptus', 'Fallow', 'Fennel', 'Flaxseed', 'Flower', 'Fodder', 'Garlic', 'Guava', 'Maize', 'Mango Orchard', 'Mustard', 'Orchard', 'Other Crop', 'Paddy', 'Papaya', 'Pea', 'Pigeon pea', 'Plantation', 'Potato', 'Scrub', 'Sugarcane', 'Til', 'Tobacco', 'Tomato', 'Vegetable', 'Wasteland', 'Water hycinth', 'Waterbody', 'Wheat', 'Zaid maize', 'cakori/coffe']
+
+Class distribution:
+
+Saving final merged files to /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/gse...
+   gse_train_X.npy (24691, 64)
+   gse_train_labels_y.npy (24691,) (integer-encoded)
+   gse_train_labels_raw.npy (24691,) (raw strings)
+   gse_coords_lonlat.npy (24691, 2)
+
+   gse_metadata.json (metadata saved)
+
+Done in 0.0s! You can now safely delete the individual chunk files:
+   rm /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/gse/*_chunk_*.npy
+################ prithvi ################
+Searching for chunks in /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/prithvi...
+Found 50 chunks. Starting concatenation...
+Loading X chunks (embeddings)...
+Loading Y chunks (raw string labels)...
+Loading Coord chunks (lon/lat)...
+
+Merging arrays in memory...
+
+Final Merged Shapes:
+   X          : (24588, 768)
+   y_raw      : (24588,)
+   coords     : (24588, 2)
+
+Loaded class_names (45 classes) from: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/class_names.json
+   Classes: ['Amaranth seeds', 'Babool', 'Banana Orchard', 'Barley', 'Barseem_Fodder', 'Brinjal', 'Cabbage', 'Carrot', 'Cauliflower', 'Chickpea/Flaxseed', 'Chickpea/Lentil', 'Chilli', 'Corriander', 'Cucurbit', 'Eucalyptus', 'Fallow', 'Fennel', 'Flaxseed', 'Flower', 'Fodder', 'Garlic', 'Guava', 'Maize', 'Mango Orchard', 'Mustard', 'Orchard', 'Other Crop', 'Paddy', 'Papaya', 'Pea', 'Pigeon pea', 'Plantation', 'Potato', 'Scrub', 'Sugarcane', 'Til', 'Tobacco', 'Tomato', 'Vegetable', 'Wasteland', 'Water hycinth', 'Waterbody', 'Wheat', 'Zaid maize', 'cakori/coffe']
+
+Class distribution:
+
+Saving final merged files to /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/prithvi...
+   prithvi_train_X.npy (24588, 768)
+   prithvi_train_labels_y.npy (24588,) (integer-encoded)
+   prithvi_train_labels_raw.npy (24588,) (raw strings)
+   prithvi_coords_lonlat.npy (24588, 2)
+
+   prithvi_metadata.json (metadata saved)
+
+Done in 0.1s! You can now safely delete the individual chunk files:
+   rm /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/prithvi/*_chunk_*.npy
+################ satmae ################
+Searching for chunks in /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/satmae...
+Found 50 chunks. Starting concatenation...
+Loading X chunks (embeddings)...
+Loading Y chunks (raw string labels)...
+Loading Coord chunks (lon/lat)...
+
+Merging arrays in memory...
+
+Final Merged Shapes:
+   X          : (24686, 1024)
+   y_raw      : (24686,)
+   coords     : (24686, 2)
+
+Loaded class_names (45 classes) from: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/class_names.json
+   Classes: ['Amaranth seeds', 'Babool', 'Banana Orchard', 'Barley', 'Barseem_Fodder', 'Brinjal', 'Cabbage', 'Carrot', 'Cauliflower', 'Chickpea/Flaxseed', 'Chickpea/Lentil', 'Chilli', 'Corriander', 'Cucurbit', 'Eucalyptus', 'Fallow', 'Fennel', 'Flaxseed', 'Flower', 'Fodder', 'Garlic', 'Guava', 'Maize', 'Mango Orchard', 'Mustard', 'Orchard', 'Other Crop', 'Paddy', 'Papaya', 'Pea', 'Pigeon pea', 'Plantation', 'Potato', 'Scrub', 'Sugarcane', 'Til', 'Tobacco', 'Tomato', 'Vegetable', 'Wasteland', 'Water hycinth', 'Waterbody', 'Wheat', 'Zaid maize', 'cakori/coffe']
+
+Class distribution:
+
+Saving final merged files to /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/satmae...
+   satmae_train_X.npy (24686, 1024)
+   satmae_train_labels_y.npy (24686,) (integer-encoded)
+   satmae_train_labels_raw.npy (24686,) (raw strings)
+   satmae_coords_lonlat.npy (24686, 2)
+
+   satmae_metadata.json (metadata saved)
+
+Done in 0.2s! You can now safely delete the individual chunk files:
+   rm /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/satmae/*_chunk_*.npy
+################ scalemae ################
+Searching for chunks in /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/scalemae...
+Found 50 chunks. Starting concatenation...
+Loading X chunks (embeddings)...
+Loading Y chunks (raw string labels)...
+Loading Coord chunks (lon/lat)...
+
+Merging arrays in memory...
+
+Final Merged Shapes:
+   X          : (24691, 1024)
+   y_raw      : (24691,)
+   coords     : (24691, 2)
+
+Loaded class_names (45 classes) from: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/class_names.json
+   Classes: ['Amaranth seeds', 'Babool', 'Banana Orchard', 'Barley', 'Barseem_Fodder', 'Brinjal', 'Cabbage', 'Carrot', 'Cauliflower', 'Chickpea/Flaxseed', 'Chickpea/Lentil', 'Chilli', 'Corriander', 'Cucurbit', 'Eucalyptus', 'Fallow', 'Fennel', 'Flaxseed', 'Flower', 'Fodder', 'Garlic', 'Guava', 'Maize', 'Mango Orchard', 'Mustard', 'Orchard', 'Other Crop', 'Paddy', 'Papaya', 'Pea', 'Pigeon pea', 'Plantation', 'Potato', 'Scrub', 'Sugarcane', 'Til', 'Tobacco', 'Tomato', 'Vegetable', 'Wasteland', 'Water hycinth', 'Waterbody', 'Wheat', 'Zaid maize', 'cakori/coffe']
+
+Class distribution:
+
+Saving final merged files to /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/scalemae...
+   scalemae_train_X.npy (24691, 1024)
+   scalemae_train_labels_y.npy (24691,) (integer-encoded)
+   scalemae_train_labels_raw.npy (24691,) (raw strings)
+   scalemae_coords_lonlat.npy (24691, 2)
+
+   scalemae_metadata.json (metadata saved)
+
+Done in 0.1s! You can now safely delete the individual chunk files:
+   rm /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/scalemae/*_chunk_*.npy
+################ terrafm ################
+Searching for chunks in /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/terrafm...
+Found 50 chunks. Starting concatenation...
+Loading X chunks (embeddings)...
+Loading Y chunks (raw string labels)...
+Loading Coord chunks (lon/lat)...
+
+Merging arrays in memory...
+
+Final Merged Shapes:
+   X          : (24689, 768)
+   y_raw      : (24689,)
+   coords     : (24689, 2)
+
+Loaded class_names (45 classes) from: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/class_names.json
+   Classes: ['Amaranth seeds', 'Babool', 'Banana Orchard', 'Barley', 'Barseem_Fodder', 'Brinjal', 'Cabbage', 'Carrot', 'Cauliflower', 'Chickpea/Flaxseed', 'Chickpea/Lentil', 'Chilli', 'Corriander', 'Cucurbit', 'Eucalyptus', 'Fallow', 'Fennel', 'Flaxseed', 'Flower', 'Fodder', 'Garlic', 'Guava', 'Maize', 'Mango Orchard', 'Mustard', 'Orchard', 'Other Crop', 'Paddy', 'Papaya', 'Pea', 'Pigeon pea', 'Plantation', 'Potato', 'Scrub', 'Sugarcane', 'Til', 'Tobacco', 'Tomato', 'Vegetable', 'Wasteland', 'Water hycinth', 'Waterbody', 'Wheat', 'Zaid maize', 'cakori/coffe']
+
+Class distribution:
+
+Saving final merged files to /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/terrafm...
+   terrafm_train_X.npy (24689, 768)
+   terrafm_train_labels_y.npy (24689,) (integer-encoded)
+   terrafm_train_labels_raw.npy (24689,) (raw strings)
+   terrafm_coords_lonlat.npy (24689, 2)
+
+   terrafm_metadata.json (metadata saved)
+
+Done in 0.1s! You can now safely delete the individual chunk files:
+   rm /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/terrafm/*_chunk_*.npy
+################ terramind ################
+Searching for chunks in /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/terramind...
+Found 50 chunks. Starting concatenation...
+Loading X chunks (embeddings)...
+Loading Y chunks (raw string labels)...
+Loading Coord chunks (lon/lat)...
+
+Merging arrays in memory...
+
+Final Merged Shapes:
+   X          : (24687, 384)
+   y_raw      : (24687,)
+   coords     : (24687, 2)
+
+Loaded class_names (45 classes) from: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/class_names.json
+   Classes: ['Amaranth seeds', 'Babool', 'Banana Orchard', 'Barley', 'Barseem_Fodder', 'Brinjal', 'Cabbage', 'Carrot', 'Cauliflower', 'Chickpea/Flaxseed', 'Chickpea/Lentil', 'Chilli', 'Corriander', 'Cucurbit', 'Eucalyptus', 'Fallow', 'Fennel', 'Flaxseed', 'Flower', 'Fodder', 'Garlic', 'Guava', 'Maize', 'Mango Orchard', 'Mustard', 'Orchard', 'Other Crop', 'Paddy', 'Papaya', 'Pea', 'Pigeon pea', 'Plantation', 'Potato', 'Scrub', 'Sugarcane', 'Til', 'Tobacco', 'Tomato', 'Vegetable', 'Wasteland', 'Water hycinth', 'Waterbody', 'Wheat', 'Zaid maize', 'cakori/coffe']
+
+Class distribution:
+
+Saving final merged files to /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/terramind...
+   terramind_train_X.npy (24687, 384)
+   terramind_train_labels_y.npy (24687,) (integer-encoded)
+   terramind_train_labels_raw.npy (24687,) (raw strings)
+   terramind_coords_lonlat.npy (24687, 2)
+
+   terramind_metadata.json (metadata saved)
+
+Done in 0.1s! You can now safely delete the individual chunk files:
+   rm /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/terramind/*_chunk_*.npy

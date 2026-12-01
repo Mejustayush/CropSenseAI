@@ -1,0 +1,753 @@
+2026-07-16 10:49:18,549 | INFO | Run ID: 20260716_104918 | Log: /home/priyanka/crop_ml_experiments/results/logs/22_zeromatch_stub_20260716_104918.log | Device: cuda
+2026-07-16 10:49:18,550 | INFO | Models (ensemble teacher): ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-16 10:49:18,550 | INFO | Student model: prithvi
+2026-07-16 10:49:18,550 | INFO | Defaults: epochs=50, patience=15, lr=1e-3, lambda_kd=1.0, lambda_ssl=1.0, lambda_em=0.1, anneal_kd=True
+2026-07-16 10:49:18,550 | INFO | Teacher probe: epochs=40, lr=1e-3, hidden=256, dropout=0.3
+2026-07-16 10:49:18,550 | INFO | n_runs_per_fold=3 | DISCARD_THRESHOLD=0.6 | tune=True
+2026-07-16 10:49:18,569 | INFO |   Number of classes: 8, Class names: ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-07-16 10:49:18,569 | INFO |   Loaded 'prithvi': train=3927, test=1023, total=4950
+2026-07-16 10:49:18,587 | INFO |   Loaded 'dofa': train=3927, test=1023, total=4950
+2026-07-16 10:49:18,828 | INFO |   Loaded 'scalemae': train=3927, test=1023, total=4950
+2026-07-16 10:49:18,942 | INFO |   Loaded 'satmae': train=3927, test=1023, total=4950
+2026-07-16 10:49:18,954 | INFO |   Loaded 'croma': train=3927, test=1023, total=4950
+2026-07-16 10:49:18,974 | INFO |   Loaded 'agrifm': train=3927, test=1023, total=4950
+2026-07-16 10:49:18,980 | INFO |   Loaded 'terramind': train=3927, test=1023, total=4950
+2026-07-16 10:49:18,990 | INFO |   Loaded 'terrafm': train=3927, test=1023, total=4950
+2026-07-16 10:49:18,992 | INFO |   Loaded 'gse': train=3927, test=1023, total=4950
+2026-07-16 10:49:18,995 | INFO |   Loaded 'tessera': train=3927, test=1023, total=4950
+2026-07-16 10:49:19,008 | INFO |   Loaded 'universat': train=3927, test=1023, total=4950
+2026-07-16 10:49:19,008 | INFO | Available ensemble models: ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-16 10:49:19,010 | INFO |   [metadata] 'prithvi': loaded 4950 rows (aligned OK)
+2026-07-16 10:49:19,011 | INFO |   [metadata] 'dofa': loaded 4950 rows (aligned OK)
+2026-07-16 10:49:19,011 | INFO |   [metadata] 'scalemae': loaded 4950 rows (aligned OK)
+2026-07-16 10:49:19,012 | INFO |   [metadata] 'satmae': loaded 4950 rows (aligned OK)
+2026-07-16 10:49:19,013 | INFO |   [metadata] 'croma': loaded 4950 rows (aligned OK)
+2026-07-16 10:49:19,013 | INFO |   [metadata] 'agrifm': loaded 4950 rows (aligned OK)
+2026-07-16 10:49:19,014 | INFO |   [metadata] 'terramind': loaded 4950 rows (aligned OK)
+2026-07-16 10:49:19,015 | INFO |   [metadata] 'terrafm': loaded 4950 rows (aligned OK)
+2026-07-16 10:49:19,016 | INFO |   [metadata] 'gse': loaded 4950 rows (aligned OK)
+2026-07-16 10:49:19,016 | INFO |   [metadata] 'tessera': loaded 4950 rows (aligned OK)
+2026-07-16 10:49:19,017 | INFO |   [metadata] 'universat': loaded 4950 rows (aligned OK)
+2026-07-16 10:49:19,017 | INFO |   Student alignment OK: 4950 samples.
+2026-07-16 10:49:19,017 | INFO |   Ensemble models WITH aligned metadata (will participate): ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-16 10:49:19,017 | INFO | 
+--- GLOBAL OPTUNA TUNING (10 trials) ---
+2026-07-16 10:49:19,134 | INFO |     [Teacher] training probe on 'prithvi' embeddings for ensemble vote...
+2026-07-16 10:49:26,476 | INFO |     [Teacher] probe 'prithvi' covered 3927/3927 student target patches.
+2026-07-16 10:49:26,476 | INFO |     [Teacher] training probe on 'dofa' embeddings for ensemble vote...
+2026-07-16 10:49:32,291 | INFO |     [Teacher] probe 'dofa' covered 3927/3927 student target patches.
+2026-07-16 10:49:32,291 | INFO |     [Teacher] training probe on 'scalemae' embeddings for ensemble vote...
+2026-07-16 10:49:38,170 | INFO |     [Teacher] probe 'scalemae' covered 3927/3927 student target patches.
+2026-07-16 10:49:38,170 | INFO |     [Teacher] training probe on 'satmae' embeddings for ensemble vote...
+2026-07-16 10:49:43,988 | INFO |     [Teacher] probe 'satmae' covered 3927/3927 student target patches.
+2026-07-16 10:49:43,988 | INFO |     [Teacher] training probe on 'croma' embeddings for ensemble vote...
+2026-07-16 10:49:49,752 | INFO |     [Teacher] probe 'croma' covered 3927/3927 student target patches.
+2026-07-16 10:49:49,753 | INFO |     [Teacher] training probe on 'agrifm' embeddings for ensemble vote...
+2026-07-16 10:49:55,646 | INFO |     [Teacher] probe 'agrifm' covered 3927/3927 student target patches.
+2026-07-16 10:49:55,646 | INFO |     [Teacher] training probe on 'terramind' embeddings for ensemble vote...
+2026-07-16 10:50:01,372 | INFO |     [Teacher] probe 'terramind' covered 3927/3927 student target patches.
+2026-07-16 10:50:01,372 | INFO |     [Teacher] training probe on 'terrafm' embeddings for ensemble vote...
+2026-07-16 10:50:07,265 | INFO |     [Teacher] probe 'terrafm' covered 3927/3927 student target patches.
+2026-07-16 10:50:07,265 | INFO |     [Teacher] training probe on 'gse' embeddings for ensemble vote...
+2026-07-16 10:50:13,090 | INFO |     [Teacher] probe 'gse' covered 3927/3927 student target patches.
+2026-07-16 10:50:13,090 | INFO |     [Teacher] training probe on 'tessera' embeddings for ensemble vote...
+2026-07-16 10:50:18,946 | INFO |     [Teacher] probe 'tessera' covered 3927/3927 student target patches.
+2026-07-16 10:50:18,946 | INFO |     [Teacher] training probe on 'universat' embeddings for ensemble vote...
+2026-07-16 10:50:24,772 | INFO |     [Teacher] probe 'universat' covered 3927/3927 student target patches.
+2026-07-16 10:50:24,773 | INFO |     [Teacher] ensemble built from 11 aligned model(s): ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-16 10:50:24,777 | INFO |       [Optuna] Starting global hyperparameter search for ZeroMatch...
+2026-07-16 10:50:34,348 | INFO |       Epoch 5/25 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.199 | SrcVal F1: 0.0714
+2026-07-16 10:50:43,639 | INFO |       Epoch 10/25 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.399 | SrcVal F1: 0.0714
+2026-07-16 10:50:45,544 | INFO |       Early stopping at epoch 11 (source val F1 not improving)
+2026-07-16 10:50:45,545 | INFO |       Training completed in 20.7s (0.3 min)
+2026-07-16 10:50:45,564 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_optuna_t0.pt
+2026-07-16 10:50:45,592 | INFO |       Eval: 1179 samples in 0.03s (45190.3 samples/s)
+2026-07-16 10:50:55,100 | INFO |       Epoch 5/25 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.199 | SrcVal F1: 0.0714
+2026-07-16 10:51:04,143 | INFO |       Epoch 10/25 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.399 | SrcVal F1: 0.0714
+2026-07-16 10:51:05,982 | INFO |       Early stopping at epoch 11 (source val F1 not improving)
+2026-07-16 10:51:05,983 | INFO |       Training completed in 20.3s (0.3 min)
+2026-07-16 10:51:05,990 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_optuna_t1.pt
+2026-07-16 10:51:06,017 | INFO |       Eval: 1179 samples in 0.03s (45901.3 samples/s)
+2026-07-16 10:51:15,685 | INFO |       Epoch 5/25 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.199 | SrcVal F1: 0.0714
+2026-07-16 10:51:25,035 | INFO |       Epoch 10/25 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.399 | SrcVal F1: 0.0714
+2026-07-16 10:51:26,427 | INFO |       Early stopping at epoch 11 (source val F1 not improving)
+2026-07-16 10:51:26,428 | INFO |       Training completed in 20.4s (0.3 min)
+2026-07-16 10:51:26,434 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_optuna_t2.pt
+2026-07-16 10:51:26,462 | INFO |       Eval: 1179 samples in 0.02s (48097.4 samples/s)
+2026-07-16 10:51:35,782 | INFO |       Epoch 5/25 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.199 | SrcVal F1: 0.0714
+2026-07-16 10:51:44,920 | INFO |       Epoch 10/25 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.399 | SrcVal F1: 0.0714
+2026-07-16 10:51:46,476 | INFO |       Early stopping at epoch 11 (source val F1 not improving)
+2026-07-16 10:51:46,477 | INFO |       Training completed in 20.0s (0.3 min)
+2026-07-16 10:51:46,483 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_optuna_t3.pt
+2026-07-16 10:51:46,520 | INFO |       Eval: 1179 samples in 0.03s (47153.1 samples/s)
+2026-07-16 10:51:55,801 | INFO |       Epoch 5/25 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.199 | SrcVal F1: 0.0714
+2026-07-16 10:52:04,218 | INFO |       Epoch 10/25 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.399 | SrcVal F1: 0.0714
+2026-07-16 10:52:06,047 | INFO |       Early stopping at epoch 11 (source val F1 not improving)
+2026-07-16 10:52:06,048 | INFO |       Training completed in 19.5s (0.3 min)
+2026-07-16 10:52:06,054 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_optuna_t4.pt
+2026-07-16 10:52:06,082 | INFO |       Eval: 1179 samples in 0.03s (45347.4 samples/s)
+2026-07-16 10:52:15,786 | INFO |       Epoch 5/25 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.199 | SrcVal F1: 0.0714
+2026-07-16 10:52:24,855 | INFO |       Epoch 10/25 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.399 | SrcVal F1: 0.0714
+2026-07-16 10:52:26,699 | INFO |       Early stopping at epoch 11 (source val F1 not improving)
+2026-07-16 10:52:26,700 | INFO |       Training completed in 20.6s (0.3 min)
+2026-07-16 10:52:26,706 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_optuna_t5.pt
+2026-07-16 10:52:26,734 | INFO |       Eval: 1179 samples in 0.03s (45476.6 samples/s)
+2026-07-16 10:52:36,142 | INFO |       Epoch 5/25 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.199 | SrcVal F1: 0.0714
+2026-07-16 10:52:45,378 | INFO |       Epoch 10/25 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.399 | SrcVal F1: 0.0714
+2026-07-16 10:52:47,318 | INFO |       Early stopping at epoch 11 (source val F1 not improving)
+2026-07-16 10:52:47,319 | INFO |       Training completed in 20.5s (0.3 min)
+2026-07-16 10:52:47,324 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_optuna_t6.pt
+2026-07-16 10:52:47,352 | INFO |       Eval: 1179 samples in 0.03s (44911.2 samples/s)
+2026-07-16 10:52:56,545 | INFO |       Epoch 5/25 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.199 | SrcVal F1: 0.0714
+2026-07-16 10:53:06,140 | INFO |       Epoch 10/25 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.399 | SrcVal F1: 0.0714
+2026-07-16 10:53:08,058 | INFO |       Early stopping at epoch 11 (source val F1 not improving)
+2026-07-16 10:53:08,059 | INFO |       Training completed in 20.6s (0.3 min)
+2026-07-16 10:53:08,065 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_optuna_t7.pt
+2026-07-16 10:53:08,092 | INFO |       Eval: 1179 samples in 0.03s (45095.5 samples/s)
+2026-07-16 10:53:17,635 | INFO |       Epoch 5/25 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.199 | SrcVal F1: 0.0714
+2026-07-16 10:53:26,647 | INFO |       Epoch 10/25 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.399 | SrcVal F1: 0.0714
+2026-07-16 10:53:28,487 | INFO |       Early stopping at epoch 11 (source val F1 not improving)
+2026-07-16 10:53:28,488 | INFO |       Training completed in 20.3s (0.3 min)
+2026-07-16 10:53:28,493 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_optuna_t8.pt
+2026-07-16 10:53:28,520 | INFO |       Eval: 1179 samples in 0.03s (45166.8 samples/s)
+2026-07-16 10:53:38,054 | INFO |       Epoch 5/25 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.199 | SrcVal F1: 0.0714
+2026-07-16 10:53:47,249 | INFO |       Epoch 10/25 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.399 | SrcVal F1: 0.0714
+2026-07-16 10:53:48,764 | INFO |       Early stopping at epoch 11 (source val F1 not improving)
+2026-07-16 10:53:48,765 | INFO |       Training completed in 20.2s (0.3 min)
+2026-07-16 10:53:48,770 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_optuna_t9.pt
+2026-07-16 10:53:48,792 | INFO |       Eval: 1179 samples in 0.02s (69209.5 samples/s)
+2026-07-16 10:53:48,797 | INFO |       [Optuna] Best Params: {'lr': 0.0006389043940971122, 'lr_shift': 0.0003170166986447448, 'weight_decay': 0.00015522962616259465, 'lambda_kd': 1.4121377272184417, 'lambda_ssl': 1.2601684084859883, 'lambda_em': 0.019030018234069624} | Best F1: 0.0714
+2026-07-16 10:53:48,798 | INFO | 
+--- TEMPORAL CV: 5 years: [np.int32(2020), np.int32(2021), np.int32(2022), np.int32(2023), np.int32(2024)] ---
+2026-07-16 10:53:48,892 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2020
+========================================
+2026-07-16 10:53:48,892 | INFO |   Train: 4149 samples | Test: 801 samples | Classes: 8
+2026-07-16 10:53:48,892 | INFO |   Ensemble models for teacher: ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-16 10:53:48,892 | INFO |   [Optuna] Using tuned hyperparams: lr=6.39e-04 lr_shift=3.17e-04 wd=1.55e-04 lambda_kd=1.412 lambda_ssl=1.260 lambda_em=0.019
+2026-07-16 10:53:48,923 | INFO |   Building teacher ensemble from ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']...
+2026-07-16 10:53:48,924 | INFO |     [Teacher] training probe on 'prithvi' embeddings for ensemble vote...
+2026-07-16 10:53:55,103 | INFO |     [Teacher] probe 'prithvi' covered 801/801 student target patches.
+2026-07-16 10:53:55,103 | INFO |     [Teacher] training probe on 'dofa' embeddings for ensemble vote...
+2026-07-16 10:54:01,086 | INFO |     [Teacher] probe 'dofa' covered 801/801 student target patches.
+2026-07-16 10:54:01,086 | INFO |     [Teacher] training probe on 'scalemae' embeddings for ensemble vote...
+2026-07-16 10:54:07,312 | INFO |     [Teacher] probe 'scalemae' covered 801/801 student target patches.
+2026-07-16 10:54:07,313 | INFO |     [Teacher] training probe on 'satmae' embeddings for ensemble vote...
+2026-07-16 10:54:13,503 | INFO |     [Teacher] probe 'satmae' covered 801/801 student target patches.
+2026-07-16 10:54:13,503 | INFO |     [Teacher] training probe on 'croma' embeddings for ensemble vote...
+2026-07-16 10:54:19,689 | INFO |     [Teacher] probe 'croma' covered 801/801 student target patches.
+2026-07-16 10:54:19,689 | INFO |     [Teacher] training probe on 'agrifm' embeddings for ensemble vote...
+2026-07-16 10:54:25,947 | INFO |     [Teacher] probe 'agrifm' covered 801/801 student target patches.
+2026-07-16 10:54:25,947 | INFO |     [Teacher] training probe on 'terramind' embeddings for ensemble vote...
+2026-07-16 10:54:32,076 | INFO |     [Teacher] probe 'terramind' covered 801/801 student target patches.
+2026-07-16 10:54:32,076 | INFO |     [Teacher] training probe on 'terrafm' embeddings for ensemble vote...
+2026-07-16 10:54:38,304 | INFO |     [Teacher] probe 'terrafm' covered 801/801 student target patches.
+2026-07-16 10:54:38,304 | INFO |     [Teacher] training probe on 'gse' embeddings for ensemble vote...
+2026-07-16 10:54:44,417 | INFO |     [Teacher] probe 'gse' covered 801/801 student target patches.
+2026-07-16 10:54:44,417 | INFO |     [Teacher] training probe on 'tessera' embeddings for ensemble vote...
+2026-07-16 10:54:50,505 | INFO |     [Teacher] probe 'tessera' covered 801/801 student target patches.
+2026-07-16 10:54:50,505 | INFO |     [Teacher] training probe on 'universat' embeddings for ensemble vote...
+2026-07-16 10:54:56,610 | INFO |     [Teacher] probe 'universat' covered 801/801 student target patches.
+2026-07-16 10:54:56,610 | INFO |     [Teacher] ensemble built from 11 aligned model(s): ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-16 10:54:56,614 | INFO |   -> Run 1/3: Training ZeroMatch student...
+2026-07-16 10:55:11,279 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0708
+2026-07-16 10:55:25,462 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0708
+2026-07-16 10:55:40,081 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0708
+2026-07-16 10:55:42,769 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 10:55:42,770 | INFO |       Training completed in 46.1s (0.8 min)
+2026-07-16 10:55:42,776 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Temporal_Year_2020_run0.pt
+2026-07-16 10:55:42,788 | INFO |       Eval: 801 samples in 0.01s (78408.3 samples/s)
+2026-07-16 10:55:43,040 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Temporal_Year_2020_run0.png
+2026-07-16 10:55:43,044 | INFO |   -> Run 2/3: Training ZeroMatch student...
+2026-07-16 10:55:57,217 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0708
+2026-07-16 10:56:11,251 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0708
+2026-07-16 10:56:25,585 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0708
+2026-07-16 10:56:28,509 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 10:56:28,509 | INFO |       Training completed in 45.5s (0.8 min)
+2026-07-16 10:56:28,516 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Temporal_Year_2020_run1.pt
+2026-07-16 10:56:28,537 | INFO |       Eval: 801 samples in 0.02s (39882.2 samples/s)
+2026-07-16 10:56:28,759 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Temporal_Year_2020_run1.png
+2026-07-16 10:56:28,763 | INFO |   -> Run 3/3: Training ZeroMatch student...
+2026-07-16 10:56:42,898 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0708
+2026-07-16 10:56:57,077 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0708
+2026-07-16 10:57:10,935 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0708
+2026-07-16 10:57:13,866 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 10:57:13,867 | INFO |       Training completed in 45.0s (0.8 min)
+2026-07-16 10:57:13,873 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Temporal_Year_2020_run2.pt
+2026-07-16 10:57:13,883 | INFO |       Eval: 801 samples in 0.01s (86062.9 samples/s)
+2026-07-16 10:57:14,100 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Temporal_Year_2020_run2.png
+2026-07-16 10:57:14,103 | INFO |      ZeroMatch [Avg of 3] | Acc: 0.0000, F1: 0.0000, Kappa: 0.0000
+2026-07-16 10:57:14,107 | INFO |      Saved checkpoint: zeromatch_stub_Temporal_Year_2020_20260716_104918.pt
+2026-07-16 10:57:14,335 | INFO |      Saved confusion matrix: cm_zeromatch_Temporal_Year_2020_20260716_104918.png
+2026-07-16 10:57:14,365 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2021
+========================================
+2026-07-16 10:57:14,365 | INFO |   Train: 3969 samples | Test: 981 samples | Classes: 8
+2026-07-16 10:57:14,365 | INFO |   Ensemble models for teacher: ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-16 10:57:14,365 | INFO |   [Optuna] Using tuned hyperparams: lr=6.39e-04 lr_shift=3.17e-04 wd=1.55e-04 lambda_kd=1.412 lambda_ssl=1.260 lambda_em=0.019
+2026-07-16 10:57:14,393 | INFO |   Building teacher ensemble from ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']...
+2026-07-16 10:57:14,393 | INFO |     [Teacher] training probe on 'prithvi' embeddings for ensemble vote...
+2026-07-16 10:57:20,412 | INFO |     [Teacher] probe 'prithvi' covered 981/981 student target patches.
+2026-07-16 10:57:20,412 | INFO |     [Teacher] training probe on 'dofa' embeddings for ensemble vote...
+2026-07-16 10:57:26,337 | INFO |     [Teacher] probe 'dofa' covered 981/981 student target patches.
+2026-07-16 10:57:26,337 | INFO |     [Teacher] training probe on 'scalemae' embeddings for ensemble vote...
+2026-07-16 10:57:32,389 | INFO |     [Teacher] probe 'scalemae' covered 981/981 student target patches.
+2026-07-16 10:57:32,390 | INFO |     [Teacher] training probe on 'satmae' embeddings for ensemble vote...
+2026-07-16 10:57:38,302 | INFO |     [Teacher] probe 'satmae' covered 981/981 student target patches.
+2026-07-16 10:57:38,303 | INFO |     [Teacher] training probe on 'croma' embeddings for ensemble vote...
+2026-07-16 10:57:44,262 | INFO |     [Teacher] probe 'croma' covered 981/981 student target patches.
+2026-07-16 10:57:44,262 | INFO |     [Teacher] training probe on 'agrifm' embeddings for ensemble vote...
+2026-07-16 10:57:50,309 | INFO |     [Teacher] probe 'agrifm' covered 981/981 student target patches.
+2026-07-16 10:57:50,309 | INFO |     [Teacher] training probe on 'terramind' embeddings for ensemble vote...
+2026-07-16 10:57:56,161 | INFO |     [Teacher] probe 'terramind' covered 981/981 student target patches.
+2026-07-16 10:57:56,162 | INFO |     [Teacher] training probe on 'terrafm' embeddings for ensemble vote...
+2026-07-16 10:58:02,059 | INFO |     [Teacher] probe 'terrafm' covered 981/981 student target patches.
+2026-07-16 10:58:02,059 | INFO |     [Teacher] training probe on 'gse' embeddings for ensemble vote...
+2026-07-16 10:58:07,898 | INFO |     [Teacher] probe 'gse' covered 981/981 student target patches.
+2026-07-16 10:58:07,898 | INFO |     [Teacher] training probe on 'tessera' embeddings for ensemble vote...
+2026-07-16 10:58:13,775 | INFO |     [Teacher] probe 'tessera' covered 981/981 student target patches.
+2026-07-16 10:58:13,775 | INFO |     [Teacher] training probe on 'universat' embeddings for ensemble vote...
+2026-07-16 10:58:19,706 | INFO |     [Teacher] probe 'universat' covered 981/981 student target patches.
+2026-07-16 10:58:19,706 | INFO |     [Teacher] ensemble built from 11 aligned model(s): ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-16 10:58:19,707 | INFO |   -> Run 1/3: Training ZeroMatch student...
+2026-07-16 10:58:33,585 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0599
+2026-07-16 10:58:46,832 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0599
+2026-07-16 10:59:00,409 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0599
+2026-07-16 10:59:02,736 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 10:59:02,737 | INFO |       Training completed in 43.0s (0.7 min)
+2026-07-16 10:59:02,743 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Temporal_Year_2021_run0.pt
+2026-07-16 10:59:02,757 | INFO |       Eval: 981 samples in 0.01s (74560.3 samples/s)
+2026-07-16 10:59:02,976 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Temporal_Year_2021_run0.png
+2026-07-16 10:59:02,980 | INFO |   -> Run 2/3: Training ZeroMatch student...
+2026-07-16 10:59:16,764 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0599
+2026-07-16 10:59:30,456 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0599
+2026-07-16 10:59:43,454 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0599
+2026-07-16 10:59:46,149 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 10:59:46,150 | INFO |       Training completed in 43.1s (0.7 min)
+2026-07-16 10:59:46,156 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Temporal_Year_2021_run1.pt
+2026-07-16 10:59:46,172 | INFO |       Eval: 981 samples in 0.02s (64556.1 samples/s)
+2026-07-16 10:59:46,394 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Temporal_Year_2021_run1.png
+2026-07-16 10:59:46,398 | INFO |   -> Run 3/3: Training ZeroMatch student...
+2026-07-16 10:59:59,730 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0599
+2026-07-16 11:00:13,477 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0599
+2026-07-16 11:00:26,889 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0599
+2026-07-16 11:00:29,246 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:00:29,247 | INFO |       Training completed in 42.8s (0.7 min)
+2026-07-16 11:00:29,253 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Temporal_Year_2021_run2.pt
+2026-07-16 11:00:29,274 | INFO |       Eval: 981 samples in 0.02s (52346.8 samples/s)
+2026-07-16 11:00:29,498 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Temporal_Year_2021_run2.png
+2026-07-16 11:00:29,502 | INFO |      ZeroMatch [Avg of 3] | Acc: 0.3935, F1: 0.1129, Kappa: 0.0000
+2026-07-16 11:00:29,506 | INFO |      Saved checkpoint: zeromatch_stub_Temporal_Year_2021_20260716_104918.pt
+2026-07-16 11:00:29,745 | INFO |      Saved confusion matrix: cm_zeromatch_Temporal_Year_2021_20260716_104918.png
+2026-07-16 11:00:29,774 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2022
+========================================
+2026-07-16 11:00:29,775 | INFO |   Train: 4215 samples | Test: 735 samples | Classes: 8
+2026-07-16 11:00:29,775 | INFO |   Ensemble models for teacher: ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-16 11:00:29,775 | INFO |   [Optuna] Using tuned hyperparams: lr=6.39e-04 lr_shift=3.17e-04 wd=1.55e-04 lambda_kd=1.412 lambda_ssl=1.260 lambda_em=0.019
+2026-07-16 11:00:29,804 | INFO |   Building teacher ensemble from ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']...
+2026-07-16 11:00:29,805 | INFO |     [Teacher] training probe on 'prithvi' embeddings for ensemble vote...
+2026-07-16 11:00:35,990 | INFO |     [Teacher] probe 'prithvi' covered 735/735 student target patches.
+2026-07-16 11:00:35,990 | INFO |     [Teacher] training probe on 'dofa' embeddings for ensemble vote...
+2026-07-16 11:00:42,175 | INFO |     [Teacher] probe 'dofa' covered 735/735 student target patches.
+2026-07-16 11:00:42,176 | INFO |     [Teacher] training probe on 'scalemae' embeddings for ensemble vote...
+2026-07-16 11:00:48,427 | INFO |     [Teacher] probe 'scalemae' covered 735/735 student target patches.
+2026-07-16 11:00:48,427 | INFO |     [Teacher] training probe on 'satmae' embeddings for ensemble vote...
+2026-07-16 11:00:54,669 | INFO |     [Teacher] probe 'satmae' covered 735/735 student target patches.
+2026-07-16 11:00:54,669 | INFO |     [Teacher] training probe on 'croma' embeddings for ensemble vote...
+2026-07-16 11:01:00,715 | INFO |     [Teacher] probe 'croma' covered 735/735 student target patches.
+2026-07-16 11:01:00,716 | INFO |     [Teacher] training probe on 'agrifm' embeddings for ensemble vote...
+2026-07-16 11:01:06,941 | INFO |     [Teacher] probe 'agrifm' covered 735/735 student target patches.
+2026-07-16 11:01:06,941 | INFO |     [Teacher] training probe on 'terramind' embeddings for ensemble vote...
+2026-07-16 11:01:12,995 | INFO |     [Teacher] probe 'terramind' covered 735/735 student target patches.
+2026-07-16 11:01:12,995 | INFO |     [Teacher] training probe on 'terrafm' embeddings for ensemble vote...
+2026-07-16 11:01:19,120 | INFO |     [Teacher] probe 'terrafm' covered 735/735 student target patches.
+2026-07-16 11:01:19,120 | INFO |     [Teacher] training probe on 'gse' embeddings for ensemble vote...
+2026-07-16 11:01:25,174 | INFO |     [Teacher] probe 'gse' covered 735/735 student target patches.
+2026-07-16 11:01:25,174 | INFO |     [Teacher] training probe on 'tessera' embeddings for ensemble vote...
+2026-07-16 11:01:31,188 | INFO |     [Teacher] probe 'tessera' covered 735/735 student target patches.
+2026-07-16 11:01:31,188 | INFO |     [Teacher] training probe on 'universat' embeddings for ensemble vote...
+2026-07-16 11:01:37,403 | INFO |     [Teacher] probe 'universat' covered 735/735 student target patches.
+2026-07-16 11:01:37,403 | INFO |     [Teacher] ensemble built from 11 aligned model(s): ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-16 11:01:37,404 | INFO |   -> Run 1/3: Training ZeroMatch student...
+2026-07-16 11:01:51,821 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0629
+2026-07-16 11:02:05,645 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0629
+2026-07-16 11:02:20,037 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0629
+2026-07-16 11:02:22,921 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:02:22,921 | INFO |       Training completed in 45.5s (0.8 min)
+2026-07-16 11:02:22,928 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Temporal_Year_2022_run0.pt
+2026-07-16 11:02:22,945 | INFO |       Eval: 735 samples in 0.02s (45073.7 samples/s)
+2026-07-16 11:02:23,190 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Temporal_Year_2022_run0.png
+2026-07-16 11:02:23,194 | INFO |   -> Run 2/3: Training ZeroMatch student...
+2026-07-16 11:02:37,537 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0629
+2026-07-16 11:02:51,517 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0629
+2026-07-16 11:03:05,791 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0629
+2026-07-16 11:03:08,723 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:03:08,723 | INFO |       Training completed in 45.5s (0.8 min)
+2026-07-16 11:03:08,729 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Temporal_Year_2022_run1.pt
+2026-07-16 11:03:08,746 | INFO |       Eval: 735 samples in 0.02s (46052.7 samples/s)
+2026-07-16 11:03:08,994 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Temporal_Year_2022_run1.png
+2026-07-16 11:03:08,998 | INFO |   -> Run 3/3: Training ZeroMatch student...
+2026-07-16 11:03:22,989 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0629
+2026-07-16 11:03:37,266 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0629
+2026-07-16 11:03:51,290 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0629
+2026-07-16 11:03:54,092 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:03:54,093 | INFO |       Training completed in 45.0s (0.8 min)
+2026-07-16 11:03:54,099 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Temporal_Year_2022_run2.pt
+2026-07-16 11:03:54,116 | INFO |       Eval: 735 samples in 0.02s (48316.2 samples/s)
+2026-07-16 11:03:54,362 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Temporal_Year_2022_run2.png
+2026-07-16 11:03:54,366 | INFO |      ZeroMatch [Avg of 3] | Acc: 0.3048, F1: 0.0667, Kappa: 0.0000
+2026-07-16 11:03:54,369 | INFO |      Saved checkpoint: zeromatch_stub_Temporal_Year_2022_20260716_104918.pt
+2026-07-16 11:03:54,622 | INFO |      Saved confusion matrix: cm_zeromatch_Temporal_Year_2022_20260716_104918.png
+2026-07-16 11:03:54,650 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2023
+========================================
+2026-07-16 11:03:54,650 | INFO |   Train: 3540 samples | Test: 1410 samples | Classes: 8
+2026-07-16 11:03:54,650 | INFO |   Ensemble models for teacher: ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-16 11:03:54,650 | INFO |   [Optuna] Using tuned hyperparams: lr=6.39e-04 lr_shift=3.17e-04 wd=1.55e-04 lambda_kd=1.412 lambda_ssl=1.260 lambda_em=0.019
+2026-07-16 11:03:54,674 | INFO |   Building teacher ensemble from ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']...
+2026-07-16 11:03:54,674 | INFO |     [Teacher] training probe on 'prithvi' embeddings for ensemble vote...
+2026-07-16 11:03:59,879 | INFO |     [Teacher] probe 'prithvi' covered 1410/1410 student target patches.
+2026-07-16 11:03:59,879 | INFO |     [Teacher] training probe on 'dofa' embeddings for ensemble vote...
+2026-07-16 11:04:05,077 | INFO |     [Teacher] probe 'dofa' covered 1410/1410 student target patches.
+2026-07-16 11:04:05,077 | INFO |     [Teacher] training probe on 'scalemae' embeddings for ensemble vote...
+2026-07-16 11:04:10,334 | INFO |     [Teacher] probe 'scalemae' covered 1410/1410 student target patches.
+2026-07-16 11:04:10,334 | INFO |     [Teacher] training probe on 'satmae' embeddings for ensemble vote...
+2026-07-16 11:04:15,535 | INFO |     [Teacher] probe 'satmae' covered 1410/1410 student target patches.
+2026-07-16 11:04:15,535 | INFO |     [Teacher] training probe on 'croma' embeddings for ensemble vote...
+2026-07-16 11:04:20,587 | INFO |     [Teacher] probe 'croma' covered 1410/1410 student target patches.
+2026-07-16 11:04:20,587 | INFO |     [Teacher] training probe on 'agrifm' embeddings for ensemble vote...
+2026-07-16 11:04:25,710 | INFO |     [Teacher] probe 'agrifm' covered 1410/1410 student target patches.
+2026-07-16 11:04:25,710 | INFO |     [Teacher] training probe on 'terramind' embeddings for ensemble vote...
+2026-07-16 11:04:30,775 | INFO |     [Teacher] probe 'terramind' covered 1410/1410 student target patches.
+2026-07-16 11:04:30,775 | INFO |     [Teacher] training probe on 'terrafm' embeddings for ensemble vote...
+2026-07-16 11:04:35,990 | INFO |     [Teacher] probe 'terrafm' covered 1410/1410 student target patches.
+2026-07-16 11:04:35,990 | INFO |     [Teacher] training probe on 'gse' embeddings for ensemble vote...
+2026-07-16 11:04:41,059 | INFO |     [Teacher] probe 'gse' covered 1410/1410 student target patches.
+2026-07-16 11:04:41,059 | INFO |     [Teacher] training probe on 'tessera' embeddings for ensemble vote...
+2026-07-16 11:04:46,075 | INFO |     [Teacher] probe 'tessera' covered 1410/1410 student target patches.
+2026-07-16 11:04:46,075 | INFO |     [Teacher] training probe on 'universat' embeddings for ensemble vote...
+2026-07-16 11:04:51,223 | INFO |     [Teacher] probe 'universat' covered 1410/1410 student target patches.
+2026-07-16 11:04:51,224 | INFO |     [Teacher] ensemble built from 11 aligned model(s): ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-16 11:04:51,224 | INFO |   -> Run 1/3: Training ZeroMatch student...
+2026-07-16 11:05:03,345 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0403
+2026-07-16 11:05:15,385 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0403
+2026-07-16 11:05:27,800 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0403
+2026-07-16 11:05:30,298 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:05:30,299 | INFO |       Training completed in 39.0s (0.7 min)
+2026-07-16 11:05:30,305 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Temporal_Year_2023_run0.pt
+2026-07-16 11:05:30,336 | INFO |       Eval: 1410 samples in 0.03s (46908.7 samples/s)
+2026-07-16 11:05:30,580 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Temporal_Year_2023_run0.png
+2026-07-16 11:05:30,584 | INFO |   -> Run 2/3: Training ZeroMatch student...
+2026-07-16 11:05:42,732 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0403
+2026-07-16 11:05:54,849 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0403
+2026-07-16 11:06:07,353 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0403
+2026-07-16 11:06:09,855 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:06:09,856 | INFO |       Training completed in 39.2s (0.7 min)
+2026-07-16 11:06:09,862 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Temporal_Year_2023_run1.pt
+2026-07-16 11:06:09,883 | INFO |       Eval: 1410 samples in 0.02s (78186.8 samples/s)
+2026-07-16 11:06:10,129 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Temporal_Year_2023_run1.png
+2026-07-16 11:06:10,134 | INFO |   -> Run 3/3: Training ZeroMatch student...
+2026-07-16 11:06:22,188 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0403
+2026-07-16 11:06:34,579 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0403
+2026-07-16 11:06:46,578 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0403
+2026-07-16 11:06:49,089 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:06:49,090 | INFO |       Training completed in 38.9s (0.6 min)
+2026-07-16 11:06:49,096 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Temporal_Year_2023_run2.pt
+2026-07-16 11:06:49,119 | INFO |       Eval: 1410 samples in 0.02s (63500.9 samples/s)
+2026-07-16 11:06:49,367 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Temporal_Year_2023_run2.png
+2026-07-16 11:06:49,371 | INFO |      ZeroMatch [Avg of 3] | Acc: 0.6794, F1: 0.1156, Kappa: 0.0000
+2026-07-16 11:06:49,375 | INFO |      Saved checkpoint: zeromatch_stub_Temporal_Year_2023_20260716_104918.pt
+2026-07-16 11:06:49,833 | INFO |      Saved confusion matrix: cm_zeromatch_Temporal_Year_2023_20260716_104918.png
+2026-07-16 11:06:49,861 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2024
+========================================
+2026-07-16 11:06:49,861 | INFO |   Train: 3927 samples | Test: 1023 samples | Classes: 8
+2026-07-16 11:06:49,861 | INFO |   Ensemble models for teacher: ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-16 11:06:49,861 | INFO |   [Optuna] Using tuned hyperparams: lr=6.39e-04 lr_shift=3.17e-04 wd=1.55e-04 lambda_kd=1.412 lambda_ssl=1.260 lambda_em=0.019
+2026-07-16 11:06:49,886 | INFO |   Building teacher ensemble from ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']...
+2026-07-16 11:06:49,887 | INFO |     [Teacher] training probe on 'prithvi' embeddings for ensemble vote...
+2026-07-16 11:06:55,716 | INFO |     [Teacher] probe 'prithvi' covered 1023/1023 student target patches.
+2026-07-16 11:06:55,717 | INFO |     [Teacher] training probe on 'dofa' embeddings for ensemble vote...
+2026-07-16 11:07:01,341 | INFO |     [Teacher] probe 'dofa' covered 1023/1023 student target patches.
+2026-07-16 11:07:01,341 | INFO |     [Teacher] training probe on 'scalemae' embeddings for ensemble vote...
+2026-07-16 11:07:07,139 | INFO |     [Teacher] probe 'scalemae' covered 1023/1023 student target patches.
+2026-07-16 11:07:07,139 | INFO |     [Teacher] training probe on 'satmae' embeddings for ensemble vote...
+2026-07-16 11:07:12,897 | INFO |     [Teacher] probe 'satmae' covered 1023/1023 student target patches.
+2026-07-16 11:07:12,897 | INFO |     [Teacher] training probe on 'croma' embeddings for ensemble vote...
+2026-07-16 11:07:18,650 | INFO |     [Teacher] probe 'croma' covered 1023/1023 student target patches.
+2026-07-16 11:07:18,650 | INFO |     [Teacher] training probe on 'agrifm' embeddings for ensemble vote...
+2026-07-16 11:07:24,458 | INFO |     [Teacher] probe 'agrifm' covered 1023/1023 student target patches.
+2026-07-16 11:07:24,458 | INFO |     [Teacher] training probe on 'terramind' embeddings for ensemble vote...
+2026-07-16 11:07:30,129 | INFO |     [Teacher] probe 'terramind' covered 1023/1023 student target patches.
+2026-07-16 11:07:30,129 | INFO |     [Teacher] training probe on 'terrafm' embeddings for ensemble vote...
+2026-07-16 11:07:35,855 | INFO |     [Teacher] probe 'terrafm' covered 1023/1023 student target patches.
+2026-07-16 11:07:35,855 | INFO |     [Teacher] training probe on 'gse' embeddings for ensemble vote...
+2026-07-16 11:07:41,492 | INFO |     [Teacher] probe 'gse' covered 1023/1023 student target patches.
+2026-07-16 11:07:41,492 | INFO |     [Teacher] training probe on 'tessera' embeddings for ensemble vote...
+2026-07-16 11:07:47,215 | INFO |     [Teacher] probe 'tessera' covered 1023/1023 student target patches.
+2026-07-16 11:07:47,215 | INFO |     [Teacher] training probe on 'universat' embeddings for ensemble vote...
+2026-07-16 11:07:53,057 | INFO |     [Teacher] probe 'universat' covered 1023/1023 student target patches.
+2026-07-16 11:07:53,057 | INFO |     [Teacher] ensemble built from 11 aligned model(s): ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-16 11:07:53,059 | INFO |   -> Run 1/3: Training ZeroMatch student...
+2026-07-16 11:08:06,462 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0714
+2026-07-16 11:08:20,228 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0714
+2026-07-16 11:08:33,956 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0714
+2026-07-16 11:08:36,324 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:08:36,325 | INFO |       Training completed in 43.2s (0.7 min)
+2026-07-16 11:08:36,331 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Temporal_Year_2024_run0.pt
+2026-07-16 11:08:36,344 | INFO |       Eval: 1023 samples in 0.01s (85332.5 samples/s)
+2026-07-16 11:08:36,621 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Temporal_Year_2024_run0.png
+2026-07-16 11:08:36,625 | INFO |   -> Run 2/3: Training ZeroMatch student...
+2026-07-16 11:08:50,410 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0714
+2026-07-16 11:09:03,594 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0714
+2026-07-16 11:09:17,055 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0714
+2026-07-16 11:09:19,690 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:09:19,691 | INFO |       Training completed in 43.0s (0.7 min)
+2026-07-16 11:09:19,697 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Temporal_Year_2024_run1.pt
+2026-07-16 11:09:19,711 | INFO |       Eval: 1023 samples in 0.01s (81104.9 samples/s)
+2026-07-16 11:09:19,994 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Temporal_Year_2024_run1.png
+2026-07-16 11:09:19,998 | INFO |   -> Run 3/3: Training ZeroMatch student...
+2026-07-16 11:09:33,302 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0714
+2026-07-16 11:09:47,008 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0714
+2026-07-16 11:10:00,291 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0714
+2026-07-16 11:10:03,012 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:10:03,012 | INFO |       Training completed in 43.0s (0.7 min)
+2026-07-16 11:10:03,018 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Temporal_Year_2024_run2.pt
+2026-07-16 11:10:03,032 | INFO |       Eval: 1023 samples in 0.01s (77579.6 samples/s)
+2026-07-16 11:10:03,318 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Temporal_Year_2024_run2.png
+2026-07-16 11:10:03,322 | INFO |      ZeroMatch [Avg of 3] | Acc: 0.0704, F1: 0.0164, Kappa: 0.0000
+2026-07-16 11:10:03,325 | INFO |      Saved checkpoint: zeromatch_stub_Temporal_Year_2024_20260716_104918.pt
+2026-07-16 11:10:03,624 | INFO |      Saved confusion matrix: cm_zeromatch_Temporal_Year_2024_20260716_104918.png
+2026-07-16 11:10:03,624 | INFO | 
+### TEMPORAL Domain Shift (ZeroMatch Stub)
+
+2026-07-16 11:10:03,625 | INFO | | Student Model | Avg Acc | Avg F1 | Avg Kappa | 60% Threshold |
+2026-07-16 11:10:03,625 | INFO | |---|---|---|---|---|
+2026-07-16 11:10:03,625 | INFO | | **PRITHVI** | 28.96% | 6.23% | 0.0000 | X Fail |
+2026-07-16 11:10:03,625 | INFO | 
+--- SPATIAL CV: 5-fold GroupKFold (4950 valid patches) ---
+2026-07-16 11:10:03,703 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_0
+========================================
+2026-07-16 11:10:03,703 | INFO |   Train: 3962 samples | Test: 988 samples | Classes: 8
+2026-07-16 11:10:03,703 | INFO |   Ensemble models for teacher: ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-16 11:10:03,703 | INFO |   [Optuna] Using tuned hyperparams: lr=6.39e-04 lr_shift=3.17e-04 wd=1.55e-04 lambda_kd=1.412 lambda_ssl=1.260 lambda_em=0.019
+2026-07-16 11:10:03,733 | INFO |   Building teacher ensemble from ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']...
+2026-07-16 11:10:03,733 | INFO |     [Teacher] training probe on 'prithvi' embeddings for ensemble vote...
+2026-07-16 11:10:09,389 | INFO |     [Teacher] probe 'prithvi' covered 988/988 student target patches.
+2026-07-16 11:10:09,389 | INFO |     [Teacher] training probe on 'dofa' embeddings for ensemble vote...
+2026-07-16 11:10:15,192 | INFO |     [Teacher] probe 'dofa' covered 988/988 student target patches.
+2026-07-16 11:10:15,192 | INFO |     [Teacher] training probe on 'scalemae' embeddings for ensemble vote...
+2026-07-16 11:10:21,041 | INFO |     [Teacher] probe 'scalemae' covered 988/988 student target patches.
+2026-07-16 11:10:21,042 | INFO |     [Teacher] training probe on 'satmae' embeddings for ensemble vote...
+2026-07-16 11:10:26,877 | INFO |     [Teacher] probe 'satmae' covered 988/988 student target patches.
+2026-07-16 11:10:26,877 | INFO |     [Teacher] training probe on 'croma' embeddings for ensemble vote...
+2026-07-16 11:10:32,626 | INFO |     [Teacher] probe 'croma' covered 988/988 student target patches.
+2026-07-16 11:10:32,627 | INFO |     [Teacher] training probe on 'agrifm' embeddings for ensemble vote...
+2026-07-16 11:10:38,397 | INFO |     [Teacher] probe 'agrifm' covered 988/988 student target patches.
+2026-07-16 11:10:38,397 | INFO |     [Teacher] training probe on 'terramind' embeddings for ensemble vote...
+2026-07-16 11:10:44,166 | INFO |     [Teacher] probe 'terramind' covered 988/988 student target patches.
+2026-07-16 11:10:44,166 | INFO |     [Teacher] training probe on 'terrafm' embeddings for ensemble vote...
+2026-07-16 11:10:49,943 | INFO |     [Teacher] probe 'terrafm' covered 988/988 student target patches.
+2026-07-16 11:10:49,943 | INFO |     [Teacher] training probe on 'gse' embeddings for ensemble vote...
+2026-07-16 11:10:55,432 | INFO |     [Teacher] probe 'gse' covered 988/988 student target patches.
+2026-07-16 11:10:55,432 | INFO |     [Teacher] training probe on 'tessera' embeddings for ensemble vote...
+2026-07-16 11:11:01,029 | INFO |     [Teacher] probe 'tessera' covered 988/988 student target patches.
+2026-07-16 11:11:01,030 | INFO |     [Teacher] training probe on 'universat' embeddings for ensemble vote...
+2026-07-16 11:11:06,757 | INFO |     [Teacher] probe 'universat' covered 988/988 student target patches.
+2026-07-16 11:11:06,757 | INFO |     [Teacher] ensemble built from 11 aligned model(s): ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-16 11:11:06,758 | INFO |   -> Run 1/3: Training ZeroMatch student...
+2026-07-16 11:11:20,199 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0627
+2026-07-16 11:11:33,270 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0627
+2026-07-16 11:11:46,593 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0627
+2026-07-16 11:11:49,321 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:11:49,322 | INFO |       Training completed in 42.5s (0.7 min)
+2026-07-16 11:11:49,328 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Spatial_Fold_0_run0.pt
+2026-07-16 11:11:49,344 | INFO |       Eval: 988 samples in 0.01s (69351.7 samples/s)
+2026-07-16 11:11:49,628 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Spatial_Fold_0_run0.png
+2026-07-16 11:11:49,632 | INFO |   -> Run 2/3: Training ZeroMatch student...
+2026-07-16 11:11:59,384 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0627
+2026-07-16 11:12:02,285 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0627
+2026-07-16 11:12:05,463 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0627
+2026-07-16 11:12:06,121 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:12:06,122 | INFO |       Training completed in 16.4s (0.3 min)
+2026-07-16 11:12:06,127 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Spatial_Fold_0_run1.pt
+2026-07-16 11:12:06,139 | INFO |       Eval: 988 samples in 0.01s (93740.2 samples/s)
+2026-07-16 11:12:06,413 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Spatial_Fold_0_run1.png
+2026-07-16 11:12:06,417 | INFO |   -> Run 3/3: Training ZeroMatch student...
+2026-07-16 11:12:09,673 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0627
+2026-07-16 11:12:12,941 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0627
+2026-07-16 11:12:16,062 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0627
+2026-07-16 11:12:16,688 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:12:16,689 | INFO |       Training completed in 10.3s (0.2 min)
+2026-07-16 11:12:16,696 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Spatial_Fold_0_run2.pt
+2026-07-16 11:12:16,706 | INFO |       Eval: 988 samples in 0.01s (101171.2 samples/s)
+2026-07-16 11:12:16,983 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Spatial_Fold_0_run2.png
+2026-07-16 11:12:16,986 | INFO |      ZeroMatch [Avg of 3] | Acc: 0.3209, F1: 0.0607, Kappa: 0.0000
+2026-07-16 11:12:16,990 | INFO |      Saved checkpoint: zeromatch_stub_Spatial_Fold_0_20260716_104918.pt
+2026-07-16 11:12:17,457 | INFO |      Saved confusion matrix: cm_zeromatch_Spatial_Fold_0_20260716_104918.png
+2026-07-16 11:12:17,491 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_1
+========================================
+2026-07-16 11:12:17,491 | INFO |   Train: 3954 samples | Test: 996 samples | Classes: 8
+2026-07-16 11:12:17,491 | INFO |   Ensemble models for teacher: ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-16 11:12:17,491 | INFO |   [Optuna] Using tuned hyperparams: lr=6.39e-04 lr_shift=3.17e-04 wd=1.55e-04 lambda_kd=1.412 lambda_ssl=1.260 lambda_em=0.019
+2026-07-16 11:12:17,517 | INFO |   Building teacher ensemble from ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']...
+2026-07-16 11:12:17,517 | INFO |     [Teacher] training probe on 'prithvi' embeddings for ensemble vote...
+2026-07-16 11:12:20,559 | INFO |     [Teacher] probe 'prithvi' covered 996/996 student target patches.
+2026-07-16 11:12:20,559 | INFO |     [Teacher] training probe on 'dofa' embeddings for ensemble vote...
+2026-07-16 11:12:23,629 | INFO |     [Teacher] probe 'dofa' covered 996/996 student target patches.
+2026-07-16 11:12:23,629 | INFO |     [Teacher] training probe on 'scalemae' embeddings for ensemble vote...
+2026-07-16 11:12:26,681 | INFO |     [Teacher] probe 'scalemae' covered 996/996 student target patches.
+2026-07-16 11:12:26,681 | INFO |     [Teacher] training probe on 'satmae' embeddings for ensemble vote...
+2026-07-16 11:12:29,776 | INFO |     [Teacher] probe 'satmae' covered 996/996 student target patches.
+2026-07-16 11:12:29,776 | INFO |     [Teacher] training probe on 'croma' embeddings for ensemble vote...
+2026-07-16 11:12:32,825 | INFO |     [Teacher] probe 'croma' covered 996/996 student target patches.
+2026-07-16 11:12:32,825 | INFO |     [Teacher] training probe on 'agrifm' embeddings for ensemble vote...
+2026-07-16 11:12:35,926 | INFO |     [Teacher] probe 'agrifm' covered 996/996 student target patches.
+2026-07-16 11:12:35,926 | INFO |     [Teacher] training probe on 'terramind' embeddings for ensemble vote...
+2026-07-16 11:12:38,874 | INFO |     [Teacher] probe 'terramind' covered 996/996 student target patches.
+2026-07-16 11:12:38,874 | INFO |     [Teacher] training probe on 'terrafm' embeddings for ensemble vote...
+2026-07-16 11:12:41,925 | INFO |     [Teacher] probe 'terrafm' covered 996/996 student target patches.
+2026-07-16 11:12:41,925 | INFO |     [Teacher] training probe on 'gse' embeddings for ensemble vote...
+2026-07-16 11:12:44,804 | INFO |     [Teacher] probe 'gse' covered 996/996 student target patches.
+2026-07-16 11:12:44,804 | INFO |     [Teacher] training probe on 'tessera' embeddings for ensemble vote...
+2026-07-16 11:12:47,683 | INFO |     [Teacher] probe 'tessera' covered 996/996 student target patches.
+2026-07-16 11:12:47,683 | INFO |     [Teacher] training probe on 'universat' embeddings for ensemble vote...
+2026-07-16 11:12:50,736 | INFO |     [Teacher] probe 'universat' covered 996/996 student target patches.
+2026-07-16 11:12:50,736 | INFO |     [Teacher] ensemble built from 11 aligned model(s): ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-16 11:12:50,737 | INFO |   -> Run 1/3: Training ZeroMatch student...
+2026-07-16 11:12:53,883 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0625
+2026-07-16 11:12:56,985 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0625
+2026-07-16 11:13:00,001 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0625
+2026-07-16 11:13:00,643 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:13:00,644 | INFO |       Training completed in 9.9s (0.2 min)
+2026-07-16 11:13:00,649 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Spatial_Fold_1_run0.pt
+2026-07-16 11:13:00,662 | INFO |       Eval: 996 samples in 0.01s (85137.5 samples/s)
+2026-07-16 11:13:00,938 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Spatial_Fold_1_run0.png
+2026-07-16 11:13:00,942 | INFO |   -> Run 2/3: Training ZeroMatch student...
+2026-07-16 11:13:04,037 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0625
+2026-07-16 11:13:06,793 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0625
+2026-07-16 11:13:09,514 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0625
+2026-07-16 11:13:10,011 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:13:10,011 | INFO |       Training completed in 9.1s (0.2 min)
+2026-07-16 11:13:10,016 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Spatial_Fold_1_run1.pt
+2026-07-16 11:13:10,026 | INFO |       Eval: 996 samples in 0.01s (106431.1 samples/s)
+2026-07-16 11:13:10,301 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Spatial_Fold_1_run1.png
+2026-07-16 11:13:10,304 | INFO |   -> Run 3/3: Training ZeroMatch student...
+2026-07-16 11:13:13,480 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0625
+2026-07-16 11:13:16,576 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0625
+2026-07-16 11:13:19,797 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0625
+2026-07-16 11:13:20,449 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:13:20,450 | INFO |       Training completed in 10.1s (0.2 min)
+2026-07-16 11:13:20,455 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Spatial_Fold_1_run2.pt
+2026-07-16 11:13:20,466 | INFO |       Eval: 996 samples in 0.01s (97738.2 samples/s)
+2026-07-16 11:13:20,743 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Spatial_Fold_1_run2.png
+2026-07-16 11:13:20,746 | INFO |      ZeroMatch [Avg of 3] | Acc: 0.3213, F1: 0.0608, Kappa: 0.0000
+2026-07-16 11:13:20,749 | INFO |      Saved checkpoint: zeromatch_stub_Spatial_Fold_1_20260716_104918.pt
+2026-07-16 11:13:21,027 | INFO |      Saved confusion matrix: cm_zeromatch_Spatial_Fold_1_20260716_104918.png
+2026-07-16 11:13:21,062 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_2
+========================================
+2026-07-16 11:13:21,062 | INFO |   Train: 3965 samples | Test: 985 samples | Classes: 8
+2026-07-16 11:13:21,062 | INFO |   Ensemble models for teacher: ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-16 11:13:21,062 | INFO |   [Optuna] Using tuned hyperparams: lr=6.39e-04 lr_shift=3.17e-04 wd=1.55e-04 lambda_kd=1.412 lambda_ssl=1.260 lambda_em=0.019
+2026-07-16 11:13:21,090 | INFO |   Building teacher ensemble from ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']...
+2026-07-16 11:13:21,090 | INFO |     [Teacher] training probe on 'prithvi' embeddings for ensemble vote...
+2026-07-16 11:13:24,131 | INFO |     [Teacher] probe 'prithvi' covered 985/985 student target patches.
+2026-07-16 11:13:24,131 | INFO |     [Teacher] training probe on 'dofa' embeddings for ensemble vote...
+2026-07-16 11:13:27,135 | INFO |     [Teacher] probe 'dofa' covered 985/985 student target patches.
+2026-07-16 11:13:27,135 | INFO |     [Teacher] training probe on 'scalemae' embeddings for ensemble vote...
+2026-07-16 11:13:30,217 | INFO |     [Teacher] probe 'scalemae' covered 985/985 student target patches.
+2026-07-16 11:13:30,217 | INFO |     [Teacher] training probe on 'satmae' embeddings for ensemble vote...
+2026-07-16 11:13:33,314 | INFO |     [Teacher] probe 'satmae' covered 985/985 student target patches.
+2026-07-16 11:13:33,314 | INFO |     [Teacher] training probe on 'croma' embeddings for ensemble vote...
+2026-07-16 11:13:36,354 | INFO |     [Teacher] probe 'croma' covered 985/985 student target patches.
+2026-07-16 11:13:36,354 | INFO |     [Teacher] training probe on 'agrifm' embeddings for ensemble vote...
+2026-07-16 11:13:39,407 | INFO |     [Teacher] probe 'agrifm' covered 985/985 student target patches.
+2026-07-16 11:13:39,407 | INFO |     [Teacher] training probe on 'terramind' embeddings for ensemble vote...
+2026-07-16 11:13:42,364 | INFO |     [Teacher] probe 'terramind' covered 985/985 student target patches.
+2026-07-16 11:13:42,364 | INFO |     [Teacher] training probe on 'terrafm' embeddings for ensemble vote...
+2026-07-16 11:13:45,326 | INFO |     [Teacher] probe 'terrafm' covered 985/985 student target patches.
+2026-07-16 11:13:45,326 | INFO |     [Teacher] training probe on 'gse' embeddings for ensemble vote...
+2026-07-16 11:13:48,184 | INFO |     [Teacher] probe 'gse' covered 985/985 student target patches.
+2026-07-16 11:13:48,184 | INFO |     [Teacher] training probe on 'tessera' embeddings for ensemble vote...
+2026-07-16 11:13:51,055 | INFO |     [Teacher] probe 'tessera' covered 985/985 student target patches.
+2026-07-16 11:13:51,055 | INFO |     [Teacher] training probe on 'universat' embeddings for ensemble vote...
+2026-07-16 11:13:53,846 | INFO |     [Teacher] probe 'universat' covered 985/985 student target patches.
+2026-07-16 11:13:53,847 | INFO |     [Teacher] ensemble built from 11 aligned model(s): ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-16 11:13:53,848 | INFO |   -> Run 1/3: Training ZeroMatch student...
+2026-07-16 11:13:57,082 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0631
+2026-07-16 11:14:00,359 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0631
+2026-07-16 11:14:02,981 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0631
+2026-07-16 11:14:03,491 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:14:03,492 | INFO |       Training completed in 9.6s (0.2 min)
+2026-07-16 11:14:03,497 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Spatial_Fold_2_run0.pt
+2026-07-16 11:14:03,509 | INFO |       Eval: 985 samples in 0.01s (91570.6 samples/s)
+2026-07-16 11:14:03,787 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Spatial_Fold_2_run0.png
+2026-07-16 11:14:03,791 | INFO |   -> Run 2/3: Training ZeroMatch student...
+2026-07-16 11:14:06,967 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0631
+2026-07-16 11:14:10,224 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0631
+2026-07-16 11:14:13,477 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0631
+2026-07-16 11:14:14,124 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:14:14,125 | INFO |       Training completed in 10.3s (0.2 min)
+2026-07-16 11:14:14,130 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Spatial_Fold_2_run1.pt
+2026-07-16 11:14:14,142 | INFO |       Eval: 985 samples in 0.01s (85331.1 samples/s)
+2026-07-16 11:14:14,416 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Spatial_Fold_2_run1.png
+2026-07-16 11:14:14,419 | INFO |   -> Run 3/3: Training ZeroMatch student...
+2026-07-16 11:14:17,527 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0631
+2026-07-16 11:14:20,710 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0631
+2026-07-16 11:14:23,944 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0631
+2026-07-16 11:14:24,592 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:14:24,593 | INFO |       Training completed in 10.2s (0.2 min)
+2026-07-16 11:14:24,599 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Spatial_Fold_2_run2.pt
+2026-07-16 11:14:24,611 | INFO |       Eval: 985 samples in 0.01s (84999.3 samples/s)
+2026-07-16 11:14:24,885 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Spatial_Fold_2_run2.png
+2026-07-16 11:14:24,889 | INFO |      ZeroMatch [Avg of 3] | Acc: 0.3086, F1: 0.0590, Kappa: 0.0000
+2026-07-16 11:14:24,892 | INFO |      Saved checkpoint: zeromatch_stub_Spatial_Fold_2_20260716_104918.pt
+2026-07-16 11:14:25,172 | INFO |      Saved confusion matrix: cm_zeromatch_Spatial_Fold_2_20260716_104918.png
+2026-07-16 11:14:25,207 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_3
+========================================
+2026-07-16 11:14:25,207 | INFO |   Train: 3957 samples | Test: 993 samples | Classes: 8
+2026-07-16 11:14:25,207 | INFO |   Ensemble models for teacher: ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-16 11:14:25,207 | INFO |   [Optuna] Using tuned hyperparams: lr=6.39e-04 lr_shift=3.17e-04 wd=1.55e-04 lambda_kd=1.412 lambda_ssl=1.260 lambda_em=0.019
+2026-07-16 11:14:25,236 | INFO |   Building teacher ensemble from ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']...
+2026-07-16 11:14:25,236 | INFO |     [Teacher] training probe on 'prithvi' embeddings for ensemble vote...
+2026-07-16 11:14:28,192 | INFO |     [Teacher] probe 'prithvi' covered 993/993 student target patches.
+2026-07-16 11:14:28,193 | INFO |     [Teacher] training probe on 'dofa' embeddings for ensemble vote...
+2026-07-16 11:14:31,157 | INFO |     [Teacher] probe 'dofa' covered 993/993 student target patches.
+2026-07-16 11:14:31,157 | INFO |     [Teacher] training probe on 'scalemae' embeddings for ensemble vote...
+2026-07-16 11:14:34,251 | INFO |     [Teacher] probe 'scalemae' covered 993/993 student target patches.
+2026-07-16 11:14:34,251 | INFO |     [Teacher] training probe on 'satmae' embeddings for ensemble vote...
+2026-07-16 11:14:37,337 | INFO |     [Teacher] probe 'satmae' covered 993/993 student target patches.
+2026-07-16 11:14:37,337 | INFO |     [Teacher] training probe on 'croma' embeddings for ensemble vote...
+2026-07-16 11:14:40,319 | INFO |     [Teacher] probe 'croma' covered 993/993 student target patches.
+2026-07-16 11:14:40,319 | INFO |     [Teacher] training probe on 'agrifm' embeddings for ensemble vote...
+2026-07-16 11:14:43,412 | INFO |     [Teacher] probe 'agrifm' covered 993/993 student target patches.
+2026-07-16 11:14:43,412 | INFO |     [Teacher] training probe on 'terramind' embeddings for ensemble vote...
+2026-07-16 11:14:46,366 | INFO |     [Teacher] probe 'terramind' covered 993/993 student target patches.
+2026-07-16 11:14:46,366 | INFO |     [Teacher] training probe on 'terrafm' embeddings for ensemble vote...
+2026-07-16 11:14:49,419 | INFO |     [Teacher] probe 'terrafm' covered 993/993 student target patches.
+2026-07-16 11:14:49,420 | INFO |     [Teacher] training probe on 'gse' embeddings for ensemble vote...
+2026-07-16 11:14:52,169 | INFO |     [Teacher] probe 'gse' covered 993/993 student target patches.
+2026-07-16 11:14:52,169 | INFO |     [Teacher] training probe on 'tessera' embeddings for ensemble vote...
+2026-07-16 11:14:55,020 | INFO |     [Teacher] probe 'tessera' covered 993/993 student target patches.
+2026-07-16 11:14:55,020 | INFO |     [Teacher] training probe on 'universat' embeddings for ensemble vote...
+2026-07-16 11:14:58,086 | INFO |     [Teacher] probe 'universat' covered 993/993 student target patches.
+2026-07-16 11:14:58,087 | INFO |     [Teacher] ensemble built from 11 aligned model(s): ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-16 11:14:58,087 | INFO |   -> Run 1/3: Training ZeroMatch student...
+2026-07-16 11:15:01,521 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0613
+2026-07-16 11:15:04,672 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0613
+2026-07-16 11:15:07,632 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0613
+2026-07-16 11:15:08,286 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:15:08,287 | INFO |       Training completed in 10.2s (0.2 min)
+2026-07-16 11:15:08,292 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Spatial_Fold_3_run0.pt
+2026-07-16 11:15:08,305 | INFO |       Eval: 993 samples in 0.01s (84805.0 samples/s)
+2026-07-16 11:15:08,557 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Spatial_Fold_3_run0.png
+2026-07-16 11:15:08,561 | INFO |   -> Run 2/3: Training ZeroMatch student...
+2026-07-16 11:15:11,827 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0613
+2026-07-16 11:15:15,086 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0613
+2026-07-16 11:15:17,928 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0613
+2026-07-16 11:15:18,543 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:15:18,544 | INFO |       Training completed in 10.0s (0.2 min)
+2026-07-16 11:15:18,549 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Spatial_Fold_3_run1.pt
+2026-07-16 11:15:18,561 | INFO |       Eval: 993 samples in 0.01s (85483.8 samples/s)
+2026-07-16 11:15:18,813 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Spatial_Fold_3_run1.png
+2026-07-16 11:15:18,817 | INFO |   -> Run 3/3: Training ZeroMatch student...
+2026-07-16 11:15:22,063 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0613
+2026-07-16 11:15:25,316 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0613
+2026-07-16 11:15:28,421 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0613
+2026-07-16 11:15:29,051 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:15:29,052 | INFO |       Training completed in 10.2s (0.2 min)
+2026-07-16 11:15:29,057 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Spatial_Fold_3_run2.pt
+2026-07-16 11:15:29,069 | INFO |       Eval: 993 samples in 0.01s (86912.7 samples/s)
+2026-07-16 11:15:29,321 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Spatial_Fold_3_run2.png
+2026-07-16 11:15:29,325 | INFO |      ZeroMatch [Avg of 3] | Acc: 0.3545, F1: 0.0748, Kappa: 0.0000
+2026-07-16 11:15:29,328 | INFO |      Saved checkpoint: zeromatch_stub_Spatial_Fold_3_20260716_104918.pt
+2026-07-16 11:15:29,584 | INFO |      Saved confusion matrix: cm_zeromatch_Spatial_Fold_3_20260716_104918.png
+2026-07-16 11:15:29,614 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_4
+========================================
+2026-07-16 11:15:29,614 | INFO |   Train: 3962 samples | Test: 988 samples | Classes: 8
+2026-07-16 11:15:29,614 | INFO |   Ensemble models for teacher: ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-16 11:15:29,614 | INFO |   [Optuna] Using tuned hyperparams: lr=6.39e-04 lr_shift=3.17e-04 wd=1.55e-04 lambda_kd=1.412 lambda_ssl=1.260 lambda_em=0.019
+2026-07-16 11:15:29,640 | INFO |   Building teacher ensemble from ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']...
+2026-07-16 11:15:29,640 | INFO |     [Teacher] training probe on 'prithvi' embeddings for ensemble vote...
+2026-07-16 11:15:32,693 | INFO |     [Teacher] probe 'prithvi' covered 988/988 student target patches.
+2026-07-16 11:15:32,693 | INFO |     [Teacher] training probe on 'dofa' embeddings for ensemble vote...
+2026-07-16 11:15:35,737 | INFO |     [Teacher] probe 'dofa' covered 988/988 student target patches.
+2026-07-16 11:15:35,737 | INFO |     [Teacher] training probe on 'scalemae' embeddings for ensemble vote...
+2026-07-16 11:15:38,816 | INFO |     [Teacher] probe 'scalemae' covered 988/988 student target patches.
+2026-07-16 11:15:38,816 | INFO |     [Teacher] training probe on 'satmae' embeddings for ensemble vote...
+2026-07-16 11:15:41,807 | INFO |     [Teacher] probe 'satmae' covered 988/988 student target patches.
+2026-07-16 11:15:41,807 | INFO |     [Teacher] training probe on 'croma' embeddings for ensemble vote...
+2026-07-16 11:15:44,804 | INFO |     [Teacher] probe 'croma' covered 988/988 student target patches.
+2026-07-16 11:15:44,804 | INFO |     [Teacher] training probe on 'agrifm' embeddings for ensemble vote...
+2026-07-16 11:15:47,876 | INFO |     [Teacher] probe 'agrifm' covered 988/988 student target patches.
+2026-07-16 11:15:47,876 | INFO |     [Teacher] training probe on 'terramind' embeddings for ensemble vote...
+2026-07-16 11:15:50,825 | INFO |     [Teacher] probe 'terramind' covered 988/988 student target patches.
+2026-07-16 11:15:50,825 | INFO |     [Teacher] training probe on 'terrafm' embeddings for ensemble vote...
+2026-07-16 11:15:53,776 | INFO |     [Teacher] probe 'terrafm' covered 988/988 student target patches.
+2026-07-16 11:15:53,777 | INFO |     [Teacher] training probe on 'gse' embeddings for ensemble vote...
+2026-07-16 11:15:56,566 | INFO |     [Teacher] probe 'gse' covered 988/988 student target patches.
+2026-07-16 11:15:56,566 | INFO |     [Teacher] training probe on 'tessera' embeddings for ensemble vote...
+2026-07-16 11:15:59,416 | INFO |     [Teacher] probe 'tessera' covered 988/988 student target patches.
+2026-07-16 11:15:59,416 | INFO |     [Teacher] training probe on 'universat' embeddings for ensemble vote...
+2026-07-16 11:16:02,431 | INFO |     [Teacher] probe 'universat' covered 988/988 student target patches.
+2026-07-16 11:16:02,431 | INFO |     [Teacher] ensemble built from 11 aligned model(s): ['prithvi', 'dofa', 'scalemae', 'satmae', 'croma', 'agrifm', 'terramind', 'terrafm', 'gse', 'tessera', 'universat']
+2026-07-16 11:16:02,432 | INFO |   -> Run 1/3: Training ZeroMatch student...
+2026-07-16 11:16:05,493 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0615
+2026-07-16 11:16:08,713 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0615
+2026-07-16 11:16:11,790 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0615
+2026-07-16 11:16:12,448 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:16:12,449 | INFO |       Training completed in 10.0s (0.2 min)
+2026-07-16 11:16:12,456 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Spatial_Fold_4_run0.pt
+2026-07-16 11:16:12,466 | INFO |       Eval: 988 samples in 0.01s (100238.8 samples/s)
+2026-07-16 11:16:12,693 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Spatial_Fold_4_run0.png
+2026-07-16 11:16:12,697 | INFO |   -> Run 2/3: Training ZeroMatch student...
+2026-07-16 11:16:15,962 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0615
+2026-07-16 11:16:19,101 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0615
+2026-07-16 11:16:22,375 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0615
+2026-07-16 11:16:23,031 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:16:23,031 | INFO |       Training completed in 10.3s (0.2 min)
+2026-07-16 11:16:23,037 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Spatial_Fold_4_run1.pt
+2026-07-16 11:16:23,048 | INFO |       Eval: 988 samples in 0.01s (97491.5 samples/s)
+2026-07-16 11:16:23,271 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Spatial_Fold_4_run1.png
+2026-07-16 11:16:23,275 | INFO |   -> Run 3/3: Training ZeroMatch student...
+2026-07-16 11:16:25,961 | INFO |       Epoch 5/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.100 | SrcVal F1: 0.0615
+2026-07-16 11:16:28,257 | INFO |       Epoch 10/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.200 | SrcVal F1: 0.0615
+2026-07-16 11:16:30,877 | INFO |       Epoch 15/50 | src_ce: nan | kd: nan | ssl: 0.0000 | em: 0.0000 | trust_rate: 0.000 | alpha_t: 0.300 | SrcVal F1: 0.0615
+2026-07-16 11:16:31,480 | INFO |       Early stopping at epoch 16 (source val F1 not improving)
+2026-07-16 11:16:31,481 | INFO |       Training completed in 8.2s (0.1 min)
+2026-07-16 11:16:31,486 | INFO |       Saved checkpoint: zeromatch_stub_prithvi_20260716_104918_Spatial_Fold_4_run2.pt
+2026-07-16 11:16:31,497 | INFO |       Eval: 988 samples in 0.01s (99161.8 samples/s)
+2026-07-16 11:16:31,720 | INFO |       Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_zeromatch_prithvi_20260716_104918_Spatial_Fold_4_run2.png
+2026-07-16 11:16:31,724 | INFO |      ZeroMatch [Avg of 3] | Acc: 0.3512, F1: 0.0866, Kappa: 0.0000
+2026-07-16 11:16:31,727 | INFO |      Saved checkpoint: zeromatch_stub_Spatial_Fold_4_20260716_104918.pt
+2026-07-16 11:16:31,954 | INFO |      Saved confusion matrix: cm_zeromatch_Spatial_Fold_4_20260716_104918.png
+2026-07-16 11:16:31,954 | INFO | 
+### SPATIAL Domain Shift (ZeroMatch Stub)
+
+2026-07-16 11:16:31,954 | INFO | | Student Model | Avg Acc | Avg F1 | Avg Kappa | 60% Threshold |
+2026-07-16 11:16:31,954 | INFO | |---|---|---|---|---|
+2026-07-16 11:16:31,955 | INFO | | **PRITHVI** | 33.13% | 6.84% | 0.0000 | X Fail |
+2026-07-16 11:16:31,955 | INFO | 
+Saved full results to /home/priyanka/crop_ml_experiments/results/results_json/zeromatch_stub_20260716_104918.json
+2026-07-16 11:16:31,955 | INFO | [DONE] Total run time: 1633.4s (27.2 min)
+2026-07-16 11:16:31,955 | INFO | 
+### MASTER SUMMARY ###
+2026-07-16 11:16:31,955 | INFO | | Student | Temporal Acc | Temporal F1 | Spatial Acc | Spatial F1 | Pass/Fail |
+2026-07-16 11:16:31,955 | INFO | |---------|-------------|-------------|-------------|------------|-----------|
+2026-07-16 11:16:31,955 | INFO | | prithvi      |      28.96% |       6.23% |      33.13% |      6.84% | Fail |

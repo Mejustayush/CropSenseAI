@@ -1,0 +1,27 @@
+=== LogisticRegression | model=prithvi ===
+Params: {'penalty': 'l2', 'C': 10.0}
+
+--- RAW (all 12 classes) ---
+Accuracy : 0.1720
+F1 macro : 0.1368
+Kappa    : 0.1130
+
+--- MASKED (8 classes present in 2024 test set) ---
+Accuracy : 0.2717
+F1 macro : 0.2392
+Kappa    : 0.1754
+
+              precision    recall  f1-score   support
+
+     Alfalfa       0.00      0.00      0.00        72
+       Beans       0.02      0.10      0.03        48
+      Clover       0.00      0.00      0.00        52
+        Corn       0.00      0.00      0.00        16
+     Pasture       0.75      1.00      0.86        71
+    Rapeseed       0.00      0.00      0.00       303
+     Soybean       0.78      0.43      0.55       329
+       Wheat       0.49      0.45      0.47       132
+
+    accuracy                           0.27      1023
+   macro avg       0.25      0.25      0.24      1023
+weighted avg       0.37      0.27      0.30      1023

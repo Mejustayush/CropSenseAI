@@ -1,0 +1,285 @@
+MASTER CHECKLIST: What I Must Include in Every Script I Write
+===============================================================
+
+This file is my personal checklist. Every time I write a new script, no matter what type
+(embedding generation, training, evaluation, domain adaptation, visualization, etc.),
+I MUST open this file and go through each item one by one to make sure I have not
+forgotten anything. A professional ML researcher does all of these things without thinking.
+I must train myself to do the same.
+
+
+==================================================================================================
+SECTION 1: SCRIPT HEADER AND DOCUMENTATION
+==================================================================================================
+
+[ ] 1. Docstring at the TOP of the file (triple quotes)
+    Every script must start with a docstring block that includes:
+      - Script name and number (e.g., 18_benchmark_speed.py)
+      - One paragraph describing what this script does
+      - What input it takes (which .npy files, which config settings)
+      - What output it produces (which .json, .csv, .png, .pt files)
+      - The exact command to run this script from the terminal
+      - Any prerequisites (pip install something, earthengine authenticate, etc.)
+    Example:
+      """
+      18_benchmark_speed.py
+      ----------------------
+      Benchmarks inference speed (samples/second) for all foundation model embeddings.
+
+      Input: Precomputed embeddings from embeddings/ directory.
+      Output: results/speed_benchmark_{RUN_ID}.json, results/plots/speed_bar_{RUN_ID}.png
+
+      Usage:
+          cd crop_ml_experiments
+          python scripts/18_benchmark_speed.py --models prithvi dofa croma
+      """
+
+[ ] 2. Comments on every function
+    Every function must have a one-line comment or docstring explaining:
+      - What it takes as input
+      - What it returns
+      - Why it exists (what problem does it solve)
+    Example:
+      def load_embeddings_filtered(model_id):
+          """Load train/test embeddings and labels, filtering to 8 present classes."""
+
+[ ] 3. Inline comments for non-obvious logic
+    Any line of code that is not immediately obvious must have a comment.
+    Especially:
+      - Why a specific number was chosen (e.g., why z_dim=64?)
+      - Why a specific library function is called (e.g., why stratify=y_tr?)
+      - What a tensor shape looks like at each step (e.g., # shape: (batch, 768))
+
+
+==================================================================================================
+SECTION 2: LOGGING (NEVER USE BARE PRINT STATEMENTS)
+==================================================================================================
+
+[ ] 4. Set up logging with BOTH console and file handlers
+    Every script must log to BOTH the terminal AND a dated log file.
+    The log file must be saved in results/logs/ with a timestamp so old logs are NEVER overwritten.
+
+    Template code to copy:
+      import logging
+      from datetime import datetime
+      RUN_ID = datetime.now().strftime("%Y%m%d_%H%M%S")
+      LOG_FILE = config.LOGS_DIR / f"SCRIPTNAME_{RUN_ID}.log"
+      logging.basicConfig(
+          level=logging.INFO,
+          format="%(asctime)s | %(levelname)s | %(message)s",
+          handlers=[
+              logging.StreamHandler(),
+              logging.FileHandler(LOG_FILE, mode="w"),
+          ],
+      )
+      log = logging.getLogger(__name__)
+
+[ ] 5. Log the RUN_ID at the very start
+    So I can always trace which log file corresponds to which run.
+      log.info(f"Run ID: {RUN_ID} | Log: {LOG_FILE}")
+
+[ ] 6. Log ALL hyperparameters at the start
+    Before any training begins, log every single setting:
+      log.info(f"Hyperparameters: lr={lr}, batch_size={batch_size}, epochs={epochs}, ...")
+      log.info(f"Model: {model_id}, Device: {device}")
+      log.info(f"Train samples: {len(X_train)}, Test samples: {len(X_test)}")
+      log.info(f"Number of classes: {n_classes}, Class names: {class_names}")
+
+
+==================================================================================================
+SECTION 3: REPRODUCIBILITY
+==================================================================================================
+
+[ ] 7. Set random seed at the very beginning
+    Call set_seed(42) before any data loading or model creation.
+    Template:
+      def set_seed(seed=42):
+          import random
+          random.seed(seed)
+          np.random.seed(seed)
+          torch.manual_seed(seed)
+          if torch.cuda.is_available():
+              torch.cuda.manual_seed_all(seed)
+
+[ ] 8. Use config.RANDOM_SEED everywhere
+    Never hardcode random seeds in multiple places. Always use config.RANDOM_SEED.
+
+
+==================================================================================================
+SECTION 4: TRAINING LOOP MONITORING
+==================================================================================================
+
+[ ] 9. Print epoch-wise progress during training
+    After every epoch (or every N epochs), log:
+      - Current epoch number / total epochs
+      - Training loss
+      - Validation loss (if applicable)
+      - Validation accuracy
+      - Validation F1 (macro)
+      - Validation Kappa
+      - Current learning rate
+    Example:
+      log.info(f"Epoch {ep}/{epochs} | Train Loss: {train_loss:.4f} | Val Acc: {val_acc:.4f} | Val F1: {val_f1:.4f} | LR: {current_lr:.6f}")
+
+[ ] 10. Implement Early Stopping
+    Track the best validation metric. If it does not improve for patience epochs, stop training.
+    Template:
+      best_f1, best_state, no_improvement = -1.0, None, 0
+      for epoch in range(epochs):
+          # ... train and evaluate ...
+          if val_f1 > best_f1:
+              best_f1 = val_f1
+              best_state = copy.deepcopy(model.state_dict())
+              no_improvement = 0
+          else:
+              no_improvement += 1
+              if no_improvement >= patience:
+                  log.info(f"Early stopping at epoch {epoch}")
+                  break
+
+[ ] 11. Log total training time
+    Record the start time before training and log the elapsed time after training.
+      start_time = time.time()
+      # ... training loop ...
+      elapsed = time.time() - start_time
+      log.info(f"Training completed in {elapsed:.1f}s ({elapsed/60:.1f} min)")
+
+
+==================================================================================================
+SECTION 5: SAVING OUTPUTS (NEVER OVERWRITE OLD FILES)
+==================================================================================================
+
+[ ] 12. Save checkpoints with RUN_ID or timestamp
+    Never save as "model_best.pt" because the next run will overwrite it.
+    Always use:
+      ckpt_path = config.CHECKPOINTS_DIR / f"model_{model_id}_{RUN_ID}.pt"
+      torch.save(model.state_dict(), ckpt_path)
+      log.info(f"Saved checkpoint to {ckpt_path}")
+
+[ ] 13. Save results as JSON with RUN_ID
+    Every experiment result must be saved with a unique filename in the JSON subfolder:
+      results_path = config.RESULTS_JSON_DIR / f"results_{exp_name}_{RUN_ID}.json"
+      with open(results_path, "w") as f:
+          json.dump(results, f, indent=2)
+      log.info(f"Saved results to {results_path}")
+
+[ ] 14. Save epoch-level training curves as CSV
+    So I can plot them later or compare different runs, save them to the epoch_logs subfolder:
+      pd.DataFrame(epoch_logs).to_csv(
+          config.EPOCH_LOGS_DIR / f"epoch_log_{model_id}_{RUN_ID}.csv", index=False
+      )
+
+[ ] 15. Save plots with RUN_ID
+    Every plot must be saved with a unique filename:
+      plot_path = config.PLOTS_DIR / f"confusion_matrix_{model_id}_{RUN_ID}.png"
+      plt.savefig(plot_path, dpi=150, bbox_inches="tight")
+      plt.close()
+      log.info(f"Saved plot to {plot_path}")
+
+
+==================================================================================================
+SECTION 6: EVALUATION AND REPORTING
+==================================================================================================
+
+[ ] 16. Report ALL standard metrics
+    For every evaluation, always compute and log:
+      - Overall Accuracy (OA)
+      - Macro F1 Score
+      - Weighted F1 Score (optional but nice)
+      - Cohen's Kappa
+      - Per-class F1 (classification_report)
+      - Total inference time
+      - Samples per second
+
+[ ] 17. Generate a Confusion Matrix plot
+    For every final evaluation, save a confusion matrix heatmap:
+      from sklearn.metrics import confusion_matrix
+      cm = confusion_matrix(y_true, y_pred)
+      sns.heatmap(cm, annot=True, fmt="d", xticklabels=class_names, yticklabels=class_names)
+      plt.savefig(config.PLOTS_DIR / f"cm_{model_id}_{RUN_ID}.png")
+
+[ ] 18. Print a Master Summary Table in the log
+    At the very end of the script, print a table comparing all models/methods:
+      log.info("| Model | Method | Acc | F1 | Kappa | Time |")
+      log.info("|-------|--------|-----|----| ------|------|")
+      for row in results:
+          log.info(f"| {row['model']} | {row['method']} | {row['acc']:.2%} | ...")
+
+[ ] 19. Apply the 60% Discard Threshold
+    If the accuracy is below 60%, mark it as FAIL in the results table.
+    This is a project-specific rule to quickly identify non-viable approaches.
+
+
+==================================================================================================
+SECTION 7: HYPERPARAMETER TUNING (OPTUNA)
+==================================================================================================
+
+[ ] 20. Consider adding Optuna for any new model
+    If the script trains a neural network, always consider adding Optuna to search for:
+      - Learning rate (log scale: 1e-5 to 1e-2)
+      - Weight decay (log scale: 1e-5 to 1e-2)
+      - LoRA rank (categorical: 2, 4, 8, 16)
+      - Hidden dimension (categorical: 128, 256, 512)
+
+[ ] 21. Log Optuna best params
+    After tuning, log the best parameters found:
+      log.info(f"Optuna Best Params: {study.best_params}")
+      log.info(f"Optuna Best F1: {study.best_value:.4f}")
+
+
+==================================================================================================
+SECTION 8: CROSS-VALIDATION SPECIFICS
+==================================================================================================
+
+[ ] 22. Push metadata (years, patch_ids) alongside embeddings
+    When generating embeddings, ALWAYS save:
+      - metadata_years.npy: which year each patch belongs to (for Temporal CV)
+      - metadata_patch_ids.npy: which spatial group each patch belongs to (for Spatial CV)
+    Without these, we cannot do proper CV!
+
+[ ] 23. Always use stratify in train_test_split
+    When splitting data, always pass stratify=y to maintain class proportions.
+
+[ ] 24. Always use GroupKFold for spatial splits
+    Never use random KFold for spatial data. Patches from the same location must be
+    grouped together using GroupKFold(groups=patch_ids).
+
+
+==================================================================================================
+SECTION 9: CODE QUALITY
+==================================================================================================
+
+[ ] 25. Import config_v4 consistently
+    Always import config as:
+      sys.path.insert(0, str(Path(__file__).parent.parent))
+      import config_v4 as config
+
+[ ] 26. Use config constants instead of magic numbers
+    Never hardcode paths, class names, or hyperparameters. Use config_v4.py.
+
+[ ] 27. Handle exceptions gracefully
+    Wrap data loading and model training in try/except blocks.
+    Log the error and continue to the next model/fold instead of crashing.
+
+[ ] 28. Close all matplotlib figures
+    After saving a plot, always call plt.close() to free memory.
+    On the server, always set matplotlib.use("Agg") at the top.
+
+
+==================================================================================================
+SECTION 10: DAILY PROGRESS TRACKING
+==================================================================================================
+
+[ ] 29. Update daily_changes.md after EVERY session
+    After making ANY changes (big or small), I MUST update:
+      crop_ml_experiments/docs/daily_changes.md
+    Format:
+      ## 2026-07-01
+      - Added new script 19_xxx.py for xxx
+      - Fixed bug in 17_dora_cv.py where xxx was not xxx
+      - Updated config_v4.py to add xxx
+      - Results: Prithvi DISC achieved 72.3% on temporal CV
+      means overall in the daily_changes file we need toupdate what ever changes we made in the code or in the file, and what is our learning like sometime we got the understanding that a particular thing or methods is giving 
+      us the error or dificully that we will not use in the future.
+      for example in our ealier file we find out that hardcoded path etc will create problem, global optuna is giving good result compare to in plot optuna etc
+      so in this way we need to udpate our daily_changes file so we can track all our minor or major changes day wise plus the learning that we are getting form every changes.

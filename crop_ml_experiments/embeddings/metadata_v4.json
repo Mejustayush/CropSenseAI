@@ -1,0 +1,15 @@
+{
+  "dataset": "AI4AGRI_DACIA5",
+  "problem": "problem1_crop_classification",
+  "patch_size": 32,
+  "models": {
+    "dofa": {
+      "embedding_dim": 768,
+      "num_train": 5431,
+      "num_test": 1023,
+      "band_indices": null,
+      "pooling": "direct"
+    }
+  },
+  "total_time_sec": 57.59
+}

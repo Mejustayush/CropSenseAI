@@ -1,0 +1,308 @@
+2026-08-03 12:46:55 | INFO | Run ID: 20260803_124655 | Log: /home/priyanka/crop_ml_experiments/results/logs/18_ensemble_fusion_mlp_pair_20260803_124655.log
+2026-08-03 12:46:55 | INFO | Starting Ensemble CV: mlp_pair_20260803_124655
+2026-08-03 12:46:55 | INFO | Models requested: ['prithvi', 'dofa']
+2026-08-03 12:46:55 | INFO | Probe: mlp | Top-K: 2 | SVE dims: 128 | Weight temp: 0.02 | Seed: 42 | Inner CV folds: 5
+2026-08-03 12:46:55 | INFO | Loading prithvi...
+2026-08-03 12:46:55 | INFO |   Reference model 'prithvi': 4950 rows, dim=768, metadata aligned.
+2026-08-03 12:46:55 | INFO | Loading dofa...
+2026-08-03 12:46:55 | INFO | Models used: ['prithvi', 'dofa']
+2026-08-03 12:46:55 | INFO | Total samples: 4950 | Classes: 8 | Class names: ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-08-03 12:46:55 | INFO | Class distribution: {'Alfalfa': 1640, 'Beans': 164, 'Clover': 70, 'Corn': 225, 'Pasture': 231, 'Rapeseed': 503, 'Soybean': 1235, 'Wheat': 882}
+2026-08-03 12:46:55 | INFO | Embedding dims: {'prithvi': 768, 'dofa': 768}
+2026-08-03 12:46:55 | INFO | 
+##################################################
+## STARTING TEMPORAL CV
+##################################################
+2026-08-03 12:46:55 | INFO | Years available: [np.int32(2020), np.int32(2021), np.int32(2022), np.int32(2023), np.int32(2024)]
+2026-08-03 12:46:56 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2020
+========================================
+2026-08-03 12:46:56 | INFO |   Train samples: 4149 | Test samples: 801 | Models: ['prithvi', 'dofa']
+2026-08-03 12:46:56 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7] | in test: [3, 5, 6, 7]
+2026-08-03 12:47:13 | INFO |   [Source CV] scores: {'prithvi': 0.9152, 'dofa': 0.9265}
+2026-08-03 12:47:16 | INFO |   [Baseline] prithvi    | Target Acc: 0.2497 | Source CV Acc: 0.9152
+2026-08-03 12:47:19 | INFO |   [Baseline] dofa       | Target Acc: 0.2472 | Source CV Acc: 0.9265
+2026-08-03 12:47:19 | INFO |   --> Best Single (honest, source CV): dofa | Target Acc: 0.2472
+2026-08-03 12:47:19 | INFO |   --> Oracle Single (cheating): prithvi | Target Acc: 0.2497 | selection regret: +0.0025
+2026-08-03 12:47:19 | INFO |   [Ensemble] Top-2 Models: ['dofa', 'prithvi']
+2026-08-03 12:47:19 | INFO |   --> Top-2 Target Acc: 0.2310
+2026-08-03 12:47:19 | INFO |   --> Weighted Target Acc: 0.2447 (T=0.02, weights: {'prithvi': np.float64(0.362), 'dofa': np.float64(0.638)})
+2026-08-03 12:47:20 | INFO |   --> SVE Target Acc: 0.1973 (dims: 128/1536, explained var: 0.981)
+2026-08-03 12:47:20 | INFO |   --> Stacking Target Acc: 0.2909 (meta-weight share: {'prithvi': 0.503, 'dofa': 0.497})
+2026-08-03 12:47:20 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2021
+========================================
+2026-08-03 12:47:20 | INFO |   Train samples: 3969 | Test samples: 981 | Models: ['prithvi', 'dofa']
+2026-08-03 12:47:20 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7] | in test: [0, 3, 5, 6, 7]
+2026-08-03 12:47:39 | INFO |   [Source CV] scores: {'prithvi': 0.9106, 'dofa': 0.9161}
+2026-08-03 12:47:42 | INFO |   [Baseline] prithvi    | Target Acc: 0.2589 | Source CV Acc: 0.9106
+2026-08-03 12:47:44 | INFO |   [Baseline] dofa       | Target Acc: 0.2559 | Source CV Acc: 0.9161
+2026-08-03 12:47:44 | INFO |   --> Best Single (honest, source CV): dofa | Target Acc: 0.2559
+2026-08-03 12:47:44 | INFO |   --> Oracle Single (cheating): prithvi | Target Acc: 0.2589 | selection regret: +0.0031
+2026-08-03 12:47:44 | INFO |   [Ensemble] Top-2 Models: ['dofa', 'prithvi']
+2026-08-03 12:47:44 | INFO |   --> Top-2 Target Acc: 0.2813
+2026-08-03 12:47:44 | INFO |   --> Weighted Target Acc: 0.2875 (T=0.02, weights: {'prithvi': np.float64(0.431), 'dofa': np.float64(0.569)})
+2026-08-03 12:47:46 | INFO |   --> SVE Target Acc: 0.2141 (dims: 128/1536, explained var: 0.980)
+2026-08-03 12:47:46 | INFO |   --> Stacking Target Acc: 0.2029 (meta-weight share: {'prithvi': 0.477, 'dofa': 0.523})
+2026-08-03 12:47:46 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2022
+========================================
+2026-08-03 12:47:46 | INFO |   Train samples: 4215 | Test samples: 735 | Models: ['prithvi', 'dofa']
+2026-08-03 12:47:46 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7] | in test: [0, 1, 2, 3, 4, 6, 7]
+2026-08-03 12:48:07 | INFO |   [Source CV] scores: {'prithvi': 0.9132, 'dofa': 0.9117}
+2026-08-03 12:48:09 | INFO |   [Baseline] prithvi    | Target Acc: 0.4993 | Source CV Acc: 0.9132
+2026-08-03 12:48:11 | INFO |   [Baseline] dofa       | Target Acc: 0.3850 | Source CV Acc: 0.9117
+2026-08-03 12:48:11 | INFO |   --> Best Single (honest, source CV): prithvi | Target Acc: 0.4993
+2026-08-03 12:48:11 | INFO |   --> Oracle Single (cheating): prithvi | Target Acc: 0.4993 | selection regret: +0.0000
+2026-08-03 12:48:11 | INFO |   [Ensemble] Top-2 Models: ['prithvi', 'dofa']
+2026-08-03 12:48:11 | INFO |   --> Top-2 Target Acc: 0.4694
+2026-08-03 12:48:11 | INFO |   --> Weighted Target Acc: 0.4776 (T=0.02, weights: {'prithvi': np.float64(0.518), 'dofa': np.float64(0.482)})
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+2026-08-03 12:48:12 | INFO |   --> SVE Target Acc: 0.4816 (dims: 128/1536, explained var: 0.980)
+2026-08-03 12:48:13 | INFO |   --> Stacking Target Acc: 0.4272 (meta-weight share: {'prithvi': 0.498, 'dofa': 0.502})
+2026-08-03 12:48:13 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2023
+========================================
+2026-08-03 12:48:13 | INFO |   Train samples: 3540 | Test samples: 1410 | Models: ['prithvi', 'dofa']
+2026-08-03 12:48:13 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7] | in test: [0, 1, 2, 3, 4, 6, 7]
+2026-08-03 12:48:30 | INFO |   [Source CV] scores: {'prithvi': 0.9003, 'dofa': 0.9085}
+2026-08-03 12:48:32 | INFO |   [Baseline] prithvi    | Target Acc: 0.5560 | Source CV Acc: 0.9003
+2026-08-03 12:48:33 | INFO |   [Baseline] dofa       | Target Acc: 0.5057 | Source CV Acc: 0.9085
+2026-08-03 12:48:33 | INFO |   --> Best Single (honest, source CV): dofa | Target Acc: 0.5057
+2026-08-03 12:48:33 | INFO |   --> Oracle Single (cheating): prithvi | Target Acc: 0.5560 | selection regret: +0.0504
+2026-08-03 12:48:33 | INFO |   [Ensemble] Top-2 Models: ['dofa', 'prithvi']
+2026-08-03 12:48:33 | INFO |   --> Top-2 Target Acc: 0.6184
+2026-08-03 12:48:33 | INFO |   --> Weighted Target Acc: 0.5957 (T=0.02, weights: {'prithvi': np.float64(0.399), 'dofa': np.float64(0.601)})
+2026-08-03 12:48:34 | INFO |   --> SVE Target Acc: 0.6170 (dims: 128/1536, explained var: 0.981)
+2026-08-03 12:48:34 | INFO |   --> Stacking Target Acc: 0.5929 (meta-weight share: {'prithvi': 0.467, 'dofa': 0.533})
+2026-08-03 12:48:34 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2024
+========================================
+2026-08-03 12:48:34 | INFO |   Train samples: 3927 | Test samples: 1023 | Models: ['prithvi', 'dofa']
+2026-08-03 12:48:34 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7] | in test: [0, 1, 2, 3, 4, 5, 6, 7]
+2026-08-03 12:48:54 | INFO |   [Source CV] scores: {'prithvi': 0.8969, 'dofa': 0.9172}
+2026-08-03 12:48:57 | INFO |   [Baseline] prithvi    | Target Acc: 0.3822 | Source CV Acc: 0.8969
+2026-08-03 12:49:00 | INFO |   [Baseline] dofa       | Target Acc: 0.2258 | Source CV Acc: 0.9172
+2026-08-03 12:49:00 | INFO |   --> Best Single (honest, source CV): dofa | Target Acc: 0.2258
+2026-08-03 12:49:00 | INFO |   --> Oracle Single (cheating): prithvi | Target Acc: 0.3822 | selection regret: +0.1564
+2026-08-03 12:49:00 | INFO |   [Ensemble] Top-2 Models: ['dofa', 'prithvi']
+2026-08-03 12:49:00 | INFO |   --> Top-2 Target Acc: 0.2972
+2026-08-03 12:49:00 | INFO |   --> Weighted Target Acc: 0.2473 (T=0.02, weights: {'prithvi': np.float64(0.265), 'dofa': np.float64(0.735)})
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+2026-08-03 12:49:01 | INFO |   --> SVE Target Acc: 0.2845 (dims: 128/1536, explained var: 0.980)
+2026-08-03 12:49:01 | INFO |   --> Stacking Target Acc: 0.2669 (meta-weight share: {'prithvi': 0.517, 'dofa': 0.483})
+2026-08-03 12:49:01 | INFO | 
+==============================================================================================================
+2026-08-03 12:49:01 | INFO | TEMPORAL MASTER SUMMARY TABLE (mean +/- std across folds)
+2026-08-03 12:49:01 | INFO | ==============================================================================================================
+2026-08-03 12:49:01 | INFO | | Method        | Folds | Target Acc       | Macro F1         | Weighted F1 | Kappa  | Verdict |
+2026-08-03 12:49:01 | INFO | |---------------|-------|------------------|------------------|-------------|--------|---------|
+2026-08-03 12:49:01 | INFO | | prithvi       |     5 | 38.92% +/- 12.36% | 22.61% +/- 9.36% |      41.59% |  0.220 | FAILED  |
+2026-08-03 12:49:01 | INFO | | dofa          |     5 | 32.39% +/- 10.67% | 18.86% +/- 6.22% |      36.00% |  0.149 | FAILED  |
+2026-08-03 12:49:01 | INFO | | Best_Single   |     5 | 34.68% +/- 12.75% | 19.94% +/- 7.44% |      38.08% |  0.174 | FAILED  |
+2026-08-03 12:49:01 | INFO | | Oracle_Single |     5 | 38.92% +/- 12.36% | 22.61% +/- 9.36% |      41.59% |  0.220 | FAILED  |
+2026-08-03 12:49:01 | INFO | | TopK          |     5 | 37.95% +/- 14.40% | 21.99% +/- 8.98% |      40.48% |  0.210 | FAILED  |
+2026-08-03 12:49:01 | INFO | | Weighted      |     5 | 37.06% +/- 14.15% | 21.36% +/- 7.86% |      40.09% |  0.198 | FAILED  |
+2026-08-03 12:49:01 | INFO | | SVE           |     5 | 35.89% +/- 16.39% | 22.28% +/- 9.19% |      39.22% |  0.200 | FAILED  |
+2026-08-03 12:49:01 | INFO | | Stacking      |     5 | 35.61% +/- 13.92% | 22.53% +/- 8.48% |      39.11% |  0.199 | FAILED  |
+2026-08-03 12:49:01 | INFO | ==============================================================================================================
+2026-08-03 12:49:01 | INFO | 
+TEMPORAL FUSION vs BEST_SINGLE (paired, per fold, accuracy)
+2026-08-03 12:49:01 | INFO | ----------------------------------------------------------------------------------------------------
+2026-08-03 12:49:01 | INFO | | Method   | Folds | Mean Delta | Std Delta | Win/Tie/Loss | Paired t p-value |
+2026-08-03 12:49:01 | INFO | |----------|-------|------------|-----------|--------------|------------------|
+2026-08-03 12:49:01 | INFO | | TopK     |     5 |     +3.27% |     5.97% |        3/0/2 |           0.2882 |
+2026-08-03 12:49:01 | INFO | | Weighted |     5 |     +2.38% |     4.25% |        3/0/2 |           0.2791 |
+2026-08-03 12:49:01 | INFO | | SVE      |     5 |     +1.21% |     7.01% |        2/0/3 |           0.7188 |
+2026-08-03 12:49:01 | INFO | | Stacking |     5 |     +0.94% |     6.85% |        3/0/2 |           0.7749 |
+2026-08-03 12:49:01 | INFO | ----------------------------------------------------------------------------------------------------
+2026-08-03 12:49:01 | INFO | NOTE: with ~5 folds these tests are underpowered; read win/loss and mean delta, not the p-value, as the primary evidence.
+2026-08-03 12:49:01 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_prithvi_Temporal_20260803_124655.png
+2026-08-03 12:49:02 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_dofa_Temporal_20260803_124655.png
+2026-08-03 12:49:02 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_Best_Single_Temporal_20260803_124655.png
+2026-08-03 12:49:02 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_Oracle_Single_Temporal_20260803_124655.png
+2026-08-03 12:49:03 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_TopK_Temporal_20260803_124655.png
+2026-08-03 12:49:03 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_Weighted_Temporal_20260803_124655.png
+2026-08-03 12:49:03 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_SVE_Temporal_20260803_124655.png
+2026-08-03 12:49:04 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_Stacking_Temporal_20260803_124655.png
+2026-08-03 12:49:04 | INFO | 
+TEMPORAL PER-CLASS F1 SCORE SUMMARY
+2026-08-03 12:49:04 | INFO | -----------------------------------------------------------------------------------------------
+2026-08-03 12:49:04 | INFO | | Method        | Alfalfa |   Beans |  Clover |    Corn | Pasture | Rapesee | Soybean |   Wheat |
+2026-08-03 12:49:04 | INFO | -------------------------------------------------------------------------------------------------
+2026-08-03 12:49:04 | INFO | | prithvi       |  59.99% |  21.15% |   3.12% |   0.00% |  38.70% |   5.69% |  36.36% |  49.53% | 
+2026-08-03 12:49:04 | INFO | | dofa          |  46.52% |  10.53% |   0.00% |   6.00% |  55.19% |   8.74% |  33.04% |  35.07% | 
+2026-08-03 12:49:04 | INFO | | Best_Single   |  47.45% |  12.97% |   0.00% |   5.25% |  56.96% |   8.91% |  35.70% |  37.41% | 
+2026-08-03 12:49:04 | INFO | | Oracle_Single |  59.99% |  21.15% |   3.12% |   0.00% |  38.70% |   5.69% |  36.36% |  49.53% | 
+2026-08-03 12:49:04 | INFO | | TopK          |  57.47% |  16.52% |   2.06% |   1.55% |  53.02% |   6.18% |  35.64% |  44.80% | 
+2026-08-03 12:49:04 | INFO | | Weighted      |  54.24% |  12.83% |   2.15% |   4.23% |  57.02% |   9.15% |  36.78% |  40.75% | 
+2026-08-03 12:49:04 | INFO | | SVE           |  56.84% |  22.44% |   2.40% |   3.57% |  51.69% |  14.60% |  37.18% |  33.86% | 
+2026-08-03 12:49:04 | INFO | | Stacking      |  56.95% |  22.18% |  12.90% |   8.62% |  48.71% |   8.40% |  29.72% |  45.74% | 
+2026-08-03 12:49:04 | INFO | -------------------------------------------------------------------------------------------------
+2026-08-03 12:49:04 | INFO | 
+##################################################
+## STARTING SPATIAL CV
+##################################################
+2026-08-03 12:49:04 | INFO | Spatial CV: 4950 rows with a known patch id, 52 unique groups.
+2026-08-03 12:49:04 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_0
+========================================
+2026-08-03 12:49:04 | INFO |   Train samples: 3962 | Test samples: 988 | Models: ['prithvi', 'dofa']
+2026-08-03 12:49:04 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7] | in test: [0, 1, 2, 3, 4, 5, 6, 7]
+2026-08-03 12:49:24 | INFO |   [Source CV] scores: {'prithvi': 0.8955, 'dofa': 0.9142}
+2026-08-03 12:49:27 | INFO |   [Baseline] prithvi    | Target Acc: 0.6913 | Source CV Acc: 0.8955
+2026-08-03 12:49:29 | INFO |   [Baseline] dofa       | Target Acc: 0.6184 | Source CV Acc: 0.9142
+2026-08-03 12:49:29 | INFO |   --> Best Single (honest, source CV): dofa | Target Acc: 0.6184
+2026-08-03 12:49:29 | INFO |   --> Oracle Single (cheating): prithvi | Target Acc: 0.6913 | selection regret: +0.0729
+2026-08-03 12:49:29 | INFO |   [Ensemble] Top-2 Models: ['dofa', 'prithvi']
+2026-08-03 12:49:29 | INFO |   --> Top-2 Target Acc: 0.7136
+2026-08-03 12:49:29 | INFO |   --> Weighted Target Acc: 0.6488 (T=0.02, weights: {'prithvi': np.float64(0.282), 'dofa': np.float64(0.718)})
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+2026-08-03 12:49:30 | INFO |   --> SVE Target Acc: 0.5779 (dims: 128/1536, explained var: 0.981)
+2026-08-03 12:49:30 | INFO |   --> Stacking Target Acc: 0.6933 (meta-weight share: {'prithvi': 0.513, 'dofa': 0.487})
+2026-08-03 12:49:30 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_1
+========================================
+2026-08-03 12:49:30 | INFO |   Train samples: 3954 | Test samples: 996 | Models: ['prithvi', 'dofa']
+2026-08-03 12:49:30 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7] | in test: [0, 1, 2, 3, 4, 5, 6, 7]
+2026-08-03 12:49:51 | INFO |   [Source CV] scores: {'prithvi': 0.8993, 'dofa': 0.9092}
+2026-08-03 12:49:53 | INFO |   [Baseline] prithvi    | Target Acc: 0.7339 | Source CV Acc: 0.8993
+2026-08-03 12:49:55 | INFO |   [Baseline] dofa       | Target Acc: 0.6757 | Source CV Acc: 0.9092
+2026-08-03 12:49:55 | INFO |   --> Best Single (honest, source CV): dofa | Target Acc: 0.6757
+2026-08-03 12:49:55 | INFO |   --> Oracle Single (cheating): prithvi | Target Acc: 0.7339 | selection regret: +0.0582
+2026-08-03 12:49:55 | INFO |   [Ensemble] Top-2 Models: ['dofa', 'prithvi']
+2026-08-03 12:49:55 | INFO |   --> Top-2 Target Acc: 0.7741
+2026-08-03 12:49:55 | INFO |   --> Weighted Target Acc: 0.7329 (T=0.02, weights: {'prithvi': np.float64(0.379), 'dofa': np.float64(0.621)})
+2026-08-03 12:49:56 | INFO |   --> SVE Target Acc: 0.6406 (dims: 128/1536, explained var: 0.980)
+2026-08-03 12:49:57 | INFO |   --> Stacking Target Acc: 0.7590 (meta-weight share: {'prithvi': 0.478, 'dofa': 0.522})
+2026-08-03 12:49:57 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_2
+========================================
+2026-08-03 12:49:57 | INFO |   Train samples: 3965 | Test samples: 985 | Models: ['prithvi', 'dofa']
+2026-08-03 12:49:57 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7] | in test: [0, 1, 2, 3, 4, 5, 6, 7]
+2026-08-03 12:50:21 | INFO |   [Source CV] scores: {'prithvi': 0.9064, 'dofa': 0.9107}
+2026-08-03 12:50:24 | INFO |   [Baseline] prithvi    | Target Acc: 0.6761 | Source CV Acc: 0.9064
+2026-08-03 12:50:26 | INFO |   [Baseline] dofa       | Target Acc: 0.6640 | Source CV Acc: 0.9107
+2026-08-03 12:50:26 | INFO |   --> Best Single (honest, source CV): dofa | Target Acc: 0.6640
+2026-08-03 12:50:26 | INFO |   --> Oracle Single (cheating): prithvi | Target Acc: 0.6761 | selection regret: +0.0122
+2026-08-03 12:50:26 | INFO |   [Ensemble] Top-2 Models: ['dofa', 'prithvi']
+2026-08-03 12:50:26 | INFO |   --> Top-2 Target Acc: 0.7249
+2026-08-03 12:50:26 | INFO |   --> Weighted Target Acc: 0.7188 (T=0.02, weights: {'prithvi': np.float64(0.447), 'dofa': np.float64(0.553)})
+2026-08-03 12:50:28 | INFO |   --> SVE Target Acc: 0.6345 (dims: 128/1536, explained var: 0.980)
+2026-08-03 12:50:28 | INFO |   --> Stacking Target Acc: 0.6975 (meta-weight share: {'prithvi': 0.496, 'dofa': 0.504})
+2026-08-03 12:50:28 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_3
+========================================
+2026-08-03 12:50:28 | INFO |   Train samples: 3957 | Test samples: 993 | Models: ['prithvi', 'dofa']
+2026-08-03 12:50:28 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7] | in test: [0, 1, 2, 3, 5, 6, 7]
+2026-08-03 12:50:49 | INFO |   [Source CV] scores: {'prithvi': 0.8989, 'dofa': 0.9022}
+2026-08-03 12:50:52 | INFO |   [Baseline] prithvi    | Target Acc: 0.7402 | Source CV Acc: 0.8989
+2026-08-03 12:50:54 | INFO |   [Baseline] dofa       | Target Acc: 0.7150 | Source CV Acc: 0.9022
+2026-08-03 12:50:54 | INFO |   --> Best Single (honest, source CV): dofa | Target Acc: 0.7150
+2026-08-03 12:50:54 | INFO |   --> Oracle Single (cheating): prithvi | Target Acc: 0.7402 | selection regret: +0.0252
+2026-08-03 12:50:54 | INFO |   [Ensemble] Top-2 Models: ['dofa', 'prithvi']
+2026-08-03 12:50:54 | INFO |   --> Top-2 Target Acc: 0.7835
+2026-08-03 12:50:54 | INFO |   --> Weighted Target Acc: 0.7724 (T=0.02, weights: {'prithvi': np.float64(0.459), 'dofa': np.float64(0.541)})
+2026-08-03 12:50:56 | INFO |   --> SVE Target Acc: 0.7059 (dims: 128/1536, explained var: 0.981)
+2026-08-03 12:50:56 | INFO |   --> Stacking Target Acc: 0.7774 (meta-weight share: {'prithvi': 0.484, 'dofa': 0.516})
+2026-08-03 12:50:56 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_4
+========================================
+2026-08-03 12:50:56 | INFO |   Train samples: 3962 | Test samples: 988 | Models: ['prithvi', 'dofa']
+2026-08-03 12:50:56 | INFO |   Classes present in train: [0, 1, 2, 3, 4, 5, 6, 7] | in test: [0, 1, 3, 5, 6, 7]
+2026-08-03 12:51:18 | INFO |   [Source CV] scores: {'prithvi': 0.896, 'dofa': 0.9102}
+2026-08-03 12:51:20 | INFO |   [Baseline] prithvi    | Target Acc: 0.7773 | Source CV Acc: 0.8960
+2026-08-03 12:51:23 | INFO |   [Baseline] dofa       | Target Acc: 0.7055 | Source CV Acc: 0.9102
+2026-08-03 12:51:23 | INFO |   --> Best Single (honest, source CV): dofa | Target Acc: 0.7055
+2026-08-03 12:51:23 | INFO |   --> Oracle Single (cheating): prithvi | Target Acc: 0.7773 | selection regret: +0.0719
+2026-08-03 12:51:23 | INFO |   [Ensemble] Top-2 Models: ['dofa', 'prithvi']
+2026-08-03 12:51:23 | INFO |   --> Top-2 Target Acc: 0.8077
+2026-08-03 12:51:23 | INFO |   --> Weighted Target Acc: 0.7470 (T=0.02, weights: {'prithvi': np.float64(0.33), 'dofa': np.float64(0.67)})
+2026-08-03 12:51:24 | INFO |   --> SVE Target Acc: 0.6356 (dims: 128/1536, explained var: 0.980)
+2026-08-03 12:51:24 | INFO |   --> Stacking Target Acc: 0.7874 (meta-weight share: {'prithvi': 0.483, 'dofa': 0.517})
+2026-08-03 12:51:24 | INFO | 
+==============================================================================================================
+2026-08-03 12:51:24 | INFO | SPATIAL MASTER SUMMARY TABLE (mean +/- std across folds)
+2026-08-03 12:51:24 | INFO | ==============================================================================================================
+2026-08-03 12:51:24 | INFO | | Method        | Folds | Target Acc       | Macro F1         | Weighted F1 | Kappa  | Verdict |
+2026-08-03 12:51:24 | INFO | |---------------|-------|------------------|------------------|-------------|--------|---------|
+2026-08-03 12:51:24 | INFO | | prithvi       |     5 | 72.38% +/- 3.62% | 55.74% +/- 3.80% |      71.58% |  0.640 | SUCCESS |
+2026-08-03 12:51:24 | INFO | | dofa          |     5 | 67.57% +/- 3.42% | 48.92% +/- 3.02% |      66.49% |  0.578 | SUCCESS |
+2026-08-03 12:51:24 | INFO | | Best_Single   |     5 | 67.57% +/- 3.42% | 48.92% +/- 3.02% |      66.49% |  0.578 | SUCCESS |
+2026-08-03 12:51:24 | INFO | | Oracle_Single |     5 | 72.38% +/- 3.62% | 55.74% +/- 3.80% |      71.58% |  0.640 | SUCCESS |
+2026-08-03 12:51:24 | INFO | | TopK          |     5 | 76.07% +/- 3.58% | 58.58% +/- 3.93% |      74.64% |  0.686 | SUCCESS |
+2026-08-03 12:51:24 | INFO | | Weighted      |     5 | 72.40% +/- 4.16% | 54.56% +/- 3.75% |      71.02% |  0.639 | SUCCESS |
+2026-08-03 12:51:24 | INFO | | SVE           |     5 | 63.89% +/- 4.06% | 47.39% +/- 2.42% |      64.14% |  0.539 | SUCCESS |
+2026-08-03 12:51:24 | INFO | | Stacking      |     5 | 74.29% +/- 3.99% | 57.44% +/- 4.03% |      74.32% |  0.672 | SUCCESS |
+2026-08-03 12:51:24 | INFO | ==============================================================================================================
+2026-08-03 12:51:24 | INFO | 
+SPATIAL FUSION vs BEST_SINGLE (paired, per fold, accuracy)
+2026-08-03 12:51:24 | INFO | ----------------------------------------------------------------------------------------------------
+2026-08-03 12:51:24 | INFO | | Method   | Folds | Mean Delta | Std Delta | Win/Tie/Loss | Paired t p-value |
+2026-08-03 12:51:24 | INFO | |----------|-------|------------|-----------|--------------|------------------|
+2026-08-03 12:51:24 | INFO | | TopK     |     5 |     +8.50% |     1.89% |        5/0/0 |           0.0006 |
+2026-08-03 12:51:24 | INFO | | Weighted |     5 |     +4.83% |     1.20% |        5/0/0 |           0.0008 |
+2026-08-03 12:51:24 | INFO | | SVE      |     5 |     -3.68% |     2.20% |        0/0/5 |           0.0200 |
+2026-08-03 12:51:24 | INFO | | Stacking |     5 |     +6.72% |     2.06% |        5/0/0 |           0.0019 |
+2026-08-03 12:51:24 | INFO | ----------------------------------------------------------------------------------------------------
+2026-08-03 12:51:24 | INFO | NOTE: with ~5 folds these tests are underpowered; read win/loss and mean delta, not the p-value, as the primary evidence.
+2026-08-03 12:51:24 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_prithvi_Spatial_20260803_124655.png
+2026-08-03 12:51:25 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_dofa_Spatial_20260803_124655.png
+2026-08-03 12:51:25 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_Best_Single_Spatial_20260803_124655.png
+2026-08-03 12:51:25 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_Oracle_Single_Spatial_20260803_124655.png
+2026-08-03 12:51:26 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_TopK_Spatial_20260803_124655.png
+2026-08-03 12:51:26 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_Weighted_Spatial_20260803_124655.png
+2026-08-03 12:51:26 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_SVE_Spatial_20260803_124655.png
+2026-08-03 12:51:27 | INFO | Saved confusion matrix to /home/priyanka/crop_ml_experiments/results/plots/cm_Stacking_Spatial_20260803_124655.png
+2026-08-03 12:51:27 | INFO | 
+SPATIAL PER-CLASS F1 SCORE SUMMARY
+2026-08-03 12:51:27 | INFO | -----------------------------------------------------------------------------------------------
+2026-08-03 12:51:27 | INFO | | Method        | Alfalfa |   Beans |  Clover |    Corn | Pasture | Rapesee | Soybean |   Wheat |
+2026-08-03 12:51:27 | INFO | -------------------------------------------------------------------------------------------------
+2026-08-03 12:51:27 | INFO | | prithvi       |  81.88% |  75.73% |   3.88% |  54.66% |  22.97% |  73.41% |  72.47% |  70.75% | 
+2026-08-03 12:51:27 | INFO | | dofa          |  76.40% |  50.62% |   0.00% |  46.83% |  28.24% |  70.38% |  73.89% |  59.08% | 
+2026-08-03 12:51:27 | INFO | | Best_Single   |  76.40% |  50.62% |   0.00% |  46.83% |  28.24% |  70.38% |  73.89% |  59.08% | 
+2026-08-03 12:51:27 | INFO | | Oracle_Single |  81.88% |  75.73% |   3.88% |  54.66% |  22.97% |  73.41% |  72.47% |  70.75% | 
+2026-08-03 12:51:27 | INFO | | TopK          |  82.39% |  78.83% |   2.41% |  59.35% |  27.86% |  80.20% |  79.30% |  71.83% | 
+2026-08-03 12:51:27 | INFO | | Weighted      |  79.53% |  69.03% |   0.00% |  53.39% |  29.18% |  76.55% |  77.65% |  64.47% | 
+2026-08-03 12:51:27 | INFO | | SVE           |  75.90% |  54.45% |   4.32% |  31.93% |  26.97% |  69.69% |  67.35% |  58.20% | 
+2026-08-03 12:51:27 | INFO | | Stacking      |  83.01% |  75.00% |   3.05% |  50.17% |  32.23% |  80.00% |  78.85% |  70.56% | 
+2026-08-03 12:51:27 | INFO | -------------------------------------------------------------------------------------------------
+2026-08-03 12:51:27 | INFO | 
+Saved ensemble results to /home/priyanka/crop_ml_experiments/results/results_json/ensemble_results_mlp_pair_20260803_124655.json
+2026-08-03 12:51:27 | INFO | Saved markdown summary to /home/priyanka/crop_ml_experiments/results_tables/ensemble_table_mlp_pair_20260803_124655.md
+2026-08-03 12:51:27 | INFO | Ensemble completed in 271.4s (4.5 min)

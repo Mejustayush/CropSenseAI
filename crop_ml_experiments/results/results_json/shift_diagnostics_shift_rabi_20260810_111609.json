@@ -1,0 +1,1928 @@
+{
+  "run_id": "20260810_111609",
+  "dataset": "rabi",
+  "models": [
+    "agrifm",
+    "croma",
+    "dofa",
+    "gse",
+    "prithvi",
+    "terrafm",
+    "terramind",
+    "tessera",
+    "universat"
+  ],
+  "n_classes": 10,
+  "class_names": [
+    "Chickpea/Lentil",
+    "Fallow",
+    "Mango Orchard",
+    "Mustard",
+    "Pea",
+    "Pigeon pea",
+    "Potato",
+    "Sugarcane",
+    "Vegetable",
+    "Wheat"
+  ],
+  "thresholds": {
+    "auc_strong": 0.8,
+    "auc_mild": 0.65,
+    "prior_skew_harmful": 0.45
+  },
+  "protocols": {
+    "spatial": {
+      "agrifm": {
+        "folds": [
+          {
+            "fold": "Fold_0",
+            "domain_auc": 0.9786851405534961,
+            "gaussian_sym_kl": 3.865323066711426,
+            "prior": {
+              "source_max_share": 0.5697290152015863,
+              "target_max_share": 0.5660011092623406,
+              "prior_kl_target_vs_source": 0.10981707447259631,
+              "source_prior": [
+                0.0085,
+                0.0043,
+                0.006,
+                0.2363,
+                0.021,
+                0.0139,
+                0.0571,
+                0.0766,
+                0.0065,
+                0.5697
+              ],
+              "target_prior": [
+                0.0128,
+                0.0039,
+                0.0028,
+                0.1805,
+                0.0139,
+                0.0272,
+                0.0061,
+                0.185,
+                0.0019,
+                0.566
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.98 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_1",
+            "domain_auc": 0.9636944904796039,
+            "gaussian_sym_kl": 0.5162086486816406,
+            "prior": {
+              "source_max_share": 0.5744839592141259,
+              "target_max_share": 0.548139255702281,
+              "prior_kl_target_vs_source": 0.13388128695497037,
+              "source_prior": [
+                0.0057,
+                0.004,
+                0.0062,
+                0.239,
+                0.0084,
+                0.0187,
+                0.0372,
+                0.0999,
+                0.0064,
+                0.5745
+              ],
+              "target_prior": [
+                0.023,
+                0.005,
+                0.0024,
+                0.1774,
+                0.0636,
+                0.007,
+                0.0898,
+                0.0804,
+                0.0031,
+                0.5481
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.96 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_2",
+            "domain_auc": 0.9532612984980232,
+            "gaussian_sym_kl": 0.35003286600112915,
+            "prior": {
+              "source_max_share": 0.567594371784541,
+              "target_max_share": 0.5748299319727891,
+              "prior_kl_target_vs_source": 0.08843611002274646,
+              "source_prior": [
+                0.0107,
+                0.0046,
+                0.0065,
+                0.2072,
+                0.0242,
+                0.0126,
+                0.057,
+                0.1047,
+                0.0048,
+                0.5676
+              ],
+              "target_prior": [
+                0.0036,
+                0.0027,
+                0.0012,
+                0.3015,
+                0.0022,
+                0.0304,
+                0.0129,
+                0.0615,
+                0.0092,
+                0.5748
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.95 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_3",
+            "domain_auc": 0.9530898994985257,
+            "gaussian_sym_kl": 0.25795406103134155,
+            "prior": {
+              "source_max_share": 0.585698282300224,
+              "target_max_share": 0.5051423104520449,
+              "prior_kl_target_vs_source": 0.03868090836659922,
+              "source_prior": [
+                0.0098,
+                0.0045,
+                0.0063,
+                0.218,
+                0.0204,
+                0.0161,
+                0.0374,
+                0.097,
+                0.0049,
+                0.5857
+              ],
+              "target_prior": [
+                0.0072,
+                0.0033,
+                0.0022,
+                0.2583,
+                0.0175,
+                0.017,
+                0.0887,
+                0.0918,
+                0.0088,
+                0.5051
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.95 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_4",
+            "domain_auc": 0.9576468896212862,
+            "gaussian_sym_kl": 0.6375401616096497,
+            "prior": {
+              "source_max_share": 0.5477968633308439,
+              "target_max_share": 0.6508012437215978,
+              "prior_kl_target_vs_source": 0.0879492836369207,
+              "source_prior": [
+                0.0116,
+                0.0037,
+                0.0021,
+                0.231,
+                0.0247,
+                0.0201,
+                0.051,
+                0.102,
+                0.0059,
+                0.5478
+              ],
+              "target_prior": [
+                0.0002,
+                0.0062,
+                0.0182,
+                0.2086,
+                0.0007,
+                0.0014,
+                0.0364,
+                0.0725,
+                0.005,
+                0.6508
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.96 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          }
+        ],
+        "mean_domain_auc": 0.961275543730187,
+        "mean_target_max_share": 0.5689827702222108,
+        "verdict_counts": {
+          "ADAPT_HARD": 5
+        },
+        "majority_verdict": "ADAPT_HARD"
+      },
+      "croma": {
+        "folds": [
+          {
+            "fold": "Fold_0",
+            "domain_auc": 0.907666990287606,
+            "gaussian_sym_kl": 0.10031519085168839,
+            "prior": {
+              "source_max_share": 0.5697290152015863,
+              "target_max_share": 0.5660011092623406,
+              "prior_kl_target_vs_source": 0.10981707447259631,
+              "source_prior": [
+                0.0085,
+                0.0043,
+                0.006,
+                0.2363,
+                0.021,
+                0.0139,
+                0.0571,
+                0.0766,
+                0.0065,
+                0.5697
+              ],
+              "target_prior": [
+                0.0128,
+                0.0039,
+                0.0028,
+                0.1805,
+                0.0139,
+                0.0272,
+                0.0061,
+                0.185,
+                0.0019,
+                0.566
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.91 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_1",
+            "domain_auc": 0.853216621142364,
+            "gaussian_sym_kl": 0.03172847256064415,
+            "prior": {
+              "source_max_share": 0.5744839592141259,
+              "target_max_share": 0.548139255702281,
+              "prior_kl_target_vs_source": 0.13388128695497037,
+              "source_prior": [
+                0.0057,
+                0.004,
+                0.0062,
+                0.239,
+                0.0084,
+                0.0187,
+                0.0372,
+                0.0999,
+                0.0064,
+                0.5745
+              ],
+              "target_prior": [
+                0.023,
+                0.005,
+                0.0024,
+                0.1774,
+                0.0636,
+                0.007,
+                0.0898,
+                0.0804,
+                0.0031,
+                0.5481
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.85 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_2",
+            "domain_auc": 0.874083533759733,
+            "gaussian_sym_kl": 0.053193166851997375,
+            "prior": {
+              "source_max_share": 0.567594371784541,
+              "target_max_share": 0.5748299319727891,
+              "prior_kl_target_vs_source": 0.08843611002274646,
+              "source_prior": [
+                0.0107,
+                0.0046,
+                0.0065,
+                0.2072,
+                0.0242,
+                0.0126,
+                0.057,
+                0.1047,
+                0.0048,
+                0.5676
+              ],
+              "target_prior": [
+                0.0036,
+                0.0027,
+                0.0012,
+                0.3015,
+                0.0022,
+                0.0304,
+                0.0129,
+                0.0615,
+                0.0092,
+                0.5748
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.87 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_3",
+            "domain_auc": 0.8434215871710501,
+            "gaussian_sym_kl": 0.04740329459309578,
+            "prior": {
+              "source_max_share": 0.585698282300224,
+              "target_max_share": 0.5051423104520449,
+              "prior_kl_target_vs_source": 0.03868090836659922,
+              "source_prior": [
+                0.0098,
+                0.0045,
+                0.0063,
+                0.218,
+                0.0204,
+                0.0161,
+                0.0374,
+                0.097,
+                0.0049,
+                0.5857
+              ],
+              "target_prior": [
+                0.0072,
+                0.0033,
+                0.0022,
+                0.2583,
+                0.0175,
+                0.017,
+                0.0887,
+                0.0918,
+                0.0088,
+                0.5051
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.84 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_4",
+            "domain_auc": 0.8800070103876272,
+            "gaussian_sym_kl": 0.05942107364535332,
+            "prior": {
+              "source_max_share": 0.5477968633308439,
+              "target_max_share": 0.6508012437215978,
+              "prior_kl_target_vs_source": 0.0879492836369207,
+              "source_prior": [
+                0.0116,
+                0.0037,
+                0.0021,
+                0.231,
+                0.0247,
+                0.0201,
+                0.051,
+                0.102,
+                0.0059,
+                0.5478
+              ],
+              "target_prior": [
+                0.0002,
+                0.0062,
+                0.0182,
+                0.2086,
+                0.0007,
+                0.0014,
+                0.0364,
+                0.0725,
+                0.005,
+                0.6508
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.88 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          }
+        ],
+        "mean_domain_auc": 0.871679148549676,
+        "mean_target_max_share": 0.5689827702222108,
+        "verdict_counts": {
+          "ADAPT_HARD": 5
+        },
+        "majority_verdict": "ADAPT_HARD"
+      },
+      "dofa": {
+        "folds": [
+          {
+            "fold": "Fold_0",
+            "domain_auc": 0.8523028157554443,
+            "gaussian_sym_kl": 0.05282798781991005,
+            "prior": {
+              "source_max_share": 0.5697290152015863,
+              "target_max_share": 0.5660011092623406,
+              "prior_kl_target_vs_source": 0.10981707447259631,
+              "source_prior": [
+                0.0085,
+                0.0043,
+                0.006,
+                0.2363,
+                0.021,
+                0.0139,
+                0.0571,
+                0.0766,
+                0.0065,
+                0.5697
+              ],
+              "target_prior": [
+                0.0128,
+                0.0039,
+                0.0028,
+                0.1805,
+                0.0139,
+                0.0272,
+                0.0061,
+                0.185,
+                0.0019,
+                0.566
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.85 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_1",
+            "domain_auc": 0.8394559415410034,
+            "gaussian_sym_kl": 0.035286035388708115,
+            "prior": {
+              "source_max_share": 0.5744839592141259,
+              "target_max_share": 0.548139255702281,
+              "prior_kl_target_vs_source": 0.13388128695497037,
+              "source_prior": [
+                0.0057,
+                0.004,
+                0.0062,
+                0.239,
+                0.0084,
+                0.0187,
+                0.0372,
+                0.0999,
+                0.0064,
+                0.5745
+              ],
+              "target_prior": [
+                0.023,
+                0.005,
+                0.0024,
+                0.1774,
+                0.0636,
+                0.007,
+                0.0898,
+                0.0804,
+                0.0031,
+                0.5481
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.84 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_2",
+            "domain_auc": 0.8500197610279998,
+            "gaussian_sym_kl": 0.14590850472450256,
+            "prior": {
+              "source_max_share": 0.567594371784541,
+              "target_max_share": 0.5748299319727891,
+              "prior_kl_target_vs_source": 0.08843611002274646,
+              "source_prior": [
+                0.0107,
+                0.0046,
+                0.0065,
+                0.2072,
+                0.0242,
+                0.0126,
+                0.057,
+                0.1047,
+                0.0048,
+                0.5676
+              ],
+              "target_prior": [
+                0.0036,
+                0.0027,
+                0.0012,
+                0.3015,
+                0.0022,
+                0.0304,
+                0.0129,
+                0.0615,
+                0.0092,
+                0.5748
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.85 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_3",
+            "domain_auc": 0.7926055355387772,
+            "gaussian_sym_kl": 0.021089285612106323,
+            "prior": {
+              "source_max_share": 0.585698282300224,
+              "target_max_share": 0.5051423104520449,
+              "prior_kl_target_vs_source": 0.03868090836659922,
+              "source_prior": [
+                0.0098,
+                0.0045,
+                0.0063,
+                0.218,
+                0.0204,
+                0.0161,
+                0.0374,
+                0.097,
+                0.0049,
+                0.5857
+              ],
+              "target_prior": [
+                0.0072,
+                0.0033,
+                0.0022,
+                0.2583,
+                0.0175,
+                0.017,
+                0.0887,
+                0.0918,
+                0.0088,
+                0.5051
+              ]
+            },
+            "mlls": null,
+            "verdict": "DO_NOT_ADAPT",
+            "reasons": [
+              "target prior is skewed (max share 0.51 >= 0.45) and marginals barely differ (AUC 0.79)",
+              "balanced n-shot support would pull the model off the test prior"
+            ]
+          },
+          {
+            "fold": "Fold_4",
+            "domain_auc": 0.8007623454182435,
+            "gaussian_sym_kl": 0.025591230019927025,
+            "prior": {
+              "source_max_share": 0.5477968633308439,
+              "target_max_share": 0.6508012437215978,
+              "prior_kl_target_vs_source": 0.0879492836369207,
+              "source_prior": [
+                0.0116,
+                0.0037,
+                0.0021,
+                0.231,
+                0.0247,
+                0.0201,
+                0.051,
+                0.102,
+                0.0059,
+                0.5478
+              ],
+              "target_prior": [
+                0.0002,
+                0.0062,
+                0.0182,
+                0.2086,
+                0.0007,
+                0.0014,
+                0.0364,
+                0.0725,
+                0.005,
+                0.6508
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.80 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          }
+        ],
+        "mean_domain_auc": 0.8270292798562938,
+        "mean_target_max_share": 0.5689827702222108,
+        "verdict_counts": {
+          "ADAPT_HARD": 4,
+          "DO_NOT_ADAPT": 1
+        },
+        "majority_verdict": "ADAPT_HARD"
+      },
+      "gse": {
+        "folds": [
+          {
+            "fold": "Fold_0",
+            "domain_auc": 0.9751866119107101,
+            "gaussian_sym_kl": 0.24409092962741852,
+            "prior": {
+              "source_max_share": 0.5697290152015863,
+              "target_max_share": 0.5660011092623406,
+              "prior_kl_target_vs_source": 0.10981707447259631,
+              "source_prior": [
+                0.0085,
+                0.0043,
+                0.006,
+                0.2363,
+                0.021,
+                0.0139,
+                0.0571,
+                0.0766,
+                0.0065,
+                0.5697
+              ],
+              "target_prior": [
+                0.0128,
+                0.0039,
+                0.0028,
+                0.1805,
+                0.0139,
+                0.0272,
+                0.0061,
+                0.185,
+                0.0019,
+                0.566
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.98 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_1",
+            "domain_auc": 0.9584181098452811,
+            "gaussian_sym_kl": 0.20973996818065643,
+            "prior": {
+              "source_max_share": 0.5744839592141259,
+              "target_max_share": 0.548139255702281,
+              "prior_kl_target_vs_source": 0.13388128695497037,
+              "source_prior": [
+                0.0057,
+                0.004,
+                0.0062,
+                0.239,
+                0.0084,
+                0.0187,
+                0.0372,
+                0.0999,
+                0.0064,
+                0.5745
+              ],
+              "target_prior": [
+                0.023,
+                0.005,
+                0.0024,
+                0.1774,
+                0.0636,
+                0.007,
+                0.0898,
+                0.0804,
+                0.0031,
+                0.5481
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.96 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_2",
+            "domain_auc": 0.9717405703813966,
+            "gaussian_sym_kl": 0.7359077334403992,
+            "prior": {
+              "source_max_share": 0.567594371784541,
+              "target_max_share": 0.5748299319727891,
+              "prior_kl_target_vs_source": 0.08843611002274646,
+              "source_prior": [
+                0.0107,
+                0.0046,
+                0.0065,
+                0.2072,
+                0.0242,
+                0.0126,
+                0.057,
+                0.1047,
+                0.0048,
+                0.5676
+              ],
+              "target_prior": [
+                0.0036,
+                0.0027,
+                0.0012,
+                0.3015,
+                0.0022,
+                0.0304,
+                0.0129,
+                0.0615,
+                0.0092,
+                0.5748
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.97 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_3",
+            "domain_auc": 0.9104758644452776,
+            "gaussian_sym_kl": 0.09030801057815552,
+            "prior": {
+              "source_max_share": 0.585698282300224,
+              "target_max_share": 0.5051423104520449,
+              "prior_kl_target_vs_source": 0.03868090836659922,
+              "source_prior": [
+                0.0098,
+                0.0045,
+                0.0063,
+                0.218,
+                0.0204,
+                0.0161,
+                0.0374,
+                0.097,
+                0.0049,
+                0.5857
+              ],
+              "target_prior": [
+                0.0072,
+                0.0033,
+                0.0022,
+                0.2583,
+                0.0175,
+                0.017,
+                0.0887,
+                0.0918,
+                0.0088,
+                0.5051
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.91 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_4",
+            "domain_auc": 0.9209401510930851,
+            "gaussian_sym_kl": 0.2022843062877655,
+            "prior": {
+              "source_max_share": 0.5477968633308439,
+              "target_max_share": 0.6508012437215978,
+              "prior_kl_target_vs_source": 0.0879492836369207,
+              "source_prior": [
+                0.0116,
+                0.0037,
+                0.0021,
+                0.231,
+                0.0247,
+                0.0201,
+                0.051,
+                0.102,
+                0.0059,
+                0.5478
+              ],
+              "target_prior": [
+                0.0002,
+                0.0062,
+                0.0182,
+                0.2086,
+                0.0007,
+                0.0014,
+                0.0364,
+                0.0725,
+                0.005,
+                0.6508
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.92 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          }
+        ],
+        "mean_domain_auc": 0.9473522615351501,
+        "mean_target_max_share": 0.5689827702222108,
+        "verdict_counts": {
+          "ADAPT_HARD": 5
+        },
+        "majority_verdict": "ADAPT_HARD"
+      },
+      "prithvi": {
+        "folds": [
+          {
+            "fold": "Fold_0",
+            "domain_auc": 0.9990108749765766,
+            "gaussian_sym_kl": 0.2531382441520691,
+            "prior": {
+              "source_max_share": 0.5697290152015863,
+              "target_max_share": 0.5660011092623406,
+              "prior_kl_target_vs_source": 0.10981707447259631,
+              "source_prior": [
+                0.0085,
+                0.0043,
+                0.006,
+                0.2363,
+                0.021,
+                0.0139,
+                0.0571,
+                0.0766,
+                0.0065,
+                0.5697
+              ],
+              "target_prior": [
+                0.0128,
+                0.0039,
+                0.0028,
+                0.1805,
+                0.0139,
+                0.0272,
+                0.0061,
+                0.185,
+                0.0019,
+                0.566
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 1.00 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_1",
+            "domain_auc": 0.9779698151332158,
+            "gaussian_sym_kl": 0.104085773229599,
+            "prior": {
+              "source_max_share": 0.5744839592141259,
+              "target_max_share": 0.548139255702281,
+              "prior_kl_target_vs_source": 0.13388128695497037,
+              "source_prior": [
+                0.0057,
+                0.004,
+                0.0062,
+                0.239,
+                0.0084,
+                0.0187,
+                0.0372,
+                0.0999,
+                0.0064,
+                0.5745
+              ],
+              "target_prior": [
+                0.023,
+                0.005,
+                0.0024,
+                0.1774,
+                0.0636,
+                0.007,
+                0.0898,
+                0.0804,
+                0.0031,
+                0.5481
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.98 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_2",
+            "domain_auc": 0.9910863939132781,
+            "gaussian_sym_kl": 0.3996518850326538,
+            "prior": {
+              "source_max_share": 0.567594371784541,
+              "target_max_share": 0.5748299319727891,
+              "prior_kl_target_vs_source": 0.08843611002274646,
+              "source_prior": [
+                0.0107,
+                0.0046,
+                0.0065,
+                0.2072,
+                0.0242,
+                0.0126,
+                0.057,
+                0.1047,
+                0.0048,
+                0.5676
+              ],
+              "target_prior": [
+                0.0036,
+                0.0027,
+                0.0012,
+                0.3015,
+                0.0022,
+                0.0304,
+                0.0129,
+                0.0615,
+                0.0092,
+                0.5748
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.99 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_3",
+            "domain_auc": 0.962351289011655,
+            "gaussian_sym_kl": 0.15028518438339233,
+            "prior": {
+              "source_max_share": 0.585698282300224,
+              "target_max_share": 0.5051423104520449,
+              "prior_kl_target_vs_source": 0.03868090836659922,
+              "source_prior": [
+                0.0098,
+                0.0045,
+                0.0063,
+                0.218,
+                0.0204,
+                0.0161,
+                0.0374,
+                0.097,
+                0.0049,
+                0.5857
+              ],
+              "target_prior": [
+                0.0072,
+                0.0033,
+                0.0022,
+                0.2583,
+                0.0175,
+                0.017,
+                0.0887,
+                0.0918,
+                0.0088,
+                0.5051
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.96 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_4",
+            "domain_auc": 0.9812105356825694,
+            "gaussian_sym_kl": 0.14354218542575836,
+            "prior": {
+              "source_max_share": 0.5477968633308439,
+              "target_max_share": 0.6508012437215978,
+              "prior_kl_target_vs_source": 0.0879492836369207,
+              "source_prior": [
+                0.0116,
+                0.0037,
+                0.0021,
+                0.231,
+                0.0247,
+                0.0201,
+                0.051,
+                0.102,
+                0.0059,
+                0.5478
+              ],
+              "target_prior": [
+                0.0002,
+                0.0062,
+                0.0182,
+                0.2086,
+                0.0007,
+                0.0014,
+                0.0364,
+                0.0725,
+                0.005,
+                0.6508
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.98 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          }
+        ],
+        "mean_domain_auc": 0.9823257817434591,
+        "mean_target_max_share": 0.5689827702222108,
+        "verdict_counts": {
+          "ADAPT_HARD": 5
+        },
+        "majority_verdict": "ADAPT_HARD"
+      },
+      "terrafm": {
+        "folds": [
+          {
+            "fold": "Fold_0",
+            "domain_auc": 0.9424797855217304,
+            "gaussian_sym_kl": 0.04177204892039299,
+            "prior": {
+              "source_max_share": 0.5697290152015863,
+              "target_max_share": 0.5660011092623406,
+              "prior_kl_target_vs_source": 0.10981707447259631,
+              "source_prior": [
+                0.0085,
+                0.0043,
+                0.006,
+                0.2363,
+                0.021,
+                0.0139,
+                0.0571,
+                0.0766,
+                0.0065,
+                0.5697
+              ],
+              "target_prior": [
+                0.0128,
+                0.0039,
+                0.0028,
+                0.1805,
+                0.0139,
+                0.0272,
+                0.0061,
+                0.185,
+                0.0019,
+                0.566
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.94 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_1",
+            "domain_auc": 0.9041246690170721,
+            "gaussian_sym_kl": 0.03739679232239723,
+            "prior": {
+              "source_max_share": 0.5744839592141259,
+              "target_max_share": 0.548139255702281,
+              "prior_kl_target_vs_source": 0.13388128695497037,
+              "source_prior": [
+                0.0057,
+                0.004,
+                0.0062,
+                0.239,
+                0.0084,
+                0.0187,
+                0.0372,
+                0.0999,
+                0.0064,
+                0.5745
+              ],
+              "target_prior": [
+                0.023,
+                0.005,
+                0.0024,
+                0.1774,
+                0.0636,
+                0.007,
+                0.0898,
+                0.0804,
+                0.0031,
+                0.5481
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.90 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_2",
+            "domain_auc": 0.9123133371969891,
+            "gaussian_sym_kl": 0.1395612210035324,
+            "prior": {
+              "source_max_share": 0.567594371784541,
+              "target_max_share": 0.5748299319727891,
+              "prior_kl_target_vs_source": 0.08843611002274646,
+              "source_prior": [
+                0.0107,
+                0.0046,
+                0.0065,
+                0.2072,
+                0.0242,
+                0.0126,
+                0.057,
+                0.1047,
+                0.0048,
+                0.5676
+              ],
+              "target_prior": [
+                0.0036,
+                0.0027,
+                0.0012,
+                0.3015,
+                0.0022,
+                0.0304,
+                0.0129,
+                0.0615,
+                0.0092,
+                0.5748
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.91 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_3",
+            "domain_auc": 0.889416464122195,
+            "gaussian_sym_kl": 0.03493228927254677,
+            "prior": {
+              "source_max_share": 0.585698282300224,
+              "target_max_share": 0.5051423104520449,
+              "prior_kl_target_vs_source": 0.03868090836659922,
+              "source_prior": [
+                0.0098,
+                0.0045,
+                0.0063,
+                0.218,
+                0.0204,
+                0.0161,
+                0.0374,
+                0.097,
+                0.0049,
+                0.5857
+              ],
+              "target_prior": [
+                0.0072,
+                0.0033,
+                0.0022,
+                0.2583,
+                0.0175,
+                0.017,
+                0.0887,
+                0.0918,
+                0.0088,
+                0.5051
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.89 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_4",
+            "domain_auc": 0.9203761911898349,
+            "gaussian_sym_kl": 0.047306716442108154,
+            "prior": {
+              "source_max_share": 0.5477968633308439,
+              "target_max_share": 0.6508012437215978,
+              "prior_kl_target_vs_source": 0.0879492836369207,
+              "source_prior": [
+                0.0116,
+                0.0037,
+                0.0021,
+                0.231,
+                0.0247,
+                0.0201,
+                0.051,
+                0.102,
+                0.0059,
+                0.5478
+              ],
+              "target_prior": [
+                0.0002,
+                0.0062,
+                0.0182,
+                0.2086,
+                0.0007,
+                0.0014,
+                0.0364,
+                0.0725,
+                0.005,
+                0.6508
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.92 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          }
+        ],
+        "mean_domain_auc": 0.9137420894095645,
+        "mean_target_max_share": 0.5689827702222108,
+        "verdict_counts": {
+          "ADAPT_HARD": 5
+        },
+        "majority_verdict": "ADAPT_HARD"
+      },
+      "terramind": {
+        "folds": [
+          {
+            "fold": "Fold_0",
+            "domain_auc": 0.9505850387417022,
+            "gaussian_sym_kl": 0.07382562011480331,
+            "prior": {
+              "source_max_share": 0.5697290152015863,
+              "target_max_share": 0.5660011092623406,
+              "prior_kl_target_vs_source": 0.10981707447259631,
+              "source_prior": [
+                0.0085,
+                0.0043,
+                0.006,
+                0.2363,
+                0.021,
+                0.0139,
+                0.0571,
+                0.0766,
+                0.0065,
+                0.5697
+              ],
+              "target_prior": [
+                0.0128,
+                0.0039,
+                0.0028,
+                0.1805,
+                0.0139,
+                0.0272,
+                0.0061,
+                0.185,
+                0.0019,
+                0.566
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.95 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_1",
+            "domain_auc": 0.906302685212359,
+            "gaussian_sym_kl": 0.05238473415374756,
+            "prior": {
+              "source_max_share": 0.5744839592141259,
+              "target_max_share": 0.548139255702281,
+              "prior_kl_target_vs_source": 0.13388128695497037,
+              "source_prior": [
+                0.0057,
+                0.004,
+                0.0062,
+                0.239,
+                0.0084,
+                0.0187,
+                0.0372,
+                0.0999,
+                0.0064,
+                0.5745
+              ],
+              "target_prior": [
+                0.023,
+                0.005,
+                0.0024,
+                0.1774,
+                0.0636,
+                0.007,
+                0.0898,
+                0.0804,
+                0.0031,
+                0.5481
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.91 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_2",
+            "domain_auc": 0.9103933610174463,
+            "gaussian_sym_kl": 0.1265866756439209,
+            "prior": {
+              "source_max_share": 0.567594371784541,
+              "target_max_share": 0.5748299319727891,
+              "prior_kl_target_vs_source": 0.08843611002274646,
+              "source_prior": [
+                0.0107,
+                0.0046,
+                0.0065,
+                0.2072,
+                0.0242,
+                0.0126,
+                0.057,
+                0.1047,
+                0.0048,
+                0.5676
+              ],
+              "target_prior": [
+                0.0036,
+                0.0027,
+                0.0012,
+                0.3015,
+                0.0022,
+                0.0304,
+                0.0129,
+                0.0615,
+                0.0092,
+                0.5748
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.91 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_3",
+            "domain_auc": 0.889588463929043,
+            "gaussian_sym_kl": 0.059114303439855576,
+            "prior": {
+              "source_max_share": 0.585698282300224,
+              "target_max_share": 0.5051423104520449,
+              "prior_kl_target_vs_source": 0.03868090836659922,
+              "source_prior": [
+                0.0098,
+                0.0045,
+                0.0063,
+                0.218,
+                0.0204,
+                0.0161,
+                0.0374,
+                0.097,
+                0.0049,
+                0.5857
+              ],
+              "target_prior": [
+                0.0072,
+                0.0033,
+                0.0022,
+                0.2583,
+                0.0175,
+                0.017,
+                0.0887,
+                0.0918,
+                0.0088,
+                0.5051
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.89 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_4",
+            "domain_auc": 0.9163751526712263,
+            "gaussian_sym_kl": 0.08721830695867538,
+            "prior": {
+              "source_max_share": 0.5477968633308439,
+              "target_max_share": 0.6508012437215978,
+              "prior_kl_target_vs_source": 0.0879492836369207,
+              "source_prior": [
+                0.0116,
+                0.0037,
+                0.0021,
+                0.231,
+                0.0247,
+                0.0201,
+                0.051,
+                0.102,
+                0.0059,
+                0.5478
+              ],
+              "target_prior": [
+                0.0002,
+                0.0062,
+                0.0182,
+                0.2086,
+                0.0007,
+                0.0014,
+                0.0364,
+                0.0725,
+                0.005,
+                0.6508
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.92 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          }
+        ],
+        "mean_domain_auc": 0.9146489403143553,
+        "mean_target_max_share": 0.5689827702222108,
+        "verdict_counts": {
+          "ADAPT_HARD": 5
+        },
+        "majority_verdict": "ADAPT_HARD"
+      },
+      "tessera": {
+        "folds": [
+          {
+            "fold": "Fold_0",
+            "domain_auc": 0.9898734739103238,
+            "gaussian_sym_kl": 0.1353004276752472,
+            "prior": {
+              "source_max_share": 0.5697290152015863,
+              "target_max_share": 0.5660011092623406,
+              "prior_kl_target_vs_source": 0.10981707447259631,
+              "source_prior": [
+                0.0085,
+                0.0043,
+                0.006,
+                0.2363,
+                0.021,
+                0.0139,
+                0.0571,
+                0.0766,
+                0.0065,
+                0.5697
+              ],
+              "target_prior": [
+                0.0128,
+                0.0039,
+                0.0028,
+                0.1805,
+                0.0139,
+                0.0272,
+                0.0061,
+                0.185,
+                0.0019,
+                0.566
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.99 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_1",
+            "domain_auc": 0.9709010587572507,
+            "gaussian_sym_kl": 0.09122750163078308,
+            "prior": {
+              "source_max_share": 0.5744839592141259,
+              "target_max_share": 0.548139255702281,
+              "prior_kl_target_vs_source": 0.13388128695497037,
+              "source_prior": [
+                0.0057,
+                0.004,
+                0.0062,
+                0.239,
+                0.0084,
+                0.0187,
+                0.0372,
+                0.0999,
+                0.0064,
+                0.5745
+              ],
+              "target_prior": [
+                0.023,
+                0.005,
+                0.0024,
+                0.1774,
+                0.0636,
+                0.007,
+                0.0898,
+                0.0804,
+                0.0031,
+                0.5481
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.97 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_2",
+            "domain_auc": 0.9762584094303083,
+            "gaussian_sym_kl": 0.1672854870557785,
+            "prior": {
+              "source_max_share": 0.567594371784541,
+              "target_max_share": 0.5748299319727891,
+              "prior_kl_target_vs_source": 0.08843611002274646,
+              "source_prior": [
+                0.0107,
+                0.0046,
+                0.0065,
+                0.2072,
+                0.0242,
+                0.0126,
+                0.057,
+                0.1047,
+                0.0048,
+                0.5676
+              ],
+              "target_prior": [
+                0.0036,
+                0.0027,
+                0.0012,
+                0.3015,
+                0.0022,
+                0.0304,
+                0.0129,
+                0.0615,
+                0.0092,
+                0.5748
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.98 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_3",
+            "domain_auc": 0.9518795448213784,
+            "gaussian_sym_kl": 0.07149040699005127,
+            "prior": {
+              "source_max_share": 0.585698282300224,
+              "target_max_share": 0.5051423104520449,
+              "prior_kl_target_vs_source": 0.03868090836659922,
+              "source_prior": [
+                0.0098,
+                0.0045,
+                0.0063,
+                0.218,
+                0.0204,
+                0.0161,
+                0.0374,
+                0.097,
+                0.0049,
+                0.5857
+              ],
+              "target_prior": [
+                0.0072,
+                0.0033,
+                0.0022,
+                0.2583,
+                0.0175,
+                0.017,
+                0.0887,
+                0.0918,
+                0.0088,
+                0.5051
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.95 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_4",
+            "domain_auc": 0.9601898074060631,
+            "gaussian_sym_kl": 0.12646961212158203,
+            "prior": {
+              "source_max_share": 0.5477968633308439,
+              "target_max_share": 0.6508012437215978,
+              "prior_kl_target_vs_source": 0.0879492836369207,
+              "source_prior": [
+                0.0116,
+                0.0037,
+                0.0021,
+                0.231,
+                0.0247,
+                0.0201,
+                0.051,
+                0.102,
+                0.0059,
+                0.5478
+              ],
+              "target_prior": [
+                0.0002,
+                0.0062,
+                0.0182,
+                0.2086,
+                0.0007,
+                0.0014,
+                0.0364,
+                0.0725,
+                0.005,
+                0.6508
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.96 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          }
+        ],
+        "mean_domain_auc": 0.9698204588650647,
+        "mean_target_max_share": 0.5689827702222108,
+        "verdict_counts": {
+          "ADAPT_HARD": 5
+        },
+        "majority_verdict": "ADAPT_HARD"
+      },
+      "universat": {
+        "folds": [
+          {
+            "fold": "Fold_0",
+            "domain_auc": 0.8903047485499294,
+            "gaussian_sym_kl": 0.04464137554168701,
+            "prior": {
+              "source_max_share": 0.5697290152015863,
+              "target_max_share": 0.5660011092623406,
+              "prior_kl_target_vs_source": 0.10981707447259631,
+              "source_prior": [
+                0.0085,
+                0.0043,
+                0.006,
+                0.2363,
+                0.021,
+                0.0139,
+                0.0571,
+                0.0766,
+                0.0065,
+                0.5697
+              ],
+              "target_prior": [
+                0.0128,
+                0.0039,
+                0.0028,
+                0.1805,
+                0.0139,
+                0.0272,
+                0.0061,
+                0.185,
+                0.0019,
+                0.566
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.89 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_1",
+            "domain_auc": 0.835080324096811,
+            "gaussian_sym_kl": 0.019530702382326126,
+            "prior": {
+              "source_max_share": 0.5744839592141259,
+              "target_max_share": 0.548139255702281,
+              "prior_kl_target_vs_source": 0.13388128695497037,
+              "source_prior": [
+                0.0057,
+                0.004,
+                0.0062,
+                0.239,
+                0.0084,
+                0.0187,
+                0.0372,
+                0.0999,
+                0.0064,
+                0.5745
+              ],
+              "target_prior": [
+                0.023,
+                0.005,
+                0.0024,
+                0.1774,
+                0.0636,
+                0.007,
+                0.0898,
+                0.0804,
+                0.0031,
+                0.5481
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.84 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_2",
+            "domain_auc": 0.8578686479860649,
+            "gaussian_sym_kl": 0.02520129643380642,
+            "prior": {
+              "source_max_share": 0.567594371784541,
+              "target_max_share": 0.5748299319727891,
+              "prior_kl_target_vs_source": 0.08843611002274646,
+              "source_prior": [
+                0.0107,
+                0.0046,
+                0.0065,
+                0.2072,
+                0.0242,
+                0.0126,
+                0.057,
+                0.1047,
+                0.0048,
+                0.5676
+              ],
+              "target_prior": [
+                0.0036,
+                0.0027,
+                0.0012,
+                0.3015,
+                0.0022,
+                0.0304,
+                0.0129,
+                0.0615,
+                0.0092,
+                0.5748
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.86 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_3",
+            "domain_auc": 0.8286626938358187,
+            "gaussian_sym_kl": 0.03472105786204338,
+            "prior": {
+              "source_max_share": 0.585698282300224,
+              "target_max_share": 0.5051423104520449,
+              "prior_kl_target_vs_source": 0.03868090836659922,
+              "source_prior": [
+                0.0098,
+                0.0045,
+                0.0063,
+                0.218,
+                0.0204,
+                0.0161,
+                0.0374,
+                0.097,
+                0.0049,
+                0.5857
+              ],
+              "target_prior": [
+                0.0072,
+                0.0033,
+                0.0022,
+                0.2583,
+                0.0175,
+                0.017,
+                0.0887,
+                0.0918,
+                0.0088,
+                0.5051
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.83 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          },
+          {
+            "fold": "Fold_4",
+            "domain_auc": 0.8479331473145375,
+            "gaussian_sym_kl": 0.060268010944128036,
+            "prior": {
+              "source_max_share": 0.5477968633308439,
+              "target_max_share": 0.6508012437215978,
+              "prior_kl_target_vs_source": 0.0879492836369207,
+              "source_prior": [
+                0.0116,
+                0.0037,
+                0.0021,
+                0.231,
+                0.0247,
+                0.0201,
+                0.051,
+                0.102,
+                0.0059,
+                0.5478
+              ],
+              "target_prior": [
+                0.0002,
+                0.0062,
+                0.0182,
+                0.2086,
+                0.0007,
+                0.0014,
+                0.0364,
+                0.0725,
+                0.005,
+                0.6508
+              ]
+            },
+            "mlls": null,
+            "verdict": "ADAPT_HARD",
+            "reasons": [
+              "marginals clearly differ (domain AUC 0.85 >= 0.8)",
+              "unfreeze the base; the Fisher penalty is a small cost here"
+            ]
+          }
+        ],
+        "mean_domain_auc": 0.8519699123566322,
+        "mean_target_max_share": 0.5689827702222108,
+        "verdict_counts": {
+          "ADAPT_HARD": 5
+        },
+        "majority_verdict": "ADAPT_HARD"
+      }
+    }
+  }
+}

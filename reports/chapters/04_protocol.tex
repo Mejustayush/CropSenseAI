@@ -1,0 +1,302 @@
+\chapter{Evaluation Protocol}
+\label{ch:protocol}
+
+This chapter fixes the experimental protocol once so that later chapters can refer to it rather
+than restate it. It also records the protocol decisions that were \emph{wrong at first} and had to
+be corrected, because in several cases the corrected protocol changed a headline number.
+
+%==============================================================================
+\section{Cross-validation designs}
+%==============================================================================
+
+\subsection{Temporal: leave-one-year-out (DACIA5 only)}
+
+Five folds, one per year in $\{2020,\dots,2024\}$. Fold $t$ trains on all patches from the other
+four years and tests on year $t$. There is no random component, so the folds are identical across
+every script, model and seed - which is what makes per-fold paired comparison legitimate.
+
+Two properties of this design should be stated explicitly because they are easy to miss:
+
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item \textbf{Fold 2024 is not comparable to the others.} It is the only fold in which the
+      \emph{future} is held out; the other four interpolate. Where a fold-level breakdown reveals
+      this, the report says so rather than averaging it away.
+\item \textbf{The same physical field appears in training and test.} DACIA5 has $\sim\!108$ fields
+      observed over five years (Section~\ref{sec:dacia-geometry}), so temporal holdout is
+      \emph{deliberately} not spatially disjoint. This is the correct design - it isolates the
+      year as the only varying factor - but it means the temporal number answers ``can the model
+      handle a new season on known fields'', not ``a new season on new fields''. No experiment in
+      this project tests both shifts jointly, which is recorded as continuation work
+      (register~G).
+\end{itemize}
+
+\subsection{Spatial: grouped $k$-fold}
+
+\textbf{DACIA5}: \texttt{GroupKFold(n\_splits=5)} over a group key. Scripts 13--22 use
+\texttt{metadata\_patch\_ids.npy} (52 groups) and the corrected runs use
+\texttt{metadata\_centroid\_ids.npy} (116 groups). Section~\ref{sec:patchid-defect} documents the
+defect and Section~\ref{sec:spatial-easy} the measured consequence, which was far smaller than
+expected.
+
+\textbf{Rabi}: KMeans over lon/lat into $k=20$ compact blocks, then \texttt{GroupKFold(5)} over
+block ids, so each fold holds out four whole geographic blocks. Cached under a seed so that folds
+are byte-identical between scripts - a requirement, not a convenience, since fusion compares
+methods run by different scripts on the same folds.
+
+\subsection{Stratification, and where it is impossible}
+
+\texttt{StratifiedGroupKFold} is preferred where the group structure permits it. On DACIA5's
+temporal protocol stratification is meaningless (years are the folds) and on the spatial protocol
+with 52--116 groups the class distributions cannot all be balanced. Where stratification fails,
+the code emits a warning and falls back to \texttt{GroupKFold} rather than silently producing
+different folds - a pattern adopted after a fold-mismatch bug in July.
+
+%==============================================================================
+\section{The probe}
+%==============================================================================
+
+Every backbone is compared through the \emph{same} head, so that differences are attributable to
+the representation. The default probe across the benchmark and fusion chapters is a weighted MLP
+(\file{torch\_probe.py}, \texttt{WeightedMLPProbe}): a single hidden layer, class-weighted
+cross-entropy, standardised inputs, fixed seed.
+
+Section~\ref{sec:probe-matters} shows that the choice of probe is \emph{not} a detail: switching
+from logistic regression to the MLP changed one model's reported temporal accuracy by $25.8$
+points, and changed the identity of the best backbone. Consequently:
+
+\begin{quote}\small
+Every accuracy number in this report is a number for a \textbf{(backbone, probe, protocol)} triple.
+The probe is named in every table caption. A ``foundation model benchmark'' that omits the probe is
+under-specified.
+\end{quote}
+
+\subsection{An sklearn compatibility trap in the probe}
+\label{sec:mro-trap}
+
+\texttt{WeightedMLPProbe} is a custom estimator, and one line of it is load-bearing:
+
+\begin{lstlisting}[language=Python]
+class WeightedMLPProbe(ClassifierMixin, BaseEstimator):   # order matters
+\end{lstlisting}
+
+With the bases reversed, \texttt{sklearn.base.is\_classifier()} returns \texttt{False}. Nothing
+raises. The visible consequence is that \texttt{CalibratedClassifierCV} then calibrates the probe
+over a plain \texttt{KFold} instead of a \texttt{StratifiedKFold}, so on Rabi - where the rarest
+class is \pct{0.4} of rows - calibration folds can contain zero instances of a class. The result
+is a slightly worse but entirely plausible number.
+
+\begin{lessonbox}
+This class of bug is the reason this report separates ``verified'' from ``plausible''. A crash is
+free information. A silent misconfiguration that degrades a number by half a point is
+indistinguishable from a real effect of half a point - which is exactly the size of the fusion
+effects being measured in Chapter~\ref{ch:fusion}.
+\end{lessonbox}
+
+%==============================================================================
+\section{Metrics, and why accuracy alone is not reported}
+%==============================================================================
+
+Four metrics are reported for every experiment:
+
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item \textbf{Accuracy} - dominated by the majority class; on Rabi, \pct{56.84} is free.
+\item \textbf{Balanced accuracy} - mean per-class recall; the majority baseline scores
+      \pct{10.00}.
+\item \textbf{Macro-$F_1$} - the primary metric for imbalanced comparison; majority baseline
+      \pct{7.25} on Rabi.
+\item \textbf{Cohen's $\kappa$} - agreement above chance; majority baseline exactly $0.000$.
+\end{itemize}
+
+Reporting all four is not padding. The single most important negative result in
+Chapter~\ref{ch:fusion} is only visible in the disagreement between them: on Rabi, Top-$K$ fusion
+\emph{gains} $+1.95$ accuracy points while \emph{losing} $\kappa$. A method that converts rare-class
+predictions into wheat predictions raises accuracy and lowers $\kappa$, and an accuracy-only table
+would have reported that as a success.
+
+\begin{findingbox}
+\textbf{Convention used throughout.} Where accuracy and $\kappa$ disagree in sign, the report treats
+the result as \emph{not} an improvement, and says so. This convention retired two of the project's
+own positive claims.
+\end{findingbox}
+
+%==============================================================================
+\section{Model selection, and the leak that was found in it}
+%==============================================================================
+
+\subsection{The requirement}
+
+Any comparison of the form ``our method against the best single model'' is only meaningful if the
+best single model was chosen \emph{without} looking at the test fold. Otherwise the baseline is
+handicapped by construction and the method wins for free.
+
+Two baselines are therefore computed:
+
+\begin{description}[leftmargin=2em,itemsep=1pt]
+\item[\texttt{Best\_Single}] the member with the highest \emph{inner-CV} score on the training
+      split of the current fold. This is the honest baseline and the only one used in comparisons.
+\item[\texttt{Oracle\_Single}] the member with the highest \emph{test} score on the current fold.
+      Not a method - it requires the labels being predicted. Reported only as the
+      \textbf{selection regret} $\text{Oracle}-\text{Best}$.
+\end{description}
+
+Measured regret: exactly $0.0000$ on all ten DACIA5 folds (honest selection always picks the model
+the oracle would have picked, because CROMA leads by 34 points), and $0.29$--$1.01$ points on Rabi
+(where the roster spread is only 5.1 points, so selection is genuinely difficult). Reporting this
+closes the obvious reviewer objection without argument.
+
+\subsection{The leak that was found, and its actual magnitude}
+\label{sec:selection-leak}
+
+An early version of the PEFT comparison selected the adaptation checkpoint by \emph{target-test}
+macro-$F_1$. This is a real leak. The instinct was to discard every number produced under it.
+
+Instead it was quantified: the same experiment was re-run with checkpoint selection moved to a
+held-out source-side split. The result:
+
+\begin{table}[h]
+\centering
+\caption{Effect of removing test-set checkpoint selection. The leak is real and its magnitude is
+$+1.47$ macro-$F_1$ points.}
+\label{tab:leak-magnitude}
+\small
+\begin{tabular}{lrr}
+\toprule
+& Leaky selection & Honest selection \\
+\midrule
+DoRA macro-$F_1$ (rank 8, 20-shot) & $0.5031$ & $0.4884$ \\
+Delta & \multicolumn{2}{r}{$-0.0147$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lessonbox}
+$1.47$ points is fatal to a claim of $0.5$ points and irrelevant to a claim of $25$ points. Both
+kinds of claim exist in this project. Quantifying the leak rather than assuming it was catastrophic
+preserved the large-effect conclusions (the temporal collapse, the PEFT regime split) while
+correctly retiring the small-effect ones (several fusion margins). \textbf{Measure the bias, then
+decide what it invalidates} - discarding everything would have been as unscientific as ignoring it.
+\end{lessonbox}
+
+%==============================================================================
+\section{Statistical treatment}
+%==============================================================================
+
+Fusion effects are of order $0.5$--$3$ points and there are five folds per protocol. This is an
+underpowered regime and the report is explicit about it rather than hiding behind $p$-values.
+
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item \textbf{Paired per-fold deltas} are the primary evidence. Folds are identical across methods,
+      so pairing is valid and removes fold difficulty as a nuisance factor.
+\item \textbf{Win / tie / loss counts} across folds are reported alongside the mean. A method
+      winning $5/5$ folds by $0.4$ points is more trustworthy than one winning $3/5$ by $1.2$.
+\item \textbf{Paired $t$-tests} are reported with an explicit power warning. With $n=5$, detecting
+      a $1$-point effect against a $1$-point fold-to-fold standard deviation requires roughly
+      $n=30$. A $p=0.11$ here means ``underpowered'', not ``no effect''.
+\item \textbf{Multiple comparisons.} Eight fusion methods against one baseline on five folds
+      guarantees that something looks significant. No correction is applied because none of the
+      surviving claims rests on a single $p$-value; the claims rest on replication across two
+      datasets and eight rosters.
+\end{itemize}
+
+\subsection{Seeds and variance}
+
+Where a method has stochastic components (MLP initialisation, PEFT adaptation, KMeans blocking),
+the seed is fixed and recorded, and multi-run variants use $\{0,1,2\}$. Single-seed results are
+labelled as such. Fold-to-fold standard deviation is reported in every table; run-to-run standard
+deviation is reported where three runs exist.
+
+%==============================================================================
+\section{Positive and negative controls}
+%==============================================================================
+
+Both directions of control were used, and both caught real problems.
+
+\begin{table}[h]
+\centering
+\caption{Controls run in this project and what each established.}
+\label{tab:controls}
+\small
+\begin{tabular}{p{3.6cm}p{4.2cm}p{5.6cm}}
+\toprule
+Control & Construction & What it established \\
+\midrule
+\textbf{Label permutation}
+& Shuffle training labels, identical folds
+& Rabi pipeline scores \pct{56.70} against a \pct{56.84} majority baseline; excess $-0.14$ points.
+  No leakage. \\
+\addlinespace
+\textbf{Synthetic complementary pair}
+& Two probes each strong on a disjoint half of the classes
+& Fusion machinery is correct: Top-$K$ gains $+40$ points where complementarity is real. This
+  converted ``ensembling does not work'' into ``ensembling does not work \emph{here}''. \\
+\addlinespace
+\textbf{Distinct-row audit}
+& Count unique embedding rows per model
+& Found the DACIA5 duplication and retired two capability claims
+  (Table~\ref{tab:distinct-rows}). \\
+\addlinespace
+\textbf{Unfrozen ablation}
+& PEFT with the backbone unfrozen but no Fisher penalty
+& Isolated trainable capacity from regularisation, and overturned a $+7.97$ point attribution
+  (Chapter~\ref{ch:peft}). \\
+\addlinespace
+\textbf{Group-key swap}
+& Re-run spatial CV under 52 vs 116 groups
+& Showed the leaky key changed accuracy by $\le\!0.66$ points, refuting the project's own inflation
+  claim (Section~\ref{sec:spatial-easy}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The positive control deserves emphasis as a methodological point. When ensembling failed, there
+were two possible explanations - the code is wrong, or the premise is wrong - and no amount of
+code review distinguishes them. Constructing a case where the answer is known in advance does.
+
+%==============================================================================
+\section{Reproducibility measures}
+%==============================================================================
+
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item \textbf{Single source of configuration.} \file{config\_v4.py} holds paths, class filters,
+      protocol switches and roster definitions; scripts import from it rather than redefining.
+      Dataset choice is a \texttt{--dataset} flag resolved before import
+      (Section~\ref{sec:dataset-flag}).
+\item \textbf{Embeddings cached once} as \texttt{\{model\}\_X.npy} with a shared
+      \texttt{labels\_y.npy} and metadata arrays, so a probe experiment is seconds rather than hours
+      and every experiment sees byte-identical inputs.
+\item \textbf{Every run writes JSON} - per-fold metrics, configuration echo, library versions,
+      timestamps - into \file{results/results\_json/}. Tables in this report are generated from
+      those files, and Appendix~\ref{app:tables} names the file behind each.
+\item \textbf{Fold caches} for the Rabi KMeans blocking, so re-runs reproduce identical partitions.
+\item \textbf{Thread caps and \texttt{nice}} on every CPU job, both to be a good citizen on a
+      28-user machine and because oversubscription made runs slower
+      (Chapter~\ref{ch:intro}).
+\end{itemize}
+
+\subsection{Selecting the dataset without editing configuration}
+\label{sec:dataset-flag}
+
+Early runs selected the dataset by editing a constant in \file{config\_v4.py}. This is a
+reproducibility hazard of the worst kind: the results file records the metrics but the
+\emph{configuration that produced them lives in the working tree}, so a later edit silently
+invalidates the provenance of an earlier JSON.
+
+The fix is a \texttt{--dataset} flag, which must be resolved \emph{before} the configuration module
+is imported, since the module reads the environment at import time:
+
+\begin{lstlisting}[language=Python]
+def _preparse_dataset():
+    """Resolve --dataset into the environment before config_v4 is imported."""
+    for i, a in enumerate(sys.argv[1:]):
+        if a == "--dataset" and i + 2 <= len(sys.argv[1:]):
+            os.environ["CROP_DATASET"] = sys.argv[i + 2]
+        elif a.startswith("--dataset="):
+            os.environ["CROP_DATASET"] = a.split("=", 1)[1]
+_preparse_dataset()
+import config_v4 as cfg
+\end{lstlisting}
+
+The helper is duplicated byte-identically in each entry-point script rather than imported, because
+importing it would require importing a module, which is the ordering problem it exists to solve.
+The duplication is deliberate and commented as such. Every results JSON now echoes the resolved
+dataset, so provenance travels with the numbers.

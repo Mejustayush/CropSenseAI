@@ -1,0 +1,189 @@
+2026-06-22 10:45:20,936 | INFO | ============================================================
+2026-06-22 10:45:20,936 | INFO | Step 11: nnPU Decision Boundary Realignment
+2026-06-22 10:45:20,936 | INFO |   Anchor class: 4 | Adapt epochs: 20
+2026-06-22 10:45:20,936 | INFO | ============================================================
+2026-06-22 10:45:20,936 | INFO | Auto-detected: ['prithvi', 'dofa', 'satmae', 'scalemae', 'croma']
+2026-06-22 10:45:20,936 | INFO | 
+============================================================
+2026-06-22 10:45:20,936 | INFO | nnPU Realignment -- PRITHVI
+2026-06-22 10:45:20,936 | INFO | ============================================================
+2026-06-22 10:45:21,080 | INFO |   Anchor: Corn (orig=4, internal=3)
+2026-06-22 10:45:21,080 | INFO |   Train: (3927, 768), Test: (1023, 768), Classes: 8
+2026-06-22 10:45:21,112 | INFO | 
+  Phase 1: Pre-training on source (2020-2023)...
+2026-06-22 10:45:22,271 | INFO |     [Pretrain] ep 001 | val_acc=0.6565
+2026-06-22 10:45:23,545 | INFO |     [Pretrain] ep 020 | val_acc=0.8651
+2026-06-22 10:45:24,872 | INFO |     [Pretrain] ep 040 | val_acc=0.9122
+2026-06-22 10:45:26,195 | INFO |     [Pretrain] ep 060 | val_acc=0.9288
+2026-06-22 10:45:27,519 | INFO |     [Pretrain] ep 080 | val_acc=0.9377
+2026-06-22 10:45:27,850 | INFO |     [Pretrain] Early stop at epoch 85
+2026-06-22 10:45:27,850 | INFO |     [Pretrain] Best val acc: 0.9415
+2026-06-22 10:45:27,872 | INFO |   Pre-Adaptation (2024): Acc=0.3939 F1=0.3041 Kappa=0.2811
+2026-06-22 10:45:27,872 | INFO |   PU setup: 209 positive (anchor), 1023 unlabeled, prior=0.1696
+2026-06-22 10:45:27,872 | INFO | 
+  Phase 2: nnPU adaptation (20 epochs)...
+2026-06-22 10:45:28,166 | INFO |     [nnPU] ep 01 | loss=0.1832
+2026-06-22 10:45:28,386 | INFO |     [nnPU] ep 05 | loss=0.0906
+2026-06-22 10:45:28,701 | INFO |     [nnPU] ep 10 | loss=0.0973
+2026-06-22 10:45:29,019 | INFO |     [nnPU] ep 15 | loss=0.1003
+2026-06-22 10:45:29,337 | INFO |     [nnPU] ep 20 | loss=0.0928
+2026-06-22 10:45:29,364 | INFO |   Post-Adaptation (2024): Acc=0.3783 F1=0.2939 Kappa=0.2581
+2026-06-22 10:45:29,364 | INFO |   Delta: Acc=-0.0156
+2026-06-22 10:45:29,364 | INFO |   Per-class F1 delta:
+2026-06-22 10:45:29,364 | INFO |     Alfalfa        : 0.335 -> 0.332 (-0.002) ─
+2026-06-22 10:45:29,364 | INFO |     Beans          : 0.252 -> 0.248 (-0.003) ─
+2026-06-22 10:45:29,365 | INFO |     Clover         : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 10:45:29,365 | INFO |     Corn           : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 10:45:29,365 | INFO |     Pasture        : 0.683 -> 0.689 (+0.006) ─
+2026-06-22 10:45:29,365 | INFO |     Rapeseed       : 0.068 -> 0.056 (-0.011) ▼
+2026-06-22 10:45:29,365 | INFO |     Soybean        : 0.616 -> 0.584 (-0.032) ▼
+2026-06-22 10:45:29,365 | INFO |     Wheat          : 0.480 -> 0.441 (-0.039) ▼
+2026-06-22 10:45:29,684 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/nnpu_realignment_prithvi.png
+2026-06-22 10:45:29,694 | INFO | 
+============================================================
+2026-06-22 10:45:29,694 | INFO | nnPU Realignment -- DOFA
+2026-06-22 10:45:29,694 | INFO | ============================================================
+2026-06-22 10:45:29,704 | INFO |   Anchor: Corn (orig=4, internal=3)
+2026-06-22 10:45:29,704 | INFO |   Train: (3927, 768), Test: (1023, 768), Classes: 8
+2026-06-22 10:45:29,732 | INFO | 
+  Phase 1: Pre-training on source (2020-2023)...
+2026-06-22 10:45:29,799 | INFO |     [Pretrain] ep 001 | val_acc=0.6845
+2026-06-22 10:45:30,862 | INFO |     [Pretrain] ep 020 | val_acc=0.9402
+2026-06-22 10:45:31,978 | INFO |     [Pretrain] ep 040 | val_acc=0.9377
+2026-06-22 10:45:32,423 | INFO |     [Pretrain] Early stop at epoch 48
+2026-06-22 10:45:32,424 | INFO |     [Pretrain] Best val acc: 0.9517
+2026-06-22 10:45:32,443 | INFO |   Pre-Adaptation (2024): Acc=0.2434 F1=0.2191 Kappa=0.1335
+2026-06-22 10:45:32,444 | INFO |   PU setup: 209 positive (anchor), 1023 unlabeled, prior=0.1696
+2026-06-22 10:45:32,444 | INFO | 
+  Phase 2: nnPU adaptation (20 epochs)...
+2026-06-22 10:45:32,492 | INFO |     [nnPU] ep 01 | loss=0.1410
+2026-06-22 10:45:32,677 | INFO |     [nnPU] ep 05 | loss=0.1106
+2026-06-22 10:45:32,975 | INFO |     [nnPU] ep 10 | loss=0.0774
+2026-06-22 10:45:33,307 | INFO |     [nnPU] ep 15 | loss=0.1054
+2026-06-22 10:45:33,638 | INFO |     [nnPU] ep 20 | loss=0.1229
+2026-06-22 10:45:33,667 | INFO |   Post-Adaptation (2024): Acc=0.2473 F1=0.2263 Kappa=0.1367
+2026-06-22 10:45:33,668 | INFO |   Delta: Acc=+0.0039
+2026-06-22 10:45:33,668 | INFO |   Per-class F1 delta:
+2026-06-22 10:45:33,668 | INFO |     Alfalfa        : 0.152 -> 0.157 (+0.004) ─
+2026-06-22 10:45:33,668 | INFO |     Beans          : 0.177 -> 0.200 (+0.023) ▲
+2026-06-22 10:45:33,668 | INFO |     Clover         : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 10:45:33,668 | INFO |     Corn           : 0.097 -> 0.118 (+0.021) ▲
+2026-06-22 10:45:33,668 | INFO |     Pasture        : 0.626 -> 0.639 (+0.013) ▲
+2026-06-22 10:45:33,668 | INFO |     Rapeseed       : 0.032 -> 0.026 (-0.006) ─
+2026-06-22 10:45:33,668 | INFO |     Soybean        : 0.330 -> 0.323 (-0.008) ─
+2026-06-22 10:45:33,668 | INFO |     Wheat          : 0.339 -> 0.349 (+0.010) ▲
+2026-06-22 10:45:33,970 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/nnpu_realignment_dofa.png
+2026-06-22 10:45:33,983 | INFO | 
+============================================================
+2026-06-22 10:45:33,984 | INFO | nnPU Realignment -- SATMAE
+2026-06-22 10:45:33,984 | INFO | ============================================================
+2026-06-22 10:45:33,998 | INFO |   Anchor: Corn (orig=4, internal=3)
+2026-06-22 10:45:33,998 | INFO |   Train: (3927, 1024), Test: (1023, 1024), Classes: 8
+2026-06-22 10:45:34,036 | INFO | 
+  Phase 1: Pre-training on source (2020-2023)...
+2026-06-22 10:45:34,118 | INFO |     [Pretrain] ep 001 | val_acc=0.3702
+2026-06-22 10:45:35,407 | INFO |     [Pretrain] ep 020 | val_acc=0.3384
+2026-06-22 10:45:35,542 | INFO |     [Pretrain] Early stop at epoch 22
+2026-06-22 10:45:35,542 | INFO |     [Pretrain] Best val acc: 0.3715
+2026-06-22 10:45:35,563 | INFO |   Pre-Adaptation (2024): Acc=0.1075 F1=0.0527 Kappa=-0.0029
+2026-06-22 10:45:35,563 | INFO |   PU setup: 209 positive (anchor), 1023 unlabeled, prior=0.1696
+2026-06-22 10:45:35,563 | INFO | 
+  Phase 2: nnPU adaptation (20 epochs)...
+2026-06-22 10:45:35,620 | INFO |     [nnPU] ep 01 | loss=0.4754
+2026-06-22 10:45:35,840 | INFO |     [nnPU] ep 05 | loss=0.3421
+2026-06-22 10:45:36,156 | INFO |     [nnPU] ep 10 | loss=0.2656
+2026-06-22 10:45:36,477 | INFO |     [nnPU] ep 15 | loss=0.1491
+2026-06-22 10:45:36,796 | INFO |     [nnPU] ep 20 | loss=0.0943
+2026-06-22 10:45:36,824 | INFO |   Post-Adaptation (2024): Acc=0.1584 F1=0.0814 Kappa=-0.0035
+2026-06-22 10:45:36,825 | INFO |   Delta: Acc=+0.0509
+2026-06-22 10:45:36,825 | INFO |   Per-class F1 delta:
+2026-06-22 10:45:36,825 | INFO |     Alfalfa        : 0.123 -> 0.131 (+0.008) ─
+2026-06-22 10:45:36,825 | INFO |     Beans          : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 10:45:36,825 | INFO |     Clover         : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 10:45:36,825 | INFO |     Corn           : 0.000 -> 0.105 (+0.105) ▲
+2026-06-22 10:45:36,825 | INFO |     Pasture        : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 10:45:36,825 | INFO |     Rapeseed       : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 10:45:36,825 | INFO |     Soybean        : 0.190 -> 0.312 (+0.123) ▲
+2026-06-22 10:45:36,825 | INFO |     Wheat          : 0.110 -> 0.102 (-0.008) ─
+2026-06-22 10:45:37,129 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/nnpu_realignment_satmae.png
+2026-06-22 10:45:37,149 | INFO | 
+============================================================
+2026-06-22 10:45:37,149 | INFO | nnPU Realignment -- SCALEMAE
+2026-06-22 10:45:37,149 | INFO | ============================================================
+2026-06-22 10:45:37,163 | INFO |   Anchor: Corn (orig=4, internal=3)
+2026-06-22 10:45:37,163 | INFO |   Train: (3927, 1024), Test: (1023, 1024), Classes: 8
+2026-06-22 10:45:37,201 | INFO | 
+  Phase 1: Pre-training on source (2020-2023)...
+2026-06-22 10:45:37,283 | INFO |     [Pretrain] ep 001 | val_acc=0.3995
+2026-06-22 10:45:38,561 | INFO |     [Pretrain] ep 020 | val_acc=0.3995
+2026-06-22 10:45:38,629 | INFO |     [Pretrain] Early stop at epoch 21
+2026-06-22 10:45:38,629 | INFO |     [Pretrain] Best val acc: 0.3995
+2026-06-22 10:45:38,649 | INFO |   Pre-Adaptation (2024): Acc=0.0704 F1=0.0164 Kappa=0.0000
+2026-06-22 10:45:38,649 | INFO |   PU setup: 209 positive (anchor), 1023 unlabeled, prior=0.1696
+2026-06-22 10:45:38,649 | INFO | 
+  Phase 2: nnPU adaptation (20 epochs)...
+2026-06-22 10:45:38,705 | INFO |     [nnPU] ep 01 | loss=0.5879
+2026-06-22 10:45:38,924 | INFO |     [nnPU] ep 05 | loss=0.4642
+2026-06-22 10:45:39,238 | INFO |     [nnPU] ep 10 | loss=0.4568
+2026-06-22 10:45:39,557 | INFO |     [nnPU] ep 15 | loss=0.4627
+2026-06-22 10:45:39,876 | INFO |     [nnPU] ep 20 | loss=0.4572
+2026-06-22 10:45:39,904 | INFO |   Post-Adaptation (2024): Acc=0.0704 F1=0.0164 Kappa=0.0000
+2026-06-22 10:45:39,904 | INFO |   Delta: Acc=+0.0000
+2026-06-22 10:45:39,904 | INFO |   Per-class F1 delta:
+2026-06-22 10:45:39,904 | INFO |     Alfalfa        : 0.132 -> 0.132 (+0.000) ─
+2026-06-22 10:45:39,904 | INFO |     Beans          : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 10:45:39,904 | INFO |     Clover         : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 10:45:39,904 | INFO |     Corn           : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 10:45:39,905 | INFO |     Pasture        : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 10:45:39,905 | INFO |     Rapeseed       : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 10:45:39,905 | INFO |     Soybean        : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 10:45:39,905 | INFO |     Wheat          : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 10:45:40,203 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/nnpu_realignment_scalemae.png
+2026-06-22 10:45:40,215 | INFO | 
+============================================================
+2026-06-22 10:45:40,215 | INFO | nnPU Realignment -- CROMA
+2026-06-22 10:45:40,216 | INFO | ============================================================
+2026-06-22 10:45:40,223 | INFO |   Anchor: Corn (orig=4, internal=3)
+2026-06-22 10:45:40,223 | INFO |   Train: (3927, 768), Test: (1023, 768), Classes: 8
+2026-06-22 10:45:40,247 | INFO | 
+  Phase 1: Pre-training on source (2020-2023)...
+2026-06-22 10:45:40,325 | INFO |     [Pretrain] ep 001 | val_acc=0.7608
+2026-06-22 10:45:41,591 | INFO |     [Pretrain] ep 020 | val_acc=0.9656
+2026-06-22 10:45:42,915 | INFO |     [Pretrain] ep 040 | val_acc=0.9656
+2026-06-22 10:45:43,841 | INFO |     [Pretrain] Early stop at epoch 54
+2026-06-22 10:45:43,842 | INFO |     [Pretrain] Best val acc: 0.9720
+2026-06-22 10:45:43,862 | INFO |   Pre-Adaptation (2024): Acc=0.4497 F1=0.3463 Kappa=0.3534
+2026-06-22 10:45:43,862 | INFO |   PU setup: 209 positive (anchor), 1023 unlabeled, prior=0.1696
+2026-06-22 10:45:43,863 | INFO | 
+  Phase 2: nnPU adaptation (20 epochs)...
+2026-06-22 10:45:43,918 | INFO |     [nnPU] ep 01 | loss=0.2824
+2026-06-22 10:45:44,139 | INFO |     [nnPU] ep 05 | loss=0.1659
+2026-06-22 10:45:44,452 | INFO |     [nnPU] ep 10 | loss=0.1175
+2026-06-22 10:45:44,779 | INFO |     [nnPU] ep 15 | loss=0.1445
+2026-06-22 10:45:45,110 | INFO |     [nnPU] ep 20 | loss=0.1120
+2026-06-22 10:45:45,139 | INFO |   Post-Adaptation (2024): Acc=0.4409 F1=0.3505 Kappa=0.3475
+2026-06-22 10:45:45,139 | INFO |   Delta: Acc=-0.0088
+2026-06-22 10:45:45,139 | INFO |   Per-class F1 delta:
+2026-06-22 10:45:45,139 | INFO |     Alfalfa        : 0.481 -> 0.452 (-0.029) ▼
+2026-06-22 10:45:45,140 | INFO |     Beans          : 0.363 -> 0.407 (+0.045) ▲
+2026-06-22 10:45:45,140 | INFO |     Clover         : 0.000 -> 0.000 (+0.000) ─
+2026-06-22 10:45:45,140 | INFO |     Corn           : 0.024 -> 0.016 (-0.008) ─
+2026-06-22 10:45:45,140 | INFO |     Pasture        : 0.558 -> 0.603 (+0.045) ▲
+2026-06-22 10:45:45,140 | INFO |     Rapeseed       : 0.219 -> 0.200 (-0.019) ▼
+2026-06-22 10:45:45,140 | INFO |     Soybean        : 0.698 -> 0.701 (+0.003) ─
+2026-06-22 10:45:45,140 | INFO |     Wheat          : 0.428 -> 0.425 (-0.003) ─
+2026-06-22 10:45:45,445 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/nnpu_realignment_croma.png
+2026-06-22 10:45:45,457 | INFO | 
+Results saved: /home/priyanka/crop_ml_experiments/results/nnpu_realignment_results.json
+====================================================================================================
+nnPU REALIGNMENT SUMMARY (2024 Test)
+====================================================================================================
+Model         Pre Acc   Pre F1  Post Acc   Post F1    Δ Acc Anchor     60% Check
+----------------------------------------------------------------------------------------------------
+prithvi        0.3939   0.3041    0.3783    0.2939  -0.0156 Corn       ✗ DISCARD
+dofa           0.2434   0.2191    0.2473    0.2263  +0.0039 Corn       ✗ DISCARD
+satmae         0.1075   0.0527    0.1584    0.0814  +0.0509 Corn       ✗ DISCARD
+scalemae       0.0704   0.0164    0.0704    0.0164  +0.0000 Corn       ✗ DISCARD
+croma          0.4497   0.3463    0.4409    0.3505  -0.0088 Corn       ✗ DISCARD
+====================================================================================================
+60% threshold: techniques below 60% accuracy are marked DISCARD

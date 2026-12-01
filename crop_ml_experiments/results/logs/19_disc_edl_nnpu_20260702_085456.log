@@ -1,0 +1,878 @@
+2026-07-02 08:54:56,043 | INFO | Run ID: 20260702_085456 | Device: cuda
+2026-07-02 08:54:56,043 | INFO | 
+################################################################################
+## PROCESSING MODEL: PRITHVI
+################################################################################
+2026-07-02 08:54:56,238 | INFO | 
+--- TEMPORAL CV: 5 years ---
+2026-07-02 08:54:56,247 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2020
+========================================
+2026-07-02 08:54:56,296 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:55:00,960 | INFO |       Epoch 10/50 | Val F1: 0.5507 | Best: 0.5539
+2026-07-02 08:55:03,415 | INFO |       Epoch 20/50 | Val F1: 0.6296 | Best: 0.6206
+2026-07-02 08:55:05,865 | INFO |       Epoch 30/50 | Val F1: 0.6468 | Best: 0.6426
+2026-07-02 08:55:08,315 | INFO |       Epoch 40/50 | Val F1: 0.6562 | Best: 0.6621
+2026-07-02 08:55:10,763 | INFO |       Epoch 50/50 | Val F1: 0.6574 | Best: 0.6621
+2026-07-02 08:55:10,763 | INFO |       Early stopping at epoch 50
+2026-07-02 08:55:10,763 | INFO |       Phase 1 training completed in 13.5s
+2026-07-02 08:55:12,883 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:55:15,366 | INFO |       Epoch 10/50 | Val F1: 0.5457 | Best: 0.5505
+2026-07-02 08:55:17,871 | INFO |       Epoch 20/50 | Val F1: 0.5792 | Best: 0.5674
+2026-07-02 08:55:20,412 | INFO |       Epoch 30/50 | Val F1: 0.5866 | Best: 0.5928
+2026-07-02 08:55:22,827 | INFO |       Epoch 40/50 | Val F1: 0.6111 | Best: 0.6096
+2026-07-02 08:55:25,358 | INFO |       Epoch 50/50 | Val F1: 0.6274 | Best: 0.6282
+2026-07-02 08:55:25,359 | INFO |       Phase 1 training completed in 12.5s
+2026-07-02 08:55:26,633 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:55:29,081 | INFO |       Epoch 10/50 | Val F1: 0.5672 | Best: 0.5728
+2026-07-02 08:55:31,529 | INFO |       Epoch 20/50 | Val F1: 0.6116 | Best: 0.6133
+2026-07-02 08:55:33,978 | INFO |       Epoch 30/50 | Val F1: 0.6347 | Best: 0.6381
+2026-07-02 08:55:36,432 | INFO |       Epoch 40/50 | Val F1: 0.6528 | Best: 0.6530
+2026-07-02 08:55:38,882 | INFO |       Epoch 50/50 | Val F1: 0.6514 | Best: 0.6545
+2026-07-02 08:55:38,882 | INFO |       Phase 1 training completed in 12.2s
+2026-07-02 08:55:40,163 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.2489, F1: 0.1127
+2026-07-02 08:55:40,163 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.1357, F1: 0.0682
+2026-07-02 08:55:40,167 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2021
+========================================
+2026-07-02 08:55:40,195 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:55:42,535 | INFO |       Epoch 10/50 | Val F1: 0.6218 | Best: 0.6352
+2026-07-02 08:55:44,890 | INFO |       Epoch 20/50 | Val F1: 0.6801 | Best: 0.6720
+2026-07-02 08:55:47,242 | INFO |       Epoch 30/50 | Val F1: 0.7037 | Best: 0.6941
+2026-07-02 08:55:49,595 | INFO |       Epoch 40/50 | Val F1: 0.7047 | Best: 0.7116
+2026-07-02 08:55:51,923 | INFO |       Epoch 50/50 | Val F1: 0.7093 | Best: 0.7128
+2026-07-02 08:55:51,923 | INFO |       Phase 1 training completed in 11.7s
+2026-07-02 08:55:53,351 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:55:54,641 | INFO |       Epoch 10/50 | Val F1: 0.6182 | Best: 0.6353
+2026-07-02 08:55:56,478 | INFO |       Epoch 20/50 | Val F1: 0.7157 | Best: 0.7239
+2026-07-02 08:55:58,847 | INFO |       Epoch 30/50 | Val F1: 0.7481 | Best: 0.7546
+2026-07-02 08:56:01,218 | INFO |       Epoch 40/50 | Val F1: 0.7575 | Best: 0.7618
+2026-07-02 08:56:02,872 | INFO |       Early stopping at epoch 47
+2026-07-02 08:56:02,873 | INFO |       Phase 1 training completed in 9.5s
+2026-07-02 08:56:03,947 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:56:06,299 | INFO |       Epoch 10/50 | Val F1: 0.6465 | Best: 0.6384
+2026-07-02 08:56:08,607 | INFO |       Epoch 20/50 | Val F1: 0.6813 | Best: 0.6945
+2026-07-02 08:56:10,958 | INFO |       Epoch 30/50 | Val F1: 0.7148 | Best: 0.7201
+2026-07-02 08:56:13,313 | INFO |       Epoch 40/50 | Val F1: 0.7356 | Best: 0.7372
+2026-07-02 08:56:15,146 | INFO |       Epoch 50/50 | Val F1: 0.7323 | Best: 0.7372
+2026-07-02 08:56:15,146 | INFO |       Phase 1 training completed in 11.2s
+2026-07-02 08:56:16,110 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.4081, F1: 0.1687
+2026-07-02 08:56:16,110 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.3503, F1: 0.1500
+2026-07-02 08:56:16,114 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2022
+========================================
+2026-07-02 08:56:16,147 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:56:17,664 | INFO |       Epoch 10/50 | Val F1: 0.5773 | Best: 0.5616
+2026-07-02 08:56:19,034 | INFO |       Epoch 20/50 | Val F1: 0.6158 | Best: 0.6236
+2026-07-02 08:56:20,402 | INFO |       Epoch 30/50 | Val F1: 0.6295 | Best: 0.6364
+2026-07-02 08:56:21,771 | INFO |       Epoch 40/50 | Val F1: 0.6464 | Best: 0.6478
+2026-07-02 08:56:23,138 | INFO |       Epoch 50/50 | Val F1: 0.6480 | Best: 0.6514
+2026-07-02 08:56:23,138 | INFO |       Phase 1 training completed in 7.0s
+2026-07-02 08:56:23,873 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:56:25,302 | INFO |       Epoch 10/50 | Val F1: 0.5274 | Best: 0.5409
+2026-07-02 08:56:26,667 | INFO |       Epoch 20/50 | Val F1: 0.5879 | Best: 0.5880
+2026-07-02 08:56:28,037 | INFO |       Epoch 30/50 | Val F1: 0.6041 | Best: 0.6061
+2026-07-02 08:56:29,401 | INFO |       Epoch 40/50 | Val F1: 0.6273 | Best: 0.6382
+2026-07-02 08:56:30,769 | INFO |       Epoch 50/50 | Val F1: 0.6392 | Best: 0.6401
+2026-07-02 08:56:30,769 | INFO |       Phase 1 training completed in 6.9s
+2026-07-02 08:56:31,651 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:56:34,160 | INFO |       Epoch 10/50 | Val F1: 0.5823 | Best: 0.5606
+2026-07-02 08:56:36,721 | INFO |       Epoch 20/50 | Val F1: 0.5875 | Best: 0.6034
+2026-07-02 08:56:39,264 | INFO |       Epoch 30/50 | Val F1: 0.6209 | Best: 0.6227
+2026-07-02 08:56:41,794 | INFO |       Epoch 40/50 | Val F1: 0.6174 | Best: 0.6265
+2026-07-02 08:56:42,620 | INFO |       Early stopping at epoch 46
+2026-07-02 08:56:42,620 | INFO |       Phase 1 training completed in 11.0s
+2026-07-02 08:56:43,618 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.4590, F1: 0.2696
+2026-07-02 08:56:43,618 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.3964, F1: 0.2181
+2026-07-02 08:56:43,622 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2023
+========================================
+2026-07-02 08:56:43,648 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:56:45,805 | INFO |       Epoch 10/50 | Val F1: 0.5150 | Best: 0.5249
+2026-07-02 08:56:47,900 | INFO |       Epoch 20/50 | Val F1: 0.5521 | Best: 0.5414
+2026-07-02 08:56:50,070 | INFO |       Epoch 30/50 | Val F1: 0.5672 | Best: 0.5756
+2026-07-02 08:56:52,229 | INFO |       Epoch 40/50 | Val F1: 0.5796 | Best: 0.5767
+2026-07-02 08:56:54,392 | INFO |       Epoch 50/50 | Val F1: 0.5898 | Best: 0.5898
+2026-07-02 08:56:54,393 | INFO |       Phase 1 training completed in 10.7s
+2026-07-02 08:56:56,190 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:56:58,348 | INFO |       Epoch 10/50 | Val F1: 0.5678 | Best: 0.5653
+2026-07-02 08:57:00,516 | INFO |       Epoch 20/50 | Val F1: 0.6122 | Best: 0.6142
+2026-07-02 08:57:02,684 | INFO |       Epoch 30/50 | Val F1: 0.6359 | Best: 0.6459
+2026-07-02 08:57:04,851 | INFO |       Epoch 40/50 | Val F1: 0.6482 | Best: 0.6627
+2026-07-02 08:57:07,020 | INFO |       Epoch 50/50 | Val F1: 0.6576 | Best: 0.6627
+2026-07-02 08:57:07,020 | INFO |       Early stopping at epoch 50
+2026-07-02 08:57:07,020 | INFO |       Phase 1 training completed in 10.8s
+2026-07-02 08:57:08,855 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:57:11,006 | INFO |       Epoch 10/50 | Val F1: 0.4616 | Best: 0.4768
+2026-07-02 08:57:13,188 | INFO |       Epoch 20/50 | Val F1: 0.4993 | Best: 0.4926
+2026-07-02 08:57:15,360 | INFO |       Epoch 30/50 | Val F1: 0.5164 | Best: 0.5178
+2026-07-02 08:57:17,528 | INFO |       Epoch 40/50 | Val F1: 0.5336 | Best: 0.5371
+2026-07-02 08:57:19,697 | INFO |       Epoch 50/50 | Val F1: 0.5332 | Best: 0.5375
+2026-07-02 08:57:19,697 | INFO |       Phase 1 training completed in 10.8s
+2026-07-02 08:57:21,592 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.6456, F1: 0.2891
+2026-07-02 08:57:21,592 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.7012, F1: 0.2870
+2026-07-02 08:57:21,596 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2024
+========================================
+2026-07-02 08:57:21,625 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:57:23,968 | INFO |       Epoch 10/50 | Val F1: 0.5592 | Best: 0.5369
+2026-07-02 08:57:26,332 | INFO |       Epoch 20/50 | Val F1: 0.5776 | Best: 0.5832
+2026-07-02 08:57:28,658 | INFO |       Epoch 30/50 | Val F1: 0.5975 | Best: 0.6065
+2026-07-02 08:57:31,015 | INFO |       Epoch 40/50 | Val F1: 0.6055 | Best: 0.6174
+2026-07-02 08:57:33,348 | INFO |       Epoch 50/50 | Val F1: 0.6136 | Best: 0.6174
+2026-07-02 08:57:33,348 | INFO |       Phase 1 training completed in 11.7s
+2026-07-02 08:57:34,798 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:57:37,157 | INFO |       Epoch 10/50 | Val F1: 0.4297 | Best: 0.4333
+2026-07-02 08:57:39,505 | INFO |       Epoch 20/50 | Val F1: 0.4668 | Best: 0.4799
+2026-07-02 08:57:41,863 | INFO |       Epoch 30/50 | Val F1: 0.4865 | Best: 0.4917
+2026-07-02 08:57:44,215 | INFO |       Epoch 40/50 | Val F1: 0.4940 | Best: 0.4976
+2026-07-02 08:57:46,574 | INFO |       Epoch 50/50 | Val F1: 0.4898 | Best: 0.4976
+2026-07-02 08:57:46,574 | INFO |       Early stopping at epoch 50
+2026-07-02 08:57:46,574 | INFO |       Phase 1 training completed in 11.8s
+2026-07-02 08:57:48,027 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:57:50,375 | INFO |       Epoch 10/50 | Val F1: 0.4879 | Best: 0.4852
+2026-07-02 08:57:52,735 | INFO |       Epoch 20/50 | Val F1: 0.5098 | Best: 0.5222
+2026-07-02 08:57:54,993 | INFO |       Epoch 30/50 | Val F1: 0.5329 | Best: 0.5357
+2026-07-02 08:57:57,360 | INFO |       Epoch 40/50 | Val F1: 0.5472 | Best: 0.5440
+2026-07-02 08:57:59,726 | INFO |       Epoch 50/50 | Val F1: 0.5391 | Best: 0.5472
+2026-07-02 08:57:59,726 | INFO |       Phase 1 training completed in 11.7s
+2026-07-02 08:58:01,187 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.3643, F1: 0.2424
+2026-07-02 08:58:01,188 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.3350, F1: 0.2196
+2026-07-02 08:58:01,188 | INFO | 
+### TEMPORAL Domain Shift (Mega-Pipeline)
+
+2026-07-02 08:58:01,188 | INFO | | Foundation Model | Pre-Adapt Acc | Pre-Adapt F1 | Post-Adapt Acc | Post-Adapt F1 | $\Delta$ Accuracy | 60% Threshold |
+2026-07-02 08:58:01,188 | INFO | |---|---|---|---|---|---|---|
+2026-07-02 08:58:01,188 | INFO | | **PRITHVI** | 42.52% | 21.65% | 38.37% | 18.86% | -4.15% | X Fail |
+2026-07-02 08:58:01,191 | INFO | 
+--- SPATIAL CV: 5-fold GroupKFold ---
+2026-07-02 08:58:01,195 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_0
+========================================
+2026-07-02 08:58:01,226 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:58:03,571 | INFO |       Epoch 10/50 | Val F1: 0.5923 | Best: 0.5789
+2026-07-02 08:58:05,934 | INFO |       Epoch 20/50 | Val F1: 0.6340 | Best: 0.6481
+2026-07-02 08:58:08,286 | INFO |       Epoch 30/50 | Val F1: 0.6644 | Best: 0.6671
+2026-07-02 08:58:10,645 | INFO |       Epoch 40/50 | Val F1: 0.6727 | Best: 0.6765
+2026-07-02 08:58:13,004 | INFO |       Epoch 50/50 | Val F1: 0.6764 | Best: 0.6806
+2026-07-02 08:58:13,004 | INFO |       Phase 1 training completed in 11.8s
+2026-07-02 08:58:14,322 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:58:16,685 | INFO |       Epoch 10/50 | Val F1: 0.4789 | Best: 0.5032
+2026-07-02 08:58:19,045 | INFO |       Epoch 20/50 | Val F1: 0.5507 | Best: 0.5546
+2026-07-02 08:58:21,414 | INFO |       Epoch 30/50 | Val F1: 0.5628 | Best: 0.5679
+2026-07-02 08:58:23,763 | INFO |       Epoch 40/50 | Val F1: 0.5754 | Best: 0.5765
+2026-07-02 08:58:26,127 | INFO |       Epoch 50/50 | Val F1: 0.5746 | Best: 0.5765
+2026-07-02 08:58:26,128 | INFO |       Phase 1 training completed in 11.8s
+2026-07-02 08:58:27,418 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:58:29,772 | INFO |       Epoch 10/50 | Val F1: 0.5224 | Best: 0.5234
+2026-07-02 08:58:32,133 | INFO |       Epoch 20/50 | Val F1: 0.5446 | Best: 0.5407
+2026-07-02 08:58:34,490 | INFO |       Epoch 30/50 | Val F1: 0.5586 | Best: 0.5621
+2026-07-02 08:58:36,855 | INFO |       Epoch 40/50 | Val F1: 0.5690 | Best: 0.5694
+2026-07-02 08:58:39,214 | INFO |       Epoch 50/50 | Val F1: 0.5685 | Best: 0.5698
+2026-07-02 08:58:39,214 | INFO |       Phase 1 training completed in 11.8s
+2026-07-02 08:58:40,476 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.6204, F1: 0.4040
+2026-07-02 08:58:40,476 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.5914, F1: 0.4034
+2026-07-02 08:58:40,480 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_1
+========================================
+2026-07-02 08:58:40,508 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:58:42,848 | INFO |       Epoch 10/50 | Val F1: 0.6012 | Best: 0.5752
+2026-07-02 08:58:45,010 | INFO |       Epoch 20/50 | Val F1: 0.6056 | Best: 0.6217
+2026-07-02 08:58:47,262 | INFO |       Epoch 30/50 | Val F1: 0.6283 | Best: 0.6217
+2026-07-02 08:58:48,697 | INFO |       Epoch 40/50 | Val F1: 0.6234 | Best: 0.6376
+2026-07-02 08:58:50,638 | INFO |       Epoch 50/50 | Val F1: 0.6400 | Best: 0.6405
+2026-07-02 08:58:50,638 | INFO |       Phase 1 training completed in 10.1s
+2026-07-02 08:58:52,339 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:58:54,609 | INFO |       Epoch 10/50 | Val F1: 0.4967 | Best: 0.4863
+2026-07-02 08:58:57,016 | INFO |       Epoch 20/50 | Val F1: 0.5304 | Best: 0.5313
+2026-07-02 08:58:59,387 | INFO |       Epoch 30/50 | Val F1: 0.5571 | Best: 0.5504
+2026-07-02 08:59:01,754 | INFO |       Epoch 40/50 | Val F1: 0.5543 | Best: 0.5574
+2026-07-02 08:59:04,079 | INFO |       Epoch 50/50 | Val F1: 0.5500 | Best: 0.5574
+2026-07-02 08:59:04,080 | INFO |       Phase 1 training completed in 11.7s
+2026-07-02 08:59:05,376 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:59:07,279 | INFO |       Epoch 10/50 | Val F1: 0.5264 | Best: 0.5415
+2026-07-02 08:59:08,922 | INFO |       Epoch 20/50 | Val F1: 0.5744 | Best: 0.5799
+2026-07-02 08:59:11,309 | INFO |       Epoch 30/50 | Val F1: 0.5772 | Best: 0.5921
+2026-07-02 08:59:13,662 | INFO |       Epoch 40/50 | Val F1: 0.5895 | Best: 0.6001
+2026-07-02 08:59:15,987 | INFO |       Epoch 50/50 | Val F1: 0.6036 | Best: 0.6036
+2026-07-02 08:59:15,987 | INFO |       Phase 1 training completed in 10.6s
+2026-07-02 08:59:16,951 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.6473, F1: 0.4373
+2026-07-02 08:59:16,952 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.5612, F1: 0.3916
+2026-07-02 08:59:16,956 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_2
+========================================
+2026-07-02 08:59:16,987 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:59:19,323 | INFO |       Epoch 10/50 | Val F1: 0.4199 | Best: 0.4297
+2026-07-02 08:59:21,708 | INFO |       Epoch 20/50 | Val F1: 0.4334 | Best: 0.4703
+2026-07-02 08:59:24,057 | INFO |       Epoch 30/50 | Val F1: 0.4852 | Best: 0.4773
+2026-07-02 08:59:26,426 | INFO |       Epoch 40/50 | Val F1: 0.4771 | Best: 0.4901
+2026-07-02 08:59:28,862 | INFO |       Epoch 50/50 | Val F1: 0.4832 | Best: 0.4901
+2026-07-02 08:59:28,863 | INFO |       Early stopping at epoch 50
+2026-07-02 08:59:28,863 | INFO |       Phase 1 training completed in 11.9s
+2026-07-02 08:59:29,821 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:59:31,165 | INFO |       Epoch 10/50 | Val F1: 0.5190 | Best: 0.5414
+2026-07-02 08:59:33,411 | INFO |       Epoch 20/50 | Val F1: 0.5999 | Best: 0.5825
+2026-07-02 08:59:35,790 | INFO |       Epoch 30/50 | Val F1: 0.6321 | Best: 0.6361
+2026-07-02 08:59:38,155 | INFO |       Epoch 40/50 | Val F1: 0.6374 | Best: 0.6536
+2026-07-02 08:59:40,544 | INFO |       Epoch 50/50 | Val F1: 0.6398 | Best: 0.6536
+2026-07-02 08:59:40,544 | INFO |       Early stopping at epoch 50
+2026-07-02 08:59:40,544 | INFO |       Phase 1 training completed in 10.7s
+2026-07-02 08:59:41,989 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:59:44,138 | INFO |       Epoch 10/50 | Val F1: 0.3491 | Best: 0.3638
+2026-07-02 08:59:46,499 | INFO |       Epoch 20/50 | Val F1: 0.3694 | Best: 0.3721
+2026-07-02 08:59:48,867 | INFO |       Epoch 30/50 | Val F1: 0.3884 | Best: 0.3859
+2026-07-02 08:59:51,215 | INFO |       Epoch 40/50 | Val F1: 0.3918 | Best: 0.3887
+2026-07-02 08:59:53,587 | INFO |       Epoch 50/50 | Val F1: 0.3892 | Best: 0.3918
+2026-07-02 08:59:53,587 | INFO |       Phase 1 training completed in 11.6s
+2026-07-02 08:59:54,997 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.6409, F1: 0.3811
+2026-07-02 08:59:54,997 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.5824, F1: 0.3412
+2026-07-02 08:59:55,002 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_3
+========================================
+2026-07-02 08:59:55,032 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 08:59:57,395 | INFO |       Epoch 10/50 | Val F1: 0.5553 | Best: 0.5689
+2026-07-02 08:59:59,770 | INFO |       Epoch 20/50 | Val F1: 0.6249 | Best: 0.6316
+2026-07-02 09:00:02,045 | INFO |       Epoch 30/50 | Val F1: 0.6787 | Best: 0.6761
+2026-07-02 09:00:04,415 | INFO |       Epoch 40/50 | Val F1: 0.6877 | Best: 0.6866
+2026-07-02 09:00:06,775 | INFO |       Epoch 50/50 | Val F1: 0.6866 | Best: 0.6889
+2026-07-02 09:00:06,775 | INFO |       Phase 1 training completed in 11.7s
+2026-07-02 09:00:08,387 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:00:09,949 | INFO |       Epoch 10/50 | Val F1: 0.5383 | Best: 0.5735
+2026-07-02 09:00:11,993 | INFO |       Epoch 20/50 | Val F1: 0.6441 | Best: 0.6299
+2026-07-02 09:00:13,955 | INFO |       Epoch 30/50 | Val F1: 0.6934 | Best: 0.6892
+2026-07-02 09:00:15,967 | INFO |       Epoch 40/50 | Val F1: 0.6732 | Best: 0.6941
+2026-07-02 09:00:18,335 | INFO |       Epoch 50/50 | Val F1: 0.6965 | Best: 0.7038
+2026-07-02 09:00:18,335 | INFO |       Phase 1 training completed in 9.9s
+2026-07-02 09:00:19,920 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:00:22,283 | INFO |       Epoch 10/50 | Val F1: 0.4586 | Best: 0.4600
+2026-07-02 09:00:24,412 | INFO |       Epoch 20/50 | Val F1: 0.5063 | Best: 0.4971
+2026-07-02 09:00:26,788 | INFO |       Epoch 30/50 | Val F1: 0.5278 | Best: 0.5202
+2026-07-02 09:00:29,159 | INFO |       Epoch 40/50 | Val F1: 0.5318 | Best: 0.5340
+2026-07-02 09:00:31,479 | INFO |       Epoch 50/50 | Val F1: 0.5331 | Best: 0.5340
+2026-07-02 09:00:31,480 | INFO |       Phase 1 training completed in 11.5s
+2026-07-02 09:00:33,085 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.7301, F1: 0.4650
+2026-07-02 09:00:33,085 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.5562, F1: 0.3240
+2026-07-02 09:00:33,089 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_4
+========================================
+2026-07-02 09:00:33,120 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:00:34,584 | INFO |       Epoch 10/50 | Val F1: 0.5597 | Best: 0.5753
+2026-07-02 09:00:35,921 | INFO |       Epoch 20/50 | Val F1: 0.6433 | Best: 0.6330
+2026-07-02 09:00:37,253 | INFO |       Epoch 30/50 | Val F1: 0.6439 | Best: 0.6514
+2026-07-02 09:00:38,586 | INFO |       Epoch 40/50 | Val F1: 0.6573 | Best: 0.6737
+2026-07-02 09:00:39,920 | INFO |       Epoch 50/50 | Val F1: 0.6690 | Best: 0.6737
+2026-07-02 09:00:39,920 | INFO |       Phase 1 training completed in 6.8s
+2026-07-02 09:00:40,968 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:00:42,988 | INFO |       Epoch 10/50 | Val F1: 0.6193 | Best: 0.5751
+2026-07-02 09:00:45,367 | INFO |       Epoch 20/50 | Val F1: 0.6371 | Best: 0.6750
+2026-07-02 09:00:47,747 | INFO |       Epoch 30/50 | Val F1: 0.7241 | Best: 0.7212
+2026-07-02 09:00:50,417 | INFO |       Epoch 40/50 | Val F1: 0.7255 | Best: 0.7364
+2026-07-02 09:00:52,769 | INFO |       Epoch 50/50 | Val F1: 0.7409 | Best: 0.7409
+2026-07-02 09:00:52,770 | INFO |       Phase 1 training completed in 11.8s
+2026-07-02 09:00:54,503 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:00:56,833 | INFO |       Epoch 10/50 | Val F1: 0.4897 | Best: 0.4915
+2026-07-02 09:00:59,193 | INFO |       Epoch 20/50 | Val F1: 0.5064 | Best: 0.5158
+2026-07-02 09:01:01,561 | INFO |       Epoch 30/50 | Val F1: 0.5309 | Best: 0.5313
+2026-07-02 09:01:03,933 | INFO |       Epoch 40/50 | Val F1: 0.5328 | Best: 0.5329
+2026-07-02 09:01:06,309 | INFO |       Epoch 50/50 | Val F1: 0.5329 | Best: 0.5349
+2026-07-02 09:01:06,309 | INFO |       Phase 1 training completed in 11.8s
+2026-07-02 09:01:07,917 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.7072, F1: 0.4573
+2026-07-02 09:01:07,917 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.5604, F1: 0.3776
+2026-07-02 09:01:07,918 | INFO | 
+### SPATIAL Domain Shift (Mega-Pipeline)
+
+2026-07-02 09:01:07,918 | INFO | | Foundation Model | Pre-Adapt Acc | Pre-Adapt F1 | Post-Adapt Acc | Post-Adapt F1 | $\Delta$ Accuracy | 60% Threshold |
+2026-07-02 09:01:07,918 | INFO | |---|---|---|---|---|---|---|
+2026-07-02 09:01:07,918 | INFO | | **PRITHVI** | 66.92% | 42.89% | 57.03% | 36.75% | -9.88% | X Fail |
+2026-07-02 09:01:07,918 | INFO | 
+################################################################################
+## PROCESSING MODEL: DOFA
+################################################################################
+2026-07-02 09:01:08,029 | INFO | 
+--- TEMPORAL CV: 5 years ---
+2026-07-02 09:01:08,034 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2020
+========================================
+2026-07-02 09:01:08,070 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:01:10,541 | INFO |       Epoch 10/50 | Val F1: 0.5149 | Best: 0.5336
+2026-07-02 09:01:13,014 | INFO |       Epoch 20/50 | Val F1: 0.5438 | Best: 0.5779
+2026-07-02 09:01:15,464 | INFO |       Epoch 30/50 | Val F1: 0.5667 | Best: 0.5803
+2026-07-02 09:01:17,934 | INFO |       Epoch 40/50 | Val F1: 0.5788 | Best: 0.5821
+2026-07-02 09:01:20,411 | INFO |       Epoch 50/50 | Val F1: 0.5832 | Best: 0.5842
+2026-07-02 09:01:20,411 | INFO |       Phase 1 training completed in 12.3s
+2026-07-02 09:01:21,332 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:01:22,917 | INFO |       Epoch 10/50 | Val F1: 0.5035 | Best: 0.4919
+2026-07-02 09:01:25,406 | INFO |       Epoch 20/50 | Val F1: 0.5265 | Best: 0.5239
+2026-07-02 09:01:27,876 | INFO |       Epoch 30/50 | Val F1: 0.5296 | Best: 0.5350
+2026-07-02 09:01:30,349 | INFO |       Epoch 40/50 | Val F1: 0.5396 | Best: 0.5444
+2026-07-02 09:01:32,830 | INFO |       Epoch 50/50 | Val F1: 0.5476 | Best: 0.5476
+2026-07-02 09:01:32,830 | INFO |       Phase 1 training completed in 11.5s
+2026-07-02 09:01:34,262 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:01:36,720 | INFO |       Epoch 10/50 | Val F1: 0.6100 | Best: 0.6101
+2026-07-02 09:01:39,205 | INFO |       Epoch 20/50 | Val F1: 0.6508 | Best: 0.6653
+2026-07-02 09:01:41,140 | INFO |       Epoch 30/50 | Val F1: 0.7325 | Best: 0.7379
+2026-07-02 09:01:42,512 | INFO |       Epoch 40/50 | Val F1: 0.7479 | Best: 0.7491
+2026-07-02 09:01:43,883 | INFO |       Epoch 50/50 | Val F1: 0.7462 | Best: 0.7491
+2026-07-02 09:01:43,883 | INFO |       Phase 1 training completed in 9.6s
+2026-07-02 09:01:44,810 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.1789, F1: 0.1003
+2026-07-02 09:01:44,810 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.1357, F1: 0.0929
+2026-07-02 09:01:44,815 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2021
+========================================
+2026-07-02 09:01:44,843 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:01:46,183 | INFO |       Epoch 10/50 | Val F1: 0.6800 | Best: 0.6747
+2026-07-02 09:01:47,505 | INFO |       Epoch 20/50 | Val F1: 0.7057 | Best: 0.6997
+2026-07-02 09:01:48,828 | INFO |       Epoch 30/50 | Val F1: 0.7559 | Best: 0.7524
+2026-07-02 09:01:50,153 | INFO |       Epoch 40/50 | Val F1: 0.7575 | Best: 0.7681
+2026-07-02 09:01:51,768 | INFO |       Epoch 50/50 | Val F1: 0.7712 | Best: 0.7730
+2026-07-02 09:01:51,768 | INFO |       Phase 1 training completed in 6.9s
+2026-07-02 09:01:53,335 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:01:55,694 | INFO |       Epoch 10/50 | Val F1: 0.6161 | Best: 0.6142
+2026-07-02 09:01:58,099 | INFO |       Epoch 20/50 | Val F1: 0.6519 | Best: 0.6678
+2026-07-02 09:02:00,544 | INFO |       Epoch 30/50 | Val F1: 0.6708 | Best: 0.6767
+2026-07-02 09:02:01,955 | INFO |       Epoch 40/50 | Val F1: 0.6801 | Best: 0.6909
+2026-07-02 09:02:03,273 | INFO |       Epoch 50/50 | Val F1: 0.6865 | Best: 0.6909
+2026-07-02 09:02:03,273 | INFO |       Early stopping at epoch 50
+2026-07-02 09:02:03,273 | INFO |       Phase 1 training completed in 9.9s
+2026-07-02 09:02:04,436 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:02:06,795 | INFO |       Epoch 10/50 | Val F1: 0.6630 | Best: 0.6464
+2026-07-02 09:02:09,174 | INFO |       Epoch 20/50 | Val F1: 0.7044 | Best: 0.7178
+2026-07-02 09:02:11,567 | INFO |       Epoch 30/50 | Val F1: 0.7386 | Best: 0.7237
+2026-07-02 09:02:13,953 | INFO |       Epoch 40/50 | Val F1: 0.7406 | Best: 0.7417
+2026-07-02 09:02:16,326 | INFO |       Epoch 50/50 | Val F1: 0.7391 | Best: 0.7486
+2026-07-02 09:02:16,327 | INFO |       Phase 1 training completed in 11.9s
+2026-07-02 09:02:17,931 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.2810, F1: 0.1450
+2026-07-02 09:02:17,931 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.2742, F1: 0.1531
+2026-07-02 09:02:17,935 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2022
+========================================
+2026-07-02 09:02:17,965 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:02:20,504 | INFO |       Epoch 10/50 | Val F1: 0.7091 | Best: 0.7129
+2026-07-02 09:02:22,994 | INFO |       Epoch 20/50 | Val F1: 0.7558 | Best: 0.7535
+2026-07-02 09:02:25,521 | INFO |       Epoch 30/50 | Val F1: 0.7748 | Best: 0.7742
+2026-07-02 09:02:28,066 | INFO |       Epoch 40/50 | Val F1: 0.7969 | Best: 0.7941
+2026-07-02 09:02:30,626 | INFO |       Epoch 50/50 | Val F1: 0.7960 | Best: 0.7969
+2026-07-02 09:02:30,626 | INFO |       Phase 1 training completed in 12.6s
+2026-07-02 09:02:31,772 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:02:34,333 | INFO |       Epoch 10/50 | Val F1: 0.5696 | Best: 0.5840
+2026-07-02 09:02:36,918 | INFO |       Epoch 20/50 | Val F1: 0.5987 | Best: 0.6073
+2026-07-02 09:02:39,485 | INFO |       Epoch 30/50 | Val F1: 0.6123 | Best: 0.6169
+2026-07-02 09:02:42,065 | INFO |       Epoch 40/50 | Val F1: 0.6223 | Best: 0.6170
+2026-07-02 09:02:44,631 | INFO |       Epoch 50/50 | Val F1: 0.6196 | Best: 0.6245
+2026-07-02 09:02:44,631 | INFO |       Phase 1 training completed in 12.8s
+2026-07-02 09:02:45,795 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:02:48,350 | INFO |       Epoch 10/50 | Val F1: 0.6684 | Best: 0.7165
+2026-07-02 09:02:50,920 | INFO |       Epoch 20/50 | Val F1: 0.7635 | Best: 0.7421
+2026-07-02 09:02:53,487 | INFO |       Epoch 30/50 | Val F1: 0.7840 | Best: 0.7837
+2026-07-02 09:02:55,290 | INFO |       Epoch 40/50 | Val F1: 0.7837 | Best: 0.7918
+2026-07-02 09:02:56,660 | INFO |       Early stopping at epoch 46
+2026-07-02 09:02:56,660 | INFO |       Phase 1 training completed in 10.9s
+2026-07-02 09:02:57,785 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.4254, F1: 0.2830
+2026-07-02 09:02:57,785 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.3941, F1: 0.2415
+2026-07-02 09:02:57,788 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2023
+========================================
+2026-07-02 09:02:57,813 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:02:59,980 | INFO |       Epoch 10/50 | Val F1: 0.6058 | Best: 0.6000
+2026-07-02 09:03:02,160 | INFO |       Epoch 20/50 | Val F1: 0.6378 | Best: 0.6290
+2026-07-02 09:03:04,346 | INFO |       Epoch 30/50 | Val F1: 0.6453 | Best: 0.6503
+2026-07-02 09:03:06,534 | INFO |       Epoch 40/50 | Val F1: 0.6882 | Best: 0.6778
+2026-07-02 09:03:08,728 | INFO |       Epoch 50/50 | Val F1: 0.6842 | Best: 0.6882
+2026-07-02 09:03:08,728 | INFO |       Phase 1 training completed in 10.9s
+2026-07-02 09:03:10,718 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:03:12,889 | INFO |       Epoch 10/50 | Val F1: 0.5434 | Best: 0.5368
+2026-07-02 09:03:15,065 | INFO |       Epoch 20/50 | Val F1: 0.6172 | Best: 0.6167
+2026-07-02 09:03:17,241 | INFO |       Epoch 30/50 | Val F1: 0.6378 | Best: 0.6510
+2026-07-02 09:03:19,429 | INFO |       Epoch 40/50 | Val F1: 0.6871 | Best: 0.6799
+2026-07-02 09:03:21,616 | INFO |       Epoch 50/50 | Val F1: 0.6922 | Best: 0.6949
+2026-07-02 09:03:21,617 | INFO |       Phase 1 training completed in 10.9s
+2026-07-02 09:03:23,971 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:03:26,143 | INFO |       Epoch 10/50 | Val F1: 0.6814 | Best: 0.6862
+2026-07-02 09:03:28,317 | INFO |       Epoch 20/50 | Val F1: 0.7540 | Best: 0.7548
+2026-07-02 09:03:30,495 | INFO |       Epoch 30/50 | Val F1: 0.7731 | Best: 0.7779
+2026-07-02 09:03:32,677 | INFO |       Epoch 40/50 | Val F1: 0.7937 | Best: 0.7975
+2026-07-02 09:03:34,850 | INFO |       Epoch 50/50 | Val F1: 0.7953 | Best: 0.7975
+2026-07-02 09:03:34,850 | INFO |       Phase 1 training completed in 10.9s
+2026-07-02 09:03:36,921 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.5366, F1: 0.2570
+2026-07-02 09:03:36,921 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.4865, F1: 0.2313
+2026-07-02 09:03:36,924 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2024
+========================================
+2026-07-02 09:03:36,950 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:03:39,287 | INFO |       Epoch 10/50 | Val F1: 0.7601 | Best: 0.7134
+2026-07-02 09:03:41,655 | INFO |       Epoch 20/50 | Val F1: 0.7701 | Best: 0.8020
+2026-07-02 09:03:44,026 | INFO |       Epoch 30/50 | Val F1: 0.8154 | Best: 0.8213
+2026-07-02 09:03:46,414 | INFO |       Epoch 40/50 | Val F1: 0.8291 | Best: 0.8358
+2026-07-02 09:03:48,780 | INFO |       Epoch 50/50 | Val F1: 0.8311 | Best: 0.8377
+2026-07-02 09:03:48,780 | INFO |       Phase 1 training completed in 11.8s
+2026-07-02 09:03:50,368 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:03:52,737 | INFO |       Epoch 10/50 | Val F1: 0.5175 | Best: 0.5138
+2026-07-02 09:03:55,117 | INFO |       Epoch 20/50 | Val F1: 0.5777 | Best: 0.5794
+2026-07-02 09:03:57,499 | INFO |       Epoch 30/50 | Val F1: 0.5979 | Best: 0.6083
+2026-07-02 09:03:59,124 | INFO |       Epoch 40/50 | Val F1: 0.6154 | Best: 0.6135
+2026-07-02 09:04:00,446 | INFO |       Epoch 50/50 | Val F1: 0.6095 | Best: 0.6154
+2026-07-02 09:04:00,446 | INFO |       Phase 1 training completed in 10.1s
+2026-07-02 09:04:01,551 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:04:03,898 | INFO |       Epoch 10/50 | Val F1: 0.6363 | Best: 0.6362
+2026-07-02 09:04:06,269 | INFO |       Epoch 20/50 | Val F1: 0.6635 | Best: 0.6828
+2026-07-02 09:04:08,638 | INFO |       Epoch 30/50 | Val F1: 0.7056 | Best: 0.6942
+2026-07-02 09:04:11,004 | INFO |       Epoch 40/50 | Val F1: 0.7101 | Best: 0.7113
+2026-07-02 09:04:13,361 | INFO |       Epoch 50/50 | Val F1: 0.7137 | Best: 0.7157
+2026-07-02 09:04:13,361 | INFO |       Phase 1 training completed in 11.8s
+2026-07-02 09:04:14,935 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.2802, F1: 0.2163
+2026-07-02 09:04:14,935 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.2757, F1: 0.1955
+2026-07-02 09:04:14,935 | INFO | 
+### TEMPORAL Domain Shift (Mega-Pipeline)
+
+2026-07-02 09:04:14,935 | INFO | | Foundation Model | Pre-Adapt Acc | Pre-Adapt F1 | Post-Adapt Acc | Post-Adapt F1 | $\Delta$ Accuracy | 60% Threshold |
+2026-07-02 09:04:14,935 | INFO | |---|---|---|---|---|---|---|
+2026-07-02 09:04:14,935 | INFO | | **DOFA** | 34.04% | 20.03% | 31.32% | 18.29% | -2.72% | X Fail |
+2026-07-02 09:04:14,938 | INFO | 
+--- SPATIAL CV: 5-fold GroupKFold ---
+2026-07-02 09:04:14,942 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_0
+========================================
+2026-07-02 09:04:14,967 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:04:17,328 | INFO |       Epoch 10/50 | Val F1: 0.5999 | Best: 0.6103
+2026-07-02 09:04:19,712 | INFO |       Epoch 20/50 | Val F1: 0.6607 | Best: 0.6665
+2026-07-02 09:04:22,078 | INFO |       Epoch 30/50 | Val F1: 0.6767 | Best: 0.6870
+2026-07-02 09:04:24,448 | INFO |       Epoch 40/50 | Val F1: 0.6988 | Best: 0.7104
+2026-07-02 09:04:26,841 | INFO |       Epoch 50/50 | Val F1: 0.7044 | Best: 0.7104
+2026-07-02 09:04:26,841 | INFO |       Phase 1 training completed in 11.9s
+2026-07-02 09:04:28,293 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:04:30,662 | INFO |       Epoch 10/50 | Val F1: 0.6283 | Best: 0.5895
+2026-07-02 09:04:33,040 | INFO |       Epoch 20/50 | Val F1: 0.6600 | Best: 0.6633
+2026-07-02 09:04:35,428 | INFO |       Epoch 30/50 | Val F1: 0.6884 | Best: 0.6842
+2026-07-02 09:04:37,812 | INFO |       Epoch 40/50 | Val F1: 0.7075 | Best: 0.7040
+2026-07-02 09:04:40,028 | INFO |       Epoch 50/50 | Val F1: 0.7096 | Best: 0.7136
+2026-07-02 09:04:40,029 | INFO |       Phase 1 training completed in 11.7s
+2026-07-02 09:04:41,471 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:04:43,836 | INFO |       Epoch 10/50 | Val F1: 0.6637 | Best: 0.6607
+2026-07-02 09:04:46,214 | INFO |       Epoch 20/50 | Val F1: 0.7198 | Best: 0.7092
+2026-07-02 09:04:48,586 | INFO |       Epoch 30/50 | Val F1: 0.7417 | Best: 0.7509
+2026-07-02 09:04:50,953 | INFO |       Epoch 40/50 | Val F1: 0.7758 | Best: 0.7736
+2026-07-02 09:04:53,295 | INFO |       Epoch 50/50 | Val F1: 0.7860 | Best: 0.7864
+2026-07-02 09:04:53,295 | INFO |       Phase 1 training completed in 11.8s
+2026-07-02 09:04:54,725 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.6292, F1: 0.4622
+2026-07-02 09:04:54,725 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.6221, F1: 0.4572
+2026-07-02 09:04:54,728 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_1
+========================================
+2026-07-02 09:04:54,756 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:04:57,110 | INFO |       Epoch 10/50 | Val F1: 0.5996 | Best: 0.6042
+2026-07-02 09:04:59,477 | INFO |       Epoch 20/50 | Val F1: 0.6618 | Best: 0.6609
+2026-07-02 09:05:01,706 | INFO |       Epoch 30/50 | Val F1: 0.7223 | Best: 0.7205
+2026-07-02 09:05:04,070 | INFO |       Epoch 40/50 | Val F1: 0.7331 | Best: 0.7410
+2026-07-02 09:05:06,427 | INFO |       Epoch 50/50 | Val F1: 0.7322 | Best: 0.7410
+2026-07-02 09:05:06,427 | INFO |       Phase 1 training completed in 11.7s
+2026-07-02 09:05:07,814 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:05:10,184 | INFO |       Epoch 10/50 | Val F1: 0.5682 | Best: 0.5701
+2026-07-02 09:05:12,558 | INFO |       Epoch 20/50 | Val F1: 0.6102 | Best: 0.6029
+2026-07-02 09:05:14,920 | INFO |       Epoch 30/50 | Val F1: 0.6273 | Best: 0.6236
+2026-07-02 09:05:17,303 | INFO |       Epoch 40/50 | Val F1: 0.6405 | Best: 0.6392
+2026-07-02 09:05:19,682 | INFO |       Epoch 50/50 | Val F1: 0.6426 | Best: 0.6431
+2026-07-02 09:05:19,682 | INFO |       Phase 1 training completed in 11.9s
+2026-07-02 09:05:21,095 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:05:23,464 | INFO |       Epoch 10/50 | Val F1: 0.5821 | Best: 0.5792
+2026-07-02 09:05:25,832 | INFO |       Epoch 20/50 | Val F1: 0.6032 | Best: 0.6336
+2026-07-02 09:05:28,205 | INFO |       Epoch 30/50 | Val F1: 0.6439 | Best: 0.6717
+2026-07-02 09:05:30,572 | INFO |       Epoch 40/50 | Val F1: 0.6714 | Best: 0.6717
+2026-07-02 09:05:30,810 | INFO |       Early stopping at epoch 41
+2026-07-02 09:05:30,810 | INFO |       Phase 1 training completed in 9.7s
+2026-07-02 09:05:32,256 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.6884, F1: 0.4793
+2026-07-02 09:05:32,256 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.6891, F1: 0.4897
+2026-07-02 09:05:32,259 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_2
+========================================
+2026-07-02 09:05:32,285 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:05:34,637 | INFO |       Epoch 10/50 | Val F1: 0.6181 | Best: 0.6038
+2026-07-02 09:05:37,005 | INFO |       Epoch 20/50 | Val F1: 0.6778 | Best: 0.6725
+2026-07-02 09:05:39,375 | INFO |       Epoch 30/50 | Val F1: 0.7034 | Best: 0.7103
+2026-07-02 09:05:41,688 | INFO |       Epoch 40/50 | Val F1: 0.7186 | Best: 0.7230
+2026-07-02 09:05:43,935 | INFO |       Epoch 50/50 | Val F1: 0.7206 | Best: 0.7246
+2026-07-02 09:05:43,935 | INFO |       Phase 1 training completed in 11.6s
+2026-07-02 09:05:45,297 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:05:47,652 | INFO |       Epoch 10/50 | Val F1: 0.5404 | Best: 0.5396
+2026-07-02 09:05:50,018 | INFO |       Epoch 20/50 | Val F1: 0.5554 | Best: 0.5774
+2026-07-02 09:05:52,373 | INFO |       Epoch 30/50 | Val F1: 0.5956 | Best: 0.6042
+2026-07-02 09:05:54,751 | INFO |       Epoch 40/50 | Val F1: 0.6044 | Best: 0.6061
+2026-07-02 09:05:57,117 | INFO |       Epoch 50/50 | Val F1: 0.6001 | Best: 0.6061
+2026-07-02 09:05:57,117 | INFO |       Early stopping at epoch 50
+2026-07-02 09:05:57,117 | INFO |       Phase 1 training completed in 11.8s
+2026-07-02 09:05:58,575 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:06:00,924 | INFO |       Epoch 10/50 | Val F1: 0.5663 | Best: 0.5588
+2026-07-02 09:06:03,298 | INFO |       Epoch 20/50 | Val F1: 0.5559 | Best: 0.5828
+2026-07-02 09:06:05,671 | INFO |       Epoch 30/50 | Val F1: 0.6193 | Best: 0.5992
+2026-07-02 09:06:08,091 | INFO |       Epoch 40/50 | Val F1: 0.6124 | Best: 0.6302
+2026-07-02 09:06:09,507 | INFO |       Early stopping at epoch 46
+2026-07-02 09:06:09,507 | INFO |       Phase 1 training completed in 10.9s
+2026-07-02 09:06:10,964 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.6805, F1: 0.4567
+2026-07-02 09:06:10,964 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.6399, F1: 0.4319
+2026-07-02 09:06:10,967 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_3
+========================================
+2026-07-02 09:06:10,994 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:06:13,338 | INFO |       Epoch 10/50 | Val F1: 0.6336 | Best: 0.6672
+2026-07-02 09:06:15,691 | INFO |       Epoch 20/50 | Val F1: 0.7284 | Best: 0.7440
+2026-07-02 09:06:18,057 | INFO |       Epoch 30/50 | Val F1: 0.7619 | Best: 0.7695
+2026-07-02 09:06:20,435 | INFO |       Epoch 40/50 | Val F1: 0.7698 | Best: 0.7841
+2026-07-02 09:06:22,812 | INFO |       Epoch 50/50 | Val F1: 0.7836 | Best: 0.7865
+2026-07-02 09:06:22,812 | INFO |       Phase 1 training completed in 11.8s
+2026-07-02 09:06:24,436 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:06:26,805 | INFO |       Epoch 10/50 | Val F1: 0.5749 | Best: 0.6253
+2026-07-02 09:06:29,179 | INFO |       Epoch 20/50 | Val F1: 0.6503 | Best: 0.6533
+2026-07-02 09:06:31,555 | INFO |       Epoch 30/50 | Val F1: 0.6548 | Best: 0.6694
+2026-07-02 09:06:33,927 | INFO |       Epoch 40/50 | Val F1: 0.6776 | Best: 0.6806
+2026-07-02 09:06:36,315 | INFO |       Epoch 50/50 | Val F1: 0.6788 | Best: 0.6848
+2026-07-02 09:06:36,315 | INFO |       Phase 1 training completed in 11.9s
+2026-07-02 09:06:37,929 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:06:40,309 | INFO |       Epoch 10/50 | Val F1: 0.6060 | Best: 0.6240
+2026-07-02 09:06:42,694 | INFO |       Epoch 20/50 | Val F1: 0.6871 | Best: 0.7006
+2026-07-02 09:06:45,084 | INFO |       Epoch 30/50 | Val F1: 0.7255 | Best: 0.7358
+2026-07-02 09:06:47,455 | INFO |       Epoch 40/50 | Val F1: 0.7510 | Best: 0.7546
+2026-07-02 09:06:49,829 | INFO |       Epoch 50/50 | Val F1: 0.7435 | Best: 0.7546
+2026-07-02 09:06:49,830 | INFO |       Phase 1 training completed in 11.9s
+2026-07-02 09:06:51,377 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.7445, F1: 0.4477
+2026-07-02 09:06:51,377 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.6781, F1: 0.4105
+2026-07-02 09:06:51,380 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_4
+========================================
+2026-07-02 09:06:51,407 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:06:53,766 | INFO |       Epoch 10/50 | Val F1: 0.5761 | Best: 0.5858
+2026-07-02 09:06:56,143 | INFO |       Epoch 20/50 | Val F1: 0.5941 | Best: 0.6095
+2026-07-02 09:06:58,515 | INFO |       Epoch 30/50 | Val F1: 0.6341 | Best: 0.6284
+2026-07-02 09:07:00,890 | INFO |       Epoch 40/50 | Val F1: 0.6276 | Best: 0.6341
+2026-07-02 09:07:02,074 | INFO |       Early stopping at epoch 45
+2026-07-02 09:07:02,074 | INFO |       Phase 1 training completed in 10.7s
+2026-07-02 09:07:03,681 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:07:06,048 | INFO |       Epoch 10/50 | Val F1: 0.6469 | Best: 0.6395
+2026-07-02 09:07:08,411 | INFO |       Epoch 20/50 | Val F1: 0.6992 | Best: 0.6985
+2026-07-02 09:07:10,779 | INFO |       Epoch 30/50 | Val F1: 0.7501 | Best: 0.7550
+2026-07-02 09:07:13,109 | INFO |       Epoch 40/50 | Val F1: 0.7771 | Best: 0.7753
+2026-07-02 09:07:15,472 | INFO |       Epoch 50/50 | Val F1: 0.7694 | Best: 0.7771
+2026-07-02 09:07:15,472 | INFO |       Phase 1 training completed in 11.8s
+2026-07-02 09:07:17,042 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:07:19,405 | INFO |       Epoch 10/50 | Val F1: 0.6409 | Best: 0.6226
+2026-07-02 09:07:21,780 | INFO |       Epoch 20/50 | Val F1: 0.6740 | Best: 0.6706
+2026-07-02 09:07:24,155 | INFO |       Epoch 30/50 | Val F1: 0.6917 | Best: 0.6939
+2026-07-02 09:07:26,510 | INFO |       Epoch 40/50 | Val F1: 0.7034 | Best: 0.7041
+2026-07-02 09:07:28,881 | INFO |       Epoch 50/50 | Val F1: 0.7069 | Best: 0.7079
+2026-07-02 09:07:28,881 | INFO |       Phase 1 training completed in 11.8s
+2026-07-02 09:07:30,468 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.6862, F1: 0.4790
+2026-07-02 09:07:30,468 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.5985, F1: 0.4223
+2026-07-02 09:07:30,468 | INFO | 
+### SPATIAL Domain Shift (Mega-Pipeline)
+
+2026-07-02 09:07:30,468 | INFO | | Foundation Model | Pre-Adapt Acc | Pre-Adapt F1 | Post-Adapt Acc | Post-Adapt F1 | $\Delta$ Accuracy | 60% Threshold |
+2026-07-02 09:07:30,468 | INFO | |---|---|---|---|---|---|---|
+2026-07-02 09:07:30,469 | INFO | | **DOFA** | 68.58% | 46.50% | 64.55% | 44.23% | -4.02% | Pass |
+2026-07-02 09:07:30,469 | INFO | 
+################################################################################
+## PROCESSING MODEL: CROMA
+################################################################################
+2026-07-02 09:07:30,683 | INFO | 
+--- TEMPORAL CV: 5 years ---
+2026-07-02 09:07:30,687 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2020
+========================================
+2026-07-02 09:07:30,733 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:07:33,238 | INFO |       Epoch 10/50 | Val F1: 0.7788 | Best: 0.7802
+2026-07-02 09:07:35,694 | INFO |       Epoch 20/50 | Val F1: 0.8229 | Best: 0.8568
+2026-07-02 09:07:38,142 | INFO |       Epoch 30/50 | Val F1: 0.8723 | Best: 0.8770
+2026-07-02 09:07:40,610 | INFO |       Epoch 40/50 | Val F1: 0.8794 | Best: 0.8783
+2026-07-02 09:07:43,066 | INFO |       Epoch 50/50 | Val F1: 0.8613 | Best: 0.8794
+2026-07-02 09:07:43,066 | INFO |       Phase 1 training completed in 12.3s
+2026-07-02 09:07:44,391 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:07:46,853 | INFO |       Epoch 10/50 | Val F1: 0.7836 | Best: 0.7738
+2026-07-02 09:07:49,322 | INFO |       Epoch 20/50 | Val F1: 0.7936 | Best: 0.8031
+2026-07-02 09:07:51,794 | INFO |       Epoch 30/50 | Val F1: 0.8087 | Best: 0.8082
+2026-07-02 09:07:54,273 | INFO |       Epoch 40/50 | Val F1: 0.8100 | Best: 0.8123
+2026-07-02 09:07:56,739 | INFO |       Epoch 50/50 | Val F1: 0.8113 | Best: 0.8123
+2026-07-02 09:07:56,739 | INFO |       Phase 1 training completed in 12.3s
+2026-07-02 09:07:58,177 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:08:00,633 | INFO |       Epoch 10/50 | Val F1: 0.8400 | Best: 0.8017
+2026-07-02 09:08:03,093 | INFO |       Epoch 20/50 | Val F1: 0.8602 | Best: 0.8650
+2026-07-02 09:08:05,516 | INFO |       Epoch 30/50 | Val F1: 0.8747 | Best: 0.8680
+2026-07-02 09:08:07,976 | INFO |       Epoch 40/50 | Val F1: 0.8718 | Best: 0.8794
+2026-07-02 09:08:09,943 | INFO |       Early stopping at epoch 48
+2026-07-02 09:08:09,943 | INFO |       Phase 1 training completed in 11.8s
+2026-07-02 09:08:11,394 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.2018, F1: 0.0925
+2026-07-02 09:08:11,394 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.1752, F1: 0.0842
+2026-07-02 09:08:11,397 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2021
+========================================
+2026-07-02 09:08:11,424 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:08:13,785 | INFO |       Epoch 10/50 | Val F1: 0.8652 | Best: 0.8525
+2026-07-02 09:08:16,170 | INFO |       Epoch 20/50 | Val F1: 0.8946 | Best: 0.8927
+2026-07-02 09:08:18,554 | INFO |       Epoch 30/50 | Val F1: 0.9303 | Best: 0.9194
+2026-07-02 09:08:20,923 | INFO |       Epoch 40/50 | Val F1: 0.9185 | Best: 0.9303
+2026-07-02 09:08:22,105 | INFO |       Early stopping at epoch 45
+2026-07-02 09:08:22,106 | INFO |       Phase 1 training completed in 10.7s
+2026-07-02 09:08:23,690 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:08:26,051 | INFO |       Epoch 10/50 | Val F1: 0.7377 | Best: 0.7437
+2026-07-02 09:08:28,425 | INFO |       Epoch 20/50 | Val F1: 0.7869 | Best: 0.7857
+2026-07-02 09:08:30,806 | INFO |       Epoch 30/50 | Val F1: 0.7964 | Best: 0.8001
+2026-07-02 09:08:33,184 | INFO |       Epoch 40/50 | Val F1: 0.8023 | Best: 0.8060
+2026-07-02 09:08:35,536 | INFO |       Epoch 50/50 | Val F1: 0.8009 | Best: 0.8070
+2026-07-02 09:08:35,536 | INFO |       Phase 1 training completed in 11.8s
+2026-07-02 09:08:37,149 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:08:39,520 | INFO |       Epoch 10/50 | Val F1: 0.8546 | Best: 0.8545
+2026-07-02 09:08:41,901 | INFO |       Epoch 20/50 | Val F1: 0.8993 | Best: 0.8985
+2026-07-02 09:08:44,282 | INFO |       Epoch 30/50 | Val F1: 0.9255 | Best: 0.9202
+2026-07-02 09:08:46,666 | INFO |       Epoch 40/50 | Val F1: 0.9294 | Best: 0.9255
+2026-07-02 09:08:49,036 | INFO |       Epoch 50/50 | Val F1: 0.9354 | Best: 0.9373
+2026-07-02 09:08:49,036 | INFO |       Phase 1 training completed in 11.9s
+2026-07-02 09:08:50,969 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.5423, F1: 0.2419
+2026-07-02 09:08:50,970 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.4597, F1: 0.2291
+2026-07-02 09:08:50,973 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2022
+========================================
+2026-07-02 09:08:51,003 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:08:53,667 | INFO |       Epoch 10/50 | Val F1: 0.8326 | Best: 0.8363
+2026-07-02 09:08:56,231 | INFO |       Epoch 20/50 | Val F1: 0.8920 | Best: 0.8706
+2026-07-02 09:08:58,828 | INFO |       Epoch 30/50 | Val F1: 0.9020 | Best: 0.9182
+2026-07-02 09:09:01,379 | INFO |       Epoch 40/50 | Val F1: 0.9156 | Best: 0.9182
+2026-07-02 09:09:02,147 | INFO |       Early stopping at epoch 43
+2026-07-02 09:09:02,147 | INFO |       Phase 1 training completed in 11.1s
+2026-07-02 09:09:03,257 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:09:05,801 | INFO |       Epoch 10/50 | Val F1: 0.7699 | Best: 0.7640
+2026-07-02 09:09:08,363 | INFO |       Epoch 20/50 | Val F1: 0.7942 | Best: 0.7855
+2026-07-02 09:09:10,925 | INFO |       Epoch 30/50 | Val F1: 0.8019 | Best: 0.8051
+2026-07-02 09:09:13,487 | INFO |       Epoch 40/50 | Val F1: 0.8117 | Best: 0.8132
+2026-07-02 09:09:15,275 | INFO |       Early stopping at epoch 47
+2026-07-02 09:09:15,276 | INFO |       Phase 1 training completed in 12.0s
+2026-07-02 09:09:16,395 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:09:18,936 | INFO |       Epoch 10/50 | Val F1: 0.7683 | Best: 0.7547
+2026-07-02 09:09:21,491 | INFO |       Epoch 20/50 | Val F1: 0.7932 | Best: 0.7946
+2026-07-02 09:09:24,052 | INFO |       Epoch 30/50 | Val F1: 0.8045 | Best: 0.8039
+2026-07-02 09:09:26,635 | INFO |       Epoch 40/50 | Val F1: 0.8165 | Best: 0.8155
+2026-07-02 09:09:29,198 | INFO |       Epoch 50/50 | Val F1: 0.8166 | Best: 0.8167
+2026-07-02 09:09:29,198 | INFO |       Phase 1 training completed in 12.8s
+2026-07-02 09:09:30,325 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.6054, F1: 0.3370
+2026-07-02 09:09:30,325 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.5837, F1: 0.3246
+2026-07-02 09:09:30,328 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2023
+========================================
+2026-07-02 09:09:30,352 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:09:32,377 | INFO |       Epoch 10/50 | Val F1: 0.8960 | Best: 0.9003
+2026-07-02 09:09:34,508 | INFO |       Epoch 20/50 | Val F1: 0.9001 | Best: 0.9211
+2026-07-02 09:09:36,699 | INFO |       Epoch 30/50 | Val F1: 0.9336 | Best: 0.9354
+2026-07-02 09:09:38,893 | INFO |       Epoch 40/50 | Val F1: 0.9358 | Best: 0.9385
+2026-07-02 09:09:40,865 | INFO |       Early stopping at epoch 49
+2026-07-02 09:09:40,865 | INFO |       Phase 1 training completed in 10.5s
+2026-07-02 09:09:42,934 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:09:45,101 | INFO |       Epoch 10/50 | Val F1: 0.8924 | Best: 0.8912
+2026-07-02 09:09:47,280 | INFO |       Epoch 20/50 | Val F1: 0.9046 | Best: 0.9258
+2026-07-02 09:09:49,461 | INFO |       Epoch 30/50 | Val F1: 0.9295 | Best: 0.9408
+2026-07-02 09:09:51,638 | INFO |       Epoch 40/50 | Val F1: 0.9476 | Best: 0.9448
+2026-07-02 09:09:53,816 | INFO |       Epoch 50/50 | Val F1: 0.9422 | Best: 0.9476
+2026-07-02 09:09:53,817 | INFO |       Phase 1 training completed in 10.9s
+2026-07-02 09:09:55,891 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:09:58,055 | INFO |       Epoch 10/50 | Val F1: 0.7350 | Best: 0.7445
+2026-07-02 09:10:00,242 | INFO |       Epoch 20/50 | Val F1: 0.8024 | Best: 0.7979
+2026-07-02 09:10:02,428 | INFO |       Epoch 30/50 | Val F1: 0.8133 | Best: 0.8143
+2026-07-02 09:10:04,607 | INFO |       Epoch 40/50 | Val F1: 0.8150 | Best: 0.8211
+2026-07-02 09:10:06,568 | INFO |       Early stopping at epoch 49
+2026-07-02 09:10:06,568 | INFO |       Phase 1 training completed in 10.7s
+2026-07-02 09:10:08,652 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.6518, F1: 0.3271
+2026-07-02 09:10:08,652 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.6210, F1: 0.3047
+2026-07-02 09:10:08,655 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2024
+========================================
+2026-07-02 09:10:08,682 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:10:11,038 | INFO |       Epoch 10/50 | Val F1: 0.8324 | Best: 0.8244
+2026-07-02 09:10:13,404 | INFO |       Epoch 20/50 | Val F1: 0.8847 | Best: 0.8773
+2026-07-02 09:10:15,776 | INFO |       Epoch 30/50 | Val F1: 0.9004 | Best: 0.9050
+2026-07-02 09:10:18,152 | INFO |       Epoch 40/50 | Val F1: 0.9113 | Best: 0.9121
+2026-07-02 09:10:20,524 | INFO |       Epoch 50/50 | Val F1: 0.9088 | Best: 0.9145
+2026-07-02 09:10:20,524 | INFO |       Phase 1 training completed in 11.8s
+2026-07-02 09:10:22,123 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:10:24,484 | INFO |       Epoch 10/50 | Val F1: 0.7574 | Best: 0.7492
+2026-07-02 09:10:26,866 | INFO |       Epoch 20/50 | Val F1: 0.7831 | Best: 0.7955
+2026-07-02 09:10:29,240 | INFO |       Epoch 30/50 | Val F1: 0.7924 | Best: 0.7955
+2026-07-02 09:10:30,189 | INFO |       Early stopping at epoch 34
+2026-07-02 09:10:30,189 | INFO |       Phase 1 training completed in 8.1s
+2026-07-02 09:10:31,756 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:10:34,113 | INFO |       Epoch 10/50 | Val F1: 0.8397 | Best: 0.8517
+2026-07-02 09:10:36,489 | INFO |       Epoch 20/50 | Val F1: 0.8609 | Best: 0.8831
+2026-07-02 09:10:38,865 | INFO |       Epoch 30/50 | Val F1: 0.8973 | Best: 0.9053
+2026-07-02 09:10:41,258 | INFO |       Epoch 40/50 | Val F1: 0.8938 | Best: 0.9089
+2026-07-02 09:10:43,178 | INFO |       Early stopping at epoch 48
+2026-07-02 09:10:43,178 | INFO |       Phase 1 training completed in 11.4s
+2026-07-02 09:10:44,761 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.4373, F1: 0.3365
+2026-07-02 09:10:44,761 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.4233, F1: 0.3181
+2026-07-02 09:10:44,761 | INFO | 
+### TEMPORAL Domain Shift (Mega-Pipeline)
+
+2026-07-02 09:10:44,761 | INFO | | Foundation Model | Pre-Adapt Acc | Pre-Adapt F1 | Post-Adapt Acc | Post-Adapt F1 | $\Delta$ Accuracy | 60% Threshold |
+2026-07-02 09:10:44,761 | INFO | |---|---|---|---|---|---|---|
+2026-07-02 09:10:44,761 | INFO | | **CROMA** | 48.77% | 26.70% | 45.26% | 25.22% | -3.51% | X Fail |
+2026-07-02 09:10:44,764 | INFO | 
+--- SPATIAL CV: 5-fold GroupKFold ---
+2026-07-02 09:10:44,768 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_0
+========================================
+2026-07-02 09:10:44,794 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:10:47,148 | INFO |       Epoch 10/50 | Val F1: 0.7650 | Best: 0.7604
+2026-07-02 09:10:49,520 | INFO |       Epoch 20/50 | Val F1: 0.7653 | Best: 0.7917
+2026-07-02 09:10:51,871 | INFO |       Epoch 30/50 | Val F1: 0.7969 | Best: 0.8020
+2026-07-02 09:10:54,235 | INFO |       Epoch 40/50 | Val F1: 0.8048 | Best: 0.8025
+2026-07-02 09:10:56,628 | INFO |       Epoch 50/50 | Val F1: 0.8026 | Best: 0.8050
+2026-07-02 09:10:56,628 | INFO |       Phase 1 training completed in 11.8s
+2026-07-02 09:10:58,061 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:11:00,423 | INFO |       Epoch 10/50 | Val F1: 0.7624 | Best: 0.7582
+2026-07-02 09:11:02,799 | INFO |       Epoch 20/50 | Val F1: 0.7986 | Best: 0.7888
+2026-07-02 09:11:05,172 | INFO |       Epoch 30/50 | Val F1: 0.7951 | Best: 0.8022
+2026-07-02 09:11:07,551 | INFO |       Epoch 40/50 | Val F1: 0.8066 | Best: 0.8078
+2026-07-02 09:11:09,924 | INFO |       Epoch 50/50 | Val F1: 0.8031 | Best: 0.8078
+2026-07-02 09:11:09,924 | INFO |       Phase 1 training completed in 11.9s
+2026-07-02 09:11:11,351 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:11:13,716 | INFO |       Epoch 10/50 | Val F1: 0.7567 | Best: 0.7606
+2026-07-02 09:11:16,082 | INFO |       Epoch 20/50 | Val F1: 0.7783 | Best: 0.7881
+2026-07-02 09:11:18,446 | INFO |       Epoch 30/50 | Val F1: 0.7965 | Best: 0.8008
+2026-07-02 09:11:20,810 | INFO |       Epoch 40/50 | Val F1: 0.7944 | Best: 0.8008
+2026-07-02 09:11:21,758 | INFO |       Early stopping at epoch 44
+2026-07-02 09:11:21,758 | INFO |       Phase 1 training completed in 10.4s
+2026-07-02 09:11:23,305 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.8043, F1: 0.6609
+2026-07-02 09:11:23,306 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.7804, F1: 0.6382
+2026-07-02 09:11:23,309 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_1
+========================================
+2026-07-02 09:11:23,336 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:11:25,852 | INFO |       Epoch 10/50 | Val F1: 0.7232 | Best: 0.7322
+2026-07-02 09:11:27,515 | INFO |       Epoch 20/50 | Val F1: 0.7574 | Best: 0.7708
+2026-07-02 09:11:28,836 | INFO |       Epoch 30/50 | Val F1: 0.7815 | Best: 0.7812
+2026-07-02 09:11:30,161 | INFO |       Epoch 40/50 | Val F1: 0.8007 | Best: 0.7898
+2026-07-02 09:11:31,486 | INFO |       Epoch 50/50 | Val F1: 0.7964 | Best: 0.8007
+2026-07-02 09:11:31,486 | INFO |       Phase 1 training completed in 8.1s
+2026-07-02 09:11:32,435 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:11:34,249 | INFO |       Epoch 10/50 | Val F1: 0.7448 | Best: 0.7244
+2026-07-02 09:11:35,744 | INFO |       Epoch 20/50 | Val F1: 0.7806 | Best: 0.7938
+2026-07-02 09:11:38,116 | INFO |       Epoch 30/50 | Val F1: 0.7823 | Best: 0.8020
+2026-07-02 09:11:39,544 | INFO |       Early stopping at epoch 36
+2026-07-02 09:11:39,544 | INFO |       Phase 1 training completed in 7.1s
+2026-07-02 09:11:40,490 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:11:41,831 | INFO |       Epoch 10/50 | Val F1: 0.8056 | Best: 0.7911
+2026-07-02 09:11:43,156 | INFO |       Epoch 20/50 | Val F1: 0.8644 | Best: 0.8773
+2026-07-02 09:11:44,479 | INFO |       Epoch 30/50 | Val F1: 0.8674 | Best: 0.8891
+2026-07-02 09:11:45,799 | INFO |       Epoch 40/50 | Val F1: 0.8906 | Best: 0.8905
+2026-07-02 09:11:47,121 | INFO |       Epoch 50/50 | Val F1: 0.8832 | Best: 0.8906
+2026-07-02 09:11:47,121 | INFO |       Phase 1 training completed in 6.6s
+2026-07-02 09:11:48,074 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.8106, F1: 0.6795
+2026-07-02 09:11:48,074 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.8005, F1: 0.6624
+2026-07-02 09:11:48,077 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_2
+========================================
+2026-07-02 09:11:48,103 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:11:49,758 | INFO |       Epoch 10/50 | Val F1: 0.8345 | Best: 0.8268
+2026-07-02 09:11:52,146 | INFO |       Epoch 20/50 | Val F1: 0.8946 | Best: 0.8852
+2026-07-02 09:11:54,525 | INFO |       Epoch 30/50 | Val F1: 0.9092 | Best: 0.9022
+2026-07-02 09:11:56,921 | INFO |       Epoch 40/50 | Val F1: 0.8975 | Best: 0.9092
+2026-07-02 09:11:58,112 | INFO |       Early stopping at epoch 45
+2026-07-02 09:11:58,112 | INFO |       Phase 1 training completed in 10.0s
+2026-07-02 09:11:59,524 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:12:01,898 | INFO |       Epoch 10/50 | Val F1: 0.8183 | Best: 0.7926
+2026-07-02 09:12:04,265 | INFO |       Epoch 20/50 | Val F1: 0.8684 | Best: 0.8761
+2026-07-02 09:12:06,645 | INFO |       Epoch 30/50 | Val F1: 0.8888 | Best: 0.8947
+2026-07-02 09:12:08,928 | INFO |       Epoch 40/50 | Val F1: 0.8953 | Best: 0.8960
+2026-07-02 09:12:11,301 | INFO |       Epoch 50/50 | Val F1: 0.8952 | Best: 0.8963
+2026-07-02 09:12:11,301 | INFO |       Phase 1 training completed in 11.8s
+2026-07-02 09:12:12,560 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:12:14,916 | INFO |       Epoch 10/50 | Val F1: 0.8787 | Best: 0.8541
+2026-07-02 09:12:17,294 | INFO |       Epoch 20/50 | Val F1: 0.8906 | Best: 0.8871
+2026-07-02 09:12:19,666 | INFO |       Epoch 30/50 | Val F1: 0.8985 | Best: 0.9032
+2026-07-02 09:12:22,039 | INFO |       Epoch 40/50 | Val F1: 0.9044 | Best: 0.9062
+2026-07-02 09:12:24,403 | INFO |       Epoch 50/50 | Val F1: 0.9092 | Best: 0.9092
+2026-07-02 09:12:24,404 | INFO |       Phase 1 training completed in 11.8s
+2026-07-02 09:12:25,844 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.8179, F1: 0.6928
+2026-07-02 09:12:25,844 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.8409, F1: 0.7642
+2026-07-02 09:12:25,848 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_3
+========================================
+2026-07-02 09:12:25,874 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:12:28,207 | INFO |       Epoch 10/50 | Val F1: 0.8265 | Best: 0.7886
+2026-07-02 09:12:30,568 | INFO |       Epoch 20/50 | Val F1: 0.8797 | Best: 0.8686
+2026-07-02 09:12:32,937 | INFO |       Epoch 30/50 | Val F1: 0.9063 | Best: 0.9072
+2026-07-02 09:12:35,311 | INFO |       Epoch 40/50 | Val F1: 0.9049 | Best: 0.9092
+2026-07-02 09:12:37,688 | INFO |       Epoch 50/50 | Val F1: 0.9045 | Best: 0.9101
+2026-07-02 09:12:37,688 | INFO |       Phase 1 training completed in 11.8s
+2026-07-02 09:12:39,308 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:12:41,678 | INFO |       Epoch 10/50 | Val F1: 0.8340 | Best: 0.7998
+2026-07-02 09:12:43,763 | INFO |       Epoch 20/50 | Val F1: 0.8828 | Best: 0.8677
+2026-07-02 09:12:46,083 | INFO |       Epoch 30/50 | Val F1: 0.8831 | Best: 0.9013
+2026-07-02 09:12:48,460 | INFO |       Epoch 40/50 | Val F1: 0.8958 | Best: 0.9013
+2026-07-02 09:12:49,172 | INFO |       Early stopping at epoch 43
+2026-07-02 09:12:49,172 | INFO |       Phase 1 training completed in 9.9s
+2026-07-02 09:12:50,712 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:12:52,845 | INFO |       Epoch 10/50 | Val F1: 0.7168 | Best: 0.7247
+2026-07-02 09:12:55,209 | INFO |       Epoch 20/50 | Val F1: 0.7626 | Best: 0.7763
+2026-07-02 09:12:57,578 | INFO |       Epoch 30/50 | Val F1: 0.7861 | Best: 0.7819
+2026-07-02 09:12:59,947 | INFO |       Epoch 40/50 | Val F1: 0.7844 | Best: 0.7902
+2026-07-02 09:13:02,303 | INFO |       Epoch 50/50 | Val F1: 0.7932 | Best: 0.7941
+2026-07-02 09:13:02,303 | INFO |       Phase 1 training completed in 11.6s
+2026-07-02 09:13:03,912 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.8916, F1: 0.6828
+2026-07-02 09:13:03,912 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.8439, F1: 0.6615
+2026-07-02 09:13:03,915 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_4
+========================================
+2026-07-02 09:13:03,941 | INFO |   -> Run 1/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:13:06,300 | INFO |       Epoch 10/50 | Val F1: 0.7768 | Best: 0.8113
+2026-07-02 09:13:08,669 | INFO |       Epoch 20/50 | Val F1: 0.8598 | Best: 0.8825
+2026-07-02 09:13:11,009 | INFO |       Epoch 30/50 | Val F1: 0.9003 | Best: 0.9119
+2026-07-02 09:13:13,378 | INFO |       Epoch 40/50 | Val F1: 0.9020 | Best: 0.9166
+2026-07-02 09:13:15,737 | INFO |       Epoch 50/50 | Val F1: 0.9100 | Best: 0.9166
+2026-07-02 09:13:15,737 | INFO |       Early stopping at epoch 50
+2026-07-02 09:13:15,737 | INFO |       Phase 1 training completed in 11.8s
+2026-07-02 09:13:17,303 | INFO |   -> Run 2/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:13:19,646 | INFO |       Epoch 10/50 | Val F1: 0.8480 | Best: 0.8322
+2026-07-02 09:13:22,012 | INFO |       Epoch 20/50 | Val F1: 0.8797 | Best: 0.8752
+2026-07-02 09:13:24,385 | INFO |       Epoch 30/50 | Val F1: 0.8839 | Best: 0.8980
+2026-07-02 09:13:26,485 | INFO |       Early stopping at epoch 39
+2026-07-02 09:13:26,485 | INFO |       Phase 1 training completed in 9.2s
+2026-07-02 09:13:28,095 | INFO |   -> Run 3/3: Phase 1 (DISC+EDL on Source)...
+2026-07-02 09:13:30,457 | INFO |       Epoch 10/50 | Val F1: 0.7278 | Best: 0.7148
+2026-07-02 09:13:32,828 | INFO |       Epoch 20/50 | Val F1: 0.7572 | Best: 0.7791
+2026-07-02 09:13:35,191 | INFO |       Epoch 30/50 | Val F1: 0.7777 | Best: 0.7925
+2026-07-02 09:13:37,552 | INFO |       Epoch 40/50 | Val F1: 0.7756 | Best: 0.7925
+2026-07-02 09:13:38,261 | INFO |       Early stopping at epoch 43
+2026-07-02 09:13:38,262 | INFO |       Phase 1 training completed in 10.2s
+2026-07-02 09:13:39,800 | INFO |      Pre-Adaptation (Zero-Shot) [Avg of 3] | Acc: 0.8553, F1: 0.5626
+2026-07-02 09:13:39,800 | INFO |      Post-Adaptation (nnPU)     [Avg of 3] | Acc: 0.7854, F1: 0.5347
+2026-07-02 09:13:39,800 | INFO | 
+### SPATIAL Domain Shift (Mega-Pipeline)
+
+2026-07-02 09:13:39,800 | INFO | | Foundation Model | Pre-Adapt Acc | Pre-Adapt F1 | Post-Adapt Acc | Post-Adapt F1 | $\Delta$ Accuracy | 60% Threshold |
+2026-07-02 09:13:39,800 | INFO | |---|---|---|---|---|---|---|
+2026-07-02 09:13:39,800 | INFO | | **CROMA** | 83.59% | 65.57% | 81.02% | 65.22% | -2.57% | Pass |
+2026-07-02 09:13:39,801 | INFO | 
+Saved full results to /home/priyanka/crop_ml_experiments/results/disc_edl_nnpu_20260702_085456.json

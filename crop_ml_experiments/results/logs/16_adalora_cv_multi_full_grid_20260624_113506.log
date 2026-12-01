@@ -1,0 +1,774 @@
+2026-06-24 11:35:06,338 | INFO | Starting AdaLoRA Grid Search: multi_full_grid_20260624_113506
+2026-06-24 11:35:06,338 | INFO | 
+################################################################################
+## PROCESSING MODEL: DOFA
+################################################################################
+2026-06-24 11:35:06,363 | INFO | 
+========================================
+Starting AdaLoRA Fold: Temporal_Year_2020
+========================================
+2026-06-24 11:35:06,396 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 4
+2026-06-24 11:35:27,497 | INFO |       [Rank 4] Frozen Zero-Shot: Target=0.2397
+2026-06-24 11:35:27,497 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:35:27,498 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:35:29,322 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:35:31,247 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:35:34,137 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:35:37,021 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:35:41,095 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 8
+2026-06-24 11:36:02,722 | INFO |       [Rank 8] Frozen Zero-Shot: Target=0.2572
+2026-06-24 11:36:02,722 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:36:02,722 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:36:04,530 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:36:06,411 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:36:08,645 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:36:10,845 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:36:13,643 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 16
+2026-06-24 11:36:25,297 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.2572
+2026-06-24 11:36:25,297 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:36:25,297 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:36:26,936 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:36:28,580 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:36:30,905 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:36:32,922 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:36:35,379 | INFO | 
+========================================
+Starting AdaLoRA Fold: Temporal_Year_2021
+========================================
+2026-06-24 11:36:35,407 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 4
+2026-06-24 11:36:49,170 | INFO |       [Rank 4] Frozen Zero-Shot: Target=0.2752
+2026-06-24 11:36:49,171 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:36:49,171 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:36:51,541 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:36:53,744 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:36:56,759 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:37:01,127 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:37:05,366 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 8
+2026-06-24 11:37:27,785 | INFO |       [Rank 8] Frozen Zero-Shot: Target=0.2813
+2026-06-24 11:37:27,785 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:37:27,785 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:37:30,000 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:37:32,385 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:37:35,413 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:37:39,646 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:37:44,025 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 16
+2026-06-24 11:38:04,829 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.2793
+2026-06-24 11:38:04,829 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:38:04,829 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:38:07,052 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:38:09,278 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:38:12,443 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:38:16,651 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:38:20,913 | INFO | 
+========================================
+Starting AdaLoRA Fold: Temporal_Year_2022
+========================================
+2026-06-24 11:38:20,943 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 4
+2026-06-24 11:38:40,998 | INFO |       [Rank 4] Frozen Zero-Shot: Target=0.4231
+2026-06-24 11:38:40,999 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:38:40,999 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:38:42,998 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:38:45,686 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:38:48,469 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:38:52,477 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:38:57,827 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 8
+2026-06-24 11:39:17,167 | INFO |       [Rank 8] Frozen Zero-Shot: Target=0.4177
+2026-06-24 11:39:17,167 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:39:17,167 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:39:19,221 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:39:22,101 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:39:24,976 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:39:29,130 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:39:34,679 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 16
+2026-06-24 11:39:53,333 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.4054
+2026-06-24 11:39:53,333 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:39:53,333 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:39:55,223 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:39:58,091 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:40:00,972 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:40:05,237 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:40:10,637 | INFO | 
+========================================
+Starting AdaLoRA Fold: Temporal_Year_2023
+========================================
+2026-06-24 11:40:10,660 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 4
+2026-06-24 11:40:30,244 | INFO |       [Rank 4] Frozen Zero-Shot: Target=0.5071
+2026-06-24 11:40:30,244 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:40:30,244 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:40:33,000 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:40:36,704 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:40:41,097 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:40:46,858 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:40:53,759 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 8
+2026-06-24 11:41:13,026 | INFO |       [Rank 8] Frozen Zero-Shot: Target=0.4801
+2026-06-24 11:41:13,026 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:41:13,026 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:41:15,891 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:41:19,439 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:41:23,981 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:41:29,610 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:41:36,587 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 16
+2026-06-24 11:41:55,282 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.4915
+2026-06-24 11:41:55,283 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:41:55,283 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:41:58,016 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:42:01,522 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:42:06,060 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:42:10,381 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:42:14,601 | INFO | 
+========================================
+Starting AdaLoRA Fold: Temporal_Year_2024
+========================================
+2026-06-24 11:42:14,625 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 4
+2026-06-24 11:42:23,039 | INFO |       [Rank 4] Frozen Zero-Shot: Target=0.2542
+2026-06-24 11:42:23,039 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:42:23,039 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:42:24,959 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:42:28,096 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:42:32,331 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:42:37,827 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:42:44,675 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 8
+2026-06-24 11:43:04,789 | INFO |       [Rank 8] Frozen Zero-Shot: Target=0.2532
+2026-06-24 11:43:04,789 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:43:04,789 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:43:07,021 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:43:10,185 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:43:14,428 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:43:19,940 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:43:26,708 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 16
+2026-06-24 11:43:45,303 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.2414
+2026-06-24 11:43:45,303 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:43:45,303 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:43:47,652 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:43:50,690 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:43:55,003 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:44:00,525 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:44:07,319 | INFO | 
+===========================================================================
+TEMPORAL ADALORA SUMMARY TABLE
+===========================================================================
+2026-06-24 11:44:07,319 | INFO | Model        Rank   Shot   Frozen Acc   AdaLoRA Acc 
+2026-06-24 11:44:07,319 | INFO | ---------------------------------------------------------------------------
+2026-06-24 11:44:07,319 | INFO | dofa         4      1      0.3399       0.3397      
+2026-06-24 11:44:07,319 | INFO | dofa         4      5      0.3399       0.3413      
+2026-06-24 11:44:07,319 | INFO | dofa         4      10     0.3399       0.3453      
+2026-06-24 11:44:07,320 | INFO | dofa         4      15     0.3399       0.3463      
+2026-06-24 11:44:07,320 | INFO | dofa         4      20     0.3399       0.3494      
+2026-06-24 11:44:07,320 | INFO | dofa         8      1      0.3379       0.3431      
+2026-06-24 11:44:07,320 | INFO | dofa         8      5      0.3379       0.3465      
+2026-06-24 11:44:07,320 | INFO | dofa         8      10     0.3379       0.3483      
+2026-06-24 11:44:07,320 | INFO | dofa         8      15     0.3379       0.3504      
+2026-06-24 11:44:07,320 | INFO | dofa         8      20     0.3379       0.3504      
+2026-06-24 11:44:07,320 | INFO | dofa         16     1      0.3350       0.3393      
+2026-06-24 11:44:07,320 | INFO | dofa         16     5      0.3350       0.3394      
+2026-06-24 11:44:07,320 | INFO | dofa         16     10     0.3350       0.3437      
+2026-06-24 11:44:07,320 | INFO | dofa         16     15     0.3350       0.3453      
+2026-06-24 11:44:07,321 | INFO | dofa         16     20     0.3350       0.3502      
+2026-06-24 11:44:07,321 | INFO | ===========================================================================
+2026-06-24 11:44:07,328 | INFO | 
+========================================
+Starting AdaLoRA Fold: Spatial_Fold_0
+========================================
+2026-06-24 11:44:07,356 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 4
+2026-06-24 11:44:29,698 | INFO |       [Rank 4] Frozen Zero-Shot: Target=0.6437
+2026-06-24 11:44:29,698 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:44:29,698 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:44:32,043 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:44:35,051 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:44:39,267 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:44:44,827 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:44:50,617 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 8
+2026-06-24 11:44:59,649 | INFO |       [Rank 8] Frozen Zero-Shot: Target=0.6366
+2026-06-24 11:44:59,649 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:44:59,649 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:45:01,459 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:45:03,835 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:45:06,512 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:45:09,623 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:45:13,289 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 16
+2026-06-24 11:45:22,644 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.6528
+2026-06-24 11:45:22,644 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:45:22,644 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:45:24,739 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:45:27,738 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:45:32,061 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:45:37,543 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:45:44,168 | INFO | 
+========================================
+Starting AdaLoRA Fold: Spatial_Fold_1
+========================================
+2026-06-24 11:45:44,192 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 4
+2026-06-24 11:46:06,407 | INFO |       [Rank 4] Frozen Zero-Shot: Target=0.6817
+2026-06-24 11:46:06,407 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:46:06,407 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:46:08,778 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:46:11,793 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:46:16,014 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:46:21,595 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:46:28,326 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 8
+2026-06-24 11:46:48,231 | INFO |       [Rank 8] Frozen Zero-Shot: Target=0.6737
+2026-06-24 11:46:48,231 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:46:48,231 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:46:50,452 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:46:53,613 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:46:57,342 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:47:02,822 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:47:09,642 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 16
+2026-06-24 11:47:32,093 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.6747
+2026-06-24 11:47:32,093 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:47:32,094 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:47:34,309 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:47:37,326 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:47:41,667 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:47:47,164 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:47:53,933 | INFO | 
+========================================
+Starting AdaLoRA Fold: Spatial_Fold_2
+========================================
+2026-06-24 11:47:53,959 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 4
+2026-06-24 11:48:15,897 | INFO |       [Rank 4] Frozen Zero-Shot: Target=0.6985
+2026-06-24 11:48:15,897 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:48:15,897 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:48:18,234 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:48:21,236 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:48:25,394 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:48:30,878 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:48:37,711 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 8
+2026-06-24 11:48:57,424 | INFO |       [Rank 8] Frozen Zero-Shot: Target=0.6985
+2026-06-24 11:48:57,424 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:48:57,424 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:48:59,631 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:49:02,754 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:49:06,983 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:49:12,491 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:49:18,587 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 16
+2026-06-24 11:49:34,655 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.6924
+2026-06-24 11:49:34,655 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:49:34,655 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:49:37,025 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:49:40,034 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:49:44,271 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:49:49,406 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:49:55,134 | INFO | 
+========================================
+Starting AdaLoRA Fold: Spatial_Fold_3
+========================================
+2026-06-24 11:49:55,159 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 4
+2026-06-24 11:50:13,365 | INFO |       [Rank 4] Frozen Zero-Shot: Target=0.7513
+2026-06-24 11:50:13,366 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:50:13,366 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:50:15,579 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:50:18,701 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:50:22,932 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:50:27,618 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:50:33,565 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 8
+2026-06-24 11:50:56,046 | INFO |       [Rank 8] Frozen Zero-Shot: Target=0.7462
+2026-06-24 11:50:56,047 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:50:56,047 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:50:58,257 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:51:01,278 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:51:05,612 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:51:10,740 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:51:17,574 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 16
+2026-06-24 11:51:32,823 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.7412
+2026-06-24 11:51:32,823 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:51:32,823 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:51:35,199 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:51:38,222 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:51:42,477 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:51:48,069 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:51:54,856 | INFO | 
+========================================
+Starting AdaLoRA Fold: Spatial_Fold_4
+========================================
+2026-06-24 11:51:54,881 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 4
+2026-06-24 11:52:13,968 | INFO |       [Rank 4] Frozen Zero-Shot: Target=0.7126
+2026-06-24 11:52:13,969 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:52:13,969 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:52:16,161 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:52:18,531 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:52:21,485 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:52:25,717 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:52:31,294 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 8
+2026-06-24 11:52:52,679 | INFO |       [Rank 8] Frozen Zero-Shot: Target=0.7287
+2026-06-24 11:52:52,679 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:52:52,679 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:52:54,848 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:52:57,059 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:53:00,237 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:53:04,485 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:53:10,013 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 16
+2026-06-24 11:53:28,263 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.7206
+2026-06-24 11:53:28,264 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:53:28,264 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:53:30,645 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:53:32,862 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:53:35,887 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:53:40,214 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:53:45,743 | INFO | 
+===========================================================================
+SPATIAL ADALORA SUMMARY TABLE
+===========================================================================
+2026-06-24 11:53:45,744 | INFO | Model        Rank   Shot   Frozen Acc   AdaLoRA Acc 
+2026-06-24 11:53:45,744 | INFO | ---------------------------------------------------------------------------
+2026-06-24 11:53:45,744 | INFO | dofa         4      1      0.6976       0.6921      
+2026-06-24 11:53:45,744 | INFO | dofa         4      5      0.6976       0.6973      
+2026-06-24 11:53:45,744 | INFO | dofa         4      10     0.6976       0.7032      
+2026-06-24 11:53:45,744 | INFO | dofa         4      15     0.6976       0.7121      
+2026-06-24 11:53:45,744 | INFO | dofa         4      20     0.6976       0.7149      
+2026-06-24 11:53:45,744 | INFO | dofa         8      1      0.6967       0.6977      
+2026-06-24 11:53:45,744 | INFO | dofa         8      5      0.6967       0.7043      
+2026-06-24 11:53:45,744 | INFO | dofa         8      10     0.6967       0.7107      
+2026-06-24 11:53:45,744 | INFO | dofa         8      15     0.6967       0.7184      
+2026-06-24 11:53:45,745 | INFO | dofa         8      20     0.6967       0.7242      
+2026-06-24 11:53:45,745 | INFO | dofa         16     1      0.6963       0.6975      
+2026-06-24 11:53:45,745 | INFO | dofa         16     5      0.6963       0.7032      
+2026-06-24 11:53:45,745 | INFO | dofa         16     10     0.6963       0.7109      
+2026-06-24 11:53:45,745 | INFO | dofa         16     15     0.6963       0.7171      
+2026-06-24 11:53:45,745 | INFO | dofa         16     20     0.6963       0.7202      
+2026-06-24 11:53:45,745 | INFO | ===========================================================================
+2026-06-24 11:53:45,745 | INFO | 
+################################################################################
+## PROCESSING MODEL: PRITHVI
+################################################################################
+2026-06-24 11:53:45,759 | INFO | 
+========================================
+Starting AdaLoRA Fold: Temporal_Year_2020
+========================================
+2026-06-24 11:53:45,789 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 4
+2026-06-24 11:53:57,489 | INFO |       [Rank 4] Frozen Zero-Shot: Target=0.1635
+2026-06-24 11:53:57,489 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:53:57,489 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:53:59,513 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:54:01,534 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:54:04,534 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:54:07,361 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:54:11,520 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 8
+2026-06-24 11:54:31,605 | INFO |       [Rank 8] Frozen Zero-Shot: Target=0.2085
+2026-06-24 11:54:31,605 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:54:31,605 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:54:33,761 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:54:35,780 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:54:38,660 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:54:41,559 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:54:45,796 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 16
+2026-06-24 11:54:59,304 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.2534
+2026-06-24 11:54:59,304 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:54:59,305 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:55:01,330 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:55:03,349 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:55:06,308 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:55:09,131 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:55:13,297 | INFO | 
+========================================
+Starting AdaLoRA Fold: Temporal_Year_2021
+========================================
+2026-06-24 11:55:13,322 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 4
+2026-06-24 11:55:33,259 | INFO |       [Rank 4] Frozen Zero-Shot: Target=0.2436
+2026-06-24 11:55:33,259 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:55:33,259 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:55:35,628 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:55:37,835 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:55:40,805 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:55:45,131 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:55:49,373 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 8
+2026-06-24 11:56:10,943 | INFO |       [Rank 8] Frozen Zero-Shot: Target=0.2345
+2026-06-24 11:56:10,943 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:56:10,943 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:56:13,139 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:56:15,467 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:56:18,450 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:56:22,677 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:56:27,007 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 16
+2026-06-24 11:56:44,048 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.2497
+2026-06-24 11:56:44,048 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:56:44,048 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:56:46,241 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:56:48,448 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:56:51,615 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:56:55,829 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:57:00,076 | INFO | 
+========================================
+Starting AdaLoRA Fold: Temporal_Year_2022
+========================================
+2026-06-24 11:57:00,103 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 4
+2026-06-24 11:57:22,923 | INFO |       [Rank 4] Frozen Zero-Shot: Target=0.4762
+2026-06-24 11:57:22,923 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:57:22,923 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:57:24,823 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:57:27,815 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:57:30,680 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:57:34,917 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:57:40,507 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 8
+2026-06-24 11:57:52,681 | INFO |       [Rank 8] Frozen Zero-Shot: Target=0.5102
+2026-06-24 11:57:52,681 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:57:52,681 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:57:54,811 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:57:57,757 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:58:00,703 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:58:04,966 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:58:10,628 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 16
+2026-06-24 11:58:35,193 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.4980
+2026-06-24 11:58:35,193 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:58:35,193 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:58:37,096 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:58:39,956 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:58:42,788 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:58:47,062 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:58:52,492 | INFO | 
+========================================
+Starting AdaLoRA Fold: Temporal_Year_2023
+========================================
+2026-06-24 11:58:52,517 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 4
+2026-06-24 11:59:13,166 | INFO |       [Rank 4] Frozen Zero-Shot: Target=0.5851
+2026-06-24 11:59:13,166 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:59:13,166 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:59:15,926 | INFO |     --> Evaluating 5-shot
+2026-06-24 11:59:19,645 | INFO |     --> Evaluating 10-shot
+2026-06-24 11:59:24,074 | INFO |     --> Evaluating 15-shot
+2026-06-24 11:59:29,821 | INFO |     --> Evaluating 20-shot
+2026-06-24 11:59:36,697 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 8
+2026-06-24 11:59:57,027 | INFO |       [Rank 8] Frozen Zero-Shot: Target=0.5823
+2026-06-24 11:59:57,027 | INFO |     --> Evaluating 0-shot
+2026-06-24 11:59:57,027 | INFO |     --> Evaluating 1-shot
+2026-06-24 11:59:59,907 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:00:03,474 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:00:07,995 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:00:13,615 | INFO |     --> Evaluating 20-shot
+2026-06-24 12:00:20,118 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 16
+2026-06-24 12:00:38,350 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.5957
+2026-06-24 12:00:38,350 | INFO |     --> Evaluating 0-shot
+2026-06-24 12:00:38,350 | INFO |     --> Evaluating 1-shot
+2026-06-24 12:00:41,252 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:00:44,821 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:00:49,355 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:00:55,019 | INFO |     --> Evaluating 20-shot
+2026-06-24 12:01:01,975 | INFO | 
+========================================
+Starting AdaLoRA Fold: Temporal_Year_2024
+========================================
+2026-06-24 12:01:02,004 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 4
+2026-06-24 12:01:24,341 | INFO |       [Rank 4] Frozen Zero-Shot: Target=0.3646
+2026-06-24 12:01:24,341 | INFO |     --> Evaluating 0-shot
+2026-06-24 12:01:24,341 | INFO |     --> Evaluating 1-shot
+2026-06-24 12:01:26,579 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:01:29,788 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:01:34,041 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:01:39,545 | INFO |     --> Evaluating 20-shot
+2026-06-24 12:01:45,845 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 8
+2026-06-24 12:02:06,784 | INFO |       [Rank 8] Frozen Zero-Shot: Target=0.3666
+2026-06-24 12:02:06,785 | INFO |     --> Evaluating 0-shot
+2026-06-24 12:02:06,785 | INFO |     --> Evaluating 1-shot
+2026-06-24 12:02:09,031 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:02:12,073 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:02:16,390 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:02:21,907 | INFO |     --> Evaluating 20-shot
+2026-06-24 12:02:28,684 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 16
+2026-06-24 12:02:51,116 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.3705
+2026-06-24 12:02:51,116 | INFO |     --> Evaluating 0-shot
+2026-06-24 12:02:51,116 | INFO |     --> Evaluating 1-shot
+2026-06-24 12:02:53,516 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:02:56,568 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:03:00,779 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:03:06,314 | INFO |     --> Evaluating 20-shot
+2026-06-24 12:03:13,115 | INFO | 
+===========================================================================
+TEMPORAL ADALORA SUMMARY TABLE
+===========================================================================
+2026-06-24 12:03:13,115 | INFO | Model        Rank   Shot   Frozen Acc   AdaLoRA Acc 
+2026-06-24 12:03:13,115 | INFO | ---------------------------------------------------------------------------
+2026-06-24 12:03:13,116 | INFO | prithvi      4      1      0.3666       0.3637      
+2026-06-24 12:03:13,116 | INFO | prithvi      4      5      0.3666       0.3675      
+2026-06-24 12:03:13,116 | INFO | prithvi      4      10     0.3666       0.3721      
+2026-06-24 12:03:13,116 | INFO | prithvi      4      15     0.3666       0.3763      
+2026-06-24 12:03:13,116 | INFO | prithvi      4      20     0.3666       0.3818      
+2026-06-24 12:03:13,116 | INFO | prithvi      8      1      0.3804       0.3884      
+2026-06-24 12:03:13,116 | INFO | prithvi      8      5      0.3804       0.3911      
+2026-06-24 12:03:13,116 | INFO | prithvi      8      10     0.3804       0.3937      
+2026-06-24 12:03:13,116 | INFO | prithvi      8      15     0.3804       0.3985      
+2026-06-24 12:03:13,116 | INFO | prithvi      8      20     0.3804       0.4059      
+2026-06-24 12:03:13,116 | INFO | prithvi      16     1      0.3935       0.3967      
+2026-06-24 12:03:13,116 | INFO | prithvi      16     5      0.3935       0.4001      
+2026-06-24 12:03:13,117 | INFO | prithvi      16     10     0.3935       0.4052      
+2026-06-24 12:03:13,117 | INFO | prithvi      16     15     0.3935       0.4092      
+2026-06-24 12:03:13,117 | INFO | prithvi      16     20     0.3935       0.4110      
+2026-06-24 12:03:13,117 | INFO | ===========================================================================
+2026-06-24 12:03:13,123 | INFO | 
+========================================
+Starting AdaLoRA Fold: Spatial_Fold_0
+========================================
+2026-06-24 12:03:13,149 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 4
+2026-06-24 12:03:27,294 | INFO |       [Rank 4] Frozen Zero-Shot: Target=0.6427
+2026-06-24 12:03:27,294 | INFO |     --> Evaluating 0-shot
+2026-06-24 12:03:27,294 | INFO |     --> Evaluating 1-shot
+2026-06-24 12:03:29,659 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:03:32,663 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:03:36,890 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:03:42,374 | INFO |     --> Evaluating 20-shot
+2026-06-24 12:03:49,166 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 8
+2026-06-24 12:04:10,102 | INFO |       [Rank 8] Frozen Zero-Shot: Target=0.6306
+2026-06-24 12:04:10,102 | INFO |     --> Evaluating 0-shot
+2026-06-24 12:04:10,102 | INFO |     --> Evaluating 1-shot
+2026-06-24 12:04:12,303 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:04:15,462 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:04:19,630 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:04:25,113 | INFO |     --> Evaluating 20-shot
+2026-06-24 12:04:31,846 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 16
+2026-06-24 12:04:52,947 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.6407
+2026-06-24 12:04:52,947 | INFO |     --> Evaluating 0-shot
+2026-06-24 12:04:52,947 | INFO |     --> Evaluating 1-shot
+2026-06-24 12:04:55,292 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:04:58,300 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:05:02,522 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:05:08,107 | INFO |     --> Evaluating 20-shot
+2026-06-24 12:05:14,843 | INFO | 
+========================================
+Starting AdaLoRA Fold: Spatial_Fold_1
+========================================
+2026-06-24 12:05:14,868 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 4
+2026-06-24 12:05:37,235 | INFO |       [Rank 4] Frozen Zero-Shot: Target=0.6737
+2026-06-24 12:05:37,235 | INFO |     --> Evaluating 0-shot
+2026-06-24 12:05:37,235 | INFO |     --> Evaluating 1-shot
+2026-06-24 12:05:39,430 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:05:42,552 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:05:46,567 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:05:52,033 | INFO |     --> Evaluating 20-shot
+2026-06-24 12:05:58,786 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 8
+2026-06-24 12:06:15,339 | INFO |       [Rank 8] Frozen Zero-Shot: Target=0.6978
+2026-06-24 12:06:15,340 | INFO |     --> Evaluating 0-shot
+2026-06-24 12:06:15,340 | INFO |     --> Evaluating 1-shot
+2026-06-24 12:06:17,531 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:06:20,631 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:06:24,747 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:06:30,129 | INFO |     --> Evaluating 20-shot
+2026-06-24 12:06:36,681 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 16
+2026-06-24 12:06:52,820 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.6677
+2026-06-24 12:06:52,820 | INFO |     --> Evaluating 0-shot
+2026-06-24 12:06:52,820 | INFO |     --> Evaluating 1-shot
+2026-06-24 12:06:55,199 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:06:58,218 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:07:02,546 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:07:08,062 | INFO |     --> Evaluating 20-shot
+2026-06-24 12:07:14,838 | INFO | 
+========================================
+Starting AdaLoRA Fold: Spatial_Fold_2
+========================================
+2026-06-24 12:07:14,864 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 4
+2026-06-24 12:07:37,301 | INFO |       [Rank 4] Frozen Zero-Shot: Target=0.6812
+2026-06-24 12:07:37,301 | INFO |     --> Evaluating 0-shot
+2026-06-24 12:07:37,301 | INFO |     --> Evaluating 1-shot
+2026-06-24 12:07:39,661 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:07:42,676 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:07:46,896 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:07:52,503 | INFO |     --> Evaluating 20-shot
+2026-06-24 12:07:59,220 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 8
+2026-06-24 12:08:21,649 | INFO |       [Rank 8] Frozen Zero-Shot: Target=0.6873
+2026-06-24 12:08:21,649 | INFO |     --> Evaluating 0-shot
+2026-06-24 12:08:21,649 | INFO |     --> Evaluating 1-shot
+2026-06-24 12:08:23,857 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:08:26,982 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:08:31,208 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:08:36,695 | INFO |     --> Evaluating 20-shot
+2026-06-24 12:08:43,433 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 16
+2026-06-24 12:09:05,208 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.6792
+2026-06-24 12:09:05,209 | INFO |     --> Evaluating 0-shot
+2026-06-24 12:09:05,209 | INFO |     --> Evaluating 1-shot
+2026-06-24 12:09:07,568 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:09:10,575 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:09:14,890 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:09:20,397 | INFO |     --> Evaluating 20-shot
+2026-06-24 12:09:27,154 | INFO | 
+========================================
+Starting AdaLoRA Fold: Spatial_Fold_3
+========================================
+2026-06-24 12:09:27,179 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 4
+2026-06-24 12:09:49,559 | INFO |       [Rank 4] Frozen Zero-Shot: Target=0.7311
+2026-06-24 12:09:49,559 | INFO |     --> Evaluating 0-shot
+2026-06-24 12:09:49,559 | INFO |     --> Evaluating 1-shot
+2026-06-24 12:09:51,778 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:09:54,908 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:09:59,117 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:10:04,586 | INFO |     --> Evaluating 20-shot
+2026-06-24 12:10:11,439 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 8
+2026-06-24 12:10:27,217 | INFO |       [Rank 8] Frozen Zero-Shot: Target=0.7462
+2026-06-24 12:10:27,217 | INFO |     --> Evaluating 0-shot
+2026-06-24 12:10:27,217 | INFO |     --> Evaluating 1-shot
+2026-06-24 12:10:29,437 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:10:32,590 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:10:36,746 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:10:42,238 | INFO |     --> Evaluating 20-shot
+2026-06-24 12:10:48,976 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 16
+2026-06-24 12:11:09,050 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.7382
+2026-06-24 12:11:09,050 | INFO |     --> Evaluating 0-shot
+2026-06-24 12:11:09,050 | INFO |     --> Evaluating 1-shot
+2026-06-24 12:11:11,391 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:11:14,418 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:11:18,769 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:11:24,259 | INFO |     --> Evaluating 20-shot
+2026-06-24 12:11:31,014 | INFO | 
+========================================
+Starting AdaLoRA Fold: Spatial_Fold_4
+========================================
+2026-06-24 12:11:31,041 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 4
+2026-06-24 12:11:51,637 | INFO |       [Rank 4] Frozen Zero-Shot: Target=0.7642
+2026-06-24 12:11:51,637 | INFO |     --> Evaluating 0-shot
+2026-06-24 12:11:51,637 | INFO |     --> Evaluating 1-shot
+2026-06-24 12:11:53,982 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:11:56,194 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:11:59,207 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:12:03,465 | INFO |     --> Evaluating 20-shot
+2026-06-24 12:12:08,849 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 8
+2026-06-24 12:12:31,031 | INFO |       [Rank 8] Frozen Zero-Shot: Target=0.7429
+2026-06-24 12:12:31,031 | INFO |     --> Evaluating 0-shot
+2026-06-24 12:12:31,031 | INFO |     --> Evaluating 1-shot
+2026-06-24 12:12:33,230 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:12:35,568 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:12:38,570 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:12:42,788 | INFO |     --> Evaluating 20-shot
+2026-06-24 12:12:48,253 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 16
+2026-06-24 12:13:10,241 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.7480
+2026-06-24 12:13:10,241 | INFO |     --> Evaluating 0-shot
+2026-06-24 12:13:10,242 | INFO |     --> Evaluating 1-shot
+2026-06-24 12:13:12,572 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:13:14,770 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:13:17,908 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:13:22,163 | INFO |     --> Evaluating 20-shot
+2026-06-24 12:13:27,669 | INFO | 
+===========================================================================
+SPATIAL ADALORA SUMMARY TABLE
+===========================================================================
+2026-06-24 12:13:27,669 | INFO | Model        Rank   Shot   Frozen Acc   AdaLoRA Acc 
+2026-06-24 12:13:27,669 | INFO | ---------------------------------------------------------------------------
+2026-06-24 12:13:27,669 | INFO | prithvi      4      1      0.6986       0.6826      
+2026-06-24 12:13:27,669 | INFO | prithvi      4      5      0.6986       0.6871      
+2026-06-24 12:13:27,669 | INFO | prithvi      4      10     0.6986       0.6943      
+2026-06-24 12:13:27,669 | INFO | prithvi      4      15     0.6986       0.7000      
+2026-06-24 12:13:27,669 | INFO | prithvi      4      20     0.6986       0.7018      
+2026-06-24 12:13:27,669 | INFO | prithvi      8      1      0.7010       0.6980      
+2026-06-24 12:13:27,670 | INFO | prithvi      8      5      0.7010       0.7039      
+2026-06-24 12:13:27,670 | INFO | prithvi      8      10     0.7010       0.7092      
+2026-06-24 12:13:27,670 | INFO | prithvi      8      15     0.7010       0.7162      
+2026-06-24 12:13:27,670 | INFO | prithvi      8      20     0.7010       0.7176      
+2026-06-24 12:13:27,670 | INFO | prithvi      16     1      0.6948       0.6952      
+2026-06-24 12:13:27,670 | INFO | prithvi      16     5      0.6948       0.7000      
+2026-06-24 12:13:27,670 | INFO | prithvi      16     10     0.6948       0.7048      
+2026-06-24 12:13:27,670 | INFO | prithvi      16     15     0.6948       0.7104      
+2026-06-24 12:13:27,670 | INFO | prithvi      16     20     0.6948       0.7182      
+2026-06-24 12:13:27,670 | INFO | ===========================================================================
+2026-06-24 12:13:27,670 | INFO | 
+################################################################################
+## PROCESSING MODEL: CROMA
+################################################################################
+2026-06-24 12:13:27,683 | INFO | 
+========================================
+Starting AdaLoRA Fold: Temporal_Year_2020
+========================================
+2026-06-24 12:13:27,709 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 4
+2026-06-24 12:13:37,771 | INFO |       [Rank 4] Frozen Zero-Shot: Target=0.1511
+2026-06-24 12:13:37,771 | INFO |     --> Evaluating 0-shot
+2026-06-24 12:13:37,771 | INFO |     --> Evaluating 1-shot
+2026-06-24 12:13:39,793 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:13:41,966 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:13:44,827 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:13:47,709 | INFO |     --> Evaluating 20-shot
+2026-06-24 12:13:51,929 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 8
+2026-06-24 12:14:08,440 | INFO |       [Rank 8] Frozen Zero-Shot: Target=0.1723
+2026-06-24 12:14:08,440 | INFO |     --> Evaluating 0-shot
+2026-06-24 12:14:08,440 | INFO |     --> Evaluating 1-shot
+2026-06-24 12:14:10,461 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:14:12,473 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:14:15,352 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:14:18,258 | INFO |     --> Evaluating 20-shot
+2026-06-24 12:14:22,406 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 16
+2026-06-24 12:14:36,814 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.1648
+2026-06-24 12:14:36,814 | INFO |     --> Evaluating 0-shot
+2026-06-24 12:14:36,814 | INFO |     --> Evaluating 1-shot
+2026-06-24 12:14:38,835 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:14:40,888 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:14:43,689 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:14:46,504 | INFO |     --> Evaluating 20-shot
+2026-06-24 12:14:50,736 | INFO | 
+========================================
+Starting AdaLoRA Fold: Temporal_Year_2021
+========================================
+2026-06-24 12:14:50,760 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 4
+2026-06-24 12:15:03,036 | INFO |       [Rank 4] Frozen Zero-Shot: Target=0.5097
+2026-06-24 12:15:03,036 | INFO |     --> Evaluating 0-shot
+2026-06-24 12:15:03,036 | INFO |     --> Evaluating 1-shot
+2026-06-24 12:15:05,232 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:15:07,424 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:15:10,528 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:15:14,732 | INFO |     --> Evaluating 20-shot
+2026-06-24 12:15:18,956 | INFO | 
+  --> Pre-training Source AdaLoRA with Rank 8
+2026-06-24 12:15:37,272 | INFO |       [Rank 8] Frozen Zero-Shot: Target=0.5331
+2026-06-24 12:15:37,272 | INFO |     --> Evaluating 0-shot
+2026-06-24 12:15:37,272 | INFO |     --> Evaluating 1-shot
+2026-06-24 12:15:39,612 | INFO |     --> Evaluating 5-shot
+2026-06-24 12:15:41,812 | INFO |     --> Evaluating 10-shot
+2026-06-24 12:15:44,818 | INFO |     --> Evaluating 15-shot
+2026-06-24 12:15:49,127 | 

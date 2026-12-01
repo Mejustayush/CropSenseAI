@@ -1,0 +1,536 @@
+2026-06-23 10:18:09,887 | INFO | Starting Cross-Validation Grid Search: multi_full_grid_20260623_101809
+2026-06-23 10:18:09,887 | INFO | Models: ['dofa'] | Ranks: [4, 8, 16] | Shots: [0, 1, 5, 10, 20]
+2026-06-23 10:18:09,887 | INFO | 
+################################################################################
+## PROCESSING MODEL: DOFA
+################################################################################
+2026-06-23 10:18:09,911 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2020
+========================================
+2026-06-23 10:18:09,945 | INFO | 
+  --> Pre-training Source Model with Rank 4
+2026-06-23 10:18:16,019 | INFO |       [Rank 4] Frozen Zero-Shot Target Acc: 0.2497 | Source Acc: 0.9882
+2026-06-23 10:18:17,360 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:18:33,504 | INFO |       [Optuna] Tuned LR=0.000287, Lambda=511.09
+2026-06-23 10:18:33,505 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:18:33,505 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:18:37,756 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:18:41,885 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:18:47,003 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:18:53,062 | INFO | 
+  --> Pre-training Source Model with Rank 8
+2026-06-23 10:18:57,946 | INFO |       [Rank 8] Frozen Zero-Shot Target Acc: 0.2447 | Source Acc: 0.9887
+2026-06-23 10:18:59,226 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:19:15,203 | INFO |       [Optuna] Tuned LR=0.000138, Lambda=319.06
+2026-06-23 10:19:15,203 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:19:15,203 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:19:19,264 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:19:23,489 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:19:28,605 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:19:34,543 | INFO | 
+  --> Pre-training Source Model with Rank 16
+2026-06-23 10:19:39,460 | INFO |       [Rank 16] Frozen Zero-Shot Target Acc: 0.2247 | Source Acc: 0.9889
+2026-06-23 10:19:40,739 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:19:57,032 | INFO |       [Optuna] Tuned LR=0.000023, Lambda=156.82
+2026-06-23 10:19:57,032 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:19:57,032 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:20:01,096 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:20:05,329 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:20:10,393 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:20:16,325 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2021
+========================================
+2026-06-23 10:20:16,352 | INFO | 
+  --> Pre-training Source Model with Rank 4
+2026-06-23 10:20:21,087 | INFO |       [Rank 4] Frozen Zero-Shot Target Acc: 0.2854 | Source Acc: 0.9879
+2026-06-23 10:20:22,366 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:20:38,015 | INFO |       [Optuna] Tuned LR=0.000044, Lambda=9401.60
+2026-06-23 10:20:38,015 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:20:38,015 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:20:42,589 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:20:47,171 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:20:52,731 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:20:59,116 | INFO | 
+  --> Pre-training Source Model with Rank 8
+2026-06-23 10:21:03,843 | INFO |       [Rank 8] Frozen Zero-Shot Target Acc: 0.2691 | Source Acc: 0.9882
+2026-06-23 10:21:05,128 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:21:20,626 | INFO |       [Optuna] Tuned LR=0.000010, Lambda=29.16
+2026-06-23 10:21:20,626 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:21:20,626 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:21:25,204 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:21:29,764 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:21:35,185 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:21:41,691 | INFO | 
+  --> Pre-training Source Model with Rank 16
+2026-06-23 10:21:46,418 | INFO |       [Rank 16] Frozen Zero-Shot Target Acc: 0.2885 | Source Acc: 0.9882
+2026-06-23 10:21:47,673 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:22:02,733 | INFO |       [Optuna] Tuned LR=0.003100, Lambda=8569.67
+2026-06-23 10:22:02,733 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:22:02,733 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:22:06,966 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:22:11,205 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:22:15,961 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:22:22,473 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2022
+========================================
+2026-06-23 10:22:22,505 | INFO | 
+  --> Pre-training Source Model with Rank 4
+2026-06-23 10:22:27,195 | INFO |       [Rank 4] Frozen Zero-Shot Target Acc: 0.4463 | Source Acc: 0.9872
+2026-06-23 10:22:27,864 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:22:43,036 | INFO |       [Optuna] Tuned LR=0.000052, Lambda=8592.63
+2026-06-23 10:22:43,036 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:22:43,036 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:22:46,984 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:22:51,948 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:22:56,761 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:23:03,659 | INFO | 
+  --> Pre-training Source Model with Rank 8
+2026-06-23 10:23:08,751 | INFO |       [Rank 8] Frozen Zero-Shot Target Acc: 0.4082 | Source Acc: 0.9867
+2026-06-23 10:23:10,030 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:23:26,545 | INFO |       [Optuna] Tuned LR=0.000019, Lambda=3525.40
+2026-06-23 10:23:26,546 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:23:26,546 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:23:30,394 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:23:35,367 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:23:40,175 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:23:47,195 | INFO | 
+  --> Pre-training Source Model with Rank 16
+2026-06-23 10:23:52,270 | INFO |       [Rank 16] Frozen Zero-Shot Target Acc: 0.4082 | Source Acc: 0.9860
+2026-06-23 10:23:53,343 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:24:09,740 | INFO |       [Optuna] Tuned LR=0.000086, Lambda=316.76
+2026-06-23 10:24:09,740 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:24:09,740 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:24:13,687 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:24:18,495 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:24:23,450 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:24:30,344 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2023
+========================================
+2026-06-23 10:24:30,369 | INFO | 
+  --> Pre-training Source Model with Rank 4
+2026-06-23 10:24:34,702 | INFO |       [Rank 4] Frozen Zero-Shot Target Acc: 0.5199 | Source Acc: 0.9876
+2026-06-23 10:24:35,986 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:24:50,413 | INFO |       [Optuna] Tuned LR=0.001217, Lambda=3373.36
+2026-06-23 10:24:50,414 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:24:50,414 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:24:56,083 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:25:02,750 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:25:10,408 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:25:19,882 | INFO | 
+  --> Pre-training Source Model with Rank 8
+2026-06-23 10:25:24,186 | INFO |       [Rank 8] Frozen Zero-Shot Target Acc: 0.5191 | Source Acc: 0.9895
+2026-06-23 10:25:25,462 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:25:39,710 | INFO |       [Optuna] Tuned LR=0.000079, Lambda=251.11
+2026-06-23 10:25:39,710 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:25:39,711 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:25:45,384 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:25:52,034 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:25:59,694 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:26:09,212 | INFO | 
+  --> Pre-training Source Model with Rank 16
+2026-06-23 10:26:13,545 | INFO |       [Rank 16] Frozen Zero-Shot Target Acc: 0.5135 | Source Acc: 0.9893
+2026-06-23 10:26:14,811 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:26:29,309 | INFO |       [Optuna] Tuned LR=0.000302, Lambda=9648.23
+2026-06-23 10:26:29,309 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:26:29,309 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:26:34,995 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:26:41,644 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:26:49,286 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:26:58,803 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2024
+========================================
+2026-06-23 10:26:58,834 | INFO | 
+  --> Pre-training Source Model with Rank 4
+2026-06-23 10:27:03,547 | INFO |       [Rank 4] Frozen Zero-Shot Target Acc: 0.2522 | Source Acc: 0.9901
+2026-06-23 10:27:04,826 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:27:20,408 | INFO |       [Optuna] Tuned LR=0.003051, Lambda=965.14
+2026-06-23 10:27:20,408 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:27:20,408 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:27:25,042 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:27:30,657 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:27:37,235 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:27:45,796 | INFO | 
+  --> Pre-training Source Model with Rank 8
+2026-06-23 10:27:50,519 | INFO |       [Rank 8] Frozen Zero-Shot Target Acc: 0.2512 | Source Acc: 0.9908
+2026-06-23 10:27:51,795 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:28:07,313 | INFO |       [Optuna] Tuned LR=0.000016, Lambda=18.14
+2026-06-23 10:28:07,313 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:28:07,313 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:28:11,975 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:28:17,606 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:28:24,204 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:28:32,790 | INFO | 
+  --> Pre-training Source Model with Rank 16
+2026-06-23 10:28:37,520 | INFO |       [Rank 16] Frozen Zero-Shot Target Acc: 0.2512 | Source Acc: 0.9891
+2026-06-23 10:28:38,768 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:28:54,335 | INFO |       [Optuna] Tuned LR=0.000054, Lambda=1500.41
+2026-06-23 10:28:54,335 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:28:54,335 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:28:59,001 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:29:04,673 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:29:11,304 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:29:19,915 | INFO | 
+===============================================================================================
+2026-06-23 10:29:19,915 | INFO | TEMPORAL MASTER SUMMARY TABLE (Averages across Folds)
+2026-06-23 10:29:19,915 | INFO | ===============================================================================================
+2026-06-23 10:29:19,916 | INFO | Model        Rank   Shot   Frozen Acc   Frozen F1    NaiveFT Acc  NaiveFT F1   FLoRA Acc    FLoRA F1    
+2026-06-23 10:29:19,916 | INFO | -----------------------------------------------------------------------------------------------
+2026-06-23 10:29:19,916 | INFO | dofa         4      1      0.3507       0.2151       0.4047       0.2596       0.3885       0.2343      
+2026-06-23 10:29:19,916 | INFO | dofa         4      5      0.3507       0.2151       0.5246       0.3302       0.4312       0.2631      
+2026-06-23 10:29:19,916 | INFO | dofa         4      10     0.3507       0.2151       0.6018       0.3844       0.4527       0.2753      
+2026-06-23 10:29:19,916 | INFO | dofa         4      20     0.3507       0.2151       0.7062       0.4255       0.5138       0.2949      
+2026-06-23 10:29:19,916 | INFO | dofa         8      1      0.3385       0.2055       0.3756       0.2287       0.3504       0.2143      
+2026-06-23 10:29:19,916 | INFO | dofa         8      5      0.3385       0.2055       0.4150       0.2529       0.3616       0.2134      
+2026-06-23 10:29:19,916 | INFO | dofa         8      10     0.3385       0.2055       0.4650       0.2724       0.3746       0.2149      
+2026-06-23 10:29:19,916 | INFO | dofa         8      20     0.3385       0.2055       0.5136       0.2857       0.3948       0.2171      
+2026-06-23 10:29:19,917 | INFO | dofa         16     1      0.3372       0.2041       0.3839       0.2481       0.3703       0.2298      
+2026-06-23 10:29:19,917 | INFO | dofa         16     5      0.3372       0.2041       0.4649       0.3148       0.4036       0.2395      
+2026-06-23 10:29:19,917 | INFO | dofa         16     10     0.3372       0.2041       0.5635       0.3685       0.4220       0.2432      
+2026-06-23 10:29:19,917 | INFO | dofa         16     20     0.3372       0.2041       0.6518       0.4057       0.4600       0.2512      
+2026-06-23 10:29:19,917 | INFO | ===============================================================================================
+2026-06-23 10:29:20,455 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_0
+========================================
+2026-06-23 10:29:20,487 | INFO | 
+  --> Pre-training Source Model with Rank 4
+2026-06-23 10:29:25,214 | INFO |       [Rank 4] Frozen Zero-Shot Target Acc: 0.6336 | Source Acc: 0.9891
+2026-06-23 10:29:26,299 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:29:41,882 | INFO |       [Optuna] Tuned LR=0.003158, Lambda=2940.87
+2026-06-23 10:29:41,882 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:29:41,882 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:29:46,440 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:29:51,970 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:29:58,484 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:30:07,032 | INFO | 
+  --> Pre-training Source Model with Rank 8
+2026-06-23 10:30:11,765 | INFO |       [Rank 8] Frozen Zero-Shot Target Acc: 0.6407 | Source Acc: 0.9899
+2026-06-23 10:30:13,041 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:30:28,613 | INFO |       [Optuna] Tuned LR=0.000081, Lambda=168.27
+2026-06-23 10:30:28,614 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:30:28,614 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:30:33,181 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:30:38,709 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:30:45,204 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:30:53,719 | INFO | 
+  --> Pre-training Source Model with Rank 16
+2026-06-23 10:30:58,456 | INFO |       [Rank 16] Frozen Zero-Shot Target Acc: 0.6356 | Source Acc: 0.9897
+2026-06-23 10:30:59,729 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:31:15,328 | INFO |       [Optuna] Tuned LR=0.000173, Lambda=413.37
+2026-06-23 10:31:15,328 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:31:15,328 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:31:19,884 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:31:25,402 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:31:31,778 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:31:40,410 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_1
+========================================
+2026-06-23 10:31:40,437 | INFO | 
+  --> Pre-training Source Model with Rank 4
+2026-06-23 10:31:45,169 | INFO |       [Rank 4] Frozen Zero-Shot Target Acc: 0.6857 | Source Acc: 0.9876
+2026-06-23 10:31:46,457 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:32:01,977 | INFO |       [Optuna] Tuned LR=0.002715, Lambda=2722.06
+2026-06-23 10:32:01,977 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:32:01,977 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:32:06,523 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:32:12,064 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:32:18,433 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:32:27,060 | INFO | 
+  --> Pre-training Source Model with Rank 8
+2026-06-23 10:32:31,785 | INFO |       [Rank 8] Frozen Zero-Shot Target Acc: 0.6837 | Source Acc: 0.9891
+2026-06-23 10:32:33,060 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:32:48,580 | INFO |       [Optuna] Tuned LR=0.001703, Lambda=5547.24
+2026-06-23 10:32:48,581 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:32:48,581 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:32:53,155 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:32:58,690 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:33:05,070 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:33:13,724 | INFO | 
+  --> Pre-training Source Model with Rank 16
+2026-06-23 10:33:18,461 | INFO |       [Rank 16] Frozen Zero-Shot Target Acc: 0.6727 | Source Acc: 0.9879
+2026-06-23 10:33:19,736 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:33:35,507 | INFO |       [Optuna] Tuned LR=0.000060, Lambda=16.39
+2026-06-23 10:33:35,507 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:33:35,508 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:33:40,089 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:33:45,654 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:33:52,070 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:34:00,740 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_2
+========================================
+2026-06-23 10:34:00,768 | INFO | 
+  --> Pre-training Source Model with Rank 4
+2026-06-23 10:34:05,498 | INFO |       [Rank 4] Frozen Zero-Shot Target Acc: 0.6761 | Source Acc: 0.9834
+2026-06-23 10:34:06,774 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:34:22,450 | INFO |       [Optuna] Tuned LR=0.000310, Lambda=15.13
+2026-06-23 10:34:22,450 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:34:22,450 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:34:26,989 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:34:32,383 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:34:38,857 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:34:47,492 | INFO | 
+  --> Pre-training Source Model with Rank 8
+2026-06-23 10:34:52,216 | INFO |       [Rank 8] Frozen Zero-Shot Target Acc: 0.6904 | Source Acc: 0.9844
+2026-06-23 10:34:53,491 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:35:09,112 | INFO |       [Optuna] Tuned LR=0.003106, Lambda=6691.50
+2026-06-23 10:35:09,112 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:35:09,112 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:35:13,719 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:35:19,140 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:35:25,646 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:35:34,251 | INFO | 
+  --> Pre-training Source Model with Rank 16
+2026-06-23 10:35:38,986 | INFO |       [Rank 16] Frozen Zero-Shot Target Acc: 0.6893 | Source Acc: 0.9861
+2026-06-23 10:35:40,233 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:35:55,943 | INFO |       [Optuna] Tuned LR=0.000385, Lambda=1264.41
+2026-06-23 10:35:55,943 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:35:55,943 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:36:00,420 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:36:06,001 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:36:12,590 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:36:21,174 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_3
+========================================
+2026-06-23 10:36:21,200 | INFO | 
+  --> Pre-training Source Model with Rank 4
+2026-06-23 10:36:25,955 | INFO |       [Rank 4] Frozen Zero-Shot Target Acc: 0.7412 | Source Acc: 0.9866
+2026-06-23 10:36:27,196 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:36:42,863 | INFO |       [Optuna] Tuned LR=0.000024, Lambda=57.60
+2026-06-23 10:36:42,864 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:36:42,864 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:36:47,441 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:36:52,983 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:36:59,456 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:37:07,980 | INFO | 
+  --> Pre-training Source Model with Rank 8
+2026-06-23 10:37:12,713 | INFO |       [Rank 8] Frozen Zero-Shot Target Acc: 0.7523 | Source Acc: 0.9866
+2026-06-23 10:37:13,992 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:37:29,542 | INFO |       [Optuna] Tuned LR=0.001359, Lambda=9638.42
+2026-06-23 10:37:29,542 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:37:29,542 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:37:34,098 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:37:39,616 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:37:46,083 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:37:54,677 | INFO | 
+  --> Pre-training Source Model with Rank 16
+2026-06-23 10:37:59,456 | INFO |       [Rank 16] Frozen Zero-Shot Target Acc: 0.7422 | Source Acc: 0.9874
+2026-06-23 10:38:00,733 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:38:16,524 | INFO |       [Optuna] Tuned LR=0.002032, Lambda=2742.98
+2026-06-23 10:38:16,524 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:38:16,524 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:38:21,169 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:38:26,798 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:38:33,293 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:38:41,811 | INFO | 
+========================================
+Starting Fold: Spatial_Fold_4
+========================================
+2026-06-23 10:38:41,837 | INFO | 
+  --> Pre-training Source Model with Rank 4
+2026-06-23 10:38:46,552 | INFO |       [Rank 4] Frozen Zero-Shot Target Acc: 0.7126 | Source Acc: 0.9851
+2026-06-23 10:38:47,829 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:39:03,513 | INFO |       [Optuna] Tuned LR=0.000726, Lambda=12.35
+2026-06-23 10:39:03,513 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:39:03,513 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:39:08,060 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:39:12,634 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:39:18,051 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:39:25,511 | INFO | 
+  --> Pre-training Source Model with Rank 8
+2026-06-23 10:39:30,244 | INFO |       [Rank 8] Frozen Zero-Shot Target Acc: 0.7166 | Source Acc: 0.9866
+2026-06-23 10:39:31,521 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:39:47,337 | INFO |       [Optuna] Tuned LR=0.001752, Lambda=1497.86
+2026-06-23 10:39:47,337 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:39:47,337 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:39:51,992 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:39:56,635 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:40:02,047 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:40:09,497 | INFO | 
+  --> Pre-training Source Model with Rank 16
+2026-06-23 10:40:14,202 | INFO |       [Rank 16] Frozen Zero-Shot Target Acc: 0.7186 | Source Acc: 0.9874
+2026-06-23 10:40:15,493 | INFO |       [Optuna] Tuning hyperparameters (20 trials)...
+2026-06-23 10:40:30,982 | INFO |       [Optuna] Tuned LR=0.002748, Lambda=6824.41
+2026-06-23 10:40:30,982 | INFO | 
+    --> Evaluating 0-shot
+2026-06-23 10:40:30,982 | INFO | 
+    --> Evaluating 1-shot
+2026-06-23 10:40:35,529 | INFO | 
+    --> Evaluating 5-shot
+2026-06-23 10:40:40,096 | INFO | 
+    --> Evaluating 10-shot
+2026-06-23 10:40:45,504 | INFO | 
+    --> Evaluating 20-shot
+2026-06-23 10:40:52,946 | INFO | 
+===============================================================================================
+2026-06-23 10:40:52,946 | INFO | SPATIAL MASTER SUMMARY TABLE (Averages across Folds)
+2026-06-23 10:40:52,946 | INFO | ===============================================================================================
+2026-06-23 10:40:52,946 | INFO | Model        Rank   Shot   Frozen Acc   Frozen F1    NaiveFT Acc  NaiveFT F1   FLoRA Acc    FLoRA F1    
+2026-06-23 10:40:52,946 | INFO | -----------------------------------------------------------------------------------------------
+2026-06-23 10:40:52,946 | INFO | dofa         4      1      0.6898       0.5177       0.6413       0.4802       0.6949       0.5276      
+2026-06-23 10:40:52,946 | INFO | dofa         4      5      0.6898       0.5177       0.6342       0.4998       0.7035       0.5444      
+2026-06-23 10:40:52,946 | INFO | dofa         4      10     0.6898       0.5177       0.6455       0.5094       0.7142       0.5464      
+2026-06-23 10:40:52,946 | INFO | dofa         4      20     0.6898       0.5177       0.7170       0.5513       0.7335       0.5454      
+2026-06-23 10:40:52,946 | INFO | dofa         8      1      0.6967       0.5128       0.6337       0.4878       0.7025       0.5315      
+2026-06-23 10:40:52,947 | INFO | dofa         8      5      0.6967       0.5128       0.6324       0.5024       0.7182       0.5502      
+2026-06-23 10:40:52,947 | INFO | dofa         8      10     0.6967       0.5128       0.6376       0.5282       0.7227       0.5497      
+2026-06-23 10:40:52,947 | INFO | dofa         8      20     0.6967       0.5128       0.6946       0.5721       0.7302       0.5355      
+2026-06-23 10:40:52,947 | INFO | dofa         16     1      0.6917       0.5132       0.6544       0.4968       0.6983       0.5222      
+2026-06-23 10:40:52,947 | INFO | dofa         16     5      0.6917       0.5132       0.6485       0.5300       0.7033       0.5386      
+2026-06-23 10:40:52,947 | INFO | dofa         16     10     0.6917       0.5132       0.6597       0.5498       0.7208       0.5597      
+2026-06-23 10:40:52,947 | INFO | dofa         16     20     0.6917       0.5132       0.7149       0.5871       0.7280       0.5360      
+2026-06-23 10:40:52,947 | INFO | ===============================================================================================
+2026-06-23 10:40:53,457 | INFO | 
+Saved complete multi-model results to /home/priyanka/crop_ml_experiments/results/grid_cv_results_multi_full_grid_20260623_101809.json

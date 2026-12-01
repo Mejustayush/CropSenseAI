@@ -1,0 +1,38 @@
+# Render Blueprint for the API.
+#
+# The backend moved off Vercel because Earth Engine's dependency tree does not
+# fit a 225 MB serverless function: google-api-python-client is ~60 MB unpacked,
+# numpy ~35, pyproj ~30, cryptography ~12, and Vercel measured 292 MB even after
+# its own optimiser ran and after scikit-learn and scipy had already been
+# removed. Render runs a container with no such cap.
+#
+# The IIT Kharagpur server was considered and ruled out for this purpose: both
+# its addresses are private (10.71.9.x), nothing is reachable from outside the
+# campus network, no nginx is installed, and /home sits at 100% full. It remains
+# the right long-term home once a public route exists.
+services:
+  - type: web
+    name: cropsense-api
+    runtime: python
+    plan: free
+    region: singapore          # closest to both the user and Earth Engine's Asia endpoints
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12"
+      - key: EE_ENABLED
+        value: "true"
+      - key: EE_PROJECT_ID
+        sync: false           # set in the Render dashboard
+      - key: EE_SERVICE_ACCOUNT_EMAIL
+        sync: false
+      - key: EE_SERVICE_ACCOUNT_KEY_JSON
+        sync: false           # the whole key, one line - never committed
+      # The frontend is served from a different origin, so it must be named
+      # explicitly. Without this the browser blocks every request and the site
+      # looks broken with no error the user can act on.
+      - key: ALLOWED_ORIGINS
+        value: "https://uicropclf.vercel.app,http://localhost:5173"

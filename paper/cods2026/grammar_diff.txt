@@ -1,0 +1,717 @@
+paragraphs 101, changed 41, individual edits 158
+placeholder-touching edits: 8
+
+==============================================================================
+PARA 1   (170w -> 175w, 14 change(s))
+  [replace]
+    context : ...DACIA5 and loses 23.4 on UP >>> more labels do not recover the...
+    old     : 'Rabi, and'
+    new     : 'Rabi; adding'
+  [replace]
+    context : ...on UP Rabi, and more labels >>> not recover the loss. An anchor...
+    old     : 'do'
+    new     : 'does'
+  [replace]
+    context : ...other does not. Under strong shift >>> the entire gain and the anchor...
+    old     : 'capacity carries'
+    new     : 'capacity,'
+  [insert]
+    context : ...shift capacity carries the entire gain >>> and the anchor is a small...
+    old     : ''
+    new     : 'is carried,'
+  [replace]
+    context : ...and the anchor is a small >>> under a skewed target prior capacity...
+    old     : 'cost, whereas'
+    new     : 'cost. In contrast,'
+  [replace]
+    context : ...small cost, whereas under a skewed >>> prior capacity ceases to help and...
+    old     : 'target'
+    new     : 'target,'
+  [replace]
+    context : ...skewed target prior capacity ceases to >>> and the anchor dominates, the lowest-capacity...
+    old     : 'help'
+    new     : 'help,'
+  [replace]
+    context : ...ceases to help and the anchor >>> the lowest-capacity adapter being the only...
+    old     : 'dominates,'
+    new     : 'dominates;'
+  [replace]
+    context : ...the anchor dominates, the lowest-capacity adapter >>> the only configuration that does not...
+    old     : 'being'
+    new     : 'is'
+  [replace]
+    context : ...only configuration that does not lose >>> all nine foundation models. Both signs...
+    old     : 'accuracy, on'
+    new     : 'accuracy across'
+  [replace]
+    context : ...all nine foundation models. Both signs >>> a thousandfold range of penalty strength...
+    old     : 'hold over'
+    new     : 'span'
+  [replace]
+    context : ...signs hold over a thousandfold range >>> penalty strength and against an L2-anchor...
+    old     : 'of'
+    new     : 'in'
+  [insert]
+    context : ...thousandfold range of penalty strength and >>> against an L2-anchor control. The regime...
+    old     : ''
+    new     : 'are'
+  [replace]
+    context : ...prior skew and a symmetric Kullback-Leibler >>> a source-versus-target discriminator carries no signal...
+    old     : 'divergence, while'
+    new     : 'divergence. At the same time,'
+==============================================================================
+PARA 6   (51w -> 51w, 1 change(s))
+  [replace]
+    context : ...quickly, so satellite remote sensing is >>> practical source....
+    old     : 'the'
+    new     : 'a'
+==============================================================================
+PARA 7   (121w -> 121w, 1 change(s))
+  [replace]
+    context : ...baselines are usually evaluated. Labels are >>> because a ground-truth parcel needs a...
+    old     : 'expensive,'
+    new     : 'expensive'
+==============================================================================
+PARA 8   (114w -> 118w, 15 change(s))
+  [replace]
+    context : ...location [ref], so features are extracted >>> and a small classifier is fitted...
+    old     : 'once'
+    new     : 'once,'
+  [delete]
+    context : ...is now measured directly. One benchmark >>> splits to separate US states and...
+    old     : 'gives its'
+    new     : ''
+  [replace]
+    context : ...directly. One benchmark gives its splits >>> US states and finds every model...
+    old     : 'to separate'
+    new     : 'data by'
+  [replace]
+    context : ...gives its splits to separate US >>> and finds every model degrading sharply...
+    old     : 'states'
+    new     : 'state'
+  [insert]
+    context : ...to separate US states and finds >>> every model degrading sharply and collapsing...
+    old     : ''
+    new     : 'that'
+  [replace]
+    context : ...US states and finds every model >>> sharply and collapsing onto the commonest...
+    old     : 'degrading'
+    new     : 'degrades'
+  [replace]
+    context : ...finds every model degrading sharply and >>> onto the commonest crops [ref], and...
+    old     : 'collapsing'
+    new     : 'collapses'
+  [replace]
+    context : ...degrading sharply and collapsing onto the >>> crops [ref], and another finds 100...
+    old     : 'commonest'
+    new     : 'most common'
+  [replace]  <-- TOUCHES A PLACEHOLDER
+    context : ...and collapsing onto the commonest crops >>> finds 100 labelled images enough for...
+    old     : '[ref], and another'
+    new     : '[ref]. Another study'
+  [insert]
+    context : ...commonest crops [ref], and another finds >>> 100 labelled images enough for high...
+    old     : ''
+    new     : 'that'
+  [replace]
+    context : ...and another finds 100 labelled images >>> for high overall accuracy but 900...
+    old     : 'enough'
+    new     : 'are sufficient'
+  [replace]
+    context : ...labelled images enough for high overall >>> but 900 needed before the rarer...
+    old     : 'accuracy'
+    new     : 'accuracy,'
+  [insert]
+    context : ...for high overall accuracy but 900 >>> needed before the rarer classes are...
+    old     : ''
+    new     : 'are'
+  [replace]
+    context : ...[ref]. Both compare foundation models with >>> rather than asking what a practitioner...
+    old     : 'each other'
+    new     : 'one another'
+  [replace]
+    context : ...once a handful of target labels >>> ...
+    old     : 'arrives.'
+    new     : 'have arrived.'
+==============================================================================
+PARA 9   (119w -> 120w, 9 change(s))
+  [replace]
+    context : ...is to fine-tune. Parameter-efficient methods make >>> affordable by training a few inserted...
+    old     : 'that'
+    new     : 'this'
+  [insert]
+    context : ...methods make that affordable by training >>> a few inserted parameters instead of...
+    old     : ''
+    new     : 'only'
+  [replace]
+    context : ...by training a few inserted parameters >>> the whole model [ref], and a...
+    old     : 'instead of'
+    new     : 'rather than'
+  [insert]
+    context : ...to preserve what the source model >>> learned, using the Fisher information to...
+    old     : ''
+    new     : 'has'
+  [delete]
+    context : ...what the source model learned, using >>> Fisher information to mark which parameters...
+    old     : 'the'
+    new     : ''
+  [replace]
+    context : ...learned, using the Fisher information to >>> which parameters may move at all...
+    old     : 'mark'
+    new     : 'identify'
+  [insert]
+    context : ...benefit of the extra trainable capacity >>> the constraint brings with it. This...
+    old     : ''
+    new     : 'that'
+  [replace]
+    context : ...constraint brings with it. This paper >>> measuring the shift first and then...
+    old     : 'closes both,'
+    new     : 'concludes by'
+  [replace]
+    context : ...paper closes both, measuring the shift >>> then choosing the adapter to suit...
+    old     : 'first and'
+    new     : 'first,'
+==============================================================================
+PARA 11   (199w -> 200w, 9 change(s))
+  [replace]
+    context : ...information to select which parameters may >>> [ref]; here it weights a penalty...
+    old     : 'update'
+    new     : 'be updated'
+  [replace]
+    context : ...select which parameters may update [ref]; >>> it weights a penalty on weights...
+    old     : 'here'
+    new     : 'here,'
+  [replace]
+    context : ...parameters may update [ref]; here it >>> a penalty on weights already moving,...
+    old     : 'weights'
+    new     : 'applies'
+  [replace]
+    context : ...[ref]; here it weights a penalty >>> weights already moving, for LoRA [ref],...
+    old     : 'on'
+    new     : 'to'
+  [replace]  <-- TOUCHES A PLACEHOLDER
+    context : ...already moving, for LoRA [ref], DoRA >>> and IA3 [ref] rather than LoRA...
+    old     : '[ref]'
+    new     : '[ref],'
+  [replace]  <-- TOUCHES A PLACEHOLDER
+    context : ...LoRA [ref], DoRA [ref] and IA3 >>> rather than LoRA alone. * The...
+    old     : '[ref]'
+    new     : '[ref],'
+  [replace]
+    context : ...the head trainable and add the >>> together, so any gain can be...
+    old     : 'penalty'
+    new     : 'penalties'
+  [replace]
+    context : ...gain can be credited to either, >>> on the present data overstates the...
+    old     : 'which'
+    new     : 'which,'
+  [replace]
+    context : ...to either, which on the present >>> overstates the anchor roughly fivefold. A...
+    old     : 'data'
+    new     : 'data,'
+==============================================================================
+PARA 13   (119w -> 122w, 6 change(s))
+  [replace]
+    context : ...Crop mapping and foundation >>> Per-parcel classification from Sentinel time series...
+    old     : 'models..'
+    new     : 'models.'
+  [replace]
+    context : ...already guard against spatial leakage. Neither >>> to a new year, and both...
+    old     : 'tests transfer'
+    new     : 'test transfers'
+  [replace]
+    context : ...a new year, and both assume >>> labels. Self-supervised pre-training now supplies general-purpose...
+    old     : 'abundant'
+    new     : 'an abundance of'
+  [replace]
+    context : ...assume abundant labels. Self-supervised pre-training now >>> general-purpose models that return a fixed-length...
+    old     : 'supplies'
+    new     : 'yields'
+  [replace]
+    context : ...pre-training now supplies general-purpose models that >>> a fixed-length embedding per location [ref]....
+    old     : 'return'
+    new     : 'produce'
+  [replace]
+    context : ...models that return a fixed-length embedding >>> location [ref]. Nine are used here....
+    old     : 'per'
+    new     : 'for each'
+==============================================================================
+PARA 14   (220w -> 217w, 13 change(s))
+  [replace]
+    context : ...Adapting a frozen >>> Parameter-efficient fine-tuning trains a small set...
+    old     : 'model..'
+    new     : 'model.'
+  [replace]
+    context : ...and leaves the pre-trained weights untouched, >>> within 0.4% of full fine-tuning on...
+    old     : 'reaching'
+    new     : 'achieving performance'
+  [insert]
+    context : ...full fine-tuning on GLUE while training >>> 3.6% of the weights [ref]. The...
+    old     : ''
+    new     : 'only'
+  [replace]  <-- TOUCHES A PLACEHOLDER
+    context : ...low-rank correction to a weight matrix >>> DoRA adapts magnitude and direction separately...
+    old     : '[ref],'
+    new     : '[ref];'
+  [insert]
+    context : ...direction separately and recovers more of >>> full fine-tuning's flexibility [ref], and IA3...
+    old     : ''
+    new     : 'the'
+  [replace]  <-- TOUCHES A PLACEHOLDER
+    context : ...recovers more of full fine-tuning's flexibility >>> and IA3 only rescales activations, so...
+    old     : '[ref],'
+    new     : '[ref];'
+  [delete]
+    context : ...weights toward an earlier solution under >>> diagonal-Fisher weighting [ref], and recent work...
+    old     : 'a'
+    new     : ''
+  [replace]
+    context : ...diagonal-Fisher weighting [ref], and recent work >>> idea into parameter-efficient fine-tuning by orthogonal...
+    old     : 'carries the'
+    new     : 'extends this'
+  [replace]
+    context : ...and recent work carries the idea >>> parameter-efficient fine-tuning by orthogonal projection away...
+    old     : 'into'
+    new     : 'to'
+  [replace]
+    context : ...coefficients [ref]. In vision and remote >>> Fisher instead selects, choosing which parameters...
+    old     : 'sensing the'
+    new     : 'sensing,'
+  [replace]
+    context : ...and remote sensing the Fisher instead >>> which parameters [ref] or which modules...
+    old     : 'selects, choosing'
+    new     : 'selects'
+  [delete]
+    context : ...selects, choosing which parameters [ref] or >>> modules [ref] may update at all....
+    old     : 'which'
+    new     : ''
+  [replace]
+    context : ...[ref] or which modules [ref] may >>> Closest to the penalty used here,...
+    old     : 'update at all.'
+    new     : 'update.'
+==============================================================================
+PARA 15   (74w -> 74w, 2 change(s))
+  [replace]
+    context : ...on base weights that are already >>> selecting which may move, and it...
+    old     : 'moving instead of'
+    new     : 'moving, rather than'
+  [replace]
+    context : ...measured before an adapter is chosen. >>> the comparison carries a no-penalty control...
+    old     : 'And'
+    new     : 'Moreover,'
+==============================================================================
+PARA 16   (151w -> 151w, 2 change(s))
+  [replace]
+    context : ...Measuring >>> and evaluating without leakage.. Covariate shift...
+    old     : 'shift,'
+    new     : 'shift'
+  [replace]
+    context : ...Measuring shift, and evaluating without >>> Covariate shift [ref] and label shift...
+    old     : 'leakage..'
+    new     : 'leakage.'
+==============================================================================
+PARA 19   (54w -> 54w, 1 change(s))
+  [replace]
+    context : ...measured before any target label is >>> and select one treatment of the...
+    old     : 'spent'
+    new     : 'spent,'
+==============================================================================
+PARA 21   (67w -> 67w, 2 change(s))
+  [insert]
+    context : ...routes. (c) The 20 K-Means blocks >>> the five spatial folds are drawn...
+    old     : ''
+    new     : 'are drawn from'
+  [replace]
+    context : ...20 K-Means blocks the five spatial >>> four per fold, with 0.17% of...
+    old     : 'folds are drawn from,'
+    new     : 'folds,'
+==============================================================================
+PARA 22   (86w -> 86w, 2 change(s))
+  [replace]
+    context : ...as possible in region, sensor, class >>> and protocol, so a mechanism seen...
+    old     : 'balance'
+    new     : 'balance,'
+  [replace]
+    context : ...balance and protocol, so a mechanism >>> both is unlikely to be an...
+    old     : 'seen on'
+    new     : 'observed in'
+==============================================================================
+PARA 26   (67w -> 67w, 2 change(s))
+  [replace]
+    context : ...Cross-validation.. The temporal protocol >>> one year entirely, yielding five folds....
+    old     : 'holds out'
+    new     : 'spans'
+  [replace]
+    context : ...temporal protocol holds out one year >>> yielding five folds. The spatial protocol...
+    old     : 'entirely,'
+    new     : 'in total,'
+==============================================================================
+PARA 32   (50w -> 50w, 3 change(s))
+  [replace]
+    context : ...which kind of shift each dataset >>> and which label-free scores detect it...
+    old     : 'carries'
+    new     : 'exhibits'
+  [insert]
+    context : ...dataset carries and which label-free scores >>> detect it reliably. Both questions must...
+    old     : ''
+    new     : 'reliably'
+  [replace]
+    context : ...carries and which label-free scores detect >>> Both questions must be settled first,...
+    old     : 'it reliably.'
+    new     : 'it.'
+==============================================================================
+PARA 33   (85w -> 85w, 1 change(s))
+  [replace]
+    context : ...results from Section X are stated >>> so this section reads on its...
+    old     : 'now'
+    new     : 'now,'
+==============================================================================
+PARA 35   (106w -> 109w, 3 change(s))
+  [replace]  <-- TOUCHES A PLACEHOLDER
+    context : ...Gaussian to each side and scores >>> the Jeffreys divergence [ref], which has...
+    old     : 'x,'
+    new     : 'x with'
+  [replace]
+    context : ...Jeffreys divergence [ref], which has a >>> in the means and covariances. The...
+    old     : 'closed form'
+    new     : 'closed-form expression'
+  [insert]
+    context : ...which has a closed form in >>> the means and covariances. The third...
+    old     : ''
+    new     : 'terms of'
+==============================================================================
+PARA 36   (59w -> 60w, 4 change(s))
+  [replace]
+    context : ...action named above each panel. In >>> the three clouds overlap although the...
+    old     : '(a)'
+    new     : '(a),'
+  [replace]
+    context : ...panel. In (a) the three clouds >>> although the correct action differs in...
+    old     : 'overlap'
+    new     : 'overlap,'
+  [insert]
+    context : ...correct action differs in each. (b) >>> is on a log axis. In...
+    old     : ''
+    new     : 'It'
+  [replace]
+    context : ...is on a log axis. In >>> prior skew separates UP Rabi from...
+    old     : '(c)'
+    new     : '(c),'
+==============================================================================
+PARA 37   (177w -> 178w, 6 change(s))
+  [replace]
+    context : ...for shift. Its mean is 0.926, >>> and 0.916 across three regimes whose...
+    old     : '0.897'
+    new     : '0.897,'
+  [replace]
+    context : ...and the per-fold values behind those >>> in Figure X(a), all fall in...
+    old     : 'averages,'
+    new     : 'averages'
+  [replace]
+    context : ...values behind those averages, in Figure >>> all fall in one band from...
+    old     : 'X(a),'
+    new     : 'X(a)'
+  [replace]
+    context : ...averages, in Figure X(a), all fall >>> band from 0.73 to 1.00. The...
+    old     : 'in one'
+    new     : 'within a single'
+  [replace]
+    context : ...makes separable by construction. A high >>> confirms only that the protocol did...
+    old     : 'AUC therefore'
+    new     : 'AUC, therefore,'
+  [replace]
+    context : ...only that the protocol did its >>> and says nothing about whether x...
+    old     : 'job,'
+    new     : 'job'
+==============================================================================
+PARA 40   (160w -> 160w, 7 change(s))
+  [replace]
+    context : ...adapters, spanning a twentyfold range of >>> All three act on the two...
+    old     : 'capacity..'
+    new     : 'capacity.'
+  [insert]
+    context : ...capacity.. All three act on the >>> two linear layers of the head....
+    old     : ''
+    new     : "head's"
+  [replace]
+    context : ...three act on the two linear >>> At the commonest embedding width here,...
+    old     : 'layers of the head.'
+    new     : 'layers.'
+  [replace]
+    context : ...4 add about x trainable parameters >>> IA3's 264, a factor of roughly...
+    old     : 'against'
+    new     : 'compared to'
+  [replace]
+    context : ...IA3's 264, a factor of roughly >>> LoRA and DoRA can rotate the...
+    old     : 'twenty.'
+    new     : '20.'
+  [replace]
+    context : ...rather than a transformer block, so >>> the original IA3 places three vectors...
+    old     : 'where'
+    new     : 'whereas'
+  [replace]
+    context : ...three vectors inside each block, here >>> learned vector per linear layer multiplies...
+    old     : 'one'
+    new     : 'a single'
+==============================================================================
+PARA 41   (206w -> 206w, 2 change(s))
+  [replace]
+    context : ...treatments of the head, on one >>> The head's base weights are held...
+    old     : 'axis..'
+    new     : 'axis.'
+  [replace]
+    context : ...matching the form EWC minimises [ref]. >>> x is the set of base...
+    old     : 'Here'
+    new     : 'Here,'
+==============================================================================
+PARA 44   (100w -> 97w, 3 change(s))
+  [replace]
+    context : ...two-way gap is x accuracy points, >>> the middle arm shows almost all...
+    old     : 'of which'
+    new     : 'with'
+  [replace]
+    context : ...points, of which the middle arm >>> almost all to be trainable capacity....
+    old     : 'shows'
+    new     : 'showing'
+  [delete]
+    context : ...the middle arm shows almost all >>> trainable capacity. Attributing the whole gap...
+    old     : 'to be'
+    new     : ''
+==============================================================================
+PARA 57   (116w -> 118w, 4 change(s))
+  [replace]
+    context : ...closest to how PEFT is typically >>> and the one where aggressive adaptation...
+    old     : 'evaluated,'
+    new     : 'evaluated'
+  [insert]
+    context : ...how PEFT is typically evaluated, and >>> the one where aggressive adaptation is...
+    old     : ''
+    new     : 'is'
+  [replace]
+    context : ...the one where aggressive adaptation is >>> The advantage appears at 5 shots...
+    old     : 'right.'
+    new     : 'correct.'
+  [replace]
+    context : ...advantage appears at 5 shots and >>> at 1 shot several configurations fall...
+    old     : 'widens, while'
+    new     : 'widens. In contrast,'
+==============================================================================
+PARA 60   (116w -> 115w, 1 change(s))
+  [replace]
+    context : ...This is systematic bias, not a >>> for two reasons. First, more labels...
+    old     : 'shortage of data,'
+    new     : 'data shortage,'
+==============================================================================
+PARA 63   (35w -> 34w, 1 change(s))
+  [replace]
+    context : ...it, anchor what the penalty then >>> two swap sign between (a) and...
+    old     : 'adds. The'
+    new     : 'adds—the'
+==============================================================================
+PARA 64   (84w -> 84w, 2 change(s))
+  [insert]
+    context : ...central result of Section X. Under >>> strong shift, capacity carries the entire...
+    old     : ''
+    new     : 'a'
+  [replace]
+    context : ...three families. That is what a >>> toward x should do. Where the...
+    old     : 'pull back'
+    new     : 'pull-back'
+==============================================================================
+PARA 65   (123w -> 125w, 2 change(s))
+  [insert]
+    context : ...intermediate regime is genuinely intermediate. On >>> DACIA5 spatial, the anchor is indistinguishable...
+    old     : ''
+    new     : 'the'
+  [replace]
+    context : ...regime is genuinely intermediate. On DACIA5 >>> the anchor is indistinguishable from zero,...
+    old     : 'spatial,'
+    new     : 'spatial setting,'
+==============================================================================
+PARA 68   (124w -> 124w, 3 change(s))
+  [replace]
+    context : ...one. DACIA5 spatial is the boundary >>> the two finishing within a point...
+    old     : 'case,'
+    new     : 'case:'
+  [replace]
+    context : ...is the boundary case, the two >>> within a point of each other,...
+    old     : 'finishing'
+    new     : 'finish'
+  [replace]
+    context : ...the ladder discriminates at its ends >>> in the middle....
+    old     : 'and not'
+    new     : 'rather than'
+==============================================================================
+PARA 69   (42w -> 43w, 2 change(s))
+  [replace]
+    context : ...A third protocol >>> out an unseen year and an...
+    old     : 'holding'
+    new     : 'that holds'
+  [replace]
+    context : ...more than under the temporal holdout >>> and the anchor still a cost...
+    old     : 'alone'
+    new     : 'alone,'
+==============================================================================
+PARA 74   (130w -> 129w, 5 change(s))
+  [insert]
+    context : ...does not depend on x.. Under >>> strong shift, the anchor is a...
+    old     : ''
+    new     : 'a'
+  [replace]  <-- TOUCHES A PLACEHOLDER
+    context : ...at every strength tested, and at >>> it is a cost on all...
+    old     : 'x'
+    new     : 'x,'
+  [replace]
+    context : ...toward the held-weights arm in every >>> the three treatments are three points...
+    old     : 'cell, so'
+    new     : 'cell. Hence,'
+  [replace]
+    context : ...three treatments are three points on >>> not only by definition....
+    old     : 'one axis by measurement and'
+    new     : 'a single axis, measured,'
+  [replace]
+    context : ...axis by measurement and not only >>> ...
+    old     : 'by definition.'
+    new     : 'defined.'
+==============================================================================
+PARA 75   (115w -> 115w, 1 change(s))
+  [replace]
+    context : ...enlarges the benefit under a skewed >>> the value fixed in advance understates...
+    old     : 'prior, so'
+    new     : 'prior. Hence,'
+==============================================================================
+PARA 76   (158w -> 158w, 4 change(s))
+  [replace]
+    context : ...not the operative mechanism, the margins >>> 0.7 points either way under both...
+    old     : 'are within'
+    new     : 'differ by no more than'
+  [delete]
+    context : ...the margins are within 0.7 points >>> under both protocols. Its largest margins...
+    old     : 'either way'
+    new     : ''
+  [insert]
+    context : ...most of the gain, and where >>> weighting by importance yields an additional...
+    old     : ''
+    new     : 'importance-weighted'
+  [delete]
+    context : ...of the gain, and where weighting >>> yields an additional x points for...
+    old     : 'by importance'
+    new     : ''
+==============================================================================
+PARA 80   (122w -> 121w, 2 change(s))
+  [replace]
+    context : ...a trained classifier. Neither dependence is >>> for the reason given in Section...
+    old     : 'monotone either,'
+    new     : 'monotone,'
+  [replace]
+    context : ...in Section X. What the data >>> support is the conditional form itself,...
+    old     : 'does'
+    new     : 'do'
+==============================================================================
+PARA 84   (186w -> 180w, 8 change(s))
+  [delete]
+    context : ...is therefore both the source of >>> gain and the source of the...
+    old     : 'the'
+    new     : ''
+  [delete]
+    context : ...the source of the gain and >>> of the risk, and the safest...
+    old     : 'the source'
+    new     : ''
+  [delete]
+    context : ...the gain and the source of >>> risk, and the safest adapter is...
+    old     : 'the'
+    new     : ''
+  [replace]
+    context : ...one precisely because it is weak. >>> by default whenever a few labels...
+    old     : 'Fine-tuning'
+    new     : 'Fine-tuning,'
+  [replace]
+    context : ...because it is weak. Fine-tuning by >>> whenever a few labels arrive costs...
+    old     : 'default'
+    new     : 'default, incurs a cost of 23.4 accuracy points'
+  [replace]
+    context : ...by default whenever a few labels >>> and more labels do not recoup...
+    old     : 'arrive costs 23.4 accuracy points on one of the two datasets,'
+    new     : 'arrive,'
+  [replace]
+    context : ...one of the two datasets, and >>> labels do not recoup it....
+    old     : 'more'
+    new     : 'additional'
+  [replace]
+    context : ...and more labels do not recoup >>> ...
+    old     : 'it.'
+    new     : 'the loss.'
+==============================================================================
+PARA 89   (40w -> 41w, 2 change(s))
+  [insert]
+    context : ...slice at rank 4, the setting >>> every claim rests on. This supplement...
+    old     : ''
+    new     : 'on which'
+  [replace]
+    context : ...rank 4, the setting every claim >>> This supplement holds the sweeps behind...
+    old     : 'rests on.'
+    new     : 'rests.'
+==============================================================================
+PARA 91   (120w -> 121w, 5 change(s))
+  [replace]
+    context : ...Residual spatial >>> Blocked folds still share boundaries so...
+    old     : 'autocorrelation..'
+    new     : 'autocorrelation.'
+  [replace]
+    context : ...the random control is flat at >>> while the buffer costs 0.9-1.0 points...
+    old     : '92.7 to 93.2%,'
+    new     : '92.7-93.2%,'
+  [replace]
+    context : ...the buffer costs 0.9-1.0 points at >>> and 3.0-7.3 points at 500,m. The...
+    old     : '200,m'
+    new     : '200 m'
+  [replace]
+    context : ...at 200,m and 3.0-7.3 points at >>> The spatial figures, therefore, estimate accuracy...
+    old     : '500,m.'
+    new     : '500 m.'
+  [replace]
+    context : ...gracefully here, losing 3.0 points at >>> whereas the unanchored LoRA loses 7.3...
+    old     : '500,m,'
+    new     : '500 m,'
+==============================================================================
+PARA 92   (103w -> 103w, 1 change(s))
+  [replace]
+    context : ...Confidence stops being >>> An evidential head [ref] indicates whether...
+    old     : 'informative..'
+    new     : 'informative.'
+==============================================================================
+PARA 93   (111w -> 111w, 1 change(s))
+  [replace]
+    context : ...Both shifts at >>> Neither protocol moves year and region...
+    old     : 'once..'
+    new     : 'once.'
+==============================================================================
+PARA 94   (108w -> 109w, 3 change(s))
+  [replace]  <-- TOUCHES A PLACEHOLDER
+    context : ...requires x in the thousands. At >>> the per-weight coefficient x is x...
+    old     : 'x'
+    new     : 'x,'
+  [replace]
+    context : ...The Fisher is also strongly skewed, >>> maximum between 58 and 3414 times...
+    old     : 'its'
+    new     : 'with a'
+  [replace]
+    context : ...between 58 and 3414 times its >>> depending on the backbone, so the...
+    old     : 'mean'
+    new     : 'mean,'
+==============================================================================
+PARA 95   (153w -> 153w, 1 change(s))
+  [replace]
+    context : ...number of labelled target examples per >>> and x is the support set...
+    old     : 'class'
+    new     : 'class,'
+==============================================================================
+PARA 96   (52w -> 53w, 2 change(s))
+  [replace]
+    context : ...target-prior ratio. xacc and x are >>> minus Target in accuracy and in...
+    old     : 'Corrected'
+    new     : 'corrected'
+  [replace]
+    context : ...xacc and x are Corrected minus >>> in accuracy and in Cohen's x....
+    old     : 'Target'
+    new     : 'the target'

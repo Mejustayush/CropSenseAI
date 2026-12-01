@@ -1,0 +1,71 @@
+2026-06-27 12:02:28,703 | INFO | Run ID: 20260627_120228 | Log: /home/priyanka/crop_ml_experiments/results/logs/01_embeddings_v5_20260627_120228.log
+2026-06-27 12:02:28,704 | INFO | ============================================================
+2026-06-27 12:02:28,705 | INFO | DACIA5 FM Embedding Generation v5 | Run ID: 20260627_120228
+2026-06-27 12:02:28,705 | INFO | Models : ['croma', 'olmoearth', 'gse']
+2026-06-27 12:02:28,705 | INFO | Resume : True
+2026-06-27 12:02:28,705 | INFO | NAS dir: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_dacia
+2026-06-27 12:02:28,705 | INFO | ============================================================
+2026-06-27 12:02:28,705 | INFO |   OK Train S2: /home/priyanka/crop_ml_experiments/data/DACIA5/Dataset_DACIA5/32x32_patches/32x32_SAR+MSI_patches/problem1/training_2020-2023/sentinel2_patches_tiff
+2026-06-27 12:02:28,705 | INFO |   OK Test S2: /home/priyanka/crop_ml_experiments/data/DACIA5/Dataset_DACIA5/32x32_patches/32x32_SAR+MSI_patches/problem1/test_2024/sentinel2_patches_tiff
+2026-06-27 12:02:28,705 | INFO |   OK Train CSV: /home/priyanka/crop_ml_experiments/data/DACIA5/Dataset_DACIA5/32x32_patches/32x32_SAR+MSI_patches/problem1/training_2020-2023/train.csv
+2026-06-27 12:02:28,705 | INFO |   OK Test CSV: /home/priyanka/crop_ml_experiments/data/DACIA5/Dataset_DACIA5/32x32_patches/32x32_SAR+MSI_patches/problem1/test_2024/test.csv
+2026-06-27 12:02:28,721 | INFO | Device : cuda
+2026-06-27 12:02:28,721 | INFO | Building global class name list from CSVs...
+2026-06-27 12:02:28,941 | INFO | Global class names (12): ['Alfalfa', 'Barley', 'Beans', 'Clover', 'Corn', 'Fallow', 'Grass_mixtures', 'Pasture', 'Rapeseed', 'Soybean', 'Sunflower', 'Wheat']
+2026-06-27 12:02:28,941 | INFO | 
+=======================================================
+2026-06-27 12:02:28,941 | INFO |   [1/3] CROMA | route=rs_embed_standard | dim=768
+2026-06-27 12:02:28,941 | INFO | =======================================================
+2026-06-27 12:02:28,941 | INFO | Loading TRAIN patches (bands=None)...
+2026-06-27 12:02:28,950 | INFO | CSV: train.csv (5431 rows)
+2026-06-27 12:02:29,174 | INFO | Matched 5431 tiff files to CSV
+2026-06-27 12:02:38,818 | ERROR | ❌ FAILED croma: Unknown model 'croma'. Available: []. If this list is empty, ensure requested embedder module is importable (e.g. optional deps like torch/ee are installed).
+2026-06-27 12:02:38,819 | INFO | 
+=======================================================
+2026-06-27 12:02:38,819 | INFO |   [2/3] OLMOEARTH | route=rs_embed_standard | dim=192
+2026-06-27 12:02:38,819 | INFO | =======================================================
+2026-06-27 12:02:38,819 | INFO | Loading TRAIN patches (bands=None)...
+2026-06-27 12:02:38,827 | INFO | CSV: train.csv (5431 rows)
+2026-06-27 12:02:39,051 | INFO | Matched 5431 tiff files to CSV
+2026-06-27 12:02:48,310 | ERROR | ❌ FAILED olmoearth: Unknown model 'olmoearth'. Available: []. If this list is empty, ensure requested embedder module is importable (e.g. optional deps like torch/ee are installed).
+2026-06-27 12:02:48,311 | INFO | 
+=======================================================
+2026-06-27 12:02:48,311 | INFO |   [3/3] GSE | route=rs_embed_cloud | dim=64
+2026-06-27 12:02:48,311 | INFO | =======================================================
+2026-06-27 12:02:48,311 | INFO | Cloud fetch: gse → canonical ID: gse
+2026-06-27 12:03:01,051 | WARNING | Connection pool is full, discarding connection: earthengine.googleapis.com. Connection pool size: 10
+2026-06-27 12:03:01,090 | WARNING | Connection pool is full, discarding connection: earthengine.googleapis.com. Connection pool size: 10
+2026-06-27 12:12:48,671 | WARNING | Connection pool is full, discarding connection: earthengine.googleapis.com. Connection pool size: 9
+2026-06-27 12:15:22,965 | WARNING | Connection pool is full, discarding connection: earthengine.googleapis.com. Connection pool size: 10
+2026-06-27 12:15:22,966 | WARNING | Connection pool is full, discarding connection: earthengine.googleapis.com. Connection pool size: 10
+2026-06-27 12:16:27,141 | WARNING | Sleeping 1.28 seconds before retry 1 of 5 for request: POST https://earthengine.googleapis.com/v1/projects/89049957773/value:compute?prettyPrint=false&alt=json, after ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-27 12:35:21,018 | WARNING | Connection pool is full, discarding connection: earthengine.googleapis.com. Connection pool size: 10
+2026-06-27 12:35:21,105 | WARNING | Connection pool is full, discarding connection: earthengine.googleapis.com. Connection pool size: 10
+2026-06-27 12:35:21,106 | WARNING | Connection pool is full, discarding connection: earthengine.googleapis.com. Connection pool size: 10
+2026-06-28 17:35:56,028 | INFO | Refreshing credentials due to a 401 response. Attempt 1/2.
+2026-06-28 17:35:56,043 | INFO | Refreshing credentials due to a 401 response. Attempt 1/2.
+2026-06-28 17:35:56,053 | INFO | Refreshing credentials due to a 401 response. Attempt 1/2.
+2026-06-28 17:35:57,112 | INFO | Refreshing credentials due to a 401 response. Attempt 1/2.
+2026-06-28 17:35:57,143 | INFO | Refreshing credentials due to a 401 response. Attempt 1/2.
+2026-06-28 17:35:58,281 | INFO | Refreshing credentials due to a 401 response. Attempt 1/2.
+2026-06-28 17:36:01,377 | INFO | gse: fetched 5431, failed 0
+2026-06-28 17:36:01,412 | INFO | Saved gse_train_X.npy (5431, 64)
+2026-06-28 17:36:01,412 | INFO | Cloud fetch: gse → canonical ID: gse
+2026-06-28 17:42:22,813 | WARNING | Connection pool is full, discarding connection: earthengine.googleapis.com. Connection pool size: 10
+2026-06-28 17:42:22,822 | WARNING | Connection pool is full, discarding connection: earthengine.googleapis.com. Connection pool size: 10
+2026-06-28 17:42:23,040 | WARNING | Connection pool is full, discarding connection: earthengine.googleapis.com. Connection pool size: 10
+2026-06-28 17:42:23,369 | WARNING | Connection pool is full, discarding connection: earthengine.googleapis.com. Connection pool size: 10
+2026-06-28 17:42:23,465 | WARNING | Connection pool is full, discarding connection: earthengine.googleapis.com. Connection pool size: 10
+2026-06-28 17:42:23,707 | WARNING | Connection pool is full, discarding connection: earthengine.googleapis.com. Connection pool size: 10
+2026-06-28 17:42:23,784 | INFO | gse: fetched 1023, failed 0
+2026-06-28 17:42:23,790 | INFO | Saved gse_test_X.npy (1023, 64)
+2026-06-28 17:42:23,790 | INFO | ✅ GSE done in 106775.5s (19660.4 ms/sample)
+2026-06-28 17:42:23,790 | INFO | 
+============================================================
+2026-06-28 17:42:23,790 | INFO | Done. Total time: 106795.1s
+2026-06-28 17:42:23,790 | INFO | Embeddings: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_dacia
+2026-06-28 17:42:23,790 | INFO | Models summary:
+2026-06-28 17:42:23,790 | INFO |   ❌ croma            Unknown model 'croma'. Available: []. If this list is empty, ensure requested embedder module is importable (e.g. optional deps like torch/ee are installed).
+2026-06-28 17:42:23,790 | INFO |   ❌ olmoearth        Unknown model 'olmoearth'. Available: []. If this list is empty, ensure requested embedder module is importable (e.g. optional deps like torch/ee are installed).
+2026-06-28 17:42:23,791 | INFO |   ✅ gse              dim=64  train=5431  test=1023  106775.5s
+2026-06-28 17:42:23,791 | INFO | ============================================================

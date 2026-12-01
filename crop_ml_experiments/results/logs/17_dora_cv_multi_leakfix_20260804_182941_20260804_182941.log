@@ -1,0 +1,341 @@
+2026-08-04 18:29:41,390 | INFO | Run ID: 20260804_182941 | Log: /home/priyanka/crop_ml_experiments/results/logs/17_dora_cv_multi_leakfix_20260804_182941_20260804_182941.log
+2026-08-04 18:29:41,409 | INFO | Starting DoRA Grid Search: multi_leakfix_20260804_182941
+2026-08-04 18:29:41,409 | INFO | Models: ['croma', 'prithvi', 'dofa'] | Ranks: [16] | Shots: [0, 20]
+2026-08-04 18:29:41,409 | INFO | 
+################################################################################
+## PROCESSING MODEL: CROMA
+################################################################################
+2026-08-04 18:29:41,447 | INFO | 
+========================================
+Starting DoRA Fold: Temporal_Year_2020
+========================================
+2026-08-04 18:29:41,504 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:29:53,342 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.3383
+2026-08-04 18:29:53,343 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:29:53,343 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:29:56,015 | INFO | 
+========================================
+Starting DoRA Fold: Temporal_Year_2021
+========================================
+2026-08-04 18:29:56,067 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:30:10,898 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.5749
+2026-08-04 18:30:10,898 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:30:10,898 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:30:13,598 | INFO | 
+========================================
+Starting DoRA Fold: Temporal_Year_2022
+========================================
+2026-08-04 18:30:13,650 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:30:25,290 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.7741
+2026-08-04 18:30:25,290 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:30:25,290 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:30:28,845 | INFO | 
+========================================
+Starting DoRA Fold: Temporal_Year_2023
+========================================
+2026-08-04 18:30:28,887 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:30:39,103 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.8184
+2026-08-04 18:30:39,104 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:30:39,104 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:30:43,367 | INFO | 
+========================================
+Starting DoRA Fold: Temporal_Year_2024
+========================================
+2026-08-04 18:30:43,421 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:30:51,845 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.6129
+2026-08-04 18:30:51,846 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:30:51,846 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:30:55,925 | INFO | 
+
+### TEMPORAL Domain Shift
+
+2026-08-04 18:30:55,926 | INFO | | Foundation Model | Rank | Shots | Baseline Acc (Frozen) | Baseline F1 | Adapted Acc (DoRA) | Adapted F1 | Adapted Kappa | $\Delta$ Accuracy | 60% Threshold | Verdict |
+2026-08-04 18:30:55,926 | INFO | |---|---|---|---|---|---|---|---|---|---|---|
+2026-08-04 18:30:55,926 | INFO | | **CROMA** | 16 | 20 | 62.37% | 38.76% | 83.91% | 52.43% | 74.91% | +21.54% | Pass | SUCCESS |
+2026-08-04 18:30:55,926 | INFO | 
+
+2026-08-04 18:30:56,292 | INFO | 
+========================================
+Starting DoRA Fold: Spatial_Fold_0
+========================================
+2026-08-04 18:30:56,337 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:31:11,135 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.8927
+2026-08-04 18:31:11,135 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:31:11,135 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:31:15,235 | INFO | 
+========================================
+Starting DoRA Fold: Spatial_Fold_1
+========================================
+2026-08-04 18:31:15,283 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:31:33,286 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.9508
+2026-08-04 18:31:33,287 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:31:33,287 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:31:37,722 | INFO | 
+========================================
+Starting DoRA Fold: Spatial_Fold_2
+========================================
+2026-08-04 18:31:37,771 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:31:54,223 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.9056
+2026-08-04 18:31:54,224 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:31:54,224 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:31:58,685 | INFO | 
+========================================
+Starting DoRA Fold: Spatial_Fold_3
+========================================
+2026-08-04 18:31:58,735 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:32:15,190 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.9507
+2026-08-04 18:32:15,191 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:32:15,191 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:32:19,593 | INFO | 
+========================================
+Starting DoRA Fold: Spatial_Fold_4
+========================================
+2026-08-04 18:32:19,641 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:32:35,870 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.9737
+2026-08-04 18:32:35,870 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:32:35,871 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:32:39,564 | INFO | 
+
+### SPATIAL Domain Shift
+
+2026-08-04 18:32:39,564 | INFO | | Foundation Model | Rank | Shots | Baseline Acc (Frozen) | Baseline F1 | Adapted Acc (DoRA) | Adapted F1 | Adapted Kappa | $\Delta$ Accuracy | 60% Threshold | Verdict |
+2026-08-04 18:32:39,564 | INFO | |---|---|---|---|---|---|---|---|---|---|---|
+2026-08-04 18:32:39,564 | INFO | | **CROMA** | 16 | 20 | 93.47% | 82.96% | 94.46% | 78.52% | 92.69% | +0.99% | Pass | SUCCESS |
+2026-08-04 18:32:39,564 | INFO | 
+
+2026-08-04 18:32:39,871 | INFO | 
+################################################################################
+## PROCESSING MODEL: PRITHVI
+################################################################################
+2026-08-04 18:32:39,902 | INFO | 
+========================================
+Starting DoRA Fold: Temporal_Year_2020
+========================================
+2026-08-04 18:32:39,959 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:32:57,709 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.2597
+2026-08-04 18:32:57,710 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:32:57,710 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:33:00,281 | INFO | 
+========================================
+Starting DoRA Fold: Temporal_Year_2021
+========================================
+2026-08-04 18:33:00,320 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:33:15,111 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.2497
+2026-08-04 18:33:15,112 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:33:15,112 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:33:17,708 | INFO | 
+========================================
+Starting DoRA Fold: Temporal_Year_2022
+========================================
+2026-08-04 18:33:17,756 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:33:36,377 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.4844
+2026-08-04 18:33:36,377 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:33:36,377 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:33:39,491 | INFO | 
+========================================
+Starting DoRA Fold: Temporal_Year_2023
+========================================
+2026-08-04 18:33:39,534 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:33:54,846 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.5752
+2026-08-04 18:33:54,847 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:33:54,847 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:33:58,950 | INFO | 
+========================================
+Starting DoRA Fold: Temporal_Year_2024
+========================================
+2026-08-04 18:33:58,992 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:34:18,625 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.3763
+2026-08-04 18:34:18,625 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:34:18,625 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:34:23,463 | INFO | 
+
+### TEMPORAL Domain Shift
+
+2026-08-04 18:34:23,463 | INFO | | Foundation Model | Rank | Shots | Baseline Acc (Frozen) | Baseline F1 | Adapted Acc (DoRA) | Adapted F1 | Adapted Kappa | $\Delta$ Accuracy | 60% Threshold | Verdict |
+2026-08-04 18:34:23,463 | INFO | |---|---|---|---|---|---|---|---|---|---|---|
+2026-08-04 18:34:23,463 | INFO | | **PRITHVI** | 16 | 20 | 38.91% | 22.60% | 62.43% | 38.10% | 46.88% | +23.52% | Pass | SUCCESS |
+2026-08-04 18:34:23,463 | INFO | 
+
+2026-08-04 18:34:23,720 | INFO | 
+========================================
+Starting DoRA Fold: Spatial_Fold_0
+========================================
+2026-08-04 18:34:23,765 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:34:42,218 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.6134
+2026-08-04 18:34:42,218 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:34:42,218 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:34:48,488 | INFO | 
+========================================
+Starting DoRA Fold: Spatial_Fold_1
+========================================
+2026-08-04 18:34:48,568 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:35:10,362 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.6827
+2026-08-04 18:35:10,362 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:35:10,363 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:35:15,774 | INFO | 
+========================================
+Starting DoRA Fold: Spatial_Fold_2
+========================================
+2026-08-04 18:35:15,848 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:35:32,962 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.6731
+2026-08-04 18:35:32,963 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:35:32,963 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:35:36,712 | INFO | 
+========================================
+Starting DoRA Fold: Spatial_Fold_3
+========================================
+2026-08-04 18:35:36,763 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:35:54,335 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.7301
+2026-08-04 18:35:54,336 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:35:54,336 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:35:57,792 | INFO | 
+========================================
+Starting DoRA Fold: Spatial_Fold_4
+========================================
+2026-08-04 18:35:57,852 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:36:16,292 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.7439
+2026-08-04 18:36:16,292 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:36:16,292 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:36:20,060 | INFO | 
+
+### SPATIAL Domain Shift
+
+2026-08-04 18:36:20,060 | INFO | | Foundation Model | Rank | Shots | Baseline Acc (Frozen) | Baseline F1 | Adapted Acc (DoRA) | Adapted F1 | Adapted Kappa | $\Delta$ Accuracy | 60% Threshold | Verdict |
+2026-08-04 18:36:20,060 | INFO | |---|---|---|---|---|---|---|---|---|---|---|
+2026-08-04 18:36:20,060 | INFO | | **PRITHVI** | 16 | 20 | 68.86% | 51.70% | 68.33% | 52.47% | 59.87% | -0.53% | Pass | SUCCESS |
+2026-08-04 18:36:20,060 | INFO | 
+
+2026-08-04 18:36:20,302 | INFO | 
+################################################################################
+## PROCESSING MODEL: DOFA
+################################################################################
+2026-08-04 18:36:20,325 | INFO | 
+========================================
+Starting DoRA Fold: Temporal_Year_2020
+========================================
+2026-08-04 18:36:20,374 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:36:38,361 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.2285
+2026-08-04 18:36:38,361 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:36:38,361 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:36:41,045 | INFO | 
+========================================
+Starting DoRA Fold: Temporal_Year_2021
+========================================
+2026-08-04 18:36:41,094 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:36:56,018 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.2834
+2026-08-04 18:36:56,019 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:36:56,019 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:36:58,642 | INFO | 
+========================================
+Starting DoRA Fold: Temporal_Year_2022
+========================================
+2026-08-04 18:36:58,695 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:37:14,286 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.4014
+2026-08-04 18:37:14,287 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:37:14,287 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:37:17,709 | INFO | 
+========================================
+Starting DoRA Fold: Temporal_Year_2023
+========================================
+2026-08-04 18:37:17,750 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:37:32,725 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.5227
+2026-08-04 18:37:32,725 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:37:32,725 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:37:36,077 | INFO | 
+========================================
+Starting DoRA Fold: Temporal_Year_2024
+========================================
+2026-08-04 18:37:36,125 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:37:46,849 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.2717
+2026-08-04 18:37:46,849 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:37:46,850 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:37:50,435 | INFO | 
+
+### TEMPORAL Domain Shift
+
+2026-08-04 18:37:50,435 | INFO | | Foundation Model | Rank | Shots | Baseline Acc (Frozen) | Baseline F1 | Adapted Acc (DoRA) | Adapted F1 | Adapted Kappa | $\Delta$ Accuracy | 60% Threshold | Verdict |
+2026-08-04 18:37:50,435 | INFO | |---|---|---|---|---|---|---|---|---|---|---|
+2026-08-04 18:37:50,435 | INFO | | **DOFA** | 16 | 20 | 34.15% | 20.60% | 64.60% | 40.04% | 49.88% | +30.44% | Pass | SUCCESS |
+2026-08-04 18:37:50,436 | INFO | 
+
+2026-08-04 18:37:50,731 | INFO | 
+========================================
+Starting DoRA Fold: Spatial_Fold_0
+========================================
+2026-08-04 18:37:50,769 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:38:03,089 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.6457
+2026-08-04 18:38:03,089 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:38:03,090 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:38:06,545 | INFO | 
+========================================
+Starting DoRA Fold: Spatial_Fold_1
+========================================
+2026-08-04 18:38:06,587 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:38:22,653 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.6807
+2026-08-04 18:38:22,654 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:38:22,654 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:38:26,374 | INFO | 
+========================================
+Starting DoRA Fold: Spatial_Fold_2
+========================================
+2026-08-04 18:38:26,412 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:38:38,938 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.6853
+2026-08-04 18:38:38,939 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:38:38,939 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:38:42,804 | INFO | 
+========================================
+Starting DoRA Fold: Spatial_Fold_3
+========================================
+2026-08-04 18:38:42,846 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:38:57,532 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.7301
+2026-08-04 18:38:57,532 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:38:57,532 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:39:00,875 | INFO | 
+========================================
+Starting DoRA Fold: Spatial_Fold_4
+========================================
+2026-08-04 18:39:00,911 | INFO | 
+  --> Pre-training Source DoRA with Rank 16
+2026-08-04 18:39:14,174 | INFO |       [Rank 16] Frozen Zero-Shot: Target=0.7409
+2026-08-04 18:39:14,174 | INFO |     --> Evaluating 0-shot
+2026-08-04 18:39:14,174 | INFO |     --> Evaluating 20-shot
+2026-08-04 18:39:17,274 | INFO | 
+
+### SPATIAL Domain Shift
+
+2026-08-04 18:39:17,274 | INFO | | Foundation Model | Rank | Shots | Baseline Acc (Frozen) | Baseline F1 | Adapted Acc (DoRA) | Adapted F1 | Adapted Kappa | $\Delta$ Accuracy | 60% Threshold | Verdict |
+2026-08-04 18:39:17,274 | INFO | |---|---|---|---|---|---|---|---|---|---|---|
+2026-08-04 18:39:17,275 | INFO | | **DOFA** | 16 | 20 | 69.65% | 51.10% | 70.32% | 55.21% | 62.19% | +0.67% | Pass | SUCCESS |
+2026-08-04 18:39:17,275 | INFO | 
+
+2026-08-04 18:39:17,494 | INFO | 
+Saved complete multi-model DoRA results to /home/priyanka/crop_ml_experiments/results/results_json/dora_grid_cv_results_multi_leakfix_20260804_182941.json

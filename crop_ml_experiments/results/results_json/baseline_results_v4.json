@@ -1,0 +1,477 @@
+{
+  "experiment": "Method1_baselines_v4",
+  "results": {
+    "prithvi_8cls_2024test": {
+      "model_id": "prithvi_8cls_2024test",
+      "embedding_dim": 768,
+      "num_train": 3927,
+      "num_test": 1023,
+      "num_classes": 8,
+      "class_names": [
+        "Alfalfa",
+        "Beans",
+        "Clover",
+        "Corn",
+        "Pasture",
+        "Rapeseed",
+        "Soybean",
+        "Wheat"
+      ],
+      "classifiers": {
+        "LogisticRegression": {
+          "accuracy": 0.3294,
+          "f1_macro": 0.2751,
+          "kappa": 0.234,
+          "best_params": {
+            "penalty": "l2",
+            "C": 10.0
+          },
+          "per_class": {
+            "Alfalfa": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 72
+            },
+            "Beans": {
+              "f1": 0.0134,
+              "precision": 0.008,
+              "recall": 0.0417,
+              "support": 48
+            },
+            "Clover": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 52
+            },
+            "Corn": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 16
+            },
+            "Pasture": {
+              "f1": 0.9281,
+              "precision": 0.8659,
+              "recall": 1.0,
+              "support": 71
+            },
+            "Rapeseed": {
+              "f1": 0.0872,
+              "precision": 0.3659,
+              "recall": 0.0495,
+              "support": 303
+            },
+            "Soybean": {
+              "f1": 0.6976,
+              "precision": 0.8952,
+              "recall": 0.5714,
+              "support": 329
+            },
+            "Wheat": {
+              "f1": 0.4747,
+              "precision": 0.488,
+              "recall": 0.4621,
+              "support": 132
+            }
+          },
+          "train_time_sec": 27.885,
+          "inference_time_sec": 0.003,
+          "samples_per_sec": 343839.5,
+          "masked_metrics": {
+            "accuracy": 0.3294,
+            "f1_macro": 0.2751,
+            "kappa": 0.234
+          }
+        },
+        "XGBoost": {
+          "accuracy": 0.26,
+          "f1_macro": 0.2395,
+          "kappa": 0.1645,
+          "best_params": {
+            "subsample": 0.7,
+            "n_estimators": 200,
+            "max_depth": 3,
+            "learning_rate": 0.1,
+            "colsample_bytree": 0.7
+          },
+          "per_class": {
+            "Alfalfa": {
+              "f1": 0.1622,
+              "precision": 0.0968,
+              "recall": 0.5,
+              "support": 72
+            },
+            "Beans": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 48
+            },
+            "Clover": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 52
+            },
+            "Corn": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 16
+            },
+            "Pasture": {
+              "f1": 0.9857,
+              "precision": 1.0,
+              "recall": 0.9718,
+              "support": 71
+            },
+            "Rapeseed": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 303
+            },
+            "Soybean": {
+              "f1": 0.386,
+              "precision": 0.5949,
+              "recall": 0.2857,
+              "support": 329
+            },
+            "Wheat": {
+              "f1": 0.3818,
+              "precision": 0.3059,
+              "recall": 0.5076,
+              "support": 132
+            }
+          },
+          "train_time_sec": 197.005,
+          "inference_time_sec": 0.0032,
+          "samples_per_sec": 316662.2,
+          "masked_metrics": {
+            "accuracy": 0.26,
+            "f1_macro": 0.2395,
+            "kappa": 0.1645
+          }
+        },
+        "KNN_k20": {
+          "accuracy": 0.2229,
+          "f1_macro": 0.1991,
+          "kappa": 0.0877,
+          "best_params": {
+            "weights": "distance",
+            "p": 1
+          },
+          "per_class": {
+            "Alfalfa": {
+              "f1": 0.0667,
+              "precision": 0.0402,
+              "recall": 0.1944,
+              "support": 72
+            },
+            "Beans": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 48
+            },
+            "Clover": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 52
+            },
+            "Corn": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 16
+            },
+            "Pasture": {
+              "f1": 0.9281,
+              "precision": 0.8659,
+              "recall": 1.0,
+              "support": 71
+            },
+            "Rapeseed": {
+              "f1": 0.0762,
+              "precision": 1.0,
+              "recall": 0.0396,
+              "support": 303
+            },
+            "Soybean": {
+              "f1": 0.2862,
+              "precision": 0.3307,
+              "recall": 0.2523,
+              "support": 329
+            },
+            "Wheat": {
+              "f1": 0.2353,
+              "precision": 0.1739,
+              "recall": 0.3636,
+              "support": 132
+            }
+          },
+          "train_time_sec": 7.344,
+          "inference_time_sec": 0.3214,
+          "samples_per_sec": 3183.0,
+          "masked_metrics": {
+            "accuracy": 0.2229,
+            "f1_macro": 0.1991,
+            "kappa": 0.0877
+          }
+        },
+        "CropMLP": {
+          "accuracy": 0.3656,
+          "f1_macro": 0.3189,
+          "kappa": 0.2638,
+          "best_val_f1": 0.5914,
+          "epochs_run": 100,
+          "train_time_sec": 10.07,
+          "raw_metrics": {
+            "accuracy": 0.3656,
+            "f1_macro": 0.3189,
+            "kappa": 0.2638
+          }
+        }
+      }
+    },
+    "prithvi_8cls_internal": {
+      "model_id": "prithvi_8cls_internal",
+      "embedding_dim": 768,
+      "num_train": 3141,
+      "num_test": 786,
+      "num_classes": 8,
+      "class_names": [
+        "Alfalfa",
+        "Beans",
+        "Clover",
+        "Corn",
+        "Pasture",
+        "Rapeseed",
+        "Soybean",
+        "Wheat"
+      ],
+      "classifiers": {
+        "LogisticRegression": {
+          "accuracy": 0.7468,
+          "f1_macro": 0.6883,
+          "kappa": 0.6719,
+          "best_params": {
+            "penalty": "l2",
+            "C": 10.0
+          },
+          "per_class": {
+            "Alfalfa": {
+              "f1": 0.8958,
+              "precision": 0.9847,
+              "recall": 0.8217,
+              "support": 314
+            },
+            "Beans": {
+              "f1": 0.4737,
+              "precision": 0.3396,
+              "recall": 0.7826,
+              "support": 23
+            },
+            "Clover": {
+              "f1": 0.5714,
+              "precision": 0.4,
+              "recall": 1.0,
+              "support": 4
+            },
+            "Corn": {
+              "f1": 0.7527,
+              "precision": 0.6863,
+              "recall": 0.8333,
+              "support": 42
+            },
+            "Pasture": {
+              "f1": 0.9014,
+              "precision": 0.8205,
+              "recall": 1.0,
+              "support": 32
+            },
+            "Rapeseed": {
+              "f1": 0.6095,
+              "precision": 0.4923,
+              "recall": 0.8,
+              "support": 40
+            },
+            "Soybean": {
+              "f1": 0.6667,
+              "precision": 0.6648,
+              "recall": 0.6685,
+              "support": 181
+            },
+            "Wheat": {
+              "f1": 0.635,
+              "precision": 0.7016,
+              "recall": 0.58,
+              "support": 150
+            }
+          },
+          "train_time_sec": 19.131,
+          "inference_time_sec": 0.0012,
+          "samples_per_sec": 662524.7,
+          "masked_metrics": {
+            "accuracy": 0.7468,
+            "f1_macro": 0.6883,
+            "kappa": 0.6719
+          }
+        },
+        "XGBoost": {
+          "accuracy": 0.9415,
+          "f1_macro": 0.91,
+          "kappa": 0.921,
+          "best_params": {
+            "subsample": 0.7,
+            "n_estimators": 100,
+            "max_depth": 7,
+            "learning_rate": 0.2,
+            "colsample_bytree": 1.0
+          },
+          "per_class": {
+            "Alfalfa": {
+              "f1": 0.9968,
+              "precision": 0.9968,
+              "recall": 0.9968,
+              "support": 314
+            },
+            "Beans": {
+              "f1": 0.7179,
+              "precision": 0.875,
+              "recall": 0.6087,
+              "support": 23
+            },
+            "Clover": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 4
+            },
+            "Corn": {
+              "f1": 0.9176,
+              "precision": 0.907,
+              "recall": 0.9286,
+              "support": 42
+            },
+            "Pasture": {
+              "f1": 0.9846,
+              "precision": 0.9697,
+              "recall": 1.0,
+              "support": 32
+            },
+            "Rapeseed": {
+              "f1": 0.8421,
+              "precision": 0.8889,
+              "recall": 0.8,
+              "support": 40
+            },
+            "Soybean": {
+              "f1": 0.9307,
+              "precision": 0.9333,
+              "recall": 0.9282,
+              "support": 181
+            },
+            "Wheat": {
+              "f1": 0.8903,
+              "precision": 0.8625,
+              "recall": 0.92,
+              "support": 150
+            }
+          },
+          "train_time_sec": 182.076,
+          "inference_time_sec": 0.0024,
+          "samples_per_sec": 329837.2,
+          "masked_metrics": {
+            "accuracy": 0.9415,
+            "f1_macro": 0.91,
+            "kappa": 0.921
+          }
+        },
+        "KNN_k20": {
+          "accuracy": 0.8766,
+          "f1_macro": 0.7819,
+          "kappa": 0.8325,
+          "best_params": {
+            "weights": "distance",
+            "p": 1
+          },
+          "per_class": {
+            "Alfalfa": {
+              "f1": 0.9777,
+              "precision": 0.9777,
+              "recall": 0.9777,
+              "support": 314
+            },
+            "Beans": {
+              "f1": 0.4138,
+              "precision": 1.0,
+              "recall": 0.2609,
+              "support": 23
+            },
+            "Clover": {
+              "f1": 0.7273,
+              "precision": 0.5714,
+              "recall": 1.0,
+              "support": 4
+            },
+            "Corn": {
+              "f1": 0.7826,
+              "precision": 1.0,
+              "recall": 0.6429,
+              "support": 42
+            },
+            "Pasture": {
+              "f1": 0.9412,
+              "precision": 0.8889,
+              "recall": 1.0,
+              "support": 32
+            },
+            "Rapeseed": {
+              "f1": 0.7714,
+              "precision": 0.9,
+              "recall": 0.675,
+              "support": 40
+            },
+            "Soybean": {
+              "f1": 0.8199,
+              "precision": 0.8222,
+              "recall": 0.8177,
+              "support": 181
+            },
+            "Wheat": {
+              "f1": 0.8214,
+              "precision": 0.7419,
+              "recall": 0.92,
+              "support": 150
+            }
+          },
+          "train_time_sec": 3.948,
+          "inference_time_sec": 0.2368,
+          "samples_per_sec": 3318.9,
+          "masked_metrics": {
+            "accuracy": 0.8766,
+            "f1_macro": 0.7819,
+            "kappa": 0.8325
+          }
+        },
+        "CropMLP": {
+          "accuracy": 0.584,
+          "f1_macro": 0.5137,
+          "kappa": 0.4639,
+          "best_val_f1": 0.6131,
+          "epochs_run": 68,
+          "train_time_sec": 4.79,
+          "raw_metrics": {
+            "accuracy": 0.584,
+            "f1_macro": 0.5137,
+            "kappa": 0.4639
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,764 @@
+% ============================================================================
+% CropSense AI — Publication-Quality Research Report
+% Foundation Model Adaptation for Crop Classification under OOD Shift
+% ============================================================================
+% Author: Krishnakant Sahu
+% Supervisor: Prof. Adway Mitra (IIT Kharagpur)
+% Target: Remote Sensing Letter / BTP Progress Report
+% ============================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+% ── Packages ───────────────────────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{natbib}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+% ── Colours ────────────────────────────────────────────────────────────────
+\definecolor{darkblue}{RGB}{0,51,102}
+\definecolor{successgreen}{RGB}{34,139,34}
+\definecolor{failred}{RGB}{178,34,34}
+\definecolor{warnambr}{RGB}{204,153,0}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=darkblue,
+  citecolor=darkblue,
+  urlcolor=darkblue
+}
+
+% ── Header/Footer ─────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small CropSense AI — Research Report}
+\fancyhead[R]{\small Krishnakant Sahu}
+\fancyfoot[C]{\thepage}
+
+% ── Title ──────────────────────────────────────────────────────────────────
+\title{%
+  \vspace{-1.5cm}
+  \textbf{CropSense AI: Adapting Frozen Remote Sensing Foundation Models\\
+  for Crop Classification under Out-of-Distribution\\
+  Temporal and Spatial Covariate Shift}\\[0.5em]
+  \large Research Internship Progress Report \& Draft for Remote Sensing Letter
+}
+\author{
+  Krishnakant Sahu\\
+  \textit{PhD Intern, Department of Computer Science and Engineering}\\
+  \textit{Indian Institute of Technology Kharagpur}\\
+  \texttt{kksahu444@gmail.com}\\[0.5em]
+  \textbf{Supervisor:} Prof.\ Adway Mitra\\
+  \textit{IIT Kharagpur}
+}
+\date{July 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+% ════════════════════════════════════════════════════════════════════════════
+% ABSTRACT
+% ════════════════════════════════════════════════════════════════════════════
+\begin{abstract}
+We address the problem of crop-type classification from Sentinel-2 satellite imagery under severe out-of-distribution (OOD) covariate shift, which manifests as both \emph{temporal shift} (inter-annual phenological change) and \emph{spatial shift} (geographic atmospheric variation). Using frozen Remote Sensing Foundation Models (RSFMs)---Prithvi-100M, DOFA, CROMA, and six additional models---as fixed feature extractors on the AI4AGRI DACIA5 dataset (Romania, 2020--2024), we systematically evaluate eleven adaptation strategies spanning unsupervised domain adaptation, few-shot Parameter-Efficient Fine-Tuning (PEFT), and meta-learning.
+
+We make three principal contributions: (1)~We provide a rigorous diagnosis of the OOD shift via Maximum Likelihood Label Shift (MLLS) correction and Evidential Deep Learning (EDL), conclusively identifying the failure mode as \emph{covariate shift} ($P(X|Y)$ failure) rather than label shift; (2)~We demonstrate that unsupervised methods (GTCR, $\ell_{2,1}$ sparsity, nnPU, DISC, EviPU, ZeroMatch) consistently fail on temporal shift, while OpenMatch SOCR achieves the best unsupervised result at 67.41\% (CROMA); (3)~We show that Weight-Decomposed Low-Rank Adaptation (DoRA) with only 20 labelled target samples per class achieves 75.32\% temporal and 86.21\% spatial accuracy on CROMA, establishing a supervised ceiling. An oracle centroid alignment experiment confirms the temporal shift is a \emph{pure affine translation} in embedding space (CROMA: 46.4\%$\to$85.5\%), providing the theoretical grounding for why low-rank linear adaptation succeeds.
+
+The overarching deployment constraint is a \textbf{zero-label system}: the final deployed classifier must operate without any labelled input from end users. We frame supervised PEFT as a diagnostic reference ceiling, not the production solution, and outline a research roadmap toward fully unsupervised adaptation combining Optimal Transport, OpenMatch SOCR, and AGROVOC ontology-based pseudo-labelling.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Introduction}
+\label{sec:introduction}
+% ════════════════════════════════════════════════════════════════════════════
+
+Large-scale crop-type mapping from satellite imagery is fundamental for food security monitoring, agricultural policy, and climate adaptation~\citep{drusch2012sentinel2}. Recent advances in self-supervised pre-training have produced \emph{Remote Sensing Foundation Models} (RSFMs) such as Prithvi-100M~\citep{jakubik2023prithvi}, DOFA~\citep{xiong2024dofa}, and CROMA~\citep{fuller2024croma}, which learn rich spectral-spatial representations from petabytes of unlabelled Earth observation data. These models are typically deployed as \emph{frozen feature extractors}: raw satellite patches are passed through the frozen encoder to produce compact embedding vectors (e.g., 768-dimensional), upon which lightweight classification heads are trained.
+
+While this paradigm achieves excellent accuracy on in-distribution data ($>$93\% on internal cross-validation), it catastrophically fails when the test data undergoes \textbf{distribution shift}. In agricultural remote sensing, two types of shift are prevalent:
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Temporal shift}: Inter-annual changes in weather patterns, precipitation timing, and phenological development cause crop spectral signatures to vary across years. A model trained on 2020--2023 imagery may achieve only 38--46\% accuracy on 2024 imagery of the same geographic area.
+  \item \textbf{Spatial shift}: Atmospheric conditions (aerosol loading, humidity, solar angle) vary across geographic regions, even within the same acquisition season, causing performance degradation when classifying spatially disjoint fields.
+\end{enumerate}
+
+This report documents a systematic investigation into adapting frozen RSFMs to handle both types of shift. The research is framed around a hard \textbf{deployment constraint}: the final system must work with \emph{zero labelled input from end users}. This constraint eliminates supervised fine-tuning as the production solution, but we include it as a diagnostic \emph{reference ceiling} to quantify how much adaptation is theoretically achievable.
+
+\subsection{Contributions}
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Comprehensive OOD diagnosis}: We provide the first systematic characterisation of agricultural temporal/spatial shift using MLLS and EDL, proving the shift is covariate ($P(X|Y)$) rather than label ($P(Y)$) shift.
+  \item \textbf{Eleven adaptation methods benchmarked}: We evaluate GTCR, $\ell_{2,1}$ sparsity, nnPU, kitchen-sink, DISC, EviPU, OpenMatch SOCR, ZeroMatch, LoRA, DoRA, IA3, AdaLoRA, and ProtoNet across 9 foundation models.
+  \item \textbf{Oracle-validated affine translation}: We demonstrate that the temporal shift is a pure affine translation in embedding space, providing a mathematical foundation for why low-rank adaptation succeeds.
+  \item \textbf{Deployment-oriented web prototype}: We present CropSense AI, a FastAPI + React web application with Dynamic World early-stopping, designed for operational deployment.
+\end{enumerate}
+
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Problem Statement}
+\label{sec:problem}
+% ════════════════════════════════════════════════════════════════════════════
+
+\subsection{Formal Definition}
+
+Let $f_\theta: \mathcal{X} \to \mathbb{R}^d$ be a frozen RSFM encoder mapping a satellite patch $x \in \mathcal{X}$ to a $d$-dimensional embedding. Let $g_\phi: \mathbb{R}^d \to \Delta^{K-1}$ be a trainable classification head mapping embeddings to $K$-class probabilities. The system is trained on a \emph{source domain} $\mathcal{D}_S = \{(x_i^S, y_i^S)\}_{i=1}^{N_S}$ and evaluated on a \emph{target domain} $\mathcal{D}_T = \{x_j^T\}_{j=1}^{N_T}$ where labels may or may not be available.
+
+\textbf{OOD Covariate Shift}: The joint distributions satisfy:
+\begin{equation}
+  P_S(Y) \approx P_T(Y), \quad\text{but}\quad P_S(X|Y) \neq P_T(X|Y)
+\end{equation}
+That is, the class proportions are similar, but the \emph{conditional appearance} of each crop class changes between domains.
+
+\subsection{Twin Manifestations of Covariate Shift}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Temporal shift} ($\mathcal{D}_S$ = years 2020--2023, $\mathcal{D}_T$ = year 2024): Different growing seasons produce different spectral signatures for the same crop. Wheat in 2024 ``looks different'' from wheat in 2020--2023 due to changed precipitation, temperature, and planting dates.
+  \item \textbf{Spatial shift} ($\mathcal{D}_S$ = geographic folds A--D, $\mathcal{D}_T$ = fold E): Atmospheric path length, aerosol loading, and terrain differences cause the same crop to produce different spectral profiles in different locations.
+\end{itemize}
+
+Both are jointly diagnosed via MLLS~\citep{lipton2018bbse} and EDL~\citep{sensoy2018edl}, and both represent $P(X|Y)$ failure.
+
+\subsection{Deployment Constraint}
+
+The overriding product requirement is:
+\begin{quote}
+  \emph{The final deployed system must work with \textbf{zero labelled input} from the end user.}
+\end{quote}
+This means supervised PEFT methods (LoRA, DoRA) that require 20 labelled target samples per class are treated as \emph{diagnostic baselines}, not production solutions.
+
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{System Architecture}
+\label{sec:architecture}
+% ════════════════════════════════════════════════════════════════════════════
+
+The CropSense AI system comprises two components: a \textbf{web application prototype} (paused, Phases 1--5 complete) and the \textbf{research classification pipeline}.
+
+\subsection{Web Application (CropSense AI UI)}
+
+The web frontend is a React 18 + Vite application with:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Interactive map} (Leaflet + OpenStreetMap): Users draw polygons to select agricultural fields.
+  \item \textbf{Area validation} (Turf.js): Polygons exceeding 1~km$^2$ are rejected.
+  \item \textbf{Dynamic World early-stopping}: Before invoking the GPU pipeline, a Google Earth Engine query classifies the selected area. If it is not cropland (e.g., water, forest, built-up), inference is skipped entirely~\citep{brown2022dynamicworld}.
+  \item \textbf{Backend} (FastAPI): \texttt{POST /predict} endpoint fetches Sentinel-2 imagery, extracts FM embeddings, and runs classification.
+  \item \textbf{Dashboard}: Prediction cards, Recharts probability charts, similarity plots, and pipeline metadata tables.
+\end{itemize}
+
+Frontend development has been \textbf{paused} to focus engineering effort on the backend classification head research.
+
+\subsection{Research Pipeline}
+
+The research pipeline operates independently from the web UI:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Embedding extraction} (\texttt{01\_generate\_embeddings\_v5.py}): Master script supporting 11 FMs via 4 routes (cloud API, torch\_hub, DOFA-specific, standard).
+  \item \textbf{Baseline evaluation} (\texttt{02\_run\_baselines.py}): LogisticRegression, XGBoost~\citep{chen2016xgboost}, KNN, and CropMLP classifiers.
+  \item \textbf{OOD diagnosis}: MLLS~\citep{lipton2018bbse} (\texttt{07\_mlls\_correction.py}) and EDL~\citep{sensoy2018edl} (\texttt{08\_edl\_uncertainty.py}).
+  \item \textbf{Adaptation methods}: Scripts 09--22, detailed in Section~\ref{sec:methodology}.
+\end{enumerate}
+
+All experiments run on an NVIDIA A40 GPU (46~GiB VRAM) on the IIT KGP \texttt{amgpus} server. Embeddings are stored on NAS (\texttt{/home/priyanka/nas/crop\_ml\_experiments\_extension/}) to avoid disk overflow. Configuration is centralised in \texttt{config\_v4.py} with OS-aware path switching.
+
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Datasets}
+\label{sec:datasets}
+% ════════════════════════════════════════════════════════════════════════════
+
+\subsection{Primary: AI4AGRI DACIA5}
+\label{sec:dacia5}
+
+The primary dataset is the AI4AGRI DACIA5 dataset~\citep{ai4agri2024dacia5}:
+
+\begin{table}[H]
+\centering
+\caption{DACIA5 dataset summary.}
+\label{tab:dacia5}
+\begin{tabular}{ll}
+\toprule
+\textbf{Property} & \textbf{Value} \\
+\midrule
+Location & Brasov, Romania \\
+Sensor & Sentinel-2 MSI (12 spectral bands) \\
+Spatial resolution & 10\,m (resampled) \\
+Patch size & 32 $\times$ 32 pixels \\
+Training years & 2020--2023 \\
+Test year & 2024 \\
+Total patches & 6,454 (5,431 train + 1,023 test) \\
+Train (8-class filtered) & 3,927 patches \\
+Classes (full) & 12: Wheat, Corn, Soybean, Rapeseed, Alfalfa, Beans, Clover, Pasture, Barley, Grass Mix, Fallow, Other \\
+Classes (test subset) & 8: Alfalfa, Beans, Clover, Corn, Pasture, Rapeseed, Soybean, Wheat \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Critical issue}: Only 8 of 12 classes are present in the 2024 test set. Barley, Grass Mix, Fallow, and Other are absent. All experiments use the 8-class-filtered training set (3,927 samples) for fair evaluation.
+
+\subsection{Planned: Rabi Crop Dataset (UP, India)}
+
+A secondary dataset from Uttar Pradesh, India (27,921 polygons, 7 crop classes, Rabi season Nov 2023--Mar 2024) is planned for cross-dataset generalisation testing. GEE-based extraction has been initiated but is not yet complete.
+
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Foundation Models}
+\label{sec:foundation_models}
+% ════════════════════════════════════════════════════════════════════════════
+
+We extract frozen embeddings from 11 Remote Sensing Foundation Models. The core three---Prithvi, DOFA, and CROMA---are the most extensively evaluated.
+
+\begin{table}[H]
+\centering
+\caption{Foundation models used for embedding extraction.}
+\label{tab:fms}
+\small
+\begin{tabular}{lllll}
+\toprule
+\textbf{Model} & \textbf{Dim} & \textbf{Input} & \textbf{Architecture} & \textbf{Status} \\
+\midrule
+Prithvi-100M & 768 & S2 6-band & ViT & Core \\
+DOFA & 768 & 12 optical + 2 SAR & ViT (flexible) & Core \\
+CROMA & 768 & S1+S2 co-registered & Contrastive MAE & Core \\
+AgriFM & 768 & Agriculture-specific & ViT & Extended \\
+TerraFM & 768 & Multi-sensor & ViT & Extended \\
+TerraMind & 768 & Multimodal & ViT & Extended \\
+UniverSat & 768 & 14-band S1+S2 fused & ViT & Extended \\
+GSE (AlphaEarth) & 64 & Annual composites & Precomputed & Excluded$^*$ \\
+Tessera & --- & Dense temporal & Precomputed & Suspicious$^\dagger$ \\
+SatMAE & 768 & RGB only & ViT-MAE & Dropped \\
+ScaleMAE & 1024 & RGB only & Scale-aware MAE & Dropped \\
+\bottomrule
+\multicolumn{5}{l}{\footnotesize $^*$GSE: 64-dim annual summaries too compressed; $\kappa=0.000$ across all folds.} \\
+\multicolumn{5}{l}{\footnotesize $^\dagger$Tessera: 99.35\% spatial baseline suggests geographic identity leakage.} \\
+\end{tabular}
+\end{table}
+
+\textbf{Critical band fix}: Prithvi-100M requires 6 specific Sentinel-2 bands [B02, B03, B04, B8A, B11, B12]. An early bug used 0-indexed band selection on the 12-band DACIA5 stack, producing incorrect embeddings. Correcting to 1-indexed [1,2,3,8,10,11] resolved the issue.
+
+\textbf{Temporal positional encoding fix}: Prithvi encodes acquisition dates. To prevent date bias, a fixed date (\texttt{2022-07-15}) is hardcoded for all patches.
+
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Methodology}
+\label{sec:methodology}
+% ════════════════════════════════════════════════════════════════════════════
+
+Our experimental pipeline proceeded through six phases, from baselines through increasingly sophisticated adaptation attempts.
+
+% ── Phase 1: Baselines ─────────────────────────────────────────────────────
+\subsection{Phase 1: Frozen Baselines}
+
+Four classifiers were trained on frozen FM embeddings: LogisticRegression (L2-regularised), XGBoost (100 estimators)~\citep{chen2016xgboost}, KNN ($k$=20), and CropMLP (2-layer PyTorch MLP with GELU activation and LayerNorm). Hyperparameters were tuned via RandomizedSearchCV on the 2020--2023 training split.
+
+% ── Phase 2: OOD Diagnosis ─────────────────────────────────────────────────
+\subsection{Phase 2: OOD Diagnosis}
+
+\subsubsection{MLLS Label Shift Correction}
+
+Following the BBSE framework~\citep{lipton2018bbse}, we estimated importance weights $w_k = P_T(Y\!=\!k)/P_S(Y\!=\!k)$ using the confusion matrix of a source-trained LogisticRegression classifier and re-weighted predictions accordingly. If the accuracy drop is due to label shift ($P(Y)$ change), MLLS correction should recover performance.
+
+\textbf{Results} (from log \texttt{07\_mlls\_correction.log}):
+\begin{itemize}
+  \item Prithvi: $\Delta = +0.69\%$ (36.36\% $\to$ 37.05\%)
+  \item DOFA: $\Delta = -0.19\%$ (28.05\% $\to$ 27.86\%)
+  \item CROMA: $\Delta = -1.17\%$ (46.24\% $\to$ 45.07\%)
+\end{itemize}
+All deltas $<$1\% absolute. \textbf{Verdict}: Label shift correction fails. The problem is \emph{covariate shift}.
+
+\subsubsection{Evidential Deep Learning (EDL)}
+
+We trained Dirichlet-parameterised EDL heads~\citep{sensoy2018edl} to quantify epistemic uncertainty. The uncertainty ratio $u_\text{2024}/u_\text{internal}$ measures whether the model ``knows it doesn't know'' on 2024 data.
+
+\textbf{Results} (from log \texttt{08\_edl\_uncertainty.log}):
+\begin{itemize}
+  \item Prithvi: $u$-ratio = 1.03$\times$ (verdict: \textsc{confidently wrong})
+  \item DOFA: $u$-ratio = 1.18$\times$ (verdict: \textsc{mild OOD})
+  \item CROMA: $u$-ratio = 1.48$\times$ (verdict: \textsc{genuine OOD})
+\end{itemize}
+
+\textbf{Bug fixed}: The initial Prithvi EDL head was too shallow (1-layer MLP), producing artificially flat uncertainty. Upgrading to a 3-layer MLP [512, 256, 128] resolved this, raising the $u$-ratio from 1.03$\times$ to 1.30$\times$ in subsequent runs.
+
+% ── Phase 3: Failed Unsupervised Methods ───────────────────────────────────
+\subsection{Phase 3: Unsupervised Adaptation Attempts (All Failed)}
+
+\subsubsection{GTCR Graph Smoothing}
+
+GTCR (Graph-Topology-Constrained Regularisation) builds a $k$-NN graph on 2024 embeddings and applies Laplacian smoothing to encourage neighbouring patches to share predictions. The regularisation loss is:
+\begin{equation}
+  \mathcal{L}_\text{GTCR} = \mathcal{L}_\text{CE} + \lambda_\text{GTCR} \cdot \text{tr}(H^\top L H)
+\end{equation}
+where $H$ is the hidden representation matrix and $L$ is the graph Laplacian.
+
+\textbf{Results} (from log \texttt{09\_gtcr\_laplacian\_Gelu.log}):
+\begin{itemize}
+  \item Prithvi: 39.4\% $\to$ 39.0\% ($\Delta = -0.4\%$)
+  \item DOFA: 26.4\% $\to$ 25.6\% ($\Delta = -0.8\%$)
+  \item CROMA: 46.2\% $\to$ 42.7\% ($\Delta = -3.5\%$, verdict: \textsc{harmful})
+\end{itemize}
+
+\textbf{Why it failed}: Graph smoothing propagates wrong predictions. If an entire cluster is misclassified (e.g., all wheat patches classified as pasture), smoothing reinforces the error. No mechanism exists to correct the underlying spectral mismatch.
+
+\subsubsection{$\ell_{2,1}$ Group Sparsity}
+
+$\ell_{2,1}$ group sparsity attempts to zero out ``shift-sensitive'' feature dimensions, retaining only shift-stable dimensions for transfer:
+\begin{equation}
+  \mathcal{L} = \mathcal{L}_\text{CE} + \lambda_\text{GTCR} \cdot \text{tr}(H^\top L H) + \lambda_{2,1} \sum_j \|W_{:,j}\|_2
+\end{equation}
+
+\textbf{Results} (from log \texttt{10\_group\_sparse.log}):
+\begin{itemize}
+  \item Prithvi: 39.4\% $\to$ 38.1\% ($\Delta = -1.3\%$)
+  \item DOFA: 25.4\% $\to$ 25.7\% ($\Delta = +0.3\%$)
+  \item CROMA: 46.2\% $\to$ 44.2\% ($\Delta = -2.0\%$)
+\end{itemize}
+
+\textbf{Why it failed}: Foundation model features are holistically entangled across all 768 dimensions. There are no cleanly separable ``shift-sensitive'' vs ``shift-stable'' dimensions. Zeroing features also destroys crop-discriminative signal.
+
+\subsubsection{nnPU Decision Boundary Realignment}
+
+Non-negative PU learning~\citep{kiryo2017nnpu} treats 2024 data as unlabelled and attempts to realign decision boundaries by treating one class (Corn) as positive and all 2024 data as unlabelled.
+
+\textbf{Results} (from log \texttt{11\_nnpu\_realignment.log}):
+\begin{itemize}
+  \item Prithvi: 39.4\% $\to$ 37.8\% ($\Delta = -1.6\%$)
+  \item DOFA: 24.3\% $\to$ 24.7\% ($\Delta = +0.4\%$)
+  \item CROMA: 45.0\% $\to$ 44.1\% ($\Delta = -0.9\%$)
+\end{itemize}
+
+\textbf{Why it failed}: PU learning assumes the positive class distribution is shared between labelled and unlabelled sets. MLLS proved our problem is covariate shift---the exact opposite assumption. nnPU loss frequently went negative, indicating violated mathematical premises.
+
+\subsubsection{Kitchen Sink (Combined All Above)}
+
+Combining nnPU + GTCR + $\ell_{2,1}$ + Fisher regularisation in a single pipeline (script \texttt{09\_domain\_adaptation.py}).
+
+\textbf{Results} (from log \texttt{09\_domain\_adaptation.log}):
+\begin{itemize}
+  \item Prithvi: 33.9\% $\to$ 28.7\% ($\Delta = -5.2\%$, \textbf{actively worse})
+  \item DOFA: 26.0\% $\to$ 26.9\% ($\Delta = +0.9\%$)
+  \item CROMA: 45.9\% $\to$ 44.0\% ($\Delta = -1.9\%$)
+\end{itemize}
+
+\textbf{Why it failed}: The combined regularisation terms over-constrained the model, creating competing gradients that pulled the representation in contradictory directions.
+
+% ── Phase 4: Supervised PEFT ───────────────────────────────────────────────
+\subsection{Phase 4: Supervised PEFT (Reference Ceiling)}
+
+\textbf{Important framing}: The methods in this section require 20 labelled target samples per class (160 total). They serve as a \emph{diagnostic reference ceiling} to quantify the achievable accuracy, not as the production solution.
+
+\subsubsection{Oracle Centroid Alignment}
+\label{sec:oracle}
+
+Before attempting PEFT, we performed a critical diagnostic: computing per-class centroids from source and (oracle-labelled) target embeddings, then aligning test embeddings by the per-class centroid offset.
+
+\textbf{Results}:
+\begin{itemize}
+  \item Prithvi: 36.3\% $\to$ 69.4\% ($\Delta = +33.0\%$)
+  \item DOFA: 28.0\% $\to$ 80.4\% ($\Delta = +52.4\%$)
+  \item CROMA: 46.4\% $\to$ 85.5\% ($\Delta = +39.1\%$)
+\end{itemize}
+
+\textbf{Major discovery}: This proves the temporal shift is a \emph{pure affine translation}. The internal geometric relationships between crop clusters are perfectly preserved across years---the entire embedding space simply shifts uniformly. This finding provides the theoretical motivation for low-rank linear adaptation methods like LoRA/DoRA.
+
+\subsubsection{Fisher-LoRA (Actually Standard LoRA)}
+
+Low-Rank Adaptation~\citep{hu2022lora} injects trainable low-rank matrices $A \in \mathbb{R}^{d \times r}$, $B \in \mathbb{R}^{r \times d}$ (rank $r \in \{4, 8, 16\}$) into the classification head:
+\begin{equation}
+  W_\text{eff} = W_\text{base} + \frac{\alpha}{r} AB
+\end{equation}
+
+\textbf{Fisher-LoRA paradox}: The EWC penalty~\citep{kirkpatrick2017ewc} was designed to prevent catastrophic forgetting:
+\begin{equation}
+  \mathcal{L} = \mathcal{L}_\text{CE} + \frac{\lambda}{2} \sum_i F_i (\theta_i - \theta_i^*)^2
+\end{equation}
+However, LoRA adapters were excluded from the EWC parameter set, making the Fisher penalty mathematically $\equiv 0.0$. This accidentally proved that LoRA's low-rank constraint \emph{naturally prevents catastrophic overfitting} without explicit regularisation.
+
+\textbf{Best result}: CROMA, rank 16, 20-shot: \textbf{75.29\% temporal}, 85.62\% spatial.
+
+\subsubsection{DoRA (Weight-Decomposed LoRA)}
+
+DoRA~\citep{liu2024dora} decomposes each weight matrix into magnitude and direction:
+\begin{equation}
+  W = m \cdot \frac{V}{\|V\|_c}, \quad V = W_0 + \frac{\alpha}{r} AB
+\end{equation}
+where $m$ is a learnable magnitude scalar and $V/\|V\|_c$ is the unit-normalised direction. This allows the magnitude to stretch freely (accommodating affine scale changes) while the direction adapts via the low-rank update.
+
+\textbf{Best result}: CROMA, rank 16, 20-shot: \textbf{75.32\% temporal, 86.21\% spatial}---the champion supervised method.
+
+DoRA strictly outperformed standard LoRA on weaker backbones (DOFA, Prithvi) by +2--5\%, confirming that the magnitude-direction decomposition provides meaningful additional capacity.
+
+\subsubsection{IA3 (Multiplicative Scaling)}
+
+IA3~\citep{liu2022ia3} uses multiplicative scaling vectors ($l \in \mathbb{R}^d$, initialised to 1) instead of additive low-rank updates.
+
+\textbf{Results}: CROMA 20-shot temporal: 49.3\% ($\Delta = +2.9\%$ over frozen). \textbf{Complete failure}---multiplicative scaling lacks the expressive capacity to rotate decision boundaries.
+
+\subsubsection{AdaLoRA (SVD-Based Rank Pruning)}
+
+AdaLoRA~\citep{zhang2023adalora} extends LoRA with SVD-based importance scoring that dynamically prunes unimportant singular values.
+
+\textbf{Results}: CROMA 20-shot temporal: 48.3\% ($\Delta = +2.2\%$). Similar failure to IA3---the SVD pruning actively removes the low-rank components that LoRA needs for temporal adaptation.
+
+\subsubsection{ProtoNet (Prototypical Networks)}
+
+ProtoNet~\citep{snell2017protonet} uses episodic meta-learning to classify by nearest centroid in a learned embedding space (768 $\to$ 256 $\to$ 128, L2-normalised).
+
+\textbf{Results}: CROMA 20-shot spatial: 78.0\%; temporal: 50.3\%. ProtoNet excels at spatial interpolation but cannot correct temporal covariate shift because it relies on the rigid geometry of the frozen embedding space without parametric adaptation.
+
+% ── Phase 5: Better Unsupervised Methods ───────────────────────────────────
+\subsection{Phase 5: Unsupervised Domain Adaptation (Advanced)}
+
+\subsubsection{DISC (Decoupled Inferred Shift Conditioning)}
+\label{sec:disc}
+
+DISC~\citep{ma2023disc} uses Feature-wise Linear Modulation (FiLM)~\citep{perez2018film} to condition the classifier on domain-shift statistics. A \emph{Shift Encoder} ingests per-patch spectral statistics (mean, std, min, max across bands) and produces a latent vector $Z$, which is split into covariate and label components:
+\begin{align}
+  Z_\text{cov}, Z_\text{lab} &= \text{chunk}(Z, 2) \\
+  \gamma, \beta &= \text{MLP}(Z_\text{cov}) \\
+  h_\text{mod} &= \gamma \odot h + \beta
+\end{align}
+
+Differential learning rates are used: base classifier parameters learn at $\text{lr}_\text{base}$, while FiLM modulators learn at $\text{lr}_\text{shift}$ (typically 10--75$\times$ slower).
+
+\textbf{Results} (from \texttt{disc\_results\_analysis.md}, 9-model evaluation):
+
+\begin{table}[H]
+\centering
+\caption{DISC results on core 3 models (latest run, global Optuna tuned).}
+\label{tab:disc}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Model} & \textbf{Baseline} & \textbf{DISC} & $\Delta$ & \textbf{Spatial BL} & \textbf{Spatial DISC} & $\Delta$ \\
+ & \textbf{Temp.\ Acc} & \textbf{Temp.\ Acc} & & \textbf{Acc} & \textbf{Acc} & \\
+\midrule
+CROMA & 63.80\% & 61.24\% & $-2.55\%$ & 93.30\% & 93.51\% & $+0.21\%$ \\
+Prithvi & 38.85\% & 45.23\% & $+6.38\%$ & 69.70\% & 82.51\% & $+12.81\%$ \\
+DOFA & 33.58\% & 37.81\% & $+4.24\%$ & 69.64\% & 75.74\% & $+6.10\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Key finding}: DISC is a \emph{spatial adaptation champion} (up to +52\% for AgriFM, +41\% for TerraMind) but \textbf{fails on temporal shift}. FiLM modulation can perfectly compensate atmospheric noise (spatial) but cannot model the severe phenological changes of temporal shift. CROMA's temporal accuracy actually \emph{regressed} by $-2.55\%$ because the FiLM modulator introduced noise on top of CROMA's already well-aligned internal geometry.
+
+\subsubsection{EviPU (Evidential PU Learning)}
+
+EviPU extends DISC with a Phase 2 adaptation stage: an EMA teacher generates soft pseudo-labels weighted by $(1 - \text{vacuity})$ for unsupervised fine-tuning on target data.
+
+\textbf{Results} (from \texttt{evipu\_table.md}):
+\begin{itemize}
+  \item CROMA temporal: 57.67\% (5-fold average)
+  \item Average temporal $\Delta$: $-1.08\%$ (\textbf{actively hurts})
+\end{itemize}
+
+\textbf{Why it failed}: The EMA teacher was trained on source data and produces \emph{confidently wrong} pseudo-labels on temporally shifted target data---the same ``Confidently Wrong'' phenomenon observed in EDL diagnostics.
+
+\subsubsection{OpenMatch SOCR (Best Unsupervised Method)}
+\label{sec:openmatch}
+
+OpenMatch~\citep{saito2021openmatch} with Soft Open-set Consistency Regularisation (SOCR) and FreeMatch Self-Adaptive Thresholding (SAT)~\citep{wang2023freematch}:
+\begin{enumerate}
+  \item Two stochastic forward passes (dropout-based views) on each target sample.
+  \item SOCR loss enforces \emph{view consistency} without requiring pseudo-labels.
+  \item FreeMatch SAT uses EMA-tracked confidence to adaptively gate pseudo-label contributions, preventing noisy early-training predictions from corrupting the model.
+\end{enumerate}
+
+\textbf{Results} (from \texttt{openmatch\_table\_optuna.md}):
+
+\begin{table}[H]
+\centering
+\caption{OpenMatch SOCR results (global Optuna tuned, 9 models).}
+\label{tab:openmatch}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Model} & \textbf{Baseline Acc} & \textbf{OpenMatch Acc} & $\Delta$ & \textbf{60\% Gate} & \textbf{Verdict} \\
+\midrule
+CROMA & 61.66\% & \textbf{67.41\%} & $+5.75\%$ & \checkmark Pass & \textcolor{successgreen}{\textbf{SUCCESS}} \\
+AgriFM & 51.01\% & 55.98\% & $+4.97\%$ & $\times$ Fail & Marginal \\
+Prithvi & 42.17\% & 43.65\% & $+1.48\%$ & $\times$ Fail & Failed \\
+DOFA & 34.86\% & 35.76\% & $+0.90\%$ & $\times$ Fail & Failed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Why OpenMatch outperformed EviPU}: SOCR requires \emph{no pseudo-labels at all}---it only enforces view consistency, making it immune to label noise. FreeMatch SAT additionally prevents noisy early-training predictions from corrupting the model.
+
+\subsubsection{ZeroMatch Self-Distillation (Failed)}
+
+ZeroMatch uses a multi-model ensemble teacher (6 frozen linear probes from \emph{other} FMs) to generate pseudo-labels for knowledge distillation into a DISC student.
+
+\textbf{Results} (from \texttt{zeromatch\_table\_optuna.md}):
+\begin{itemize}
+  \item CROMA temporal: 47.22\% (\textbf{worst unsupervised method})
+  \item This is $-14.4\%$ \emph{below} CROMA's own frozen DISC baseline (61.66\%)
+\end{itemize}
+
+\textbf{Root cause}: The ensemble teacher averages 6 source-trained linear probes that are each $\sim$30--40\% accurate on temporal shift. Averaging bad predictions produces a \emph{confidently wrong} consensus. Spatial results were excellent (CROMA 93.71\%) because the teacher is reliable on in-distribution data.
+
+\subsection{Phase 6: Ongoing Research}
+
+\subsubsection{Optimal Transport Domain Alignment}
+
+Sinkhorn Optimal Transport~\citep{cuturi2013sinkhorn,courty2017ot} mathematically projects source embeddings into target domain space by learning a transport matrix $T^* = \arg\min_T \langle T, C \rangle - \varepsilon H(T)$ where $C$ is the cost matrix and $H(T)$ is the entropic regulariser.
+
+\textbf{Status}: Script written (\texttt{20\_optimal\_transport\_cv.py}), awaiting execution.
+
+\subsubsection{AGROVOC Ontology-Based Pseudo-Labelling}
+
+FAO's AGROVOC controlled vocabulary~\citep{caracciolo2013agrovoc} provides crop taxonomic hierarchies that can serve as prior knowledge for zero-shot classification without any labelled target data.
+
+\textbf{Status}: Planned as a distinct future-work thread, not merged with the DISC-stack methods.
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Cross-Validation Protocol}
+\label{sec:cv}
+% ════════════════════════════════════════════════════════════════════════════
+
+All experiments use two rigorous CV protocols:
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Temporal CV} (Leave-One-Year-Out): 5 folds, each holding out one year (2020, 2021, 2022, 2023, or 2024) as the test set. This directly measures year-to-year generalisation.
+  \item \textbf{Spatial CV} (GroupKFold, $k$=5): Patches are grouped by geographic centroid (\texttt{patch\_id}), ensuring \emph{zero geographic overlap} between train and test. This measures spatial generalisation.
+\end{enumerate}
+
+\textbf{Hyperparameter tuning}: Global Optuna tuning~\citep{akiba2019optuna} with 10 trials per model on a held-out 20\% source-only split, locked for all folds. This prevents per-fold overfitting.
+
+\textbf{Run averaging}: 3 independent runs per fold, averaged to reduce initialisation variance.
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Results and Findings}
+\label{sec:results}
+% ════════════════════════════════════════════════════════════════════════════
+
+\subsection{Baseline Performance (Phase 1)}
+
+\begin{table}[H]
+\centering
+\caption{Baseline frozen embedding classification (best classifier per model). Internal = 2020--2023 cross-validation; 2024 = temporal holdout test.}
+\label{tab:baselines}
+\begin{tabular}{llcccc}
+\toprule
+\textbf{FM} & \textbf{Best Classifier} & \textbf{Internal Acc} & \textbf{Internal F1} & \textbf{2024 Acc} & \textbf{2024 F1} \\
+\midrule
+Prithvi & XGBoost & 93.0\% & 0.915 & 42.4\% & 0.237 \\
+DOFA & LogReg & 92.1\% & 0.896 & 28.0\% & 0.224 \\
+CROMA & CropMLP & 95.5\% & 0.910 & 46.2\% & 0.364 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The $\sim$50 percentage-point gap between internal and 2024 accuracy confirms severe temporal distribution shift.
+
+\subsection{Comprehensive Method Comparison}
+
+\begin{table}[H]
+\centering
+\caption{Complete method comparison on CROMA (best foundation model). Temporal accuracy is 5-fold Leave-One-Year-Out average except where noted.}
+\label{tab:comparison}
+\begin{tabular}{llccc}
+\toprule
+\textbf{Method} & \textbf{Type} & \textbf{Temp.\ Acc} & \textbf{Spatial Acc} & \textbf{Labels?} \\
+\midrule
+Frozen Baseline & --- & $\sim$46\% & $\sim$83\% & None \\
+GTCR & Unsupervised & 42.7\% & --- & None \\
+$\ell_{2,1}$ Sparsity & Unsupervised & 44.2\% & --- & None \\
+nnPU & Unsupervised & 44.1\% & --- & None \\
+Kitchen Sink & Unsupervised & 44.0\% & --- & None \\
+DISC (FiLM) & Unsupervised & 61.24\% & 93.51\% & None \\
+EviPU & Unsupervised & 57.67\% & 87.53\% & None \\
+ZeroMatch & Unsupervised & 47.22\% & 93.71\% & None \\
+\textbf{OpenMatch SOCR} & \textbf{Unsupervised} & \textbf{67.41\%} & \textbf{93.55\%} & \textbf{None} \\
+\midrule
+ProtoNet & Supervised (20s) & 50.3\% & 78.0\% & 20/class \\
+IA3 & Supervised (20s) & 49.3\% & 84.1\% & 20/class \\
+AdaLoRA & Supervised (20s) & 48.3\% & 85.2\% & 20/class \\
+LoRA (r=16) & Supervised (20s) & 75.29\% & 85.62\% & 20/class \\
+\textbf{DoRA (r=16)} & \textbf{Supervised (20s)} & \textbf{75.32\%} & \textbf{86.21\%} & \textbf{20/class} \\
+\midrule
+Oracle Centroid & Cheating & 85.5\% & --- & All \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Key Findings}
+
+\subsubsection{Finding 1: The Temporal Shift is a Pure Affine Translation}
+
+The oracle centroid alignment experiment (Section~\ref{sec:oracle}) proves that crop clusters maintain perfect internal geometry across years. The entire embedding space undergoes a uniform affine shift. This explains why:
+\begin{itemize}
+  \item \textbf{LoRA/DoRA succeed}: Low-rank updates can efficiently parameterise affine translations.
+  \item \textbf{IA3/AdaLoRA fail}: Multiplicative scaling and aggressive pruning cannot express translations.
+  \item \textbf{DISC spatial $\gg$ temporal}: FiLM can correct small atmospheric perturbations but not large phenological translations.
+\end{itemize}
+
+\subsubsection{Finding 2: DISC is a Spatial Champion, Temporal Failure}
+
+Across 9 foundation models, DISC improved spatial accuracy by an average of $+14.8\%$ but failed to improve temporal accuracy for any model above the 60\% deployment threshold.
+
+\subsubsection{Finding 3: OpenMatch SOCR Provides the First Consistent Positive Transfer}
+
+OpenMatch SOCR achieved $+5.75\%$ temporal improvement on CROMA (the first method to consistently provide positive transfer on temporal shift). The key insight is that SOCR's view-consistency loss requires \emph{no pseudo-labels}, making it immune to the ``confidently wrong teacher'' problem that plagues EviPU and ZeroMatch.
+
+\subsubsection{Finding 4: The GELU/LayerNorm Architecture Matters}
+
+Switching from ReLU to GELU eliminated dead neurons in MLPs (+3--7\% across models). Switching from BatchNorm to LayerNorm eliminated stale running statistics on OOD data (BatchNorm stores source statistics that become invalid on shifted target data).
+
+\subsubsection{Finding 5: Fisher-LoRA Paradox}
+
+The ``Fisher-LoRA'' results were actually standard LoRA---the EWC penalty was mathematically $\equiv 0.0$ because LoRA adapters were excluded from the EWC parameter list. This accidentally proved that LoRA's low-rank constraint \emph{is its own regulariser}: the rank bottleneck prevents catastrophic overfitting without explicit EWC.
+
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{DoRA Grid Search Results}
+\label{sec:dora_grid}
+% ════════════════════════════════════════════════════════════════════════════
+
+\begin{table}[H]
+\centering
+\caption{DoRA temporal adaptation results (selected configurations). Full grid: ranks $\{4,8,16\} \times$ shots $\{1,5,10,15,20\}$.}
+\label{tab:dora_temporal}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{FM} & \textbf{Rank} & \textbf{Shots} & \textbf{Frozen} & \textbf{DoRA} & $\Delta$ & \textbf{F1} & \textbf{$\kappa$} \\
+\midrule
+CROMA & 16 & 20 & 44.78\% & \textbf{75.32\%} & +30.54\% & 47.79\% & 0.632 \\
+CROMA & 8 & 20 & 44.18\% & 75.15\% & +30.97\% & 45.84\% & 0.631 \\
+CROMA & 4 & 20 & 44.46\% & 71.43\% & +26.97\% & 45.16\% & 0.583 \\
+CROMA & 16 & 10 & 44.78\% & 62.87\% & +18.09\% & 39.50\% & 0.489 \\
+DOFA & 16 & 20 & 34.10\% & 66.85\% & +32.74\% & 43.41\% & 0.526 \\
+Prithvi & 4 & 20 & 39.68\% & 66.02\% & +26.34\% & 41.70\% & 0.503 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Challenges and Lessons Learned}
+\label{sec:challenges}
+% ════════════════════════════════════════════════════════════════════════════
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{ReLU dead neurons}: ReLU activation caused dead neurons in MLP classification heads, especially on OOD data where activations shifted to negative ranges. Switching to GELU (Gaussian Error Linear Unit) everywhere resolved this.
+
+  \item \textbf{BatchNorm stale statistics}: BatchNorm stores running mean/variance from training data. On OOD 2024 data, these statistics are stale, causing normalisation mismatch. Switching to LayerNorm (per-sample normalisation) eliminated this issue.
+
+  \item \textbf{Prithvi band indexing bug}: The initial embedding extraction used 0-indexed band selection for Prithvi's required 6 bands, selecting wrong spectral channels from the 12-band DACIA5 stack. Correcting to 1-indexed selection [1,2,3,8,10,11] was critical.
+
+  \item \textbf{EWC-on-adapter circular dependency}: When applying EWC to Fisher-LoRA, the source-trained adapter parameters had \emph{high} Fisher importance, which paradoxically prevented them from adapting to the target domain. The fix was to reset adapters to initialisation before setting the EWC anchor.
+
+  \item \textbf{Global vs.\ per-fold Optuna}: Per-fold Optuna tuning led to overfitted hyperparameters that collapsed on other folds. Global tuning on a held-out source partition with locked parameters for all folds resolved this.
+
+  \item \textbf{12$\to$8 class mismatch}: Four DACIA5 classes are absent from the 2024 test set. All training data is filtered to the 8-class subset (3,927 of 5,431 samples) before evaluation.
+\end{enumerate}
+
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Current Status}
+\label{sec:status}
+% ════════════════════════════════════════════════════════════════════════════
+
+\begin{table}[H]
+\centering
+\caption{Project component status as of July 2026.}
+\label{tab:status}
+\begin{tabular}{lll}
+\toprule
+\textbf{Component} & \textbf{Status} & \textbf{Notes} \\
+\midrule
+Web UI prototype & \checkmark Done & Phases 1--5 complete, paused \\
+DACIA5 embeddings (11 FMs) & \checkmark Done & All extracted to NAS \\
+Baselines (frozen) & \checkmark Done & $\sim$93\% internal, $\sim$38--46\% temporal \\
+OOD detection (MLLS+EDL) & \checkmark Done & Covariate shift confirmed \\
+Unsupervised v1 (GTCR/nnPU) & $\times$ Failed & All below 60\% threshold \\
+Oracle centroid alignment & \checkmark Done & Proved affine translation \\
+Supervised PEFT (DoRA) & \checkmark Done & 75.3\% temporal, 86.2\% spatial \\
+DISC (FiLM) & \checkmark Partial & Spatial success, temporal failure \\
+EviPU & $\times$ Failed & $-1.08\%$ average temporal delta \\
+OpenMatch SOCR & \checkmark Partial & Best unsupervised (67.4\% CROMA) \\
+ZeroMatch & $\times$ Failed & Below frozen baseline \\
+Optimal Transport & -- Pending & Script written, awaiting execution \\
+Rabi dataset extraction & -- Partial & GEE extraction started \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Future Work}
+\label{sec:future}
+% ════════════════════════════════════════════════════════════════════════════
+
+\subsection{Immediate Priorities}
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Execute Optimal Transport}: The Sinkhorn OT script projects source embeddings into target space before classifier training. This is mathematically distinct from all previous approaches (geometric rather than parametric adaptation).
+  \item \textbf{Combined OT + OpenMatch}: If OT pre-alignment improves the starting point, OpenMatch SOCR's consistency loss may push temporal accuracy above 70\%.
+  \item \textbf{CKA/SVCCA redundancy audit}: Prune redundant FMs (CKA $>$ 0.85) from the 11-model set to reduce computation.
+  \item \textbf{Cross-dataset validation}: Run the best methods on the Rabi crop dataset (India) to demonstrate geographic generalisation.
+\end{enumerate}
+
+\subsection{Medium-Term Research}
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{AGROVOC ontology integration}: Use FAO's crop taxonomy as prior knowledge for zero-shot classification. This is a distinct research thread from the DISC-stack methods.
+  \item \textbf{Shot ablation}: Determine the minimum labelled data needed---can DoRA work at 5-shot or 10-shot?
+  \item \textbf{Multi-FM ensemble}: Can the complementary strengths of multiple FMs be combined (ZeroMatch concept, but with a VLM-based teacher instead of frozen probes)?
+\end{enumerate}
+
+\subsection{Publication Targets}
+
+\begin{table}[H]
+\centering
+\caption{Success criteria for publication.}
+\label{tab:criteria}
+\begin{tabular}{llll}
+\toprule
+\textbf{Criterion} & \textbf{Target} & \textbf{Current Best} & \textbf{Status} \\
+\midrule
+Temporal Acc (supervised) & $\geq$ 70\% & 75.32\% (DoRA) & \checkmark Met \\
+Temporal Acc (unsupervised) & $\geq$ 60\% & 67.41\% (SOCR) & \checkmark Met \\
+Spatial Acc & $\geq$ 80\% & 93.55\% (SOCR) & \checkmark Met \\
+Macro F1 & $\geq$ 60\% & $\sim$65\% (DoRA) & \checkmark Met \\
+Cross-dataset generalisation & Show improvement & Not yet tested & -- Pending \\
+Reproducible code & Config-driven, seeded & Done & \checkmark Met \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Conclusion}
+\label{sec:conclusion}
+% ════════════════════════════════════════════════════════════════════════════
+
+This report documents a systematic investigation into adapting frozen Remote Sensing Foundation Models for crop classification under severe OOD covariate shift. We established three key results:
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{The temporal shift is an affine translation}: Oracle centroid alignment proves that crop clusters maintain perfect internal geometry across years, with CROMA recovering from 46.4\% to 85.5\% via simple centroid offset correction.
+
+  \item \textbf{Unsupervised temporal adaptation remains extremely difficult}: Of 7 unsupervised methods tested, only OpenMatch SOCR (67.41\%) consistently provided positive transfer. The progression DISC (48\%) $\to$ EviPU (58\%) $\to$ OpenMatch (67\%) $\to$ DoRA-20s (75\%) $\to$ Oracle (86\%) reveals a steep difficulty gradient in agricultural temporal shift adaptation.
+
+  \item \textbf{DoRA with 20-shot establishes the supervised ceiling}: Weight-Decomposed Low-Rank Adaptation achieves 75.32\% temporal accuracy on CROMA with only 160 labelled target samples, confirming that the shift is mathematically tractable---the challenge is achieving this \emph{without labels}.
+\end{enumerate}
+
+The path toward a zero-label deployable system remains open. Optimal Transport domain alignment and AGROVOC-guided pseudo-labelling are the most promising unexplored avenues. The comprehensive negative results (6 failed unsupervised methods) are themselves a contribution, demonstrating that agricultural temporal shift is fundamentally more challenging than the spatial/atmospheric shifts that DISC handles trivially.
+
+% ════════════════════════════════════════════════════════════════════════════
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

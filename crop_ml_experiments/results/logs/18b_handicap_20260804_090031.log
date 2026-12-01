@@ -1,0 +1,24 @@
+2026-08-04 09:00:31 | INFO | Run ID: 20260804_090031 | Log: /home/priyanka/crop_ml_experiments/results/logs/18b_handicap_20260804_090031.log
+2026-08-04 09:00:31 | INFO | Analysing 5 result file(s) | CV: spatial
+2026-08-04 09:00:31 | INFO |   ensemble_results_mlp_pair_20260803_124655.json: dacia | 2 models | 5 folds | mean handicap 2.40 pt | mean TopK delta +8.50 pt
+2026-08-04 09:00:31 | INFO |   ensemble_results_mlp_trio_20260803_125131.json: dacia | 3 models | 5 folds | mean handicap 5.87 pt | mean TopK delta +13.21 pt
+2026-08-04 09:00:31 | INFO |   ensemble_results_mlp_quad_20260803_125901.json: dacia | 4 models | 5 folds | mean handicap 9.59 pt | mean TopK delta +13.21 pt
+2026-08-04 09:00:31 | INFO |   ensemble_results_top5mlp_20260803_121555.json: dacia | 5 models | 5 folds | mean handicap 18.60 pt | mean TopK delta -5.21 pt
+2026-08-04 09:00:31 | INFO |   ensemble_results_top5mlp_centroid_20260803_202539.json: dacia | 5 models | 5 folds | mean handicap 18.62 pt | mean TopK delta -4.79 pt
+2026-08-04 09:00:31 | WARNING | No predictions .npz found -- skipping error co-occurrence. Re-run 18_ensemble_fusion_cv.py with --save-preds to enable it.
+2026-08-04 09:00:31 | INFO | 
+====================================================================================================
+2026-08-04 09:00:31 | INFO | SPATIAL HANDICAP SUMMARY
+2026-08-04 09:00:31 | INFO | ====================================================================================================
+2026-08-04 09:00:31 | INFO | | Models                          | Folds | Handicap | TopK Δ   | Wins |
+2026-08-04 09:00:31 | INFO | |---------------------------------|-------|----------|----------|------|
+2026-08-04 09:00:31 | INFO | | prithv+dofa                     |     5 |    2.40p |   +8.50p | 5/5  |
+2026-08-04 09:00:31 | INFO | | univer+prithv+dofa              |     5 |    5.87p |  +13.21p | 5/5  |
+2026-08-04 09:00:31 | INFO | | univer+prithv+dofa+terraf       |     5 |    9.59p |  +13.21p | 5/5  |
+2026-08-04 09:00:31 | INFO | | croma+univer+prithv+dofa+terraf |     5 |   18.60p |   -5.21p | 0/5  |
+2026-08-04 09:00:31 | INFO | | croma+univer+prithv+dofa+terraf |     5 |   18.62p |   -4.79p | 0/5  |
+2026-08-04 09:00:31 | INFO | ====================================================================================================
+2026-08-04 09:00:31 | INFO | Saved markdown summary to /home/priyanka/crop_ml_experiments/results_tables/handicap_analysis_dacia_check_20260804_090031.md
+2026-08-04 09:00:31 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/handicap_vs_delta_TopK_dacia_check_20260804_090031.png
+2026-08-04 09:00:32 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/handicap_vs_delta_Weighted_dacia_check_20260804_090031.png
+2026-08-04 09:00:32 | INFO | Saved analysis to /home/priyanka/crop_ml_experiments/results/results_json/handicap_analysis_dacia_check_20260804_090031.json

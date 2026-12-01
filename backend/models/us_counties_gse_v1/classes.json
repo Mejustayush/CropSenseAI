@@ -1,0 +1,129 @@
+{
+  "classes": [
+    {
+      "index": 0,
+      "name": "Alfalfa",
+      "train_count": 2583
+    },
+    {
+      "index": 1,
+      "name": "Almonds",
+      "train_count": 3549
+    },
+    {
+      "index": 2,
+      "name": "Cherries",
+      "train_count": 350
+    },
+    {
+      "index": 3,
+      "name": "Citrus",
+      "train_count": 707
+    },
+    {
+      "index": 4,
+      "name": "Corn",
+      "train_count": 8911
+    },
+    {
+      "index": 5,
+      "name": "Cotton",
+      "train_count": 812
+    },
+    {
+      "index": 6,
+      "name": "Dbl Crop Triticale/Corn",
+      "train_count": 294
+    },
+    {
+      "index": 7,
+      "name": "Dbl Crop WinWht/Corn",
+      "train_count": 70
+    },
+    {
+      "index": 8,
+      "name": "Dbl Crop WinWht/Sorghum",
+      "train_count": 175
+    },
+    {
+      "index": 9,
+      "name": "Dbl Crop WinWht/Soybeans",
+      "train_count": 63
+    },
+    {
+      "index": 10,
+      "name": "Grapes",
+      "train_count": 2317
+    },
+    {
+      "index": 11,
+      "name": "Oats",
+      "train_count": 49
+    },
+    {
+      "index": 12,
+      "name": "Olives",
+      "train_count": 112
+    },
+    {
+      "index": 13,
+      "name": "Other Hay/Non Alfalfa",
+      "train_count": 581
+    },
+    {
+      "index": 14,
+      "name": "Other Tree Crops",
+      "train_count": 112
+    },
+    {
+      "index": 15,
+      "name": "Pecans",
+      "train_count": 252
+    },
+    {
+      "index": 16,
+      "name": "Pistachios",
+      "train_count": 1337
+    },
+    {
+      "index": 17,
+      "name": "Pomegranates",
+      "train_count": 259
+    },
+    {
+      "index": 18,
+      "name": "Rice",
+      "train_count": 826
+    },
+    {
+      "index": 19,
+      "name": "Sorghum",
+      "train_count": 2513
+    },
+    {
+      "index": 20,
+      "name": "Soybeans",
+      "train_count": 6048
+    },
+    {
+      "index": 21,
+      "name": "Tomatoes",
+      "train_count": 147
+    },
+    {
+      "index": 22,
+      "name": "Triticale",
+      "train_count": 588
+    },
+    {
+      "index": 23,
+      "name": "Walnuts",
+      "train_count": 539
+    },
+    {
+      "index": 24,
+      "name": "Winter Wheat",
+      "train_count": 4039
+    }
+  ]
+}

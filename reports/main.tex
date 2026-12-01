@@ -1,0 +1,240 @@
+%==============================================================================
+%  CropSense AI - Detailed Project Report
+%
+%  Internship report, 2 months, IIT Kharagpur
+%  Author  : Krishnkant Sahu
+%  Guides  : Prof. Adway Mitra (Centre for AI) and Dr. Priyanka (PhD scholar)
+%
+%  BUILD
+%    pdflatex main.tex && pdflatex main.tex     (twice, for the ToC and refs)
+%
+%  STRUCTURE
+%    Each chapter is a separate file under chapters/ so it can be written,
+%    reviewed and revised independently. The intent is that a journal or
+%    conference section can be lifted out of a chapter with minimal rewriting,
+%    so every chapter states its own protocol and carries its own tables.
+%
+%  CONVENTIONS USED THROUGHOUT
+%    \pending{...}   in-progress work; run launched or code ready, no number yet
+%    \retired{...}   a number that must not be quoted, with the reason
+%    \btp{...}       identified continuation work for the B.Tech project
+%    Every quantitative claim cites the results file that produced it.
+%==============================================================================
+\documentclass[11pt,a4paper,oneside]{report}
+
+%============================== packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks,breaklinks]{hyperref}
+\tcbuselibrary{breakable,skins}
+
+%============================== colours
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{warnbg}{HTML}{FFF4E5}
+\definecolor{warnln}{HTML}{B26A00}
+\definecolor{badbg}{HTML}{FDECEA}
+\definecolor{badln}{HTML}{A61B1B}
+\definecolor{goodbg}{HTML}{EAF5EA}
+\definecolor{goodln}{HTML}{1E6B33}
+\definecolor{btpbg}{HTML}{EEF1FA}
+\definecolor{btpln}{HTML}{2E4A9E}
+\definecolor{codebg}{HTML}{F6F8FA}
+
+%============================== headers
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small\itshape\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{accent}}
+  {\chaptertitlename\ \thechapter}{16pt}{\Huge}
+
+%============================== listings
+\lstdefinestyle{py}{
+  language=Python, basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{codebg}, keywordstyle=\color{accent}\bfseries,
+  commentstyle=\color{gray}\itshape, stringstyle=\color{goodln},
+  numbers=left, numberstyle=\tiny\color{gray}, numbersep=8pt,
+  frame=single, rulecolor=\color{gray!30}, breaklines=true,
+  showstringspaces=false, columns=fullflexible, xleftmargin=1.5em,
+}
+\lstdefinestyle{sh}{
+  basicstyle=\ttfamily\footnotesize, backgroundcolor=\color{codebg},
+  frame=single, rulecolor=\color{gray!30}, breaklines=true,
+  showstringspaces=false, columns=fullflexible, xleftmargin=0.5em,
+}
+\lstset{style=py}
+
+%============================== callouts
+% Work that is launched or coded but has no final number yet.
+\newtcolorbox{pendingbox}[1][]{
+  breakable, enhanced, colback=warnbg, colframe=warnln,
+  boxrule=0.5pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries\small, title={IN PROGRESS}, #1}
+
+% A number that is known-wrong. Always name the cause.
+\newtcolorbox{retiredbox}[1][]{
+  breakable, enhanced, colback=badbg, colframe=badln,
+  boxrule=0.5pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries\small, title={RETIRED - DO NOT QUOTE}, #1}
+
+% A result we stand behind.
+\newtcolorbox{findingbox}[1][]{
+  breakable, enhanced, colback=goodbg, colframe=goodln,
+  boxrule=0.5pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries\small, title={FINDING}, #1}
+
+% Continuation work for the B.Tech project.
+\newtcolorbox{btpbox}[1][]{
+  breakable, enhanced, colback=btpbg, colframe=btpln,
+  boxrule=0.5pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries\small, title={FUTURE WORK (BTP)}, #1}
+
+\newtcolorbox{lessonbox}[1][]{
+  breakable, enhanced, colback=gray!5, colframe=gray!55,
+  boxrule=0.5pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries\small, title={METHODOLOGICAL LESSON}, #1}
+
+%============================== macros
+\newcommand{\pending}[1]{\textcolor{warnln}{\textbf{[pending]}~#1}}
+\newcommand{\retired}[1]{\textcolor{badln}{\textbf{[retired]}~#1}}
+\newcommand{\btp}[1]{\textcolor{btpln}{\textbf{[BTP]}~#1}}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\srcref}[1]{{\footnotesize\textcolor{gray}{\textsf{source: \texttt{#1}}}}}
+\newcommand{\pct}[1]{#1\,\%}
+\newcommand{\pt}[1]{#1~pt}
+
+% Metric shorthands used in every results table.
+\newcommand{\OA}{\ensuremath{\mathrm{OA}}}
+\newcommand{\mF}{\ensuremath{F_1^{\text{macro}}}}
+\newcommand{\kap}{\ensuremath{\kappa}}
+
+%==============================================================================
+\begin{document}
+%==============================================================================
+
+%============================== title page
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\Large\scshape Indian Institute of Technology Kharagpur\par}
+{\large Department of Artificial Intelligence\par}
+\vspace{2.2cm}
+{\color{accent}\rule{\textwidth}{1.2pt}}\par
+\vspace{0.7cm}
+{\Huge\bfseries CropSense AI\par}
+\vspace{0.45cm}
+{\LARGE Remote-Sensing Foundation Models for\\[0.2cm]
+ Crop-Type Classification under Distribution Shift\par}
+\vspace{0.5cm}
+{\large\itshape Frozen benchmarks, representational complementarity,\\
+ ensemble fusion, and parameter-efficient few-shot adaptation\par}
+\vspace{0.6cm}
+{\color{accent}\rule{\textwidth}{1.2pt}}\par
+\vspace{1.6cm}
+{\large\bfseries Detailed Project Report\par}
+{\normalsize Summer Internship, June -- August 2026\par}
+\vspace{2.0cm}
+\begin{tabular}{r@{\hspace{1.2em}}l}
+\textbf{Submitted by} & Krishnkant Sahu \\[0.5em]
+\textbf{Supervisor}   & Prof.~Adway Mitra \\
+                      & Department of Artificial Intelligence, IIT Kharagpur \\[0.5em]
+\textbf{Co-supervisor}& Dr.~Priyanka Goyal \\
+                      & Department of Artificial Intelligence, IIT Kharagpur \\
+\end{tabular}
+\vfill
+{\small Compute: NVIDIA A40 (\texttt{amgpus}, 10.71.9.15) \quad$\cdot$\quad
+ Datasets: AI4AGRI DACIA5 (Romania) and UP~Rabi~2023--24 (India)\par}
+\vspace{0.4cm}
+{\small\itshape This report documents work in progress. Results still executing are marked
+ \textcolor{warnln}{\textbf{IN PROGRESS}}; numbers withdrawn during the internship are marked
+ \textcolor{badln}{\textbf{RETIRED}} together with the defect that invalidated them.\par}
+\vspace{0.6cm}
+{\small \today\par}
+\end{titlepage}
+
+%============================== front matter
+\pagenumbering{roman}
+
+\input{chapters/00_abstract}
+\input{chapters/00_declaration}
+
+\tableofcontents
+\listoftables
+\listoffigures
+
+\cleardoublepage
+\pagenumbering{arabic}
+
+%==============================================================================
+%  PART I - CONTEXT
+%==============================================================================
+\input{chapters/01_introduction}      % motivation, objectives, contributions, how to read
+\input{chapters/02_problem}           % formal problem, the two shifts, deployment constraint
+\input{chapters/03_datasets}          % DACIA5, UP Rabi, class inventories, the geometry defect
+\input{chapters/04_protocol}          % CV design, probes, metrics, seeds, what "honest" means
+
+%==============================================================================
+%  PART II - WHAT WAS MEASURED
+%==============================================================================
+\input{chapters/05_foundation_models} % the 12 backbones, band contracts, extraction routes
+\input{chapters/06_frozen_baselines}  % Method 1: frozen embeddings + probes, the probe lesson
+\input{chapters/07_ood_diagnosis}     % MLLS, EDL: is it label shift or covariate shift?
+
+%==============================================================================
+%  PART III - ADAPTATION
+%==============================================================================
+\input{chapters/08_unsupervised_uda}  % GTCR, L21, nnPU, DISC, EviPU, OpenMatch, ZeroMatch, OT
+\input{chapters/09_peft_fewshot}      % LoRA, DoRA, IA3, AdaLoRA, Fisher variants, the ablation
+\input{chapters/10_meta_learning}     % ProtoNet, and why metric methods cannot rotate boundaries
+
+%==============================================================================
+%  PART IV - MULTI-MODEL
+%==============================================================================
+\input{chapters/11_complementarity}   % CKA / SVCCA across both datasets
+\input{chapters/12_ensemble_fusion}   % Top-K, Weighted, SVE, Stacking, v2 methods
+\input{chapters/13_handicap_rule}     % the competence-handicap finding - main contribution
+
+%==============================================================================
+%  PART V - SYSTEM
+%==============================================================================
+\input{chapters/14_web_application}   % FastAPI + React + Leaflet, Dynamic World early stop
+
+%==============================================================================
+%  PART VI - REFLECTION
+%==============================================================================
+\input{chapters/15_corrections}       % every wrong conclusion, its cause, and the lesson
+\input{chapters/16_conclusions}        % what holds, what does not, what is claimable
+\input{chapters/17_future_work}       % pending work + BTP continuation roadmap
+
+%==============================================================================
+%  APPENDICES
+%==============================================================================
+\appendix
+\input{appendix/A_script_inventory}   % every script, purpose, status, entry point
+\input{appendix/B_full_tables}        % complete result tables, per run, with provenance
+\input{appendix/C_reproduction}       % exact commands, environments, seeds, server notes
+\input{appendix/D_register}           % the suspicious-findings register, verbatim
+\input{appendix/E_timeline}           % day-by-day development log, condensed
+
+\end{document}

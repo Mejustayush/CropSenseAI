@@ -1,0 +1,24 @@
+{
+  "model_id": "agrifieldnet_gse_v1",
+  "backbone": "alphaearth",
+  "embed_dim": 64,
+  "n_classes": 11,
+  "version": "1.0.0",
+  "placeholder": false,
+  "trained_on": "9382 AlphaEarth embeddings from agrifieldnet",
+  "protocol": "spatial GroupKFold, 5 folds, 0.1 deg cells",
+  "cv_scores": {
+    "accuracy": 0.5892,
+    "accuracy_std": 0.0275,
+    "kappa": 0.4131,
+    "macro_f1": 0.2375
+  },
+  "region_name": "AgriFieldNet, India",
+  "region_bbox": [
+    81.0816431689576,
+    18.911431576890543,
+    84.00328256208549,
+    28.362913032763746
+  ],
+  "priority": 8
+}

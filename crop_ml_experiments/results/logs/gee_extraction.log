@@ -1,0 +1,23 @@
+2026-06-24 04:51:53,671 | INFO | ============================================================
+2026-06-24 04:51:53,671 | INFO | 🚀 Starting GEE Extraction via rs-embed from Shapefile
+2026-06-24 04:51:53,671 | INFO | Shapefile: /home/priyanka/UP_cm/Rabi_gt_2024_cleaned.shp
+2026-06-24 04:51:53,671 | INFO | ============================================================
+2026-06-24 04:51:53,671 | INFO | Loading Shapefile...
+2026-06-24 04:51:53,893 | INFO | Total polygons found: 24695
+2026-06-24 04:51:53,894 | INFO | Loading PRITHVI model...
+2026-06-24 04:51:55,689 | INFO | HTTP Request: HEAD https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-100M-TL/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-06-24 04:51:55,690 | WARNING | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-06-24 04:51:55,728 | INFO | HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/ibm-nasa-geospatial/Prithvi-EO-2.0-100M-TL/2c84e383194986040f883cc43d7869002c425e1b/config.json "HTTP/1.1 200 OK"
+2026-06-24 04:51:58,532 | INFO | HTTP Request: HEAD https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-100M-TL/resolve/main/Prithvi_EO_V2_100M_TL.pt "HTTP/1.1 302 Found"
+2026-06-24 07:16:01,656 | WARNING | Failed at index 1493 (Lon: 80.01863488466141, Lat: 25.728104470036357): Failed to initialize GEE: module 'geemap' has no attribute 'ee_initialize'
+2026-06-24 08:48:34,737 | WARNING | Sleeping 0.54 seconds before retry 1 of 5 for request: POST https://earthengine.googleapis.com/v1/projects/89049957773/value:compute?prettyPrint=false&alt=json, after 503
+2026-06-24 13:14:39,604 | WARNING | Failed at index 5286 (Lon: 78.27567363464065, Lat: 29.202622730073788): Failed to initialize GEE: module 'geemap' has no attribute 'ee_initialize'
+2026-06-24 17:34:31,539 | WARNING | Sleeping 0.15 seconds before retry 1 of 5 for request: POST https://earthengine.googleapis.com/v1/projects/89049957773/value:compute?prettyPrint=false&alt=json, after 503
+2026-06-24 17:57:46,173 | WARNING | Sleeping 0.35 seconds before retry 1 of 5 for request: POST https://earthengine.googleapis.com/v1/projects/89049957773/value:compute?prettyPrint=false&alt=json, after 502
+2026-06-25 01:42:05,112 | WARNING | Sleeping 1.18 seconds before retry 1 of 5 for request: POST https://earthengine.googleapis.com/v1/projects/89049957773/value:compute?prettyPrint=false&alt=json, after 500
+2026-06-25 07:34:19,949 | INFO | Refreshing credentials due to a 401 response. Attempt 1/2.
+2026-06-25 07:34:20,482 | WARNING | Failed at index 16831 (Lon: 82.90328733314396, Lat: 26.677357000025573): Failed to initialize GEE: module 'geemap' has no attribute 'ee_initialize'
+2026-06-25 07:34:20,806 | WARNING | Failed at index 16832 (Lon: 82.90333599995648, Lat: 26.6760733332178): Failed to initialize GEE: module 'geemap' has no attribute 'ee_initialize'
+2026-06-25 07:34:21,092 | WARNING | Failed at index 16833 (Lon: 82.89630133353977, Lat: 26.683415000002295): Failed to initialize GEE: module 'geemap' has no attribute 'ee_initialize'
+2026-06-25 08:05:49,897 | INFO | Extraction complete! Successfully processed: 16829
+2026-06-25 08:05:49,899 | INFO | Failed: 7866

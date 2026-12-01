@@ -1,0 +1,1242 @@
+{
+  "crop_ml_experiments/01_gee_shapefile_extraction.py": {
+    "mtime": 1783029673.6304135,
+    "ast_hash": "ec0f27fef379bb6227ceb799840370b6",
+    "semantic_hash": "ec0f27fef379bb6227ceb799840370b6"
+  },
+  "crop_ml_experiments/01_generate_embeddings_v3.py": {
+    "mtime": 1782841278.2538054,
+    "ast_hash": "9b1427c3661c0e4f70b58eb06013555c",
+    "semantic_hash": "9b1427c3661c0e4f70b58eb06013555c"
+  },
+  "crop_ml_experiments/01_generate_embeddings_v4.py": {
+    "mtime": 1782162376.3080776,
+    "ast_hash": "5e5d0f4d7868e786d5b1af79c593ced1",
+    "semantic_hash": "5e5d0f4d7868e786d5b1af79c593ced1"
+  },
+  "crop_ml_experiments/01_generate_embeddings_v5.py": {
+    "mtime": 1784263215.6062334,
+    "ast_hash": "177c249da4cafebe04dac5e6c364a3ec",
+    "semantic_hash": "177c249da4cafebe04dac5e6c364a3ec"
+  },
+  "crop_ml_experiments/01b_generate_precomputed_embeddings.py": {
+    "mtime": 1782679804.5019157,
+    "ast_hash": "5d95335545c5698da312f41fb7076917",
+    "semantic_hash": "5d95335545c5698da312f41fb7076917"
+  },
+  "crop_ml_experiments/01c_generate_universat_embeddings.py": {
+    "mtime": 1782682871.8258612,
+    "ast_hash": "69d5f41936c079fbefb73f170785c541",
+    "semantic_hash": "69d5f41936c079fbefb73f170785c541"
+  },
+  "crop_ml_experiments/02_run_baselines_v4.py": {
+    "mtime": 1783539907.9253604,
+    "ast_hash": "72b80dcfe23e02d0b116054dec388e00",
+    "semantic_hash": "72b80dcfe23e02d0b116054dec388e00"
+  },
+  "crop_ml_experiments/03_finetune_prithvi_lora.py": {
+    "mtime": 1781810213.6804867,
+    "ast_hash": "b752148b85365ff6317708f84f99d5ec",
+    "semantic_hash": "b752148b85365ff6317708f84f99d5ec"
+  },
+  "crop_ml_experiments/concat_chunks.py": {
+    "mtime": 1782849839.4458406,
+    "ast_hash": "d310c2840cc58778c4e15dc8a3e2d996",
+    "semantic_hash": "d310c2840cc58778c4e15dc8a3e2d996"
+  },
+  "crop_ml_experiments/config_v4.py": {
+    "mtime": 1784263215.6081452,
+    "ast_hash": "431b3d960bc6e76eae49879e875e2eca",
+    "semantic_hash": "431b3d960bc6e76eae49879e875e2eca"
+  },
+  "crop_ml_experiments/embeddings/class_names.json": {
+    "mtime": 1782820992.306073,
+    "ast_hash": "50cdbec132c15cf4dba3fb61f73f58e1",
+    "semantic_hash": "50cdbec132c15cf4dba3fb61f73f58e1"
+  },
+  "crop_ml_experiments/embeddings/metadata_v4.json": {
+    "mtime": 1782820992.5324242,
+    "ast_hash": "3a6af84711f941b30f5449cbdd475fc8",
+    "semantic_hash": "3a6af84711f941b30f5449cbdd475fc8"
+  },
+  "crop_ml_experiments/not_using/01_generate_embeddings.py": {
+    "mtime": 1782230594.9651754,
+    "ast_hash": "379b0bb2a65aa045ff5b15c36af544fa",
+    "semantic_hash": "379b0bb2a65aa045ff5b15c36af544fa"
+  },
+  "crop_ml_experiments/not_using/01_generate_embeddings_v2.py": {
+    "mtime": 1782230594.965872,
+    "ast_hash": "0655c12511bdae858d35d35fc023dfe1",
+    "semantic_hash": "0655c12511bdae858d35d35fc023dfe1"
+  },
+  "crop_ml_experiments/not_using/01_generate_embeddings_v3.py": {
+    "mtime": 1782230594.965872,
+    "ast_hash": "7eb89508a117e9302fbaca6ae5b9e786",
+    "semantic_hash": "7eb89508a117e9302fbaca6ae5b9e786"
+  },
+  "crop_ml_experiments/not_using/02_run_baselines.py": {
+    "mtime": 1783539907.931656,
+    "ast_hash": "01516a8ecf0f9c7c9cabd6a80334a8ac",
+    "semantic_hash": "01516a8ecf0f9c7c9cabd6a80334a8ac"
+  },
+  "crop_ml_experiments/not_using/02_run_baselines_v2.py": {
+    "mtime": 1783539907.93547,
+    "ast_hash": "99204589d96119ab079bb1c8b6fd1e39",
+    "semantic_hash": "99204589d96119ab079bb1c8b6fd1e39"
+  },
+  "crop_ml_experiments/not_using/02_run_baselines_v3.py": {
+    "mtime": 1783539907.9391375,
+    "ast_hash": "401a707e9a8c88880a14d0e5bd49c868",
+    "semantic_hash": "401a707e9a8c88880a14d0e5bd49c868"
+  },
+  "crop_ml_experiments/not_using/10_disc_domain_adapt_old.py": {
+    "mtime": 1783539907.94059,
+    "ast_hash": "6eadad1d99ffbdb465ee268f27a367c4",
+    "semantic_hash": "6eadad1d99ffbdb465ee268f27a367c4"
+  },
+  "crop_ml_experiments/not_using/12_fisher_lora_backup.py": {
+    "mtime": 1783539907.9430406,
+    "ast_hash": "8033f28b46bf7c4cbd604d3dc6f034e1",
+    "semantic_hash": "8033f28b46bf7c4cbd604d3dc6f034e1"
+  },
+  "crop_ml_experiments/not_using/13_fisher_lora_grid_cv_backup.py": {
+    "mtime": 1783539907.9443874,
+    "ast_hash": "b02c72e341c8f26c4695a13c63a3312e",
+    "semantic_hash": "b02c72e341c8f26c4695a13c63a3312e"
+  },
+  "crop_ml_experiments/not_using/17_dora_cv_backup.py": {
+    "mtime": 1783539907.9453835,
+    "ast_hash": "5125e8c1e6c5d80f16f96f4951d92127",
+    "semantic_hash": "5125e8c1e6c5d80f16f96f4951d92127"
+  },
+  "crop_ml_experiments/not_using/cdse_fetcher.py": {
+    "mtime": 1782230594.9712696,
+    "ast_hash": "f744f41676edbeca137b18bdda3e4952",
+    "semantic_hash": "f744f41676edbeca137b18bdda3e4952"
+  },
+  "crop_ml_experiments/not_using/config.py": {
+    "mtime": 1782230594.9712696,
+    "ast_hash": "8aec06a9563735635973d48504639d31",
+    "semantic_hash": "8aec06a9563735635973d48504639d31"
+  },
+  "crop_ml_experiments/not_using/config_v2.py": {
+    "mtime": 1782230594.9712696,
+    "ast_hash": "008e478034175686963c4dac1fa702a6",
+    "semantic_hash": "008e478034175686963c4dac1fa702a6"
+  },
+  "crop_ml_experiments/not_using/config_v3.py": {
+    "mtime": 1782230594.9728713,
+    "ast_hash": "b15ce1498d2e4f79119c4d0fa422e8b0",
+    "semantic_hash": "b15ce1498d2e4f79119c4d0fa422e8b0"
+  },
+  "crop_ml_experiments/not_using/test_dataset.py": {
+    "mtime": 1782230594.9728713,
+    "ast_hash": "4a0ecf21882b0d14595f8e78c88dc3a7",
+    "semantic_hash": "4a0ecf21882b0d14595f8e78c88dc3a7"
+  },
+  "crop_ml_experiments/not_using/test_mask_properties.py": {
+    "mtime": 1782230594.9728713,
+    "ast_hash": "d0ce07b851a2156b334e4f86fd75b090",
+    "semantic_hash": "d0ce07b851a2156b334e4f86fd75b090"
+  },
+  "crop_ml_experiments/process_json.py": {
+    "mtime": 1783627415.3705747,
+    "ast_hash": "5f2493477919803c3a88aae983b38a87",
+    "semantic_hash": "5f2493477919803c3a88aae983b38a87"
+  },
+  "crop_ml_experiments/results/adalora_grid_cv_results_multi_full_grid_20260625_103206.json": {
+    "mtime": 1783367991.8451383,
+    "ast_hash": "0342345dfeba00b5fcb9742db5c952a5",
+    "semantic_hash": "0342345dfeba00b5fcb9742db5c952a5"
+  },
+  "crop_ml_experiments/results/baseline_results_v4_croma_mask_grid.json": {
+    "mtime": 1783367991.8684576,
+    "ast_hash": "d6a95967e3a2fdba9bf45137e9bb8daa",
+    "semantic_hash": "d6a95967e3a2fdba9bf45137e9bb8daa"
+  },
+  "crop_ml_experiments/results/baseline_results_v4_croma_pooled.json": {
+    "mtime": 1783367991.8924432,
+    "ast_hash": "ab013b4f641cef2d2ed9457f0c23655e",
+    "semantic_hash": "ab013b4f641cef2d2ed9457f0c23655e"
+  },
+  "crop_ml_experiments/results/baseline_results_v4_prithvi_mask_grid.json": {
+    "mtime": 1783367991.9077075,
+    "ast_hash": "8344ad2ff0cfda99c96f193bbd51b03c",
+    "semantic_hash": "8344ad2ff0cfda99c96f193bbd51b03c"
+  },
+  "crop_ml_experiments/results/cka_svcca_audit_20260702_115729.json": {
+    "mtime": 1783367991.9246054,
+    "ast_hash": "c0cc081f12e139679765830ce5877dd5",
+    "semantic_hash": "c0cc081f12e139679765830ce5877dd5"
+  },
+  "crop_ml_experiments/results/cka_svcca_audit_latest.json": {
+    "mtime": 1783367991.94485,
+    "ast_hash": "c0cc081f12e139679765830ce5877dd5",
+    "semantic_hash": "c0cc081f12e139679765830ce5877dd5"
+  },
+  "crop_ml_experiments/results/disc_cv_results_disc_cv_03-07-2026_10-41-42.json": {
+    "mtime": 1783367991.967706,
+    "ast_hash": "cd4665ab114438b41c2ac40e1ee27065",
+    "semantic_hash": "cd4665ab114438b41c2ac40e1ee27065"
+  },
+  "crop_ml_experiments/results/disc_cv_results_disc_cv_20260629_111340.json": {
+    "mtime": 1783367991.981249,
+    "ast_hash": "27f34c6b8c26763aa54bddd44902f0da",
+    "semantic_hash": "27f34c6b8c26763aa54bddd44902f0da"
+  },
+  "crop_ml_experiments/results/disc_cv_results_disc_cv_20260630_065056.json": {
+    "mtime": 1783367991.9940236,
+    "ast_hash": "a8d2a0e892fa89197777c5a540fcea6e",
+    "semantic_hash": "a8d2a0e892fa89197777c5a540fcea6e"
+  },
+  "crop_ml_experiments/results/disc_cv_results_disc_cv_20260630_191823.json": {
+    "mtime": 1783367992.009738,
+    "ast_hash": "c2a032fb8977e0d36d8b27d50588c811",
+    "semantic_hash": "c2a032fb8977e0d36d8b27d50588c811"
+  },
+  "crop_ml_experiments/results/disc_cv_results_disc_cv_20260701_062634.json": {
+    "mtime": 1783367992.0277956,
+    "ast_hash": "451175c688758e84e0eb6f622e724a3a",
+    "semantic_hash": "451175c688758e84e0eb6f622e724a3a"
+  },
+  "crop_ml_experiments/results/disc_domain_adapt_results.json": {
+    "mtime": 1783367992.0452273,
+    "ast_hash": "a4494a420dec6735a3453b9df178fa42",
+    "semantic_hash": "a4494a420dec6735a3453b9df178fa42"
+  },
+  "crop_ml_experiments/results/disc_edl_nnpu_20260701_110923.json": {
+    "mtime": 1783367992.0609064,
+    "ast_hash": "b805192a6df084964c0f8007899cad66",
+    "semantic_hash": "b805192a6df084964c0f8007899cad66"
+  },
+  "crop_ml_experiments/results/disc_edl_nnpu_20260701_111212.json": {
+    "mtime": 1783367992.0780659,
+    "ast_hash": "a3e69713f294e1e8840679b268eb6271",
+    "semantic_hash": "a3e69713f294e1e8840679b268eb6271"
+  },
+  "crop_ml_experiments/results/disc_edl_nnpu_20260702_085456.json": {
+    "mtime": 1783367992.0915723,
+    "ast_hash": "f764b31a658b1e20b45a009e064b9470",
+    "semantic_hash": "f764b31a658b1e20b45a009e064b9470"
+  },
+  "crop_ml_experiments/results/disc_edl_nnpu_20260702_085847.json": {
+    "mtime": 1783367992.1047919,
+    "ast_hash": "f417781dd1882bff3b470303f078025b",
+    "semantic_hash": "f417781dd1882bff3b470303f078025b"
+  },
+  "crop_ml_experiments/results/disc_edl_nnpu_20260702_103011.json": {
+    "mtime": 1783367992.1191611,
+    "ast_hash": "9af16859ae9e1b3c3f9af950e96623d9",
+    "semantic_hash": "9af16859ae9e1b3c3f9af950e96623d9"
+  },
+  "crop_ml_experiments/results/dora_grid_cv_results_multi_dora_grid_20260629_071724.json": {
+    "mtime": 1783367992.133335,
+    "ast_hash": "99914b932bd37a50b983c5e7c90ae93b",
+    "semantic_hash": "99914b932bd37a50b983c5e7c90ae93b"
+  },
+  "crop_ml_experiments/results/dora_grid_cv_results_multi_dora_grid_20260629_072115.json": {
+    "mtime": 1783367992.1489422,
+    "ast_hash": "99914b932bd37a50b983c5e7c90ae93b",
+    "semantic_hash": "99914b932bd37a50b983c5e7c90ae93b"
+  },
+  "crop_ml_experiments/results/dora_grid_cv_results_multi_dora_grid_20260629_072254.json": {
+    "mtime": 1783367992.1641204,
+    "ast_hash": "99914b932bd37a50b983c5e7c90ae93b",
+    "semantic_hash": "99914b932bd37a50b983c5e7c90ae93b"
+  },
+  "crop_ml_experiments/results/dora_grid_cv_results_multi_dora_grid_20260629_072702.json": {
+    "mtime": 1783367992.1764123,
+    "ast_hash": "99914b932bd37a50b983c5e7c90ae93b",
+    "semantic_hash": "99914b932bd37a50b983c5e7c90ae93b"
+  },
+  "crop_ml_experiments/results/dora_grid_cv_results_multi_dora_grid_20260629_073537.json": {
+    "mtime": 1783367992.1946137,
+    "ast_hash": "99914b932bd37a50b983c5e7c90ae93b",
+    "semantic_hash": "99914b932bd37a50b983c5e7c90ae93b"
+  },
+  "crop_ml_experiments/results/dora_grid_cv_results_multi_dora_grid_20260629_074416.json": {
+    "mtime": 1783367992.2065885,
+    "ast_hash": "99914b932bd37a50b983c5e7c90ae93b",
+    "semantic_hash": "99914b932bd37a50b983c5e7c90ae93b"
+  },
+  "crop_ml_experiments/results/dora_grid_cv_results_multi_dora_grid_20260629_074720.json": {
+    "mtime": 1783367992.2234902,
+    "ast_hash": "99914b932bd37a50b983c5e7c90ae93b",
+    "semantic_hash": "99914b932bd37a50b983c5e7c90ae93b"
+  },
+  "crop_ml_experiments/results/dora_grid_cv_results_multi_dora_grid_20260629_074801.json": {
+    "mtime": 1783367992.236213,
+    "ast_hash": "99914b932bd37a50b983c5e7c90ae93b",
+    "semantic_hash": "99914b932bd37a50b983c5e7c90ae93b"
+  },
+  "crop_ml_experiments/results/dora_grid_cv_results_multi_dora_grid_20260629_075655.json": {
+    "mtime": 1783367992.2520504,
+    "ast_hash": "99914b932bd37a50b983c5e7c90ae93b",
+    "semantic_hash": "99914b932bd37a50b983c5e7c90ae93b"
+  },
+  "crop_ml_experiments/results/dora_grid_cv_results_multi_dora_grid_20260629_085020.json": {
+    "mtime": 1783367992.292905,
+    "ast_hash": "79acb0cb021726eea38ad2fb584c018a",
+    "semantic_hash": "79acb0cb021726eea38ad2fb584c018a"
+  },
+  "crop_ml_experiments/results/edl_uncertainty_results_prithvi_odd.json": {
+    "mtime": 1783367992.3074994,
+    "ast_hash": "5e2dd5fea30e900cdd0ab4d93fd8d1e5",
+    "semantic_hash": "5e2dd5fea30e900cdd0ab4d93fd8d1e5"
+  },
+  "crop_ml_experiments/results/evipu_20260703_093046.json": {
+    "mtime": 1783368001.9618118,
+    "ast_hash": "09613c5ea6cc59186de78397e3e38e30",
+    "semantic_hash": "09613c5ea6cc59186de78397e3e38e30"
+  },
+  "crop_ml_experiments/results/fisher_dora_cv_results_multi_fisher_dora_20260630_090233.json": {
+    "mtime": 1783368001.9936242,
+    "ast_hash": "affe9121555571130f9e62eaa0ca833b",
+    "semantic_hash": "affe9121555571130f9e62eaa0ca833b"
+  },
+  "crop_ml_experiments/results/fisher_lora_results.json": {
+    "mtime": 1783368002.009135,
+    "ast_hash": "dd278de610d0abeec2cb8f3cdc9a4ea8",
+    "semantic_hash": "dd278de610d0abeec2cb8f3cdc9a4ea8"
+  },
+  "crop_ml_experiments/results/fisher_lora_results_rank4_full_20260623_063108.json": {
+    "mtime": 1783368002.0284684,
+    "ast_hash": "23f4d82030089d10f1f5c9e2c2f59bb7",
+    "semantic_hash": "23f4d82030089d10f1f5c9e2c2f59bb7"
+  },
+  "crop_ml_experiments/results/grid_cv_results_dofa_full_grid_20260623_084658.json": {
+    "mtime": 1783368002.0475173,
+    "ast_hash": "f244b8f1d2966ea3fe8e77b8dda03954",
+    "semantic_hash": "f244b8f1d2966ea3fe8e77b8dda03954"
+  },
+  "crop_ml_experiments/results/grid_cv_results_multi_full_grid_20260623_101809.json": {
+    "mtime": 1783368002.088017,
+    "ast_hash": "87005e4b145823f05bea1ad1d597688f",
+    "semantic_hash": "87005e4b145823f05bea1ad1d597688f"
+  },
+  "crop_ml_experiments/results/grid_cv_results_multi_full_grid_20260624_085353.json": {
+    "mtime": 1783368002.2206738,
+    "ast_hash": "8a7d830fb7559f170d8c24c747b2f501",
+    "semantic_hash": "8a7d830fb7559f170d8c24c747b2f501"
+  },
+  "crop_ml_experiments/results/group_sparse_results.json": {
+    "mtime": 1783368002.2410197,
+    "ast_hash": "2ceab51168f36240fc68de968ddc7fbf",
+    "semantic_hash": "2ceab51168f36240fc68de968ddc7fbf"
+  },
+  "crop_ml_experiments/results/group_sparse_results_failed.json": {
+    "mtime": 1783368002.2566078,
+    "ast_hash": "14b816c6075376dee2a5e4dfe5007aa4",
+    "semantic_hash": "14b816c6075376dee2a5e4dfe5007aa4"
+  },
+  "crop_ml_experiments/results/gtcr_laplacian_results_without_centroid.json": {
+    "mtime": 1783368002.2777336,
+    "ast_hash": "739835a0d12b8ef3b240695bd3fedfb6",
+    "semantic_hash": "739835a0d12b8ef3b240695bd3fedfb6"
+  },
+  "crop_ml_experiments/results/mlls_correction_results_odd.json": {
+    "mtime": 1783368003.5919628,
+    "ast_hash": "a4899219ff4235a7875d61fac5db1927",
+    "semantic_hash": "a4899219ff4235a7875d61fac5db1927"
+  },
+  "crop_ml_experiments/results/nnpu_realignment_results.json": {
+    "mtime": 1783368003.6074317,
+    "ast_hash": "114544eceb3f2d91e9b6cedfc15183b4",
+    "semantic_hash": "114544eceb3f2d91e9b6cedfc15183b4"
+  },
+  "crop_ml_experiments/results/protonet_cv_results_20260624_085010.json": {
+    "mtime": 1783368020.746269,
+    "ast_hash": "ddec3bd47d7ee038fbc05f22364a63ad",
+    "semantic_hash": "ddec3bd47d7ee038fbc05f22364a63ad"
+  },
+  "crop_ml_experiments/results/results_json/adalora_grid_cv_results_multi_full_grid_20260625_103206.json": {
+    "mtime": 1785255215.334234,
+    "ast_hash": "0342345dfeba00b5fcb9742db5c952a5",
+    "semantic_hash": "0342345dfeba00b5fcb9742db5c952a5"
+  },
+  "crop_ml_experiments/results/results_json/baseline_results.json": {
+    "mtime": 1781893511.3986335,
+    "ast_hash": "3c21dac4807de0ff05439a4b03d15389",
+    "semantic_hash": "3c21dac4807de0ff05439a4b03d15389"
+  },
+  "crop_ml_experiments/results/results_json/baseline_results_FIXED.json": {
+    "mtime": 1781893511.401993,
+    "ast_hash": "eda6040ab51e6113454c03affeab4490",
+    "semantic_hash": "eda6040ab51e6113454c03affeab4490"
+  },
+  "crop_ml_experiments/results/results_json/baseline_results_grid.json": {
+    "mtime": 1781893511.4070883,
+    "ast_hash": "b60258e73cf9daa793d116fda0b8c5d7",
+    "semantic_hash": "b60258e73cf9daa793d116fda0b8c5d7"
+  },
+  "crop_ml_experiments/results/results_json/baseline_results_masked_mean.json": {
+    "mtime": 1781893511.4094656,
+    "ast_hash": "13380992c12e93c0881300c13a78a09a",
+    "semantic_hash": "13380992c12e93c0881300c13a78a09a"
+  },
+  "crop_ml_experiments/results/results_json/baseline_results_v4.json": {
+    "mtime": 1781863987.7301648,
+    "ast_hash": "8344ad2ff0cfda99c96f193bbd51b03c",
+    "semantic_hash": "8344ad2ff0cfda99c96f193bbd51b03c"
+  },
+  "crop_ml_experiments/results/results_json/baseline_results_v4_croma_mask_grid.json": {
+    "mtime": 1785255215.2837214,
+    "ast_hash": "d6a95967e3a2fdba9bf45137e9bb8daa",
+    "semantic_hash": "d6a95967e3a2fdba9bf45137e9bb8daa"
+  },
+  "crop_ml_experiments/results/results_json/baseline_results_v4_croma_pooled.json": {
+    "mtime": 1785255215.267539,
+    "ast_hash": "ab013b4f641cef2d2ed9457f0c23655e",
+    "semantic_hash": "ab013b4f641cef2d2ed9457f0c23655e"
+  },
+  "crop_ml_experiments/results/results_json/baseline_results_v4_pooled.json": {
+    "mtime": 1781863987.7469733,
+    "ast_hash": "8344ad2ff0cfda99c96f193bbd51b03c",
+    "semantic_hash": "8344ad2ff0cfda99c96f193bbd51b03c"
+  },
+  "crop_ml_experiments/results/results_json/baseline_results_v4_prithvi_mask_grid.json": {
+    "mtime": 1785255215.2506833,
+    "ast_hash": "8344ad2ff0cfda99c96f193bbd51b03c",
+    "semantic_hash": "8344ad2ff0cfda99c96f193bbd51b03c"
+  },
+  "crop_ml_experiments/results/results_json/cka_svcca_audit_20260702_115729.json": {
+    "mtime": 1785255215.2172031,
+    "ast_hash": "c0cc081f12e139679765830ce5877dd5",
+    "semantic_hash": "c0cc081f12e139679765830ce5877dd5"
+  },
+  "crop_ml_experiments/results/results_json/cka_svcca_audit_20260702_172547.json": {
+    "mtime": 1783029673.6411836,
+    "ast_hash": "1a4b3a018a44d3c7874682817921279a",
+    "semantic_hash": "1a4b3a018a44d3c7874682817921279a"
+  },
+  "crop_ml_experiments/results/results_json/cka_svcca_audit_20260709_210646.json": {
+    "mtime": 1785255215.9333134,
+    "ast_hash": "c9faaa2c5dfcaf4490083a35e38d6824",
+    "semantic_hash": "c9faaa2c5dfcaf4490083a35e38d6824"
+  },
+  "crop_ml_experiments/results/results_json/cka_svcca_audit_20260709_222357.json": {
+    "mtime": 1785255215.9503155,
+    "ast_hash": "19f598988db3aeda28f1ccdb656f5d79",
+    "semantic_hash": "19f598988db3aeda28f1ccdb656f5d79"
+  },
+  "crop_ml_experiments/results/results_json/cka_svcca_audit_latest.json": {
+    "mtime": 1785255215.2004962,
+    "ast_hash": "19f598988db3aeda28f1ccdb656f5d79",
+    "semantic_hash": "19f598988db3aeda28f1ccdb656f5d79"
+  },
+  "crop_ml_experiments/results/results_json/disc_cv_results_disc_cv_03-07-2026_10-41-42.json": {
+    "mtime": 1785255215.1838958,
+    "ast_hash": "cd4665ab114438b41c2ac40e1ee27065",
+    "semantic_hash": "cd4665ab114438b41c2ac40e1ee27065"
+  },
+  "crop_ml_experiments/results/results_json/disc_cv_results_disc_cv_20260629_111340.json": {
+    "mtime": 1785255215.1505134,
+    "ast_hash": "27f34c6b8c26763aa54bddd44902f0da",
+    "semantic_hash": "27f34c6b8c26763aa54bddd44902f0da"
+  },
+  "crop_ml_experiments/results/results_json/disc_cv_results_disc_cv_20260630_065056.json": {
+    "mtime": 1785255215.1335378,
+    "ast_hash": "a8d2a0e892fa89197777c5a540fcea6e",
+    "semantic_hash": "a8d2a0e892fa89197777c5a540fcea6e"
+  },
+  "crop_ml_experiments/results/results_json/disc_cv_results_disc_cv_20260630_191823.json": {
+    "mtime": 1785255215.100519,
+    "ast_hash": "c2a032fb8977e0d36d8b27d50588c811",
+    "semantic_hash": "c2a032fb8977e0d36d8b27d50588c811"
+  },
+  "crop_ml_experiments/results/results_json/disc_cv_results_disc_cv_20260701_062634.json": {
+    "mtime": 1785255215.0678763,
+    "ast_hash": "451175c688758e84e0eb6f622e724a3a",
+    "semantic_hash": "451175c688758e84e0eb6f622e724a3a"
+  },
+  "crop_ml_experiments/results/results_json/disc_domain_adapt_results.json": {
+    "mtime": 1785255215.058632,
+    "ast_hash": "a4494a420dec6735a3453b9df178fa42",
+    "semantic_hash": "a4494a420dec6735a3453b9df178fa42"
+  },
+  "crop_ml_experiments/results/results_json/disc_edl_nnpu_20260701_110923.json": {
+    "mtime": 1785255215.0177004,
+    "ast_hash": "b805192a6df084964c0f8007899cad66",
+    "semantic_hash": "b805192a6df084964c0f8007899cad66"
+  },
+  "crop_ml_experiments/results/results_json/disc_edl_nnpu_20260701_111212.json": {
+    "mtime": 1785255214.9854517,
+    "ast_hash": "a3e69713f294e1e8840679b268eb6271",
+    "semantic_hash": "a3e69713f294e1e8840679b268eb6271"
+  },
+  "crop_ml_experiments/results/results_json/disc_edl_nnpu_20260702_085456.json": {
+    "mtime": 1785255214.96703,
+    "ast_hash": "f764b31a658b1e20b45a009e064b9470",
+    "semantic_hash": "f764b31a658b1e20b45a009e064b9470"
+  },
+  "crop_ml_experiments/results/results_json/disc_edl_nnpu_20260702_085847.json": {
+    "mtime": 1785255214.950755,
+    "ast_hash": "f417781dd1882bff3b470303f078025b",
+    "semantic_hash": "f417781dd1882bff3b470303f078025b"
+  },
+  "crop_ml_experiments/results/results_json/disc_edl_nnpu_20260702_103011.json": {
+    "mtime": 1785255214.9342499,
+    "ast_hash": "9af16859ae9e1b3c3f9af950e96623d9",
+    "semantic_hash": "9af16859ae9e1b3c3f9af950e96623d9"
+  },
+  "crop_ml_experiments/results/results_json/dora_grid_cv_results_multi_dora_grid_20260629_071724.json": {
+    "mtime": 1785255214.909418,
+    "ast_hash": "99914b932bd37a50b983c5e7c90ae93b",
+    "semantic_hash": "99914b932bd37a50b983c5e7c90ae93b"
+  },
+  "crop_ml_experiments/results/results_json/dora_grid_cv_results_multi_dora_grid_20260629_072115.json": {
+    "mtime": 1785255214.9007516,
+    "ast_hash": "99914b932bd37a50b983c5e7c90ae93b",
+    "semantic_hash": "99914b932bd37a50b983c5e7c90ae93b"
+  },
+  "crop_ml_experiments/results/results_json/dora_grid_cv_results_multi_dora_grid_20260629_072254.json": {
+    "mtime": 1785255214.8889027,
+    "ast_hash": "99914b932bd37a50b983c5e7c90ae93b",
+    "semantic_hash": "99914b932bd37a50b983c5e7c90ae93b"
+  },
+  "crop_ml_experiments/results/results_json/dora_grid_cv_results_multi_dora_grid_20260629_072702.json": {
+    "mtime": 1785255214.8755715,
+    "ast_hash": "99914b932bd37a50b983c5e7c90ae93b",
+    "semantic_hash": "99914b932bd37a50b983c5e7c90ae93b"
+  },
+  "crop_ml_experiments/results/results_json/dora_grid_cv_results_multi_dora_grid_20260629_073537.json": {
+    "mtime": 1785255214.8514793,
+    "ast_hash": "99914b932bd37a50b983c5e7c90ae93b",
+    "semantic_hash": "99914b932bd37a50b983c5e7c90ae93b"
+  },
+  "crop_ml_experiments/results/results_json/dora_grid_cv_results_multi_dora_grid_20260629_074416.json": {
+    "mtime": 1785255214.8439152,
+    "ast_hash": "99914b932bd37a50b983c5e7c90ae93b",
+    "semantic_hash": "99914b932bd37a50b983c5e7c90ae93b"
+  },
+  "crop_ml_experiments/results/results_json/dora_grid_cv_results_multi_dora_grid_20260629_074720.json": {
+    "mtime": 1785255214.821598,
+    "ast_hash": "99914b932bd37a50b983c5e7c90ae93b",
+    "semantic_hash": "99914b932bd37a50b983c5e7c90ae93b"
+  },
+  "crop_ml_experiments/results/results_json/dora_grid_cv_results_multi_dora_grid_20260629_074801.json": {
+    "mtime": 1785255214.7870479,
+    "ast_hash": "99914b932bd37a50b983c5e7c90ae93b",
+    "semantic_hash": "99914b932bd37a50b983c5e7c90ae93b"
+  },
+  "crop_ml_experiments/results/results_json/dora_grid_cv_results_multi_dora_grid_20260629_075655.json": {
+    "mtime": 1785255214.7678857,
+    "ast_hash": "99914b932bd37a50b983c5e7c90ae93b",
+    "semantic_hash": "99914b932bd37a50b983c5e7c90ae93b"
+  },
+  "crop_ml_experiments/results/results_json/dora_grid_cv_results_multi_dora_grid_20260629_085020.json": {
+    "mtime": 1785255214.751284,
+    "ast_hash": "79acb0cb021726eea38ad2fb584c018a",
+    "semantic_hash": "79acb0cb021726eea38ad2fb584c018a"
+  },
+  "crop_ml_experiments/results/results_json/edl_uncertainty_results.json": {
+    "mtime": 1782162399.909825,
+    "ast_hash": "d3a4c074a7f74ce81d31884b05d1c956",
+    "semantic_hash": "d3a4c074a7f74ce81d31884b05d1c956"
+  },
+  "crop_ml_experiments/results/results_json/edl_uncertainty_results_prithvi_odd.json": {
+    "mtime": 1785255214.667459,
+    "ast_hash": "5e2dd5fea30e900cdd0ab4d93fd8d1e5",
+    "semantic_hash": "5e2dd5fea30e900cdd0ab4d93fd8d1e5"
+  },
+  "crop_ml_experiments/results/results_json/evipu_20260703_093046.json": {
+    "mtime": 1785255215.367003,
+    "ast_hash": "09613c5ea6cc59186de78397e3e38e30",
+    "semantic_hash": "09613c5ea6cc59186de78397e3e38e30"
+  },
+  "crop_ml_experiments/results/results_json/evipu_20260707_104749.json": {
+    "mtime": 1785255215.883165,
+    "ast_hash": "c4cbe73c8fe6714fe28a12c917b65da8",
+    "semantic_hash": "c4cbe73c8fe6714fe28a12c917b65da8"
+  },
+  "crop_ml_experiments/results/results_json/evipu_20260708_224957.json": {
+    "mtime": 1785255215.9116342,
+    "ast_hash": "f0d0bd46f4b62154e7c367f6c5f7494e",
+    "semantic_hash": "f0d0bd46f4b62154e7c367f6c5f7494e"
+  },
+  "crop_ml_experiments/results/results_json/fisher_dora_cv_results_multi_fisher_dora_20260630_090233.json": {
+    "mtime": 1785255215.4006207,
+    "ast_hash": "affe9121555571130f9e62eaa0ca833b",
+    "semantic_hash": "affe9121555571130f9e62eaa0ca833b"
+  },
+  "crop_ml_experiments/results/results_json/fisher_lora_results.json": {
+    "mtime": 1785255215.4173748,
+    "ast_hash": "dd278de610d0abeec2cb8f3cdc9a4ea8",
+    "semantic_hash": "dd278de610d0abeec2cb8f3cdc9a4ea8"
+  },
+  "crop_ml_experiments/results/results_json/fisher_lora_results_rank4_full_20260623_063108.json": {
+    "mtime": 1785255215.4504716,
+    "ast_hash": "23f4d82030089d10f1f5c9e2c2f59bb7",
+    "semantic_hash": "23f4d82030089d10f1f5c9e2c2f59bb7"
+  },
+  "crop_ml_experiments/results/results_json/grid_cv_results_dofa_full_grid_20260623_084658.json": {
+    "mtime": 1785255215.4833412,
+    "ast_hash": "f244b8f1d2966ea3fe8e77b8dda03954",
+    "semantic_hash": "f244b8f1d2966ea3fe8e77b8dda03954"
+  },
+  "crop_ml_experiments/results/results_json/grid_cv_results_multi_full_grid_20260623_101809.json": {
+    "mtime": 1785255215.550888,
+    "ast_hash": "87005e4b145823f05bea1ad1d597688f",
+    "semantic_hash": "87005e4b145823f05bea1ad1d597688f"
+  },
+  "crop_ml_experiments/results/results_json/grid_cv_results_multi_full_grid_20260624_085353.json": {
+    "mtime": 1785255215.7680452,
+    "ast_hash": "8a7d830fb7559f170d8c24c747b2f501",
+    "semantic_hash": "8a7d830fb7559f170d8c24c747b2f501"
+  },
+  "crop_ml_experiments/results/results_json/group_sparse_results.json": {
+    "mtime": 1785255215.8169563,
+    "ast_hash": "2ceab51168f36240fc68de968ddc7fbf",
+    "semantic_hash": "2ceab51168f36240fc68de968ddc7fbf"
+  },
+  "crop_ml_experiments/results/results_json/group_sparse_results_failed.json": {
+    "mtime": 1785255215.7849746,
+    "ast_hash": "14b816c6075376dee2a5e4dfe5007aa4",
+    "semantic_hash": "14b816c6075376dee2a5e4dfe5007aa4"
+  },
+  "crop_ml_experiments/results/results_json/gtcr_laplacian_results.json": {
+    "mtime": 1782162399.921151,
+    "ast_hash": "e28d4709c010f00d52f305da852051be",
+    "semantic_hash": "e28d4709c010f00d52f305da852051be"
+  },
+  "crop_ml_experiments/results/results_json/gtcr_laplacian_results_without_centroid.json": {
+    "mtime": 1785255215.833971,
+    "ast_hash": "739835a0d12b8ef3b240695bd3fedfb6",
+    "semantic_hash": "739835a0d12b8ef3b240695bd3fedfb6"
+  },
+  "crop_ml_experiments/results/results_json/mlls_correction_results.json": {
+    "mtime": 1782162399.9454443,
+    "ast_hash": "54e8d23d03469c31acd53c3ff51c2a8c",
+    "semantic_hash": "54e8d23d03469c31acd53c3ff51c2a8c"
+  },
+  "crop_ml_experiments/results/results_json/mlls_correction_results_ODD.json": {
+    "mtime": 1785255215.833971,
+    "ast_hash": "a4899219ff4235a7875d61fac5db1927",
+    "semantic_hash": "a4899219ff4235a7875d61fac5db1927"
+  },
+  "crop_ml_experiments/results/results_json/nnpu_realignment_results.json": {
+    "mtime": 1785255215.8509665,
+    "ast_hash": "114544eceb3f2d91e9b6cedfc15183b4",
+    "semantic_hash": "114544eceb3f2d91e9b6cedfc15183b4"
+  },
+  "crop_ml_experiments/results/results_json/openmatch_socr_20260713_112532.json": {
+    "mtime": 1785255216.2400844,
+    "ast_hash": "a3aa783f7c6b4c824e2a02faf5ca3d74",
+    "semantic_hash": "a3aa783f7c6b4c824e2a02faf5ca3d74"
+  },
+  "crop_ml_experiments/results/results_json/openmatch_socr_20260713_112532_partial.json": {
+    "mtime": 1785255216.183678,
+    "ast_hash": "a3aa783f7c6b4c824e2a02faf5ca3d74",
+    "semantic_hash": "a3aa783f7c6b4c824e2a02faf5ca3d74"
+  },
+  "crop_ml_experiments/results/results_json/openmatch_socr_20260713_112625.json": {
+    "mtime": 1785255216.2678914,
+    "ast_hash": "664c0ae4fe0d4d54251e435cda2c8926",
+    "semantic_hash": "664c0ae4fe0d4d54251e435cda2c8926"
+  },
+  "crop_ml_experiments/results/results_json/openmatch_socr_20260713_112625_partial.json": {
+    "mtime": 1785255216.218124,
+    "ast_hash": "664c0ae4fe0d4d54251e435cda2c8926",
+    "semantic_hash": "664c0ae4fe0d4d54251e435cda2c8926"
+  },
+  "crop_ml_experiments/results/results_json/protonet_cv_results_20260624_085010.json": {
+    "mtime": 1785255215.8671057,
+    "ast_hash": "ddec3bd47d7ee038fbc05f22364a63ad",
+    "semantic_hash": "ddec3bd47d7ee038fbc05f22364a63ad"
+  },
+  "crop_ml_experiments/results/results_json/protonet_results.json": {
+    "mtime": 1781893511.7870455,
+    "ast_hash": "7ab5d848782f2bed809f9a0563aac73b",
+    "semantic_hash": "7ab5d848782f2bed809f9a0563aac73b"
+  },
+  "crop_ml_experiments/run_refactor.py": {
+    "mtime": 1783029673.6597135,
+    "ast_hash": "ce8df84ebb7dbae17eab7477187b2e95",
+    "semantic_hash": "ce8df84ebb7dbae17eab7477187b2e95"
+  },
+  "crop_ml_experiments/scripts/01b_extract_patch_stats.py": {
+    "mtime": 1783029673.6597135,
+    "ast_hash": "66ffacf2f9e46924ec91eff5bd457ecf",
+    "semantic_hash": "66ffacf2f9e46924ec91eff5bd457ecf"
+  },
+  "crop_ml_experiments/scripts/03_run_protonet.py": {
+    "mtime": 1783539907.9937968,
+    "ast_hash": "d5480802cd640825e280d8326fb0dbba",
+    "semantic_hash": "d5480802cd640825e280d8326fb0dbba"
+  },
+  "crop_ml_experiments/scripts/04_generate_report.py": {
+    "mtime": 1783539907.9958072,
+    "ast_hash": "b8afe97e2d99b378374113bb6132d34a",
+    "semantic_hash": "b8afe97e2d99b378374113bb6132d34a"
+  },
+  "crop_ml_experiments/scripts/04_run_continual.py": {
+    "mtime": 1783539907.9958072,
+    "ast_hash": "b9788c82947064750d27e3789d087008",
+    "semantic_hash": "b9788c82947064750d27e3789d087008"
+  },
+  "crop_ml_experiments/scripts/05_temporal_xai.py": {
+    "mtime": 1783539907.998031,
+    "ast_hash": "c7fa3e8ee74ba37e086df1304eca92e6",
+    "semantic_hash": "c7fa3e8ee74ba37e086df1304eca92e6"
+  },
+  "crop_ml_experiments/scripts/06_generate_report.py": {
+    "mtime": 1783539907.998031,
+    "ast_hash": "09d307d111c29d075fdf9cde6b1eb271",
+    "semantic_hash": "09d307d111c29d075fdf9cde6b1eb271"
+  },
+  "crop_ml_experiments/scripts/07_mlls_correction.py": {
+    "mtime": 1783539908.0006425,
+    "ast_hash": "bc0652227be00258521dd4f408f5c05b",
+    "semantic_hash": "bc0652227be00258521dd4f408f5c05b"
+  },
+  "crop_ml_experiments/scripts/08_edl_uncertainty.py": {
+    "mtime": 1783539908.0006425,
+    "ast_hash": "0df0e06edbd5de9c7a65ad52b232e273",
+    "semantic_hash": "0df0e06edbd5de9c7a65ad52b232e273"
+  },
+  "crop_ml_experiments/scripts/09_domain_adaptation.py": {
+    "mtime": 1783029673.6743324,
+    "ast_hash": "7ea7ec38774f384130fe3137f7d69928",
+    "semantic_hash": "7ea7ec38774f384130fe3137f7d69928"
+  },
+  "crop_ml_experiments/scripts/09_gtcr_laplacian.py": {
+    "mtime": 1783539908.0026803,
+    "ast_hash": "22f538603222d9a5a7c1f49647896fdc",
+    "semantic_hash": "22f538603222d9a5a7c1f49647896fdc"
+  },
+  "crop_ml_experiments/scripts/10_disc_domain_adapt_cv.py": {
+    "mtime": 1783539908.0026803,
+    "ast_hash": "27f6d53f76143c38944bb9a97526c015",
+    "semantic_hash": "27f6d53f76143c38944bb9a97526c015"
+  },
+  "crop_ml_experiments/scripts/10_group_sparse.py": {
+    "mtime": 1783539908.00547,
+    "ast_hash": "67f5006b6258dc0e447b96243dbf3acb",
+    "semantic_hash": "67f5006b6258dc0e447b96243dbf3acb"
+  },
+  "crop_ml_experiments/scripts/11_nnpu_realignment.py": {
+    "mtime": 1783539908.0061824,
+    "ast_hash": "7dcddc39fca8992988522f616fda5d3f",
+    "semantic_hash": "7dcddc39fca8992988522f616fda5d3f"
+  },
+  "crop_ml_experiments/scripts/12_fisher_lora.py": {
+    "mtime": 1785557719.9577496,
+    "ast_hash": "6171bfd45c267f9fb7e5f277d2c293c4",
+    "semantic_hash": "6171bfd45c267f9fb7e5f277d2c293c4"
+  },
+  "crop_ml_experiments/scripts/12b_extract_metadata.py": {
+    "mtime": 1782849747.3258684,
+    "ast_hash": "8fc35163f3e1f3dd203d599fcfe7b7a4",
+    "semantic_hash": "8fc35163f3e1f3dd203d599fcfe7b7a4"
+  },
+  "crop_ml_experiments/scripts/13_fisher_lora_grid_cv.py": {
+    "mtime": 1785557757.2997146,
+    "ast_hash": "04862a098d2c1d8a8510a93fbb89ead8",
+    "semantic_hash": "04862a098d2c1d8a8510a93fbb89ead8"
+  },
+  "crop_ml_experiments/scripts/14_protonet_cv.py": {
+    "mtime": 1783539908.0105934,
+    "ast_hash": "a42b5a2a5567c99695419dca21ea927c",
+    "semantic_hash": "a42b5a2a5567c99695419dca21ea927c"
+  },
+  "crop_ml_experiments/scripts/15_ia3_cv.py": {
+    "mtime": 1783029673.6781065,
+    "ast_hash": "3a6716483f94a848ee0211142e341e98",
+    "semantic_hash": "3a6716483f94a848ee0211142e341e98"
+  },
+  "crop_ml_experiments/scripts/16_adalora_cv.py": {
+    "mtime": 1783539908.0121064,
+    "ast_hash": "ad958d14efa9ceba6670fa5812edb454",
+    "semantic_hash": "ad958d14efa9ceba6670fa5812edb454"
+  },
+  "crop_ml_experiments/scripts/16_cka_svcca_audit.py": {
+    "mtime": 1783634588.8475761,
+    "ast_hash": "4fcdd5b220a0fc537a946527d935e2a4",
+    "semantic_hash": "4fcdd5b220a0fc537a946527d935e2a4"
+  },
+  "crop_ml_experiments/scripts/17_dora_cv.py": {
+    "mtime": 1785555462.9986968,
+    "ast_hash": "0efd90c8071050a9a4577127e9bc5055",
+    "semantic_hash": "0efd90c8071050a9a4577127e9bc5055"
+  },
+  "crop_ml_experiments/scripts/17_fisher_dora_optuna_cv.py": {
+    "mtime": 1785555447.1887128,
+    "ast_hash": "ac3951627c46362c12519c67b0b12b74",
+    "semantic_hash": "ac3951627c46362c12519c67b0b12b74"
+  },
+  "crop_ml_experiments/scripts/18_benchmark_speed.py": {
+    "mtime": 1783539908.0177295,
+    "ast_hash": "9028d668743ef036a43ddb645d8c95dc",
+    "semantic_hash": "9028d668743ef036a43ddb645d8c95dc"
+  },
+  "crop_ml_experiments/scripts/19_disc_edl_nnpu_cv.py": {
+    "mtime": 1783539908.019258,
+    "ast_hash": "f363f2539d04d6d96969ae96d16a6892",
+    "semantic_hash": "f363f2539d04d6d96969ae96d16a6892"
+  },
+  "crop_ml_experiments/scripts/20_evipu_cv.py": {
+    "mtime": 1783547721.9532664,
+    "ast_hash": "9200ffbe2c3483e8a5df7efe96791855",
+    "semantic_hash": "9200ffbe2c3483e8a5df7efe96791855"
+  },
+  "crop_ml_experiments/scripts/20_optimal_transport_cv.py": {
+    "mtime": 1784925075.0108128,
+    "ast_hash": "2d0594df2034ac5e2d3e8a002fa5b55c",
+    "semantic_hash": "2d0594df2034ac5e2d3e8a002fa5b55c"
+  },
+  "crop_ml_experiments/scripts/21_openmatch_socr_cv.py": {
+    "mtime": 1784138481.9802737,
+    "ast_hash": "85de88d7df7435b23a64ef7be92e8d52",
+    "semantic_hash": "85de88d7df7435b23a64ef7be92e8d52"
+  },
+  "crop_ml_experiments/scripts/22_zeromatch_stub_cv.py": {
+    "mtime": 1784659958.5544758,
+    "ast_hash": "a3f073b975f17f68abbcd7411bf7e82d",
+    "semantic_hash": "a3f073b975f17f68abbcd7411bf7e82d"
+  },
+  "crop_ml_experiments/scripts/__init__.py": {
+    "mtime": 1781526649.0,
+    "ast_hash": "ad9355321ebb70bd2107eeea3d86cd29",
+    "semantic_hash": "ad9355321ebb70bd2107eeea3d86cd29"
+  },
+  "crop_ml_experiments/scripts/future/16_cka_svcca_audit_old.py": {
+    "mtime": 1783539908.023277,
+    "ast_hash": "e34308521b16ba7d50d13156843a0f25",
+    "semantic_hash": "e34308521b16ba7d50d13156843a0f25"
+  },
+  "crop_ml_experiments/scripts/future/17_optimization_diagnostics.py": {
+    "mtime": 1783539908.023277,
+    "ast_hash": "dfa9af7856813eac02f5e28c38a5ec17",
+    "semantic_hash": "dfa9af7856813eac02f5e28c38a5ec17"
+  },
+  "crop_ml_experiments/scripts/future/18_uncertainty_mapping.py": {
+    "mtime": 1783539908.0252879,
+    "ast_hash": "79792812585e7d5a9b86b515a2805a03",
+    "semantic_hash": "79792812585e7d5a9b86b515a2805a03"
+  },
+  "crop_ml_experiments/scripts/remove_overlaps.py": {
+    "mtime": 1782849784.5837948,
+    "ast_hash": "442d0edc596cc569ff8345d7f200207c",
+    "semantic_hash": "442d0edc596cc569ff8345d7f200207c"
+  },
+  "crop_ml_experiments/use_croma.py": {
+    "mtime": 1782675976.0001006,
+    "ast_hash": "3da41b5ad0078b83837a3489c5ac1dfb",
+    "semantic_hash": "3da41b5ad0078b83837a3489c5ac1dfb"
+  },
+  "crop_ml_experiments/README.md": {
+    "mtime": 1781526649.0,
+    "ast_hash": "d327654ef8a16e76cd84b8f64c8c3e72",
+    "semantic_hash": "d327654ef8a16e76cd84b8f64c8c3e72"
+  },
+  "crop_ml_experiments/docs/23june_standing.txt": {
+    "mtime": 1783964526.673277,
+    "ast_hash": "d34150a12e1472184074bade1f0d5657",
+    "semantic_hash": "d34150a12e1472184074bade1f0d5657"
+  },
+  "crop_ml_experiments/docs/DATASET.md": {
+    "mtime": 1781526649.0,
+    "ast_hash": "f609c053570cbbb808920c24b4224fac",
+    "semantic_hash": "f609c053570cbbb808920c24b4224fac"
+  },
+  "crop_ml_experiments/docs/PIPELINE.md": {
+    "mtime": 1781526649.0,
+    "ast_hash": "f257fb30266f2c69e35678fe0f66cfc9",
+    "semantic_hash": "f257fb30266f2c69e35678fe0f66cfc9"
+  },
+  "crop_ml_experiments/docs/bugneedtofix.txt": {
+    "mtime": 1783029673.6323917,
+    "ast_hash": "c6b31ab8c5aa06280c1310ed8d8b47fa",
+    "semantic_hash": "c6b31ab8c5aa06280c1310ed8d8b47fa"
+  },
+  "crop_ml_experiments/docs/daily_changes.md": {
+    "mtime": 1785566892.071467,
+    "ast_hash": "90b10b8d925a29b200c38f735c5e9a1a",
+    "semantic_hash": "90b10b8d925a29b200c38f735c5e9a1a"
+  },
+  "crop_ml_experiments/docs/daily_task.md": {
+    "mtime": 1782423637.4941633,
+    "ast_hash": "d86c9839b88ac60552c6700e6c995bd5",
+    "semantic_hash": "d86c9839b88ac60552c6700e6c995bd5"
+  },
+  "crop_ml_experiments/docs/flowchart_for_drawio.md": {
+    "mtime": 1782241766.686195,
+    "ast_hash": "05c0e1ba1db534e686fe3a58c3ad1849",
+    "semantic_hash": "05c0e1ba1db534e686fe3a58c3ad1849"
+  },
+  "crop_ml_experiments/docs/google_doc.txt": {
+    "mtime": 1784668410.4562392,
+    "ast_hash": "f87847724cba8b6484deeeecbe56696a",
+    "semantic_hash": "f87847724cba8b6484deeeecbe56696a"
+  },
+  "crop_ml_experiments/docs/learntheseskills.txt": {
+    "mtime": 1782843590.015096,
+    "ast_hash": "84b80b63514dc692a0e716b4fa6a1833",
+    "semantic_hash": "84b80b63514dc692a0e716b4fa6a1833"
+  },
+  "crop_ml_experiments/docs/myunderstandig.txt": {
+    "mtime": 1783029673.6371927,
+    "ast_hash": "710916787186d940cd386cb030b37056",
+    "semantic_hash": "710916787186d940cd386cb030b37056"
+  },
+  "crop_ml_experiments/docs/peft_comparison_report.md": {
+    "mtime": 1782474374.2062237,
+    "ast_hash": "98771f651c41d452438c644f303835a3",
+    "semantic_hash": "98771f651c41d452438c644f303835a3"
+  },
+  "crop_ml_experiments/docs/script_checklist.txt": {
+    "mtime": 1784263215.6108744,
+    "ast_hash": "cbccbeb8aa2040e96aafea942470c069",
+    "semantic_hash": "cbccbeb8aa2040e96aafea942470c069"
+  },
+  "crop_ml_experiments/docs/whatwearedoing.txt": {
+    "mtime": 1784264344.6112728,
+    "ast_hash": "4c86fb59b7545496310e6cf6555240f6",
+    "semantic_hash": "4c86fb59b7545496310e6cf6555240f6"
+  },
+  "crop_ml_experiments/requirements.txt": {
+    "mtime": 1782162399.8962786,
+    "ast_hash": "590137e0acb6ec71ded810e86e732e79",
+    "semantic_hash": "590137e0acb6ec71ded810e86e732e79"
+  },
+  "crop_ml_experiments/results/dofa_KNN_k20_report.txt": {
+    "mtime": 1781893511.4104629,
+    "ast_hash": "39c34f18bf4f7e440620e8bd0dccc6cd",
+    "semantic_hash": "39c34f18bf4f7e440620e8bd0dccc6cd"
+  },
+  "crop_ml_experiments/results/dofa_LogisticRegression_report.txt": {
+    "mtime": 1781893511.412465,
+    "ast_hash": "7eef5769d9282cb1aa58c6330b0e1d58",
+    "semantic_hash": "7eef5769d9282cb1aa58c6330b0e1d58"
+  },
+  "crop_ml_experiments/results/dofa_XGBoost_report.txt": {
+    "mtime": 1781893511.4134626,
+    "ast_hash": "e5bea0178118057dcccb5a6af712e9e4",
+    "semantic_hash": "e5bea0178118057dcccb5a6af712e9e4"
+  },
+  "crop_ml_experiments/results/dofa_grid_KNN_k20_report.txt": {
+    "mtime": 1781893511.4144652,
+    "ast_hash": "6bcea6e27c427fe3a5e860a44309e554",
+    "semantic_hash": "6bcea6e27c427fe3a5e860a44309e554"
+  },
+  "crop_ml_experiments/results/dofa_grid_LogisticRegression_report.txt": {
+    "mtime": 1781893511.417035,
+    "ast_hash": "6f6de2ba32700998ae6921b6bb883316",
+    "semantic_hash": "6f6de2ba32700998ae6921b6bb883316"
+  },
+  "crop_ml_experiments/results/dofa_grid_XGBoost_report.txt": {
+    "mtime": 1781893511.4185226,
+    "ast_hash": "ecfde9fd53242cf83df441a8b832a150",
+    "semantic_hash": "ecfde9fd53242cf83df441a8b832a150"
+  },
+  "crop_ml_experiments/results/prithvi_CropMLP_report.txt": {
+    "mtime": 1781893511.769133,
+    "ast_hash": "192788b34e3324c09f148d12dca1b6c3",
+    "semantic_hash": "192788b34e3324c09f148d12dca1b6c3"
+  },
+  "crop_ml_experiments/results/prithvi_KNN_k20_report.txt": {
+    "mtime": 1781893511.77013,
+    "ast_hash": "6e0aeb05a75a35ba0685d6c7feb26f19",
+    "semantic_hash": "6e0aeb05a75a35ba0685d6c7feb26f19"
+  },
+  "crop_ml_experiments/results/prithvi_KNN_k5_report.txt": {
+    "mtime": 1781893511.7731354,
+    "ast_hash": "ef946b035c9bbb671566e5b0ea159b74",
+    "semantic_hash": "ef946b035c9bbb671566e5b0ea159b74"
+  },
+  "crop_ml_experiments/results/prithvi_LogisticRegression_report.txt": {
+    "mtime": 1781893511.7760313,
+    "ast_hash": "e0e09cc060a972fcef641ef424e9a098",
+    "semantic_hash": "e0e09cc060a972fcef641ef424e9a098"
+  },
+  "crop_ml_experiments/results/prithvi_MLP_report.txt": {
+    "mtime": 1781893511.7760313,
+    "ast_hash": "76ad36eb04a763c1c6f16586d772aa06",
+    "semantic_hash": "76ad36eb04a763c1c6f16586d772aa06"
+  },
+  "crop_ml_experiments/results/prithvi_XGBoost_report.txt": {
+    "mtime": 1781893511.7780576,
+    "ast_hash": "0204c7fa621af31eea9944ee1209dc3f",
+    "semantic_hash": "0204c7fa621af31eea9944ee1209dc3f"
+  },
+  "crop_ml_experiments/results/prithvi_grid_KNN_k20_report.txt": {
+    "mtime": 1781893511.7822158,
+    "ast_hash": "53772fbe67351c0f9b622c3977d92708",
+    "semantic_hash": "53772fbe67351c0f9b622c3977d92708"
+  },
+  "crop_ml_experiments/results/prithvi_grid_LogisticRegression_report.txt": {
+    "mtime": 1781893511.7840643,
+    "ast_hash": "1df0b4c9289154e3c52c3e67d53b005c",
+    "semantic_hash": "1df0b4c9289154e3c52c3e67d53b005c"
+  },
+  "crop_ml_experiments/results/prithvi_grid_XGBoost_report.txt": {
+    "mtime": 1781893511.786079,
+    "ast_hash": "7fcc0cdf02ce0412e39105737642505e",
+    "semantic_hash": "7fcc0cdf02ce0412e39105737642505e"
+  },
+  "crop_ml_experiments/results/scalemae_grid_KNN_k20_report.txt": {
+    "mtime": 1781893511.7888143,
+    "ast_hash": "50637e1c787c0921296998a798719e06",
+    "semantic_hash": "50637e1c787c0921296998a798719e06"
+  },
+  "crop_ml_experiments/results/scalemae_grid_LogisticRegression_report.txt": {
+    "mtime": 1781893511.7908342,
+    "ast_hash": "a2fdafa90d07b6c9d7f46cc9356ac1b8",
+    "semantic_hash": "a2fdafa90d07b6c9d7f46cc9356ac1b8"
+  },
+  "crop_ml_experiments/results/scalemae_grid_XGBoost_report.txt": {
+    "mtime": 1781893511.7945888,
+    "ast_hash": "3d1a3707c708889870097e53fe3b4b70",
+    "semantic_hash": "3d1a3707c708889870097e53fe3b4b70"
+  },
+  "crop_ml_experiments/results_tables/adalora_table_server.md": {
+    "mtime": 1783029673.6597135,
+    "ast_hash": "d2d6e444d5da7f95043d3445d099fc76",
+    "semantic_hash": "d2d6e444d5da7f95043d3445d099fc76"
+  },
+  "crop_ml_experiments/results_tables/disc_results_analysis.md": {
+    "mtime": 1783369009.1703672,
+    "ast_hash": "0923d07ac6a5c145265ad03f2704ff90",
+    "semantic_hash": "0923d07ac6a5c145265ad03f2704ff90"
+  },
+  "crop_ml_experiments/results_tables/disc_table.txt": {
+    "mtime": 1783029673.6597135,
+    "ast_hash": "cba605113a23d9dad12e7d510e8d3724",
+    "semantic_hash": "cba605113a23d9dad12e7d510e8d3724"
+  },
+  "crop_ml_experiments/results_tables/dora_results_table.md": {
+    "mtime": 1783029673.6597135,
+    "ast_hash": "e8bd1ac229441e745cd28632e5f65470",
+    "semantic_hash": "e8bd1ac229441e745cd28632e5f65470"
+  },
+  "crop_ml_experiments/results_tables/evipu_table.md": {
+    "mtime": 1783544585.1824517,
+    "ast_hash": "e3149d41eeae59eaad23b1947f0dadd4",
+    "semantic_hash": "e3149d41eeae59eaad23b1947f0dadd4"
+  },
+  "crop_ml_experiments/results_tables/fisher_lora_full_table.md": {
+    "mtime": 1783029673.6597135,
+    "ast_hash": "dc669441845d5f7deeeb54b4e6737ff1",
+    "semantic_hash": "dc669441845d5f7deeeb54b4e6737ff1"
+  },
+  "crop_ml_experiments/results_tables/fisher_lora_markdown_table.md": {
+    "mtime": 1783029673.6597135,
+    "ast_hash": "bc89f8543ebc59a46e56d7fb2eedec03",
+    "semantic_hash": "bc89f8543ebc59a46e56d7fb2eedec03"
+  },
+  "crop_ml_experiments/results_tables/gse_tessera_analysis.md": {
+    "mtime": 1783370732.2054217,
+    "ast_hash": "8a68124b0512d4de57ce1d107cddc83e",
+    "semantic_hash": "8a68124b0512d4de57ce1d107cddc83e"
+  },
+  "crop_ml_experiments/results_tables/ia3_results_table.md": {
+    "mtime": 1783029673.6597135,
+    "ast_hash": "7ae82e1b3a1c79b62dee4a3fb2dd0ad0",
+    "semantic_hash": "7ae82e1b3a1c79b62dee4a3fb2dd0ad0"
+  },
+  "crop_ml_experiments/results_tables/openmatch_table.md": {
+    "mtime": 1783966503.5133905,
+    "ast_hash": "a399364884903ce2dd310fb15c736b25",
+    "semantic_hash": "a399364884903ce2dd310fb15c736b25"
+  },
+  "crop_ml_experiments/results_tables/openmatch_table_optuna.md": {
+    "mtime": 1783968247.9554634,
+    "ast_hash": "6a77178552c37a4e28a924ca2e63df3e",
+    "semantic_hash": "6a77178552c37a4e28a924ca2e63df3e"
+  },
+  "crop_ml_experiments/results_tables/protonet_best_table.md": {
+    "mtime": 1783029673.6597135,
+    "ast_hash": "8a53141d73c89b5c445b380fba4d845d",
+    "semantic_hash": "8a53141d73c89b5c445b380fba4d845d"
+  },
+  "crop_ml_experiments/results_tables/protonet_markdown_table.md": {
+    "mtime": 1783029673.6597135,
+    "ast_hash": "66d6b503e232ddc9328128563810d069",
+    "semantic_hash": "66d6b503e232ddc9328128563810d069"
+  },
+  "master_docs/00_INDEX.md": {
+    "mtime": 1783366319.4166954,
+    "ast_hash": "e048cafe6ba99983a29c1d279551651f",
+    "semantic_hash": "e048cafe6ba99983a29c1d279551651f"
+  },
+  "master_docs/01_PROJECT_OVERVIEW.md": {
+    "mtime": 1783366393.0393965,
+    "ast_hash": "d14628c45149d4d4a4861df54932eb9c",
+    "semantic_hash": "d14628c45149d4d4a4861df54932eb9c"
+  },
+  "master_docs/02_ARCHITECTURE.md": {
+    "mtime": 1783366890.4120076,
+    "ast_hash": "28ef9382453b6dc78c608746a0e5303f",
+    "semantic_hash": "28ef9382453b6dc78c608746a0e5303f"
+  },
+  "master_docs/03_FILE_REFERENCE.md": {
+    "mtime": 1781792082.497702,
+    "ast_hash": "ceb2abc9a42dd2521311bb8c476b2d24",
+    "semantic_hash": "ceb2abc9a42dd2521311bb8c476b2d24"
+  },
+  "master_docs/04_ML_EXPERIMENTS.md": {
+    "mtime": 1783366495.063244,
+    "ast_hash": "c0f7f835b6385593b14ab0f271269e6d",
+    "semantic_hash": "c0f7f835b6385593b14ab0f271269e6d"
+  },
+  "master_docs/05_DATASETS.md": {
+    "mtime": 1783366833.2582164,
+    "ast_hash": "5e65c4115a5faf79ddd86935e1a18568",
+    "semantic_hash": "5e65c4115a5faf79ddd86935e1a18568"
+  },
+  "master_docs/06_RESULTS_AND_FINDINGS.md": {
+    "mtime": 1783366568.0964754,
+    "ast_hash": "de42bb8f5493a1a73d9e2be9b5930573",
+    "semantic_hash": "de42bb8f5493a1a73d9e2be9b5930573"
+  },
+  "master_docs/07_PROBLEMS_AND_DECISIONS.md": {
+    "mtime": 1783366770.2117534,
+    "ast_hash": "30f1052ded879219886caaa714798fcc",
+    "semantic_hash": "30f1052ded879219886caaa714798fcc"
+  },
+  "master_docs/08_TIMELINE_AND_CHANGELOG.md": {
+    "mtime": 1783366640.5791526,
+    "ast_hash": "83674267f8c346924581ef585e89d999",
+    "semantic_hash": "83674267f8c346924581ef585e89d999"
+  },
+  "master_docs/09_NEXT_STEPS.md": {
+    "mtime": 1783366691.4215364,
+    "ast_hash": "9185f5047ad05f0f5cd781a524591da3",
+    "semantic_hash": "9185f5047ad05f0f5cd781a524591da3"
+  },
+  "backend/config.py": {
+    "mtime": 1781626382.8145888,
+    "ast_hash": "33396b42cb3be68f17e8a102f1f09fb1",
+    "semantic_hash": "33396b42cb3be68f17e8a102f1f09fb1"
+  },
+  "backend/dynamic_world.py": {
+    "mtime": 1781626382.8145888,
+    "ast_hash": "5d090ab62395d1579cbeb604c041a921",
+    "semantic_hash": "5d090ab62395d1579cbeb604c041a921"
+  },
+  "backend/main.py": {
+    "mtime": 1781626382.8145888,
+    "ast_hash": "6bb9f6db9ac4299be46e12276390a041",
+    "semantic_hash": "6bb9f6db9ac4299be46e12276390a041"
+  },
+  "backend/pipeline.py": {
+    "mtime": 1781626382.8145888,
+    "ast_hash": "1462e1529590ec550f5c186436402f73",
+    "semantic_hash": "1462e1529590ec550f5c186436402f73"
+  },
+  "backend/run_phase1.py": {
+    "mtime": 1781626382.8145888,
+    "ast_hash": "400f2a789a8496310021b149953f29a8",
+    "semantic_hash": "400f2a789a8496310021b149953f29a8"
+  },
+  "backend/satellite_fetcher.py": {
+    "mtime": 1781626382.8145888,
+    "ast_hash": "3b86922a03319fdcdf316902327cb2a6",
+    "semantic_hash": "3b86922a03319fdcdf316902327cb2a6"
+  },
+  "backend/spatial_utils.py": {
+    "mtime": 1781626382.8145888,
+    "ast_hash": "c9351006bd6f85640abf87ab1a0e3533",
+    "semantic_hash": "c9351006bd6f85640abf87ab1a0e3533"
+  },
+  "crop_ml_experiments/results/results_json/optimal_transport_20260727_233514.json": {
+    "mtime": 1785255216.37122,
+    "ast_hash": "48042da2ab1258097b2255403178d9c2",
+    "semantic_hash": "48042da2ab1258097b2255403178d9c2"
+  },
+  "crop_ml_experiments/results/results_json/zeromatch_stub_20260716_104918.json": {
+    "mtime": 1785255216.2830653,
+    "ast_hash": "1843add34ad2fb7434d0ea44160619dd",
+    "semantic_hash": "1843add34ad2fb7434d0ea44160619dd"
+  },
+  "crop_ml_experiments/results/results_json/zeromatch_stub_20260717_063919.json": {
+    "mtime": 1785255216.3167944,
+    "ast_hash": "d13f63a54a6189d634a769451b156380",
+    "semantic_hash": "d13f63a54a6189d634a769451b156380"
+  },
+  "crop_ml_experiments/results/results_json/zeromatch_stub_20260721_185819.json": {
+    "mtime": 1785255216.348483,
+    "ast_hash": "74a2196b80bed55f7187764b0a8eae10",
+    "semantic_hash": "74a2196b80bed55f7187764b0a8eae10"
+  },
+  "crop_ml_experiments/scripts/18_ensemble_fusion_cv.py": {
+    "mtime": 1785573295.662471,
+    "ast_hash": "dac7beece239b05adb3c226dfdc2dd06",
+    "semantic_hash": "dac7beece239b05adb3c226dfdc2dd06"
+  },
+  "frontend/package.json": {
+    "mtime": 1781626382.8464668,
+    "ast_hash": "305820d73aa6fc8b8cc88cbc24bdb339",
+    "semantic_hash": "305820d73aa6fc8b8cc88cbc24bdb339"
+  },
+  "frontend/src/App.jsx": {
+    "mtime": 1781626382.8464668,
+    "ast_hash": "5d3dcf0e52b29c239bd9b8c4037ad0c0",
+    "semantic_hash": "5d3dcf0e52b29c239bd9b8c4037ad0c0"
+  },
+  "frontend/src/EarlyStopCard.jsx": {
+    "mtime": 1781626382.8464668,
+    "ast_hash": "5e574e1dd63813615cad86018d7db540",
+    "semantic_hash": "5e574e1dd63813615cad86018d7db540"
+  },
+  "frontend/src/MapView.jsx": {
+    "mtime": 1781626382.8464668,
+    "ast_hash": "96eb7089fc29fc2cb7b18deb3fb659d0",
+    "semantic_hash": "96eb7089fc29fc2cb7b18deb3fb659d0"
+  },
+  "frontend/src/Results.jsx": {
+    "mtime": 1781626382.8464668,
+    "ast_hash": "14fb5412fa8465f9f3e67c587efc1e21",
+    "semantic_hash": "14fb5412fa8465f9f3e67c587efc1e21"
+  },
+  "frontend/src/api.js": {
+    "mtime": 1781626382.8464668,
+    "ast_hash": "4c7dd2011a858652dbf6e171b7c1fb0d",
+    "semantic_hash": "4c7dd2011a858652dbf6e171b7c1fb0d"
+  },
+  "frontend/src/main.jsx": {
+    "mtime": 1781626382.8464668,
+    "ast_hash": "d3f37e11778a47b718bc98aa31077c70",
+    "semantic_hash": "d3f37e11778a47b718bc98aa31077c70"
+  },
+  "frontend/vite.config.js": {
+    "mtime": 1781626382.8464668,
+    "ast_hash": "6fde78e485f0f5647ed0fe0e5648c8d6",
+    "semantic_hash": "6fde78e485f0f5647ed0fe0e5648c8d6"
+  },
+  "reports/generate_docx.py": {
+    "mtime": 1785193683.4308507,
+    "ast_hash": "6c6f43ca8b2536a1bf960249d7c27b99",
+    "semantic_hash": "6c6f43ca8b2536a1bf960249d7c27b99"
+  },
+  "crop_ml_experiments/docs/CODEBASE_EXPLAINED.md": {
+    "mtime": 1785555568.9617524,
+    "ast_hash": "a4ec965dc29c30211082013fd1e78e89",
+    "semantic_hash": "a4ec965dc29c30211082013fd1e78e89"
+  },
+  "crop_ml_experiments/docs/agu26_research_backing.md": {
+    "mtime": 1785558180.8467257,
+    "ast_hash": "c6c2ae43d5f8860b28604ce2512cdcf3",
+    "semantic_hash": "c6c2ae43d5f8860b28604ce2512cdcf3"
+  },
+  "crop_ml_experiments/docs/optimal_transport_explanation.md": {
+    "mtime": 1785543566.135424,
+    "ast_hash": "91de7b7f9fb7ce6605a17651ee6de512",
+    "semantic_hash": "91de7b7f9fb7ce6605a17651ee6de512"
+  },
+  "crop_ml_experiments/results_tables/cka_svcca_audit_table.md": {
+    "mtime": 1785564055.1291645,
+    "ast_hash": "785061f9c9ea79c623c2224b96c935e2",
+    "semantic_hash": "785061f9c9ea79c623c2224b96c935e2"
+  },
+  "crop_ml_experiments/results_tables/optimal_transport_optuna.md": {
+    "mtime": 1785540880.1942086,
+    "ast_hash": "283ae74e5a75f13f9fe5dfc3fc7cac71",
+    "semantic_hash": "283ae74e5a75f13f9fe5dfc3fc7cac71"
+  },
+  "crop_ml_experiments/results_tables/zeromatch_table_optuna.md": {
+    "mtime": 1784753790.931205,
+    "ast_hash": "5fc805d7447a5a18dc2176aa258a9f6d",
+    "semantic_hash": "5fc805d7447a5a18dc2176aa258a9f6d"
+  }
+}

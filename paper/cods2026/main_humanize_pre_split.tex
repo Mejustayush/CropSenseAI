@@ -1,0 +1,1136 @@
+%==============================================================================
+% CODS 2026 Main Track submission - archival, 8 pages + 2 pages references
+%
+% BUILD: pdflatex main -> bibtex main -> pdflatex main -> pdflatex main
+%
+% DOUBLE-ANONYMOUS: `review,anonymous` suppress author names and add line
+% numbers. Do NOT remove them for submission. For camera-ready, swap to
+% \documentclass[sigconf]{acmart} and restore the author block.
+%
+% TERMINOLOGY (fixed 2026-08-12). The foundation models are frozen throughout and
+% never described otherwise. The three arms are treatments of the CLASSIFICATION
+% HEAD's base weights, named by what they do rather than by a frozen/unfrozen
+% binary: "adapter only" / "adapter + head" / "adapter + anchored head", with the
+% corresponding lambda in each table header. Code identifiers in the released
+% repository (lora / unfrozen_lora / fisher_lora) are not used as paper labels.
+%==============================================================================
+\documentclass[sigconf,review,anonymous]{acmart}
+
+% Float separation only. Nothing here touches the type size, the leading, the
+% margins or the column width, all of which are fixed by acmart and must not be
+% altered. These four lengths are LaTeX defaults rather than ACM settings, and the
+% values below are the ones the class itself uses for its narrower floats. Measured
+% saving is roughly a sixth of a page over nine pages, since the paper carries eight
+% floats and every one of them pays this separation twice.
+% No plus component anywhere: a stretchable gap is a gap that differs from page to
+% page, which is what made the space under Algorithm 1 four lines deep.
+\setlength{\textfloatsep}{7pt} % float to text, top or bottom
+\setlength{\floatsep}{6pt} % float to float
+\setlength{\intextsep}{6pt} % float placed mid-column
+\setlength{\dbltextfloatsep}{7pt} % same, for full-width floats
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{0pt}
+% One column separation for every table, so spacing does not vary table to table.
+\setlength{\tabcolsep}{4pt}
+
+\AtBeginDocument{%
+  \providecommand\BibTeX{{\normalfont B\kern-0.5em{\scshape i\kern-0.25em b}\kern-0.8em\TeX}}}
+
+\setcopyright{acmlicensed}
+\copyrightyear{2026}
+\acmYear{2026}
+\acmDOI{XXXXXXX.XXXXXXX}
+\acmConference[CODS 2026]{ACM India Joint International Conference on Data
+Science and Management of Data}{December 13--16, 2026}{Gandhinagar, India}
+\acmISBN{978-1-4503-XXXX-X/2026/12}
+
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage[ruled,vlined]{algorithm2e}
+\usepackage{enumitem}
+
+% Heading glue. \@startsection takes the space before a heading (negative suppresses the
+% indent of the paragraph that follows) and the space after it. acmart's own values are
+% generous for a two-column 8-page limit; these are the tightest that still read as
+% headings. \providecommand guards the font macros in case the class renames them.
+\makeatletter
+\providecommand\@secfont{\sffamily\bfseries\Large}
+\providecommand\@subsecfont{\sffamily\bfseries\large}
+\providecommand\@parfont{\itshape}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-6pt}{2.5pt}{\@secfont}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-5pt}{2pt}{\@subsecfont}}
+% \paragraph was the level still on the class default, which is a full paragraph of
+% space before each run-in heading. A negative after-skip makes it run in, as before.
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {3pt}{-0.5em}{\@parfont}}
+\makeatother
+
+% algorithm2e adds its own skip above and below the rules on top of the float
+% separation, which double-counts. The float separation alone is enough.
+\SetAlgoSkip{}
+\SetAlgoInsideSkip{}
+\setlength{\algomargin}{1.1em}
+% The class defaults leave a visible band of space above and below every list.
+% These are the same lengths acmart uses for its own compact lists.
+\setlist[itemize]{topsep=2pt, itemsep=1pt, parsep=0pt, partopsep=0pt,
+                  leftmargin=1.1em, labelsep=0.45em}
+\setlist[enumerate]{topsep=2pt, itemsep=1pt, parsep=0pt, partopsep=0pt,
+                    leftmargin=1.4em, labelsep=0.45em}
+% \hyphenation entries are single words; the hyphens mark where TeX may break.
+\hyphenation{clas-si-fi-ca-tion con-fig-u-ra-tion con-fig-u-ra-tions
+  foun-da-tion di-ag-nos-tic au-to-cor-re-la-tion hy-per-pa-ram-e-ter
+  re-pro-duc-i-bil-i-ty}
+
+% acmart sets \flushbottom, which pads a short column by stretching whatever glue it
+% can find. With rigid glue there is nothing left to stretch, so let the column end
+% where the text ends instead.
+\raggedbottom
+
+\begin{document}
+
+\title{How Much to Fine-Tune? Adapter Capacity and Distribution
+Shift in Few-Shot Crop Mapping}
+
+\author{Anonymous Author(s)}
+\affiliation{%
+  \institution{Anonymous Institution}
+  \country{}
+}
+
+%==============================================================================
+\begin{abstract}
+Crop-type maps from satellite imagery are useful for food-security monitoring, crop-insurance
+verification, and yield forecasting. The problem is that a classifier trained in one
+place or season can drop badly when it is moved elsewhere. Remote-sensing foundation
+models offer reusable features, but it is still unclear how much of the classifier should
+be adapted when only a few target labels are available.
+We test nine adaptation configurations on two quite different datasets: DACIA5 with
+leave-one-year-out cross-validation, and an in-house Uttar Pradesh Rabi dataset with
+geographically blocked cross-validation. The foundation models stay frozen throughout.
+Only a small classification head is adapted. For that head, we compare three treatments:
+keep its base weights at the source values, update them freely, or update them with a
+diagonal-Fisher penalty that pulls them back toward the source solution.
+
+The same setup behaves very differently across the two datasets. The best configuration gains
+30.9 accuracy points on DACIA5, while on UP Rabi the LoRA and DoRA configurations lose
+between 18.8 and 23.4 points. More target labels do
+not fix the latter. This matters because the anchored treatment changes two things at
+once: the head becomes trainable and a penalty is added. We therefore measure those
+effects separately. Under strong shift, extra capacity gives most of the gain and the
+anchor costs a little. With a skewed target prior, the pattern flips. Capacity stops
+helping, while the anchor becomes useful. IA\textsuperscript{3} with the head held fixed is the only
+configuration that avoids a loss under the skewed prior, and it is the best configuration
+on all nine foundation models. These signs remain over a
+thousandfold range of penalty strengths and against an L2-anchor control.
+The regime can be diagnosed before using target labels. Target-prior skew and symmetric
+Kullback--Leibler divergence provide useful signals, while a source-versus-target
+discriminator does not under blocked evaluation. Code will be released on publication.
+\end{abstract}
+\begin{CCSXML}
+<ccs2012>
+<concept><concept_id>10010147.10010257</concept_id>
+<concept_desc>Computing methodologies~Machine learning</concept_desc>
+<concept_significance>500</concept_significance></concept>
+<concept><concept_id>10010147.10010257.10010293.10010294</concept_id>
+<concept_desc>Computing methodologies~Neural networks</concept_desc>
+<concept_significance>300</concept_significance></concept>
+<concept><concept_id>10010405.10010481</concept_id>
+<concept_desc>Applied computing~Earth and atmospheric sciences</concept_desc>
+<concept_significance>300</concept_significance></concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Computing methodologies~Machine learning}
+\ccsdesc[300]{Computing methodologies~Neural networks}
+\ccsdesc[300]{Applied computing~Earth and atmospheric sciences}
+
+\keywords{crop-type classification, remote-sensing foundation models,
+domain shift, few-shot learning, parameter-efficient fine-tuning}
+
+\maketitle
+
+%==============================================================================
+\section{Introduction}
+\label{sec:intro}
+%==============================================================================
+Crop-type maps from satellite imagery are used for food-security monitoring, crop-insurance
+verification, and yield forecasting. In practice, agencies need these maps before harvest
+and often at district scale. A late map is much less useful. Field surveys cannot cover
+large areas that quickly, so satellite data becomes the practical option.
+The usual setup classifies each parcel from a multi-temporal Sentinel stack, with public
+benchmarks providing useful baselines~\cite{russwurm2020breizhcrops, turkoglu2021zuericrop}.
+But the operational setting is harsher than these benchmarks suggest. Labels cost time
+and field visits. A new district may have only tens of labelled parcels per crop, not
+thousands.
+
+The deployment distribution also moves. Year to year, rainfall, sowing dates, and crop
+rotations change. Between regions, soil and management differ. If this structure is
+ignored, random splits can look much better than real deployment because nearby samples
+leak information across the split~\cite{ploton2020spatial}. Blocked cross-validation is
+therefore a better fit when the target is a new location~\cite{roberts2017cv}.
+Remote-sensing foundation models (RSFMs) help with the label problem. They are
+pre-trained on large unlabelled archives and produce a fixed-length embedding for each
+location~\cite{xiao2024rsfmsurvey}. A small classifier can then be trained on top.
+
+Transfer is not guaranteed. One benchmark that splits by US state reports sharp drops
+and a tendency to predict the common crops~\cite{shang2026benchmark}. Another finds that
+100 labelled images can give strong overall accuracy, while rare classes may need closer
+to 900 labels before they are predicted reliably~\cite{chang2025generalizability}. These
+studies compare foundation models. But they do not answer the practical next question: what
+should be changed when only a handful of target labels has arrived?
+
+Fine-tuning is the obvious next step. Parameter-efficient methods make it cheaper by
+training only a small set of inserted parameters~\cite{hu2022lora, liu2024dora, liu2022ia3}.
+Another line of work uses Fisher information to constrain adaptation and protect source
+knowledge~\cite{zhao2025fishertune, cao2025crossearthgate}.
+There is a simple problem here. A domain gap is usually treated as a reason to adapt,
+but its size is not measured before the adaptation choice is made. Also, when the head
+is made trainable and a penalty is added together, it is hard to tell which part caused
+the gain. We measure the shift first and include a no-penalty trainable-head control.
+
+\paragraph{Contributions.}
+We make four contributions.
+
+\begin{itemize}
+\item A \emph{Fisher-anchored head}, whose base weights move during adaptation but are
+      tied to their source values by a diagonal-Fisher penalty. Existing Fisher-guided
+      methods use the same information to \emph{select} which parameters may
+      update~\cite{zhao2025fishertune, cao2025crossearthgate}, whereas here it applies a penalty to weights already moving, for LoRA~\cite{hu2022lora}, DoRA~\cite{liu2024dora} and
+      IA\textsuperscript{3}~\cite{liu2022ia3} rather than LoRA alone.
+\item The missing control arm. Prior comparisons make the head trainable and add the
+      penalties together, so any gain can be credited to either, which, on the present data,
+      overstates the anchor roughly fivefold. A no-penalty trainable arm separates them.
+\item An empirical comparison over two datasets, three adapter families and 23
+      model--protocol combinations, $7 \times 2$ on DACIA5~\cite{ivanovici2025dacia5} and $9 \times 1$ on UP Rabi.
+      Capacity and the anchor exchange roles between regimes, so the adapter that wins in
+      one loses in another.
+\item A label-free diagnosis of the shift, made before any adapter is chosen.
+      Maxi\-mum-like\-li\-hood la\-bel-shift correction~\cite{saerens2002mlls} rules
+      out a pure change of class mix, recovering at most 10.8\% of the loss, and prior
+      skew with a Gaussian symmetric Kullback--Leibler
+      divergence~\cite{jeffreys1946invariant} then separates the three regimes. The AUC
+      of a source-versus-target discriminator~\cite{bendavid2010theory} does not, and is
+      reported as a negative result.
+\end{itemize}
+%==============================================================================
+\section{Related Work}
+\label{sec:related}
+%==============================================================================
+
+\paragraph{Crop mapping and foundation models.}
+Per-parcel classification from Sentinel time series is an established task. BreizhCrops
+partitions Brittany by NUTS-3 department~\cite{russwurm2020breizhcrops} and ZueriCrop
+splits Switzerland into five disjoint strips~\cite{turkoglu2021zuericrop}, so both
+already guard against spatial leakage. Neither test transfers to a new year, and both
+assume an abundance of labels. Self-supervised pre-training now yields general-purpose models
+that produce a fixed-length embedding per location~\cite{xiao2024rsfmsurvey}. Nine are
+used here. Seven encode an image patch: Prithvi-100M~\cite{jakubik2023prithvi},
+CROMA~\cite{fuller2023croma}, TerraMind~\cite{jakubik2025terramind},
+TerraFM~\cite{danish2025terrafm}, DOFA~\cite{xiong2024dofa},
+UniverSat~\cite{perron2026universat} and AgriFM~\cite{li2025agrifm}, the last being the
+only agriculture-specific model in the set. TESSERA~\cite{feng2025tessera} and
+AlphaEarth Foundations~\cite{brown2025alphaearth} are pixel-wise and coordinate-keyed,
+returning one annual embedding per location. All nine stay frozen throughout.
+
+\paragraph{Adapting a frozen model.}
+Parameter-efficient fine-tuning trains a small set of inserted parameters and leaves the
+pre-trained weights untouched, achieving performance within 0.4\% of full fine-tuning on GLUE while training only 3.6\% of the weights~\cite{houlsby2019adapters}. The three families used here differ in \emph{capacity}, in how far each can move a decision boundary. LoRA adds a low-rank correction to a weight matrix~\cite{hu2022lora}, DoRA adapts magnitude and direction separately and recovers more of the full fine-tuning's
+flexibility~\cite{liu2024dora}, and IA\textsuperscript{3} only rescales activations, so
+it cannot rotate a boundary and has no rank parameter~\cite{liu2022ia3}. All three are
+evaluated mainly on language tasks. A second line of work constrains adaptation instead. Elastic weight consolidation pulls weights toward an earlier solution under  diagonal-Fisher
+weighting~\cite{kirkpatrick2017ewc}, and recent work extends this idea to
+parameter-efficient fine-tuning by orthogonal projection away from the dominant singular
+subspace~\cite{xiong2025oplora} or by combining element-wise importance with layer-wise
+coefficients~\cite{song2025forgetting}. In vision and remote sensing, Fisher instead
+\emph{selects}, choosing which parameters~\cite{zhao2025fishertune} or which
+modules~\cite{cao2025crossearthgate} may update at all. Closest to the penalty used
+here, L2-SP regularises toward the pre-trained weights and also reports a Fisher-weighted
+variant, finding no difference between the two forms on thousands of target images and
+recommending the plain one~\cite{li2018l2sp}. Section~\ref{sec:lambda} tests whether that
+holds in a few-shot regime over frozen embeddings.
+There are three practical differences from the Fisher-guided methods above. First, Fisher
+information weights a penalty on base weights that are already moving; it is not used to
+select which weights may move. We apply this to three adapter families. Second, we measure
+the domain gap before choosing the adaptation strategy. Third, the no-penalty control lets
+us separate the effect of the penalty from the extra capacity of a trainable head.
+
+\paragraph{Measuring shift and evaluating without leakage.}
+Covariate shift~\cite{shimodaira2000covariate} and label
+shift~\cite{saerens2002mlls, lipton2018bbse} call for different remedies, since only the
+second is correctable after training by reweighting the posterior. Discrepancy between
+two unlabelled samples can be scored by a domain discriminator, which bounds target risk
+in the classical analysis~\cite{bendavid2010theory}, or by a divergence such as the
+kernel two-sample statistic~\cite{gretton2012mmd}, and evidential deep learning adds an
+uncertainty estimate~\cite{sensoy2018edl}. On evaluation, a forest-biomass model that appeared to explain half the variance had
+near-zero predictive power once spatial autocorrelation was accounted
+for~\cite{ploton2020spatial}, and blocked cross-validation is recommended wherever a
+dependence structure exists~\cite{roberts2017cv}. Cohen's $\kappa$ has been argued
+unsuitable~\cite{pontius2011kappa}, so accuracy and macro-$F_1$ are primary here. One
+qualification carries into the method: the penalty below uses the \emph{empirical}
+Fisher, the form EWC deploys, which does not generally capture
+curvature~\cite{kunstner2019fisher}, and is treated throughout as a fixed
+source-derived weighting.
+%==============================================================================
+\section{Method}
+\label{sec:method}
+%==============================================================================
+\label{sec:problem}
+A frozen remote-sensing foundation model maps each sample to an embedding. A source
+split carries abundant labels, and a target split carries $n$ labelled examples per
+class with $n$ in the tens. The task is to choose how much of a small classification head to adapt to those $n$ examples so that accuracy on the remaining target rows is
+highest. Two decisions define that choice: which adapter to insert into the head, and what the head's own weights are permitted to do while the adapter trains.
+Write $\theta^{*}$ for those weights after training on the source split, which is the
+point the penalty below pulls back toward. Figure~\ref{fig:pipeline} summarises the
+procedure the rest of this section breaks down.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/pipeline}
+\caption{The procedure, read left to right. Prior skew $s$ and symmetric KL $d$ are measured
+before any target label is spent, and select one treatment of the head's base weights,
+while the discriminator AUC is measured and shown to be unusable. Each treatment pairs
+with one of three adapter families, giving nine configurations.}
+\Description{A left-to-right block diagram in five stages. Stage one, inputs, shows a
+source split with abundant labels and a target split with a few labels per class, both
+feeding a frozen foundation model whose embeddings are cached. Stage two, diagnose,
+shows three measurements taken without target labels: prior skew and symmetric
+Kullback-Leibler divergence in green as usable, and discriminator AUC in red dashed as
+not usable. Stage three, decide, shows two decision diamonds, first whether prior skew
+is large and then how large the divergence is. Stage four, adapt, shows the three treatments of the classification head: adapter only with the head held,
+adapter plus anchored head, and adapter plus a freely updated head, each combined with one of
+three adapter families. Stage five, evaluate, shows accuracy measured on held-out target
+rows under blocked cross-validation.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Data and experimental setup}
+\label{sec:data}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/rabi_study_map}
+\caption{The in-house UP Rabi ground truth, one Rabi season in Uttar Pradesh.
+(a) The study region. (b) The 20{,}249 surveyed fields over the state's 75 districts,
+forming linear transects because the survey ran along routes. (c) The 20 K-Means blocks are drawn from
+the five spatial folds, four per fold, with 0.17\% of fields having their
+nearest neighbour in another block. Districts are from GADM 4.1.}
+\Description{A map figure of three panels in a row. The left panel is an outline map
+of India with the state of Uttar Pradesh filled in blue in the north of the country.
+The middle panel enlarges Uttar Pradesh, showing thin grey outlines for its
+seventy-five districts and about twenty thousand small blue dots marking surveyed
+fields; the dots form long curving lines rather than an even spread, because the
+survey followed roads. This panel carries a north arrow and a one-hundred-and-fifty
+kilometre scale bar. The right panel shows the same state outline with the survey
+points in grey and twenty blue polygons drawn over them, marking the compact spatial
+blocks that the cross-validation folds are built from.}
+\label{fig:studymap}
+\end{figure}
+
+AI4AGRI DACIA5 is a public crop-classification benchmark over Bra\c{s}ov, Romania~\cite{ivanovici2025dacia5}. It
+provides $32\times32$~px Sentinel patches at 10\,m resolution over five years, enabling leave-one-year-out cross-validation. The UP Rabi dataset is an in-house ground-truth collection of field polygons from a single Rabi season in Uttar Pradesh, India, with embeddings fetched for each polygon centroid. Table~\ref{tab:data} in the supplement tabulates both. They were chosen to be as dissimilar as possible in region, sensor, class balance, and
+protocol, so a mechanism observed in both is unlikely to be an artefact of either.
+
+Of DACIA5's 12 nominal classes, 8 occur in every year, giving the 4{,}950 patches used
+here out of the 6{,}454 in the full release, and the ten UP Rabi classes are those with
+at least 100 samples among the rows where every model returned a valid embedding. Both
+lists are fixed once and reused, so all models are scored on the same samples.
+Figure~\ref{fig:studymap} shows the UP Rabi extent and fold geometry. The survey ran
+along routes, so centroids form linear transects rather than a uniform sample, and the
+effective number of independent locations is below the polygon count.
+
+\paragraph{What the Rabi protocol tests.}
+UP Rabi contains one Rabi season, so leave-one-year-out is not possible. The blocked
+protocol instead asks whether a model transfers between regions within that season,
+similar to benchmarks that keep administrative units separate~\cite{shang2026benchmark}.
+There is also some phenological variation because sowing dates differ by region. For
+that reason, we interpret the Rabi result mainly through the class prior, not through
+the divergence score. We do not compare divergence values across the two datasets.
+
+\paragraph{Architecture.}
+Figure~\ref{fig:pipeline} shows the setup. Each DACIA5 patch and each UP Rabi polygon
+centroid passes through the corresponding frozen model once. We cache the resulting
+embedding and train a two-layer MLP head on those embeddings.
+Adapters are inserted into both linear layers. Their ranks are $r$ in the first layer
+and $\min(r,C)$ in the class layer, where $C$ is the number of classes. The LoRA scaling
+constant is fixed at 16, so the effective scale is $16/r$. Embedding widths range from
+64 to 1024 across the models, and the first layer of the head handles that difference.
+Keeping the encoder frozen also makes the nine-model comparison practical
+~\cite{xiao2024rsfmsurvey}.
+\paragraph{Cross-validation.}
+The temporal protocol holds out one year entirely, yielding five folds. The spatial
+protocol uses fivefold grouped cross-validation over K-Means blocks of the field
+centroids on both datasets, as shown for UP Rabi in Figure~\ref{fig:studymap}(c). A fixed
+$0.1^{\circ}$ grid was rejected because a grid border can place two fields 200\,m apart
+into different folds, which is the near-neighbour leakage that the protocol exists to
+exclude.
+
+DACIA5's 4{,}950 patches derive from only \textbf{116 distinct field centroids}.
+Grouping by the dataset's \texttt{patch\_id} alone is \emph{not} sufficient, because 89 of
+the 116 fields span more than one \texttt{patch\_id}. A patch-level split, therefore, places
+near-duplicate patches of one field on both sides, inflating accuracy by roughly 5 points, from 88.01\% to 93.21\% on TerraMind under the
+spatial protocol. Grouping is therefore based on field centroids, and each fold additionally \emph{asserts} that the training and test field sets do not intersect. The harness
+raises rather than warns.
+
+Fold definitions are seeded and cached, so a re-run reproduces byte-identical
+partitions from a single pinned environment. The full grid takes about 14 hours on one
+NVIDIA A40.
+Blocked folds still share boundaries, so a test field can lie metres from a training field. A buffered re-run, reported in the supplement, shows the spatial figures overstate accuracy for an unsurveyed region by up to 7 points, and that the anchored adapter degrades more gracefully than the unanchored one.
+\paragraph{Baselines to read against.}
+Wheat is 56.91\% of the filtered Rabi data, so always answering ``Wheat'' scores 56.91\%
+and $\kappa = 0$ exactly, ranging from 50.5\% to 65.1\% per fold. The DACIA5 floor is
+33\%. Every Rabi number below should be read against that floor, and against the much
+higher figures common in crop mapping, which use thousands of labelled parcels rather
+than tens per class.
+
+\subsection{How much shift, and of what kind}
+\label{sec:diagnosis}
+We first ask what kind of shift each dataset contains and which label-free scores can
+detect it. This comes first because the selection rule in Section~\ref{sec:disc} uses
+both shift magnitude and target-prior skew. Neither should depend on spending target
+labels.
+For DACIA5, holding out 2024 reduces frozen-classifier accuracy by 29.9 to 64.5 points
+relative to the training years. We call this the 2024 collapse. The experiments below
+test what explains that drop and which diagnostics can detect the relevant regime.
+
+\paragraph{The shift is predominantly covariate rather than a label shift.}
+A pure label-shift explanation would mean that the 2024 loss could be reduced by
+reweighting the posterior using the estimated target-prior ratio, without changing model
+weights~\cite{saerens2002mlls}. That does not happen for any of the seven foundation models, as Table~\ref{tab:mlls} in the supplement shows. The correction improves accuracy by only $+0.20$ to $+3.23$ points, recovering
+at most 10.8\% of the observed loss, and less than 1\% for three models.
+So the estimator itself is not the issue. The class-prior change simply does not explain
+most of the drop. Something about the representation or the feature--label relationship
+has moved as well. The supplement adds two caveats to this reading: a rule that looked
+only at the \emph{sign} of the correction would misread TerraMind as pure label shift,
+and an evidential head gives no usable confidence gate here, because the uncertainty gap
+between wrong and right predictions collapses under shift.
+
+\paragraph{Which label-free scores are usable?}
+We evaluated three candidates on every combination of foundation model and
+cross-validation fold in both datasets, all computable from source labels and unlabelled
+target features alone, and all three are plotted in Figure~\ref{fig:diagnostics}. The first is the cross-validated AUC of a logistic regression discriminating source from
+target features, whose error bounds target risk~\cite{bendavid2010theory}. The second
+fits a Gaussian to each side and scores
+$d = \mathrm{KL}(P\|Q) + \mathrm{KL}(Q\|P)$, the Jeffreys
+divergence~\cite{jeffreys1946invariant}, which has a closed-form expression in terms of the means and
+covariances. The third is the maximum class share of the target prior, estimated without
+target labels by the procedure used above~\cite{saerens2002mlls}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/diagnostics}
+\caption{The three label-free scores in each regime, one point per foundation model and fold,
+the mean as a horizontal bar, and the correct action named above each panel. In (a), the
+three clouds overlap, although the correct action differs in each. (b) It is on a log axis.
+In (c), prior skew separates UP Rabi from both DACIA5 protocols.}
+\Description{Three scatter panels sharing a horizontal axis of three regimes, DACIA5
+temporal, DACIA5 spatial and UP Rabi, with one dot per foundation model and fold and a
+horizontal bar at the mean. In the first panel, discriminator AUC, the three clouds
+occupy the same band between about 0.73 and 1.0 and cannot be told apart. In the second
+panel, symmetric Kullback-Leibler divergence on a logarithmic axis, values spread over
+two orders of magnitude in each regime. In the third panel, prior skew, the UP Rabi
+points sit clearly above both DACIA5 groups.}
+\label{fig:diagnostics}
+\end{figure*}
+
+The source-versus-target discriminator is not useful for this decision. Its mean AUC is
+0.926, 0.897, and 0.916 across the three regimes, even though the preferred action is
+different in each one. The per-fold values also sit in the same broad range, 0.73 to
+1.00.
+The reason is fairly basic. A discriminator measures separation between the two marginal
+feature distributions, and the blocked protocol already makes those distributions easy
+to separate. A high AUC therefore tells us that the split worked. It does not tell us
+whether $p(y\mid x)$ changed in a way that makes adaptation useful. Marginal-only tests
+have the same limitation, including kernel two-sample statistics~\cite{gretton2012mmd}.
+We instead use prior skew to decide whether adaptation is safe, and symmetric KL to
+describe the amount of feature shift within a deployment.
+
+\subsection{Adapters and treatments of the head}
+\label{sec:configs}
+The experiments adopt three published adapters unchanged, LoRA~\cite{hu2022lora},
+DoRA~\cite{liu2024dora} and IA\textsuperscript{3}~\cite{liu2022ia3}, and vary one thing:
+what the classification head's base weights may do while the adapter trains.
+
+\paragraph{Three adapters, spanning a twentyfold range of capacity.}
+All three act on the head's two linear layers. At the commonest embedding width
+here, 768, LoRA and DoRA at rank 4 add about $5{,}150$ trainable parameters against
+IA\textsuperscript{3}'s 264, a factor of roughly 20. LoRA and DoRA can rotate the
+head's decision boundary, DoRA slightly more freely at equal rank, while
+IA\textsuperscript{3} only rescales and cannot rotate one at all.
+AdaLoRA~\cite{zhang2023adalora}, which would be a natural fourth, is omitted because its
+rank-allocation schedule does not fit the shared adaptation routine used by every other
+configuration, and running it on a different routine would confound the comparison.
+The adapted module is a two-layer MLP rather than a transformer block, so whereas the
+original IA\textsuperscript{3} places three vectors inside each block, here a single learned
+vector per linear layer multiplies that layer's output activations. It stays the
+lowest-capacity member and is rank-invariant, which serves as a correctness check on
+the harness.
+
+\paragraph{Three treatments of the head, on one axis.}
+We use three treatments for the head's base weights. They are held at $\theta^*$,
+updated freely, or updated with a Fisher-weighted quadratic penalty toward $\theta^*$.
+We call the last one an \emph{anchor}, following EWC~\cite{kirkpatrick2017ewc}. It is the
+variant introduced here. The penalty weights each displacement by the importance of that
+parameter, with $\lambda$ controlling how strongly the head is pulled back,
+\begin{equation}
+\mathcal{L} = \mathrm{CE}(y, f(x)) + \frac{\lambda}{2}\sum_{i \in \mathcal{B}} F_i
+              (\theta_i - \theta^*_i)^2 ,
+\label{eq:ewc}
+\end{equation}
+matching the form EWC minimises~\cite{kirkpatrick2017ewc}. Here $\mathcal{B}$ is the
+set of base weights in the head, excluding the adapter parameters and LayerNorm
+for the reasons given below. The per-parameter weight $F_i$ is the diagonal empirical
+Fisher, the natural metric on a statistical
+model~\cite{amari1998natural} in its practical form, estimated once on the source split
+before any target label is seen,
+\begin{equation}
+F_i = \frac{1}{N}\sum_{n=1}^{N}
+      \left(\frac{\partial \log p(y_n \mid x_n; \theta^*)}{\partial \theta_i}\right)^{\!2},
+\label{eq:fisher}
+\end{equation}
+so $F_i$ is large for a weight whose movement would most change the source model's
+predictions and small for one the source task barely used. The anchor applies only to
+the head's base weights. Adapters are excluded because they exist to change, and
+LayerNorm because it encodes the scale and offset of the incoming features, which is a
+property of the current domain rather than of the source task.
+
+The penalty does not clamp individual weights. A large $F_i$ simply makes movement of
+that weight more expensive; a small $F_i$ leaves it relatively free. The same equation
+contains the other two treatments as limiting cases: $\lambda\rightarrow\infty$ holds
+the base weights fixed, while $\lambda=0$ gives the freely updated head. These endpoints
+are familiar from adapter and regularization methods~\cite{houlsby2019adapters,
+hu2022lora, kirkpatrick2017ewc, li2018l2sp}. The experiments below ask where performance
+sits between them.
+
+\paragraph{Setting $\lambda$.}
+$\lambda$ fixes the overall strength of the penalty, the role the coefficient plays in
+weight decay, and is not learned. It is fixed at $\lambda = 1000$ for every run, dataset
+and adapter family, which is the order of magnitude of the Fisher multiplier of 400 used
+in the original EWC experiments~\cite{kirkpatrick2017ewc} and the order the Fisher scale
+here calls for, since the entries of $F$ are squared gradients of log-probabilities and
+correspondingly small. The supplement gives the measured scales. Holding $\lambda$ fixed
+is deliberate. Tuning it per dataset would confound the mechanism with the tuning, and
+the reported result is a \emph{sign} rather than a magnitude.
+Section~\ref{sec:lambda} varies it and finds the sign unchanged from $\lambda = 10$ to
+$\lambda = 10^4$.
+
+\paragraph{Why is a middle arm necessary?}
+The anchored variant differs from its plain counterpart in two ways, since the
+head becomes trainable \emph{and} the anchor is applied. Any gap between the two, therefore, cannot be
+attributed to the anchor alone, yet that is the comparison the Fisher-guided methods of
+Section~\ref{sec:related} report~\cite{zhao2025fishertune, cao2025crossearthgate}. This is not a hypothetical concern. From the present data, the
+two-way gap is $+7.97$ accuracy points, of which the middle arm shows almost all to be trainable capacity. Attributing the whole gap to the anchor would therefore overstate
+its contribution by roughly a factor of five.
+
+With all three treatments present, the gap splits into two measurable quantities.
+\emph{Capacity} is the change from holding the head to updating it freely.
+\emph{Anchor} is the further change from adding the penalty to an already-updated
+head. Measuring them separately converts the claim that the anchored variant wins into
+a statement about which of its two changes produced the win. The control arm is therefore
+central to the interpretation: without separating trainable capacity from anchoring,
+the observed improvement of the Fisher-anchored model could be incorrectly attributed
+to the Fisher penalty itself.
+
+\begin{algorithm}[t]
+\SetAlgoLined
+\DontPrintSemicolon
+\KwIn{source $(X_s, y_s)$, target $(X_t, y_t)$, adapter $A$,
+      treatment $\lambda \in \{\infty, 0, 10^3\}$, shots per class~$n$}
+\KwOut{accuracy on the target rows not drawn into $S$}
+\BlankLine
+\textbf{Stage 1:} on the source split only\;
+$(\mu, \sigma) \leftarrow$ mean and standard deviation of $X_s$\;
+$\theta^{*} \leftarrow \arg\min_{\theta}\ \mathrm{CE}\big(y_s,\, f(X_s;\theta)\big)$\;
+$F_i \leftarrow \frac{1}{N}\sum_{n} \big(\partial \log p(y_n \mid x_n; \theta^{*}) / \partial\theta_i\big)^{2}$\;
+\BlankLine
+\textbf{Stage 2:} adaptation on the target split\;
+$A \leftarrow \mathrm{identity}$\;
+$S \leftarrow n$ rows per class drawn from $(X_t, y_t)$\;
+$\theta \leftarrow \theta^{*}$\;
+\For{$t \leftarrow 1$ \KwTo $200$}{
+  $\mathcal{L} \leftarrow \mathrm{CE}\big(y_S,\, f(X_S;\theta)\big)$\;
+  \uIf{$\lambda = \infty$}{
+    hold $\theta_{\mathcal{B}}$ fixed, update $A$ only\;
+  }
+  \uElseIf{$\lambda = 10^3$}{
+    $\mathcal{L} \leftarrow \mathcal{L} + \tfrac{\lambda}{2}\sum_{i \in \mathcal{B}} F_i\,(\theta_i - \theta^{*}_i)^{2}$\;
+  }
+  \Else{
+    update $\theta_{\mathcal{B}}$ and $A$ without penalty\;
+  }
+  $\theta \leftarrow \theta - \eta_t \nabla_{\theta}\mathcal{L}$\;
+}
+\caption{Adaptation on one fold}
+\label{alg:fold}
+\end{algorithm}
+
+Adaptation runs in two stages. The source split fits $\theta^{*}$ and the Fisher of Eq.~\ref{eq:fisher}, then the adapter is reset to the identity and trained on the support set for a fixed 200 gradient steps under one of the three treatments. Resetting the adapter means adaptation starts from the source \emph{function} with fresh capacity, so no source-fitted adapter bias crosses the gap, and fixing the budget regardless of $n$ stops the shot curve from conflating more labels with greater drift. Both stages use AdamW under a cosine schedule, the source fit at learning rate $10^{-3}$ and the adaptation at $5\times10^{-4}$, with batches of $\min(32, |S|)$. Algorithm~\ref{alg:fold} states one fold.
+
+At $n = 0$ no adaptation occurs, so the three treatments within a family are identical,
+a built-in check that holds across all 69 model, protocol and rank cells. The families
+do differ from each other at $n = 0$, by up to 4.78 points on DACIA5, because each
+source head is fitted with its own adapter already inserted, so every \emph{probe}
+figure is quoted from the LoRA arm. The full grid is rank $\in \{4, 8, 16\}$, shots per class $n \in
+\{0,1,5,10,20\}$, three seeds and five folds per protocol.
+
+\subsection{Selecting an adapter}
+\label{sec:disc}
+
+The practical question is how much of the classification head to adapt. The deliverable
+is not a ranking of adapter families. A practitioner must decide three things: whether
+to update the head, which adapter family to use, and how much adapter capacity to
+allocate; our results show that these choices matter in that order. Across the main
+comparisons, the choice of how much to adapt spans 54.3 accuracy points: from a
+30.9-point gain under strong temporal shift to a 23.4-point loss under the skewed UP
+Rabi regime. Changing rank from 4 to 16 moves accuracy by at most 1.26 points, against
+per-cell standard deviations of about 4.4. We therefore use rank 4 in the main paper and leave the sweep to the supplement.
+
+The results suggest a simple conditional rule. \textbf{If the target prior is skewed, keep
+capacity low. Otherwise, let capacity increase with the measured shift.} The prior check
+comes first because a balanced support set can be a poor description of a skewed target.
+Table~\ref{tab:rule} gives the three observed regimes. The diagnostics can all be run
+before using target labels.
+
+\begin{enumerate}
+\item Extract frozen embeddings for the labelled source region and for the unlabelled
+      target region. Deploying the foundation model requires this step anyway, so it
+      adds no cost.
+\item Estimate the target class prior and record its maximum class share $s$.
+\item Compute the Gaussian symmetric KL divergence $d$ between the source and target
+      features. Fit the standardiser on the source split alone, because standardising
+      over both splits makes them appear more alike than they are.
+\item Apply the rule above to $s$, then to $d$.
+\end{enumerate}
+
+%==============================================================================
+\section{Results}
+\label{sec:results}
+%==============================================================================
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/main_results}
+\caption{Every configuration on every foundation model, at 20 shots and rank 4, as the distance
+from that model's own unadapted probe, which is the only quantity comparable across
+backbones. Colour is the treatment of the head's base weights and marker shape the
+adapter family. Table~\ref{tab:main} gives the group means.}
+\Description{Three dot-plot panels sharing a horizontal axis of accuracy points relative
+to the unadapted probe, with one row per foundation model and nine marks per row. In the
+left panel, strong shift, every mark is positive, the blue adapter-only marks sit lowest
+and the orange and purple marks that also update the head sit furthest right. In the
+middle panel, mild shift, the spread is much narrower and the purple anchored marks sit
+at the right edge. In the right panel, skewed prior, nearly every mark is negative,
+between minus thirty and minus fifteen points, and the only marks at or above zero are
+the blue triangles, which are IA cubed with the head held fixed.}
+\label{fig:main}
+\end{figure*}
+
+\begin{table}[t]
+\centering\small
+\caption{Group means behind Figure~\ref{fig:main}, in accuracy points relative to the
+probe. Bold marks the best configuration in each regime.}
+\label{tab:main}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Treatment & Family & strong & mild & skewed \\
+\midrule
+\multirow{3}{*}{adapter only}
+ & LoRA & $+19.88$ & $+0.37$ & $-23.40$ \\
+ & DoRA & $+22.10$ & $+2.19$ & $-21.20$ \\
+ & IA\textsuperscript{3} & $+2.39$ & $+1.40$ & $\mathbf{+0.81}$ \\
+\midrule
+\multirow{3}{*}{adapter $+$ head}
+ & LoRA & $+29.59$ & $+5.49$ & $-21.31$ \\
+ & DoRA & $\mathbf{+30.92}$ & $+5.91$ & $-20.76$ \\
+ & IA\textsuperscript{3} & $+30.78$ & $+6.72$ & $-18.94$ \\
+\midrule
+\multirow{3}{*}{adapter $+$ anchored head}
+ & LoRA & $+28.32$ & $+5.33$ & $-20.01$ \\
+ & DoRA & $+30.05$ & $+6.37$ & $-18.75$ \\
+ & IA\textsuperscript{3} & $+28.63$ & $\mathbf{+7.11}$ & $-9.24$ \\
+\bottomrule
+\end{tabular}
+\vspace{1pt}
+\parbox{\linewidth}{\footnotesize The probe means the three columns are measured against
+are 48.68, 71.95 and 58.95 per cent. \emph{strong} is DACIA5 under leave-one-year-out,
+\emph{mild} is DACIA5 under the blocked spatial protocol and \emph{skewed} is UP Rabi.
+Reading the three columns gives the result directly, since adapter\,+\,head wins under a
+strong shift, adapter\,+\,anchored head under a mild one, and adapter only is the sole
+group that avoids losing accuracy under a skewed prior.}
+\end{table}
+
+Figure~\ref{fig:main} reports every configuration in all three regimes, at 20 shots and
+rank 4, averaged over three seeds and five folds, and Table~\ref{tab:main} gives the
+group means. We report the 20-shot slice because it is the largest budget we test.
+Table~\ref{tab:permodel} in the supplement gives the per-model values behind the
+figure, and Table~\ref{tab:shots} gives the full curves at 0, 1, 5, 10 and 20 shots. A different group of configurations wins in each of the three regimes. That is the main result.
+
+\paragraph{With a strong shift, updating the head works.}
+On DACIA5 temporal, the probe averages 48.68\%, and the best configuration reaches
+79.60\%,
+a gain of 30.9 accuracy points. Every model gains at least 22 points under its best configuration. An adapter alone
+recovers about two-thirds of that, $+19.9$ points for LoRA, updating the head supplies
+the remaining 11, and the anchor on top adds nothing. This regime is closest to how PEFT is typically evaluated and is the one where aggressive
+adaptation is correct. The advantage appears at 5 shots and widens. In contrast, at 1 shot several
+configurations fall \emph{below} the probe, one example per class being enough to disturb
+a model and not enough to adapt it.
+
+\paragraph{Under mild shift, the anchored low-capacity adapter wins.}
+DACIA5 spatial starts from a much stronger probe, 71.95\%. The gains are smaller. The
+best result is IA\textsuperscript{3} with the anchored head, at +7.1 points. Adapter-only
+LoRA adds just +0.4 points. Here the anchor is more useful than it was under the strong
+temporal shift.
+
+\paragraph{Under a skewed prior, high-capacity adaptation should be avoided.}
+UP Rabi gives the opposite result. IA\textsuperscript{3} with the head held fixed is the
+only configuration that improves on the probe, by +0.8 points. It is also the best
+configuration for \textbf{all nine foundation models}. LoRA and DoRA lose between 18.8
+and 23.4 points.
+More labels do not repair the problem. Adapter-only LoRA loses roughly a third of its
+accuracy by 5 shots and is still below its 1-shot result at 20 shots. IA\textsuperscript{3}
+stays within about one point of the probe.
+The support set has the same number of examples from each class, while the evaluation
+set is 56.9\% Wheat. So the adaptation data presents a class distribution that differs
+from the target distribution. A flexible head learns the balanced class prior imposed by
+the support set, but that prior is incorrect for the target evaluation distribution,
+which is 56.9\% Wheat.
+The ceiling matters: the best absolute Rabi result, 64.21\% on TESSERA, clears the
+majority floor by only $+7.3$ points, so the dataset earns its place as a \emph{negative}
+regime rather than as a benchmark result.
+
+\subsection{Capacity and the anchor trade places}
+\label{sec:decomp}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/decomposition}
+\caption{The decomposition, against a common zero. \emph{Capacity} is what updating the head
+buys over holding it, \emph{anchor} what the penalty then adds. The two swap sign between (a) and (c). The horizontal scales differ.}
+\Description{Three horizontal bar panels, one per regime, each with a capacity bar and an anchor bar for LoRA, DoRA and IA cubed, drawn either side of a vertical zero line. Under strong shift every capacity bar is long and positive while every anchor bar is short and negative. Under mild shift capacity is positive and small, and the anchor is near zero. Under a skewed prior the IA cubed capacity bar is long and negative while its anchor bar is long and positive, the reverse of the first panel.}
+\label{fig:decomp}
+\end{figure}
+
+Figure~\ref{fig:decomp} separates the effect of head capacity from the effect of the
+Fisher penalty. Under strong shift, most of the gain comes from allowing the head to
+update. Capacity contributes about 9 points for LoRA and DoRA, but $+28.4$ points for
+IA\textsuperscript{3}, whose adapter-only configuration provides only a $+2.4$-point
+gain; thus, most of IA\textsuperscript{3}'s improvement comes from updating the head.
+The anchor is a small cost for all three families.
+UP Rabi reverses this. Capacity helps little for LoRA and DoRA and is strongly negative
+for IA\textsuperscript{3}, costing nearly 20 points on average. The anchor is positive
+for all three families and contributes almost 10 points for IA\textsuperscript{3}.
+On DACIA5 spatial, its effect is close to zero.
+
+The relationship with shift is therefore not one simple curve. Within DACIA5, the
+symmetric KL values order the spatial and temporal protocols in the expected direction,
+and capacity follows that ordering. Across the two datasets, however, the class prior
+is more informative because the UP Rabi failure is tied to the mismatch between the
+balanced support set and the skewed evaluation distribution.
+These two diagnostics play different roles. Feature-space divergence says how much
+movement may be useful within a deployment. Prior skew says whether the support set is
+safe to learn from in the first place. If the prior is strongly skewed, we avoid
+high-capacity adaptation even when the feature distributions are far apart.
+
+The Fisher anchor is most useful when unrestricted adaptation is least reliable. This
+reverses the usual motivation for Fisher-guided adaptation: in the strong-shift regime,
+the Fisher anchor is not the source of the improvement and instead imposes a cost, while
+under a skewed prior it becomes beneficial. This distinction is visible only because the
+held-head and freely updated controls separate the effect of capacity from the effect of
+the anchor. IA\textsuperscript{3} shows the same capacity--risk trade-off from the other side: it is the
+least flexible adapter, and also the only family that consistently avoids a loss under
+the skewed prior. DACIA5 spatial sits between the two cases.
+A third protocol that holds out an unseen year \emph{and} an unseen region jointly leaves the decomposition unchanged, with capacity worth more than under the temporal holdout alone, and the anchor still a cost in all three families. The supplement gives the figures.
+Two checks support this reading, both in the supplement: three independent implementations agree on TerraMind's 2024 accuracy to within 3.2 points, and once the head is updated the adapter family stops mattering, which is what should happen if the head's weights dominate.
+
+\subsection{Dependence on the penalty strength and on the Fisher}
+\label{sec:lambda}
+The decomposition rests on a fixed penalty strength and a particular weighting of
+the anchor, both of which are varied here. Figure~\ref{fig:lambda} plots the anchor term for $\lambda$ between 10 and $10^4$, a
+thousandfold range, and the anchor is compared against an L2 control in which every
+$F_i$ is replaced by $1$, so that it pulls each weight with equal stiffness.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/lambda_anchor}
+\caption{The anchor term against penalty strength, one panel per regime, at 20 shots and rank 4.
+Plotted is the mean over foundation models of the anchored arm's accuracy minus the
+unanchored arm's, which Figure~\ref{fig:decomp} reports at $\lambda = 1000$. The
+vertical scales differ, so read the shape and the sign, not the relative size.}
+\Description{Three line charts side by side, sharing an x axis of penalty strength on a
+logarithmic scale from ten to ten thousand, with one line each for LoRA, DoRA and IA
+cubed. In the left panel, strong shift on DACIA5 temporal, all three lines start near
+zero and fall steadily below it, IA cubed falling furthest to about minus seven. In the
+middle panel, mild shift on DACIA5 spatial, the lines rise slightly above zero and then
+fall back below it at the highest penalty strength. In the right panel, skewed prior on
+UP Rabi, LoRA and DoRA stay close to zero while IA cubed rises steeply and continuously
+to about plus seventeen.}
+\label{fig:lambda}
+\end{figure*}
+
+\paragraph{The sign does not depend on $\lambda$.}
+Under strong shift, the anchor is a cost at every strength tested, and at $\lambda =
+10^4$ it is a cost on all seven foundation models in all three families. Under a skewed
+prior, it is a benefit at $\lambda = 10$, $10^2$ and $10^3$, on all nine foundation
+models in all three families. The mild-shift regime stays within half a point of zero at three of the four settings, as
+an intermediate case should. The limits behave as the construction requires: at
+$\lambda = 10$ the anchored arm reproduces the unanchored one to within a tenth of a
+point, and at $\lambda = 10^4$ it moves toward the held-weights arm in every cell. Hence, the
+three treatments are three points on a single axis, measured, not only defined.
+
+\paragraph{The location of the optimum is itself a result.}
+No single $\lambda$ is best in every regime. The strongest setting tested is best under
+a skewed prior, the weakest is best under a strong shift, and an intermediate setting is
+best under a mild shift. That ordering is the paper's central claim, appearing a third
+time, in that the appropriate amount of constraint, like the appropriate amount of
+capacity, follows the measured regime. It also shows $\lambda = 10^3$ maximises neither half of the finding, since a larger
+value deepens the cost under a strong shift and enlarges the benefit under a skewed
+prior. Hence, the value fixed in advance understates the effect rather than manufacturing
+it.
+
+\paragraph{Where the importance weighting earns its place.}
+A comparison against the L2 control must match \emph{stiffness} rather than
+$\lambda$, since the per-weight stiffness is $\lambda F_i$, and the mean Fisher entry
+$\overline{F}$ differs between the two datasets. At matched stiffness, the Fisher
+weighting wins in 14 of the 18 regime, family and stiffness combinations tested, and it
+wins in the regimes where the anchor is the operative mechanism. On DACIA5, where the
+anchor is not the operative mechanism, the margins differ by no more than 0.7 points 
+under both protocols. Its largest margins
+fall under a skewed prior, where the anchor contributes most of the gain, and where importance-weighted weighting  yields an additional $+2.18$ points for LoRA across eight of the nine
+foundation models and $+1.39$ points for DoRA across all nine. The advantage also increases as
+the anchor is made stiffer, which is the expected behaviour if which weights are held can only matter once the anchor binds.
+One case differs. For IA\textsuperscript{3} under a skewed prior the L2 anchor is worth
+$2.6$ points more than the Fisher one, which is consistent with the recommendation for
+that regime, since holding the head outright beats both anchored arms by $7.5$ and
+$10.1$ points.
+
+\subsection{The selection rule in practice}
+\label{sec:rule}
+\begin{table}[t]
+\centering
+\small
+\caption{The three regimes, the two label-free quantities that separate them, and the
+action each calls for.}
+\label{tab:rule}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Regime & $s$ & $d$ & Probe & Best & Action \\
+\midrule
+DACIA5 temporal (strong) & 0.46 & 0.25 & 48.68 & \textbf{79.60} & update head \\
+DACIA5 spatial (mild)    & 0.39 & 0.08 & 71.95 & \textbf{79.06} & low cap.\ $+$ anc.\ \\
+UP Rabi (skewed)         & 0.57 & 0.23 & 58.95 & \textbf{59.76} & do not adapt \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\parbox{\linewidth}{\footnotesize $s$ is the target prior's maximum class share and $d$
+the Gaussian symmetric KL, both computable before any target label is spent.
+\emph{Probe} and \emph{Best} are group means over foundation models, for the unadapted
+model and for the best configuration of that regime.}
+
+\end{table}
+
+The cut-points are weakly identified. Two thresholds, placed using three observed regimes,
+are fitted rather than validated, because with three points and two free constants, a
+separating rule always exists, and this one would not survive being treated as a trained
+classifier. Neither dependence is monotone, for the reason given in
+Section~\ref{sec:decomp}. What the data do support is the conditional form itself, holding across three adapter families and 23 model--protocol pairs, together with the negative finding that a domain-discriminator AUC carries no signal here. A practitioner with a third dataset should treat these two quantities as
+the correct ones to examine and re-fit the cut-points rather than adopt them.
+Establishing thresholds that transfer needs more regimes than two datasets provide.
+
+\subsection{Reproducibility}
+\label{sec:repro}
+DACIA5 is public and the UP Rabi ground truth is in-house, so every result is
+reported on the public dataset alongside it and the sign flip of
+Figure~\ref{fig:decomp} can be checked on data anyone can obtain. The harness, the
+nine configuration definitions and the property tests that guard them will be
+released with the publication.
+
+%==============================================================================
+\section{Conclusion}
+%==============================================================================
+We evaluated a Fisher-anchored head with LoRA, DoRA, and IA\textsuperscript{3} on two
+different datasets. The foundation models stayed frozen. The comparison included a
+held-head control and a freely updated head, which matters because the anchored treatment
+changes both capacity and regularization. The $+7.97$-point two-way gap is mostly
+explained by trainable capacity.
+The anchor behaves differently across regimes. It costs accuracy under strong shift, is
+close to neutral under mild shift, and becomes the main source of improvement under the
+skewed UP Rabi prior. For IA\textsuperscript{3} in that regime, the anchor contributes
+$+9.69$ points while unrestricted capacity costs $19.74$. More flexible is not always
+better. Under the skewed UP Rabi regime, high-capacity adaptation can incur losses as
+large as 23.4 accuracy points, and the loss does not recover with additional target
+labels.
+
+Two quantities can be computed from unlabelled target data before adaptation: target-prior
+skew and symmetric KL divergence. They separate the three observed regimes. Discriminator
+AUC does not, largely because the blocked protocol already makes the marginals separable.
+There are still open questions. A third deployment collection is needed to test whether
+the current cut-points transfer. A better curvature estimate than the empirical Fisher
+would also test whether the importance-weighting result survives. These are practical
+next steps, not just extensions of the benchmark.
+
+%==============================================================================
+\section*{Use of Large Language Models}
+
+In line with ACM's authorship policy, the authors state that a large language model was
+used to paraphrase the manuscript. The research questions, experimental design,
+experiments and interpretation of results are the authors' own, and every number
+reported here was produced by the authors' code from the authors' data. The authors take
+full responsibility for the contents of this paper.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+%==============================================================================
+\appendix
+\section{Supplementary material}
+\label{sec:appendix}
+%==============================================================================
+Figure~\ref{fig:main} and Table~\ref{tab:main} report the 20-shot slice at rank 4, the
+setting on which every claim rests, and Table~\ref{tab:permodel} gives the per-model
+values behind that figure. This supplement holds the sweeps behind that choice and
+the checks that support the protocol, none of which a claim depends on.
+
+\paragraph{Shot curves.}
+We ran every configuration at 0, 1, 5, 10 and 20 shots per class, and
+Table~\ref{tab:shots} gives the full curves. At one shot per class, 24 of the 27 configurations fall
+\emph{below} their own unadapted probe, with the largest drop of 20.1 points, since one
+example per class is enough to disturb a model but not enough to adapt it. Moreover, under a
+skewed prior, the loss does not recover with more labels, since adapter-only LoRA on UP Rabi
+runs at 58.9, 42.3, 34.9, 36.0, and 35.6 per cent
+across those five budgets, which distinguishes a systematic prior mismatch from
+a shortage of data.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Accuracy per cent at every shot count, rank 4, averaged over foundation
+models, three seeds and five folds. Bold marks the best shot count in each row. The
+$n{=}0$ column is the unadapted probe and is identical across the three treatments
+of a family by construction.}
+\label{tab:shots}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Treatment & Family & $n{=}0$ & 1 & 5 & 10 & 20 \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{DACIA5 temporal (strong shift)}} \\
+adapter only & LoRA & 48.68 & 47.49 & 59.27 & 63.66 & \textbf{68.56} \\
+adapter only & DoRA & 49.08 & 48.85 & 61.83 & 66.33 & \textbf{70.78} \\
+adapter only & IA\textsuperscript{3} & 48.67 & 49.74 & 50.65 & 50.61 & \textbf{51.07} \\
+adapter $+$ head & LoRA & 48.68 & 45.78 & 62.92 & 70.78 & \textbf{78.27} \\
+adapter $+$ head & DoRA & 49.08 & 45.08 & 64.12 & 72.02 & \textbf{79.60} \\
+adapter $+$ head & IA\textsuperscript{3} & 48.67 & 48.60 & 64.77 & 72.07 & \textbf{79.46} \\
+adapter $+$ anchored head & LoRA & 48.68 & 47.71 & 62.65 & 69.86 & \textbf{77.00} \\
+adapter $+$ anchored head & DoRA & 49.08 & 48.60 & 65.03 & 71.62 & \textbf{78.73} \\
+adapter $+$ anchored head & IA\textsuperscript{3} & 48.67 & 53.01 & 64.84 & 70.73 & \textbf{77.31} \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{DACIA5 spatial (mild shift)}} \\
+adapter only & LoRA & 71.95 & 59.00 & 64.66 & 69.15 & \textbf{72.32} \\
+adapter only & DoRA & 71.82 & 60.06 & 65.43 & 70.36 & \textbf{74.14} \\
+adapter only & IA\textsuperscript{3} & 71.87 & 72.24 & 72.71 & 72.94 & \textbf{73.35} \\
+adapter $+$ head & LoRA & 71.95 & 51.89 & 62.68 & 71.07 & \textbf{77.44} \\
+adapter $+$ head & DoRA & 71.82 & 50.04 & 62.24 & 71.13 & \textbf{77.86} \\
+adapter $+$ head & IA\textsuperscript{3} & 71.87 & 57.72 & 65.97 & 72.86 & \textbf{78.67} \\
+adapter $+$ anchored head & LoRA & 71.95 & 59.04 & 65.76 & 72.12 & \textbf{77.28} \\
+adapter $+$ anchored head & DoRA & 71.82 & 58.96 & 65.61 & 72.68 & \textbf{78.32} \\
+adapter $+$ anchored head & IA\textsuperscript{3} & 71.87 & 69.14 & 72.19 & 75.57 & \textbf{79.06} \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{UP Rabi (skewed prior)}} \\
+adapter only & LoRA & \textbf{58.95} & 42.30 & 34.89 & 36.02 & 35.55 \\
+adapter only & DoRA & \textbf{59.25} & 43.26 & 36.91 & 38.05 & 37.75 \\
+adapter only & IA\textsuperscript{3} & 58.94 & 58.70 & 58.79 & 59.19 & \textbf{59.76} \\
+adapter $+$ head & LoRA & \textbf{58.95} & 41.20 & 37.73 & 37.29 & 37.64 \\
+adapter $+$ head & DoRA & \textbf{59.25} & 43.03 & 37.44 & 37.58 & 38.19 \\
+adapter $+$ head & IA\textsuperscript{3} & \textbf{58.94} & 43.31 & 40.34 & 39.89 & 40.01 \\
+adapter $+$ anchored head & LoRA & \textbf{58.95} & 45.70 & 39.44 & 39.84 & 38.94 \\
+adapter $+$ anchored head & DoRA & \textbf{59.25} & 47.22 & 39.56 & 40.60 & 40.20 \\
+adapter $+$ anchored head & IA\textsuperscript{3} & \textbf{58.94} & 53.24 & 50.52 & 49.75 & 49.70 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Per-model accuracy for all nine configurations at 20 shots and rank 4,
+averaged over three seeds and five folds. \emph{probe} is the unadapted model, taken
+from the LoRA arm at $n{=}0$. Bold marks the best configuration in each row. These
+are the values behind Figure~\ref{fig:main}.}
+\label{tab:permodel}
+\begin{tabular}{@{}l r@{\hspace{8pt}} rrr @{\hspace{8pt}} rrr @{\hspace{8pt}} rrr@{}}
+\toprule
+& & \multicolumn{3}{c}{\footnotesize adapter only} & \multicolumn{3}{c}{\footnotesize adapter $+$ head} & \multicolumn{3}{c}{\footnotesize adapter $+$ anchored head} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+Model & probe & LoRA & DoRA & IA$^3$ & LoRA & DoRA & IA$^3$ & LoRA & DoRA & IA$^3$ \\
+\midrule
+\multicolumn{11}{@{}l}{\textit{DACIA5 temporal (strong shift)}} \\
+TerraMind & 72.48 & 90.59 & 90.83 & 75.38 & \textbf{94.95} & 94.92 & 94.93 & 94.77 & 94.88 & 94.71 \\
+CROMA & 62.22 & 82.58 & 85.16 & 64.87 & 89.78 & 90.48 & 90.40 & 89.52 & \textbf{90.52} & 90.27 \\
+AgriFM & 59.52 & 76.50 & 79.88 & 62.91 & 85.14 & 85.98 & 86.74 & 84.92 & 85.75 & \textbf{86.74} \\
+UniverSat & 40.23 & 61.98 & 65.32 & 42.85 & 74.62 & 77.09 & \textbf{77.73} & 73.70 & 76.39 & 76.02 \\
+Prithvi & 39.47 & 62.45 & 63.29 & 41.36 & 75.83 & \textbf{77.02} & 76.85 & 74.19 & 76.10 & 73.86 \\
+DOFA & 34.72 & 61.47 & 64.49 & 36.35 & 75.18 & \textbf{76.78} & 76.25 & 73.42 & 75.38 & 73.24 \\
+TerraFM & 32.13 & 44.38 & 46.48 & 33.79 & 52.40 & \textbf{54.94} & 53.31 & 48.47 & 52.11 & 46.33 \\
+\emph{mean} & 48.68 & 68.56 & 70.78 & 51.07 & 78.27 & 79.60 & 79.46 & 77.00 & 78.73 & 77.31 \\
+\emph{vs probe} & -- & $+19.88$ & $+22.10$ & $+2.39$ & $+29.59$ & $+30.92$ & $+30.78$ & $+28.32$ & $+30.05$ & $+28.63$ \\
+\midrule
+\multicolumn{11}{@{}l}{\textit{DACIA5 spatial (mild shift)}} \\
+TerraMind & 88.01 & 92.72 & 92.82 & 89.70 & 94.51 & 94.26 & 94.67 & 94.57 & 94.53 & \textbf{94.72} \\
+AgriFM & 84.59 & 81.11 & 83.49 & 85.48 & 83.90 & 84.76 & 85.22 & 84.19 & 85.54 & \textbf{86.85} \\
+CROMA & 84.46 & 85.75 & 87.84 & 85.35 & 89.00 & 89.80 & 89.71 & 89.25 & \textbf{90.47} & 90.05 \\
+UniverSat & 73.20 & 70.32 & 72.79 & 72.60 & 74.27 & 75.95 & 76.84 & 75.17 & 77.28 & \textbf{78.09} \\
+Prithvi & 62.03 & 64.24 & 65.51 & 63.38 & 72.60 & 72.25 & \textbf{73.24} & 72.23 & 72.45 & 73.02 \\
+DOFA & 58.81 & 61.50 & 63.71 & 61.38 & 71.32 & 71.28 & 72.25 & 70.91 & 71.59 & \textbf{72.35} \\
+TerraFM & 52.58 & 50.62 & 52.84 & 55.58 & 56.49 & 56.74 & \textbf{58.76} & 54.66 & 56.38 & 58.35 \\
+\emph{mean} & 71.95 & 72.32 & 74.14 & 73.35 & 77.44 & 77.86 & 78.67 & 77.28 & 78.32 & 79.06 \\
+\emph{vs probe} & -- & $+0.37$ & $+2.19$ & $+1.40$ & $+5.49$ & $+5.91$ & $+6.72$ & $+5.33$ & $+6.37$ & $+7.11$ \\
+\midrule
+\multicolumn{11}{@{}l}{\textit{UP Rabi (skewed prior)}} \\
+TESSERA & 62.90 & 42.58 & 44.91 & \textbf{64.21} & 42.91 & 43.74 & 44.78 & 44.20 & 45.71 & 58.76 \\
+AlphaEarth & 62.03 & 41.33 & 43.51 & \textbf{63.50} & 41.09 & 42.21 & 43.34 & 42.53 & 44.49 & 58.62 \\
+AgriFM & 60.86 & 32.53 & 33.83 & \textbf{61.36} & 31.98 & 33.99 & 36.25 & 33.77 & 35.69 & 41.16 \\
+UniverSat & 59.41 & 34.79 & 38.65 & \textbf{61.19} & 37.32 & 39.18 & 40.63 & 39.69 & 42.03 & 50.95 \\
+TerraMind & 59.19 & 36.60 & 38.86 & \textbf{58.43} & 39.24 & 38.74 & 41.25 & 40.06 & 40.71 & 50.86 \\
+Prithvi & 57.95 & 33.92 & 36.25 & \textbf{57.46} & 36.97 & 37.19 & 38.68 & 38.51 & 39.44 & 44.80 \\
+TerraFM & 57.36 & 37.10 & 38.44 & \textbf{58.65} & 40.62 & 39.06 & 42.64 & 41.51 & 40.82 & 50.83 \\
+CROMA & 56.55 & 31.18 & 33.68 & \textbf{57.33} & 34.66 & 35.97 & 37.50 & 36.19 & 37.86 & 46.59 \\
+DOFA & 54.29 & 29.96 & 31.62 & \textbf{55.67} & 33.95 & 33.60 & 35.04 & 33.98 & 35.07 & 44.77 \\
+\emph{mean} & 58.95 & 35.55 & 37.75 & 59.76 & 37.64 & 38.19 & 40.01 & 38.94 & 40.20 & 49.70 \\
+\emph{vs probe} & -- & $-23.40$ & $-21.20$ & $+0.81$ & $-21.31$ & $-20.76$ & $-18.94$ & $-20.01$ & $-18.75$ & $-9.24$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Residual spatial autocorrelation.}
+Blocked folds still share boundaries so that a test field can lie metres from a training
+field. We drop training rows within a buffer of any test field, against a control that drops
+the same number at random, which isolates the effect. On TerraMind, the strongest model
+on this protocol, the random control is flat at 92.7 to 93.2\%, while the buffer costs
+0.9-1.0 points at 200\,m and 3.0-7.3 points at 500\,m. The spatial figures, therefore, estimate accuracy for a new field in an already-surveyed region and overstate
+it by up to 7 points when applied to an unsurveyed region. The anchored adapter
+degrades more gracefully here, losing 3.0 points at 500\,m, whereas the unanchored LoRA
+loses 7.3 points.
+
+\paragraph{Confidence stops being informative.}
+An evidential head~\cite{sensoy2018edl} indicates whether a model signals its own
+failure. Mean uncertainty rises only slightly under shift, but the quantity that makes a
+confidence threshold useful is the \emph{gap} between mean uncertainty on incorrect and
+on correct predictions. That gap collapses, from 46.1\% to 20.0\% on CROMA and from 35.4\% to 6.5\% on DOFA,
+while on Prithvi it \emph{inverts} to $-1.9$\%, meaning its correct predictions carry
+higher uncertainty than its wrong ones. A confidence gate is
+therefore uninformative at best and actively harmful at worst here, which is a
+structural objection to confidence-gated pseudo-labelling on this problem.
+
+\paragraph{Both shifts at once.}
+Neither protocol moves year and region together, which is the deployment case of a new
+season in a new district, so we ran a third. Under a third protocol holding out an unseen year
+\emph{and} an unseen region jointly, the probe falls to 40.56\% from its temporal value of 48.68\%, capacity is worth more than under the temporal holdout alone at
+$+10.5$ points for LoRA against $+9.7$ and $+38.6$ for IA\textsuperscript{3} against
+$+28.4$, and the anchor remains a cost in all three families. Absolute accuracies are
+not comparable across the three protocols, since a single year within a single region is
+a narrower target than either alone, but the decomposition is unchanged.
+
+\paragraph{The scale of the Fisher, and of $\lambda$.}
+Measured across every backbone, $\overline{F}$ is $4.5\times10^{-4}$ on DACIA5 and
+$1.3\times10^{-3}$ on UP Rabi, individual backbones ranging from $1.5\times10^{-4}$ to
+$5.9\times10^{-3}$, so an effective coefficient of order one requires $\lambda$ in the
+thousands. At $\lambda = 1000$ the per-weight coefficient $\lambda\,\overline{F}/2$ is
+$0.23$ on DACIA5 and $0.64$ on UP Rabi, a moderate regulariser. The Fisher is also
+strongly skewed, with a maximum between 58 and 3414 times its mean, depending on the
+backbone, so the weights the source task depended on are held tens to thousands of times
+more tightly than the average one. That selectivity is what an L2 penalty cannot provide.
+
+Algorithm~\ref{alg:fold} states one fold. The symbols are as follows. $(X_s, y_s)$ and $(X_t, y_t)$ are the source and target splits, $A$ is the inserted adapter, $n$ is the number of labelled target examples per class and $S$ is the support set they form.
+$(\mu, \sigma)$ are the standardiser fitted on the source split, $\theta$ the head's
+weights and $\theta^{*}$ their value after source training. The rest are the symbols of
+Eq.~\ref{eq:ewc} and Eq.~\ref{eq:fisher}, with $\eta_t$ the learning rate at step $t$
+under the cosine schedule. Resetting $A$ to the identity
+means adaptation starts from the source \emph{function} with fresh capacity, so no
+source-fitted adapter bias crosses the gap. Fixing the budget at 200 gradient steps, regardless of $n$, stops the shot curve from conflating more labels with greater drift. Both
+stages use AdamW under a cosine schedule, the source fit at learning rate $10^{-3}$
+and the adaptation at $5\times10^{-4}$, with batches of $\min(32, |S|)$.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Label-shift correction on the DACIA5 2024 holdout, in accuracy per cent.
+\emph{Source} is accuracy on the training years, \emph{Target} is accuracy on the
+held-out year, and \emph{Corrected} is accuracy after reweighting the posterior using the estimated target-prior ratio. $\Delta$acc and $\Delta\kappa$ are \emph{Corrected}
+minus \emph{the target} in accuracy and in Cohen's $\kappa$.}
+\label{tab:mlls}
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+Model & Source & Target & Corrected & $\Delta$ acc & $\Delta \kappa$ & Verdict \\
+\midrule
+TerraMind & 99.19 & 69.31 & 72.53 & $+3.22$ & $+0.035$ & label \\
+CROMA     & 96.82 & 63.73 & 65.00 & $+1.27$ & $+0.012$ & partial \\
+AgriFM    & 89.94 & 49.95 & 51.12 & $+1.17$ & $+0.007$ & partial \\
+UniverSat & 85.82 & 47.41 & 50.64 & $+3.23$ & $+0.021$ & partial \\
+Prithvi   & 78.99 & 36.46 & 36.66 & $+0.20$ & $-0.006$ & covariate \\
+DOFA      & 92.16 & 27.66 & 27.86 & $+0.20$ & $+0.003$ & covariate \\
+TerraFM   & 64.37 & 26.78 & 26.98 & $+0.20$ & $+0.000$ & covariate \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\parbox{\linewidth}{\footnotesize \emph{Source} is in-distribution
+accuracy under a random stratified split, so it is optimistic and the implied deficits
+are correspondingly wide. The verdict in the last column does not depend on it, being
+read from the size of $\Delta$acc alone.}
+
+\end{table}
+
+\paragraph{Reading the sign of the correction.}
+One qualification follows. The correction helps with direction across all seven foundation
+models and improves macro-$F_1$ and $\kappa$ on three of them. A rule that reads only the sign of that change therefore classifies TerraMind as a pure label shift. Reading the
+magnitude instead gives the opposite impression, since TerraMind's 3.22-point recovery
+leaves 26.7 points of its deficit untouched.
+
+\paragraph{Validation of the decomposition.}
+Two checks support the reading above. Three independent implementations agree on
+TerraMind's 2024 accuracy to within 3.2 points across two head types. Moreover, once the head
+is updated, the adapter family no longer matters, which is what should happen if the
+head's weights dominate the update, and is the clearest evidence that the effect in
+Figure~\ref{fig:decomp} is capacity rather than adapter design.
+
+\begin{table}[t]
+\centering
+\small
+\caption{The two datasets side by side.}
+\label{tab:data}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Attribute & AI4AGRI DACIA5 & UP Rabi \\
+\midrule
+Region        & Bra\c{s}ov, Romania & Uttar Pradesh, India \\
+Sensors       & Sentinel-1/2 & Sentinel-1/2 \\
+Input bands   & set by each model & set by each model \\
+Embedding width & 64--1024 & 64--1024 \\
+Samples       & 4{,}950 patches & 20{,}249 polygons \\
+Independent fields & \textbf{116} & 20{,}249 \\
+Classes       & 8 & 10 \\
+Majority      & 33\% (Alfalfa) & \textbf{56.9\% (Wheat)} \\
+Protocols     & temporal + spatial & spatial only \\
+Foundation models & 7$^{*}$ & 9 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\parbox{\linewidth}{\footnotesize $^{*}$AlphaEarth and TESSERA are
+keyed on location rather than on pixels. On DACIA5's 116 field centroids they return
+near-duplicate embeddings, so both are excluded there. UP Rabi's 20{,}249 distinct
+centroids pose no such problem.}
+
+\end{table}
+
+\paragraph{Rank sensitivity.}
+We swept rank over $\{4, 8, 16\}$ for every configuration. Moving from rank 4 to rank
+16 changes 20-shot accuracy by at most 1.26 points and by 0.36 points on average across the
+eighteen cells that carry a rank, against a median per-cell standard deviation of 4.4
+points. In the remaining 9 of the 27 cells, the change is exactly zero, these being all IA\textsuperscript{3} arms, which have no rank parameter and are therefore invariant to it
+by construction. That invariance is used as a correctness check on the harness. Rank 4
+is reported throughout the paper because the sweep shows no benefit from the
+larger settings, which come at three times the compute cost.
+
+\end{document}
+

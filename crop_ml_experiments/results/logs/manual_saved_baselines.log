@@ -1,0 +1,1040 @@
+
+// wrong resluts as we were feeding the optical and SAR data into the prithvi model.
+
+
+============================================================
+🚀 Step 2: Baseline Experiments (Method 3.1)
+   Frozen embeddings → LogReg / XGBoost / KNN
+============================================================
+
+   Models to evaluate: ['prithvi']
+
+────────────────────────────────────────────────────────────
+📊 Foundation Model: PRITHVI
+   Train: (5431, 768)  |  Test: (1023, 768)  |  Classes: 12
+────────────────────────────────────────────────────────────
+
+   🔧 LogisticRegression...
+      Running Hyperparameter Tuning (RandomizedSearchCV)...
+      Best Params: {'penalty': 'l2', 'C': 1.0}
+      Accuracy: 0.4242  |  F1 (macro): 0.2371  |  Kappa: 0.3402
+      Train time: 10.016s  |  Inference: 0.0018s
+
+   🔧 XGBoost...
+      Running Hyperparameter Tuning (RandomizedSearchCV)...
+      Best Params: {'subsample': 0.7, 'n_estimators': 100, 'max_depth': 7, 'learning_rate': 0.2, 'colsample_bytree': 1.0}
+      Accuracy: 0.3959  |  F1 (macro): 0.2470  |  Kappa: 0.3150
+      Train time: 480.556s  |  Inference: 0.0036s
+
+   🔧 KNN_k20...
+      Running Hyperparameter Tuning (RandomizedSearchCV)...
+      Best Params: {'weights': 'distance', 'p': 2}
+      Accuracy: 0.2825  |  F1 (macro): 0.1787  |  Kappa: 0.1630
+      Train time: 7.668s  |  Inference: 0.1541s
+
+💾 Results saved: /home/priyanka/crop_ml_experiments/results/baseline_results.json
+
+================================================================================
+📋 BASELINE RESULTS SUMMARY (Table 2 for Paper)
+================================================================================
++--------------------+--------------------+------------+--------------+---------+
+| Foundation Model   | Classifier         |   Accuracy |   F1 (Macro) |   Kappa |
++====================+====================+============+==============+=========+
+| PRITHVI            | LogisticRegression |     0.4242 |       0.2371 |  0.3402 |
++--------------------+--------------------+------------+--------------+---------+
+| PRITHVI            | XGBoost            |     0.3959 |       0.247  |  0.315  |
++--------------------+--------------------+------------+--------------+---------+
+| PRITHVI            | KNN_k20            |     0.2825 |       0.1787 |  0.163  |
++--------------------+--------------------+------------+--------------+---------+
+
+🏆 Best: PRITHVI + LogisticRegression → Accuracy = 0.4242
+============================================================
+✅ Baseline experiments complete! (500.7s)
+   Results: /home/priyanka/crop_ml_experiments/results/baseline_results.json
+   Checkpoints: /home/priyanka/crop_ml_experiments/checkpoints/baseline
+============================================================
+
+
+
+
+
+
+
+
+// ran for the dofa modle but the issure is that we are forcing the 32X32 patches into the 224X224 input size of the dofa model. 
+This is not correct as the model was trained on 224X224 images. We need to either retrain the model on 32X32 patches or use a different model that can handle 32X32 inputs.
+
+
+(web_ui) priyanka@amgpus:~/crop_ml_experiments$ python scripts/02_run_baselines.py --models dofa
+============================================================
+🚀 Step 2: Baseline Experiments (Method 3.1)
+   Frozen embeddings → LogReg / XGBoost / KNN
+============================================================
+
+   Models to evaluate: ['dofa']
+
+────────────────────────────────────────────────────────────
+📊 Foundation Model: DOFA
+   Train: (5431, 768)  |  Test: (1023, 768)  |  Classes: 12
+────────────────────────────────────────────────────────────
+
+   🔧 LogisticRegression...
+      Running Hyperparameter Tuning (RandomizedSearchCV)...
+      Best Params: {'penalty': 'l2', 'C': 10.0}
+      Accuracy: 0.4145  |  F1 (macro): 0.2697  |  Kappa: 0.3169
+      Train time: 15.046s  |  Inference: 0.0020s
+
+   🔧 XGBoost...
+      Running Hyperparameter Tuning (RandomizedSearchCV)...
+      Best Params: {'subsample': 0.7, 'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.1, 'colsample_bytree': 0.7}
+      Accuracy: 0.2708  |  F1 (macro): 0.1787  |  Kappa: 0.1616
+      Train time: 523.164s  |  Inference: 0.0044s
+
+   🔧 KNN_k20...
+      Running Hyperparameter Tuning (RandomizedSearchCV)...
+      Best Params: {'weights': 'distance', 'p': 2}
+      Accuracy: 0.2307  |  F1 (macro): 0.1479  |  Kappa: 0.1244
+      Train time: 7.754s  |  Inference: 0.1400s
+
+💾 Results saved: /home/priyanka/crop_ml_experiments/results/baseline_results.json
+
+================================================================================
+📋 BASELINE RESULTS SUMMARY (Table 2 for Paper)
+================================================================================
++--------------------+--------------------+------------+--------------+---------+
+| Foundation Model   | Classifier         |   Accuracy |   F1 (Macro) |   Kappa |
++====================+====================+============+==============+=========+
+| DOFA               | LogisticRegression |     0.4145 |       0.2697 |  0.3169 |
++--------------------+--------------------+------------+--------------+---------+
+| DOFA               | XGBoost            |     0.2708 |       0.1787 |  0.1616 |
++--------------------+--------------------+------------+--------------+---------+
+| DOFA               | KNN_k20            |     0.2307 |       0.1479 |  0.1244 |
++--------------------+--------------------+------------+--------------+---------+
+
+🏆 Best: DOFA + LogisticRegression → Accuracy = 0.4145
+
+============================================================
+✅ Baseline experiments complete! (548.5s)
+   Results: /home/priyanka/crop_ml_experiments/results/baseline_results.json
+   Checkpoints: /home/priyanka/crop_ml_experiments/checkpoints/baseline
+============================================================
+(web_ui) priyanka@amgpus:~/crop_ml_experiments$ 
+
+
+
+
+
+
+
+// ran for the prithvi model using the mlp 
+
+(web_ui) priyanka@amgpus:~/crop_ml_experiments$ python scripts/02_run_baselines.py --models prithvi
+============================================================
+🚀 Step 2: Baseline Experiments (Method 3.1)
+   Frozen embeddings → Classifiers (with CV Tuning)
+============================================================
+
+   Models to evaluate: ['prithvi']
+2026-06-16 21:24:25,920 | INFO | 
+────────────────────────────────────────────────────────────
+2026-06-16 21:24:25,921 | INFO | 📊 Foundation Model: PRITHVI
+2026-06-16 21:24:25,921 | INFO |    Train: (5431, 768)  |  Test: (1023, 768)  |  Classes: 12
+2026-06-16 21:24:25,921 | INFO | ────────────────────────────────────────────────────────────
+2026-06-16 21:24:25,970 | INFO | 
+   🔧 Training LogisticRegression...
+2026-06-16 21:24:25,997 | INFO |       Running Hyperparameter Tuning (RandomizedSearchCV)...
+2026-06-16 21:24:50,306 | INFO |       Best Params: {'penalty': 'l2', 'C': 10.0}
+2026-06-16 21:24:50,325 | INFO |       Accuracy: 0.3265  |  F1 (macro): 0.1858  |  Kappa: 0.2231
+2026-06-16 21:24:50,326 | INFO |       Train time: 24.311s  |  Inference: 0.0032s
+2026-06-16 21:24:51,066 | INFO | 
+   🔧 Training XGBoost...
+2026-06-16 21:24:51,093 | INFO |       Running Hyperparameter Tuning (RandomizedSearchCV)...
+2026-06-16 21:32:38,660 | INFO |       Best Params: {'subsample': 1.0, 'n_estimators': 200, 'max_depth': 7, 'learning_rate': 0.2, 'colsample_bytree': 0.8}
+2026-06-16 21:33:10,386 | INFO |       Accuracy: 0.3930  |  F1 (macro): 0.2054  |  Kappa: 0.2892
+2026-06-16 21:33:10,386 | INFO |       Train time: 499.279s  |  Inference: 0.0056s
+2026-06-16 21:33:11,089 | INFO | 
+   🔧 Training MLP...
+2026-06-16 21:33:11,126 | INFO |       Running Hyperparameter Tuning (RandomizedSearchCV)...
+2026-06-16 21:33:45,283 | INFO |       Best Params: {'learning_rate_init': 0.001, 'hidden_layer_sizes': (128,), 'alpha': 0.001}
+2026-06-16 21:33:45,688 | INFO |       Accuracy: 0.3851  |  F1 (macro): 0.2297  |  Kappa: 0.2673
+2026-06-16 21:33:45,688 | INFO |       Train time: 34.542s  |  Inference: 0.0064s
+2026-06-16 21:33:46,581 | INFO | 
+   🔧 Training KNN_k5...
+2026-06-16 21:33:46,667 | INFO |       Running Hyperparameter Tuning (RandomizedSearchCV)...
+2026-06-16 21:33:57,596 | INFO |       Best Params: {'weights': 'distance', 'p': 2}
+2026-06-16 21:33:57,768 | INFO |       Accuracy: 0.1867  |  F1 (macro): 0.1415  |  Kappa: 0.0895
+2026-06-16 21:33:57,768 | INFO |       Train time: 10.931s  |  Inference: 0.1599s
+2026-06-16 21:33:58,428 | INFO | 
+   🔧 Training KNN_k20...
+2026-06-16 21:33:58,430 | INFO |       Running Hyperparameter Tuning (RandomizedSearchCV)...
+2026-06-16 21:34:08,864 | INFO |       Best Params: {'weights': 'distance', 'p': 2}
+2026-06-16 21:34:08,939 | INFO |       Accuracy: 0.1544  |  F1 (macro): 0.1273  |  Kappa: 0.0543
+2026-06-16 21:34:08,939 | INFO |       Train time: 10.436s  |  Inference: 0.0630s
+2026-06-16 21:34:09,613 | INFO | 
+💾 Results saved: /home/priyanka/crop_ml_experiments/results/baseline_results.json
+
+================================================================================
+📋 BASELINE RESULTS SUMMARY (Table 2 for Paper)
+================================================================================
++--------------------+--------------------+------------+--------------+---------+
+| Foundation Model   | Classifier         |   Accuracy |   F1 (Macro) |   Kappa |
++====================+====================+============+==============+=========+
+| PRITHVI            | LogisticRegression |     0.3265 |       0.1858 |  0.2231 |
++--------------------+--------------------+------------+--------------+---------+
+| PRITHVI            | XGBoost            |     0.393  |       0.2054 |  0.2892 |
++--------------------+--------------------+------------+--------------+---------+
+| PRITHVI            | MLP                |     0.3851 |       0.2297 |  0.2673 |
++--------------------+--------------------+------------+--------------+---------+
+| PRITHVI            | KNN_k5             |     0.1867 |       0.1415 |  0.0895 |
++--------------------+--------------------+------------+--------------+---------+
+| PRITHVI            | KNN_k20            |     0.1544 |       0.1273 |  0.0543 |
++--------------------+--------------------+------------+--------------+---------+
+
+🏆 Best: PRITHVI + XGBoost → Accuracy = 0.3930
+
+============================================================
+✅ Baseline experiments complete! (583.7s)
+   Results: /home/priyanka/crop_ml_experiments/results/baseline_results.json
+   Checkpoints: /home/priyanka/crop_ml_experiments/checkpoints/baseline
+============================================================
+(web_ui) priyanka@amgpus:~/crop_ml_experiments$ 
+
+
+
+
+
+
+
+
+
+
+// again ran for the prithvi model thsi time only for the optical data :
+
+
+(web_ui) priyanka@amgpus:~/crop_ml_experiments$ python scripts/02_run_baselines.py --models prithvi
+============================================================
+🚀 Step 2: Baseline Experiments (Method 3.1)
+   Frozen embeddings → Classifiers (with CV Tuning)
+============================================================
+
+   Models to evaluate: ['prithvi']
+2026-06-16 21:52:37,066 | INFO | 
+────────────────────────────────────────────────────────────
+2026-06-16 21:52:37,066 | INFO | 📊 Foundation Model: PRITHVI
+2026-06-16 21:52:37,066 | INFO |    Train: (5431, 768)  |  Test: (1023, 768)  |  Classes: 12
+2026-06-16 21:52:37,066 | INFO | ────────────────────────────────────────────────────────────
+2026-06-16 21:52:37,114 | INFO | 
+   🔧 Training LogisticRegression...
+2026-06-16 21:52:37,140 | INFO |       Running Hyperparameter Tuning (RandomizedSearchCV)...
+2026-06-16 21:53:01,801 | INFO |       Best Params: {'penalty': 'l2', 'C': 10.0}
+2026-06-16 21:53:01,820 | INFO |       Accuracy: 0.3265  |  F1 (macro): 0.1858  |  Kappa: 0.2231
+2026-06-16 21:53:01,821 | INFO |       Train time: 24.664s  |  Inference: 0.0034s
+2026-06-16 21:53:02,571 | INFO | 
+   🔧 Training XGBoost...
+2026-06-16 21:53:02,633 | INFO |       Running Hyperparameter Tuning (RandomizedSearchCV)...
+2026-06-16 22:01:14,962 | INFO |       Best Params: {'subsample': 1.0, 'n_estimators': 200, 'max_depth': 7, 'learning_rate': 0.2, 'colsample_bytree': 0.8}
+2026-06-16 22:01:48,247 | INFO |       Accuracy: 0.3930  |  F1 (macro): 0.2054  |  Kappa: 0.2892
+2026-06-16 22:01:48,247 | INFO |       Train time: 525.597s  |  Inference: 0.0056s
+2026-06-16 22:01:48,962 | INFO | 
+   🔧 Training MLP...
+2026-06-16 22:01:48,968 | INFO |       Running Hyperparameter Tuning (RandomizedSearchCV)...
+2026-06-16 22:02:22,314 | INFO |       Best Params: {'learning_rate_init': 0.001, 'hidden_layer_sizes': (128,), 'alpha': 0.001}
+2026-06-16 22:02:22,711 | INFO |       Accuracy: 0.3851  |  F1 (macro): 0.2297  |  Kappa: 0.2673
+2026-06-16 22:02:22,711 | INFO |       Train time: 33.728s  |  Inference: 0.0023s
+2026-06-16 22:02:23,581 | INFO | 
+   🔧 Training KNN_k5...
+2026-06-16 22:02:23,599 | INFO |       Running Hyperparameter Tuning (RandomizedSearchCV)...
+2026-06-16 22:02:34,196 | INFO |       Best Params: {'weights': 'distance', 'p': 2}
+2026-06-16 22:02:34,365 | INFO |       Accuracy: 0.1867  |  F1 (macro): 0.1415  |  Kappa: 0.0895
+2026-06-16 22:02:34,365 | INFO |       Train time: 10.599s  |  Inference: 0.1568s
+2026-06-16 22:02:35,043 | INFO | 
+   🔧 Training KNN_k20...
+2026-06-16 22:02:35,045 | INFO |       Running Hyperparameter Tuning (RandomizedSearchCV)...
+2026-06-16 22:02:45,517 | INFO |       Best Params: {'weights': 'distance', 'p': 2}
+2026-06-16 22:02:45,601 | INFO |       Accuracy: 0.1544  |  F1 (macro): 0.1273  |  Kappa: 0.0543
+2026-06-16 22:02:45,601 | INFO |       Train time: 10.474s  |  Inference: 0.0731s
+2026-06-16 22:02:46,294 | INFO | 
+💾 Results saved: /home/priyanka/crop_ml_experiments/results/baseline_results.json
+
+================================================================================
+📋 BASELINE RESULTS SUMMARY (Table 2 for Paper)
+================================================================================
++--------------------+--------------------+------------+--------------+---------+
+| Foundation Model   | Classifier         |   Accuracy |   F1 (Macro) |   Kappa |
++====================+====================+============+==============+=========+
+| PRITHVI            | LogisticRegression |     0.3265 |       0.1858 |  0.2231 |
++--------------------+--------------------+------------+--------------+---------+
+| PRITHVI            | XGBoost            |     0.393  |       0.2054 |  0.2892 |
++--------------------+--------------------+------------+--------------+---------+
+| PRITHVI            | MLP                |     0.3851 |       0.2297 |  0.2673 |
++--------------------+--------------------+------------+--------------+---------+
+| PRITHVI            | KNN_k5             |     0.1867 |       0.1415 |  0.0895 |
++--------------------+--------------------+------------+--------------+---------+
+| PRITHVI            | KNN_k20            |     0.1544 |       0.1273 |  0.0543 |
++--------------------+--------------------+------------+--------------+---------+
+
+🏆 Best: PRITHVI + XGBoost → Accuracy = 0.3930
+
+============================================================
+✅ Baseline experiments complete! (609.2s)
+   Results: /home/priyanka/crop_ml_experiments/results/baseline_results.json
+   Checkpoints: /home/priyanka/crop_ml_experiments/checkpoints/baseline
+============================================================
+(web_ui) priyanka@amgpus:~/crop_ml_experiments$ 
+
+
+
+
+
+
+
+
+
+// ran for the prithvi model by using the grid OutputSpec.grid() instead of pooling, and 
+the maks/labels multiply with the raw image to get the perfect pixel that we want. the results are worse than the previous results.
+
+(web_ui) priyanka@amgpus:~/crop_ml_experiments$ python scripts/02_run_baselines.py --models prithvi
+=================================================================
+🚀 Step 2: Baseline Experiments
+=================================================================
+2026-06-17 19:05:47,799 | INFO |
+  🔧 Training LogisticRegression...
+2026-06-17 19:06:24,088 | INFO |      Accuracy=0.1720  F1=0.1368  Kappa=0.1130
+2026-06-17 19:06:24,891 | INFO |
+  🔧 Training XGBoost...
+2026-06-17 19:11:17,936 | INFO |      Accuracy=0.2590  F1=0.1811  Kappa=0.1790
+2026-06-17 19:11:18,497 | INFO |
+  🔧 Training KNN_k20...
+2026-06-17 19:11:27,028 | INFO |      Accuracy=0.2102  F1=0.1393  Kappa=0.0922
+2026-06-17 19:11:27,563 | INFO |
+  🔧 Training CropMLP [PyTorch] ...
+2026-06-17 19:11:27,723 | INFO |   [CropMLP] device=cuda | input_dim=768 | hidden=256 | classes=12 | epochs=300
+2026-06-17 19:11:39,829 | INFO |   Early stopping at epoch 97 (no val_f1 improvement for 40 epochs)
+2026-06-17 19:11:40,375 | INFO |   [CropMLP] Accuracy=0.1945  F1=0.1752  Kappa=0.1381
+
+========================================================================
+📋 RESULTS SUMMARY
++--------------+--------------------+--------+----------+---------+
+| Model+Mode   | Classifier         |    Acc |   F1-Mac |   Kappa |
++==============+====================+========+==========+=========+
+| prithvi      | LogisticRegression | 0.172  |   0.1368 |  0.113  |
++--------------+--------------------+--------+----------+---------+
+| prithvi      | XGBoost            | 0.259  |   0.1811 |  0.179  |
++--------------+--------------------+--------+----------+---------+
+| prithvi      | KNN_k20            | 0.2102 |   0.1393 |  0.0922 |
++--------------+--------------------+--------+----------+---------+
+| prithvi      | CropMLP_PyTorch    | 0.1945 |   0.1752 |  0.1381 |
++--------------+--------------------+--------+----------+---------+
+
+🏆 Best: prithvi + XGBoost → Acc=0.2590  F1=0.1811
+(web_ui) priyanka@amgpus:~/crop_ml_experiments$ 
+
+
+
+
+// ran the v2 version of the baseline script for the dofa model. The results are similar to the previous results.
+
+(web_ui) priyanka@amgpus:~/crop_ml_experiments$ python 02_run_baselines_v2.py --models dofa
+=================================================================
+🚀 Step 2: Baseline Experiments
+=================================================================
+2026-06-18 09:56:32,784 | INFO |
+  🔧 Training LogisticRegression...
+2026-06-18 09:56:45,082 | INFO |      [LogisticRegression] epoch-wise curve (50 warm-start steps) → epoch_log_dofa_grid_LogisticRegression.csv | final val_acc=0.546 val_f1=
+0.526 val_kappa=0.4838
+2026-06-18 09:56:45,090 | INFO |      Accuracy=0.2551  F1=0.1564  Kappa=0.1589
+2026-06-18 09:56:45,655 | INFO |
+  🔧 Training XGBoost...
+^[[B^[[B^[[B^[[B^[[A^[[A^[[A^[[A^[[A^[[A^[[A2026-06-18 10:03:22,420 | INFO |      [XGBoost] per-round curve → epoch_log_dofa_grid_XGBoost.csv | final round val_acc=1.0 val_
+f1=1.0 val_kappa=1.0
+2026-06-18 10:03:22,732 | INFO |      Accuracy=0.1955  F1=0.1294  Kappa=0.0739
+2026-06-18 10:03:23,274 | ERROR |   ❌ XGBoost failed: Can't pickle <class '__main__.run_sklearn_classifier.<locals>._ExtraMetricsCallback'>: it's not found as __main__.run
+_sklearn_classifier.<locals>._ExtraMetricsCallback
+2026-06-18 10:03:23,275 | INFO |
+  🔧 Training KNN_k20...
+2026-06-18 10:03:31,489 | INFO |      [KNN] k-sweep → k_sweep_dofa_grid_KNN.csv  (KNN has no training epochs — this sweep over k is the closest analogue).
+2026-06-18 10:03:31,547 | INFO |      Accuracy=0.1613  F1=0.1223  Kappa=0.0385
+2026-06-18 10:03:32,081 | INFO |
+  🔧 Training CropMLP [PyTorch] ...
+2026-06-18 10:03:32,118 | INFO |   [CropMLP] device=cuda | input_dim=768 | hidden=256 | classes=12 | epochs=100
+2026-06-18 10:03:33,555 | INFO |     [CropMLP][dofa_grid] epoch 001/100 | tr_loss=1.7620 val_loss=1.3635 val_acc=0.4099 val_f1=0.4147 val_kappa=0.3386
+2026-06-18 10:03:33,983 | INFO |     [CropMLP][dofa_grid] epoch 005/100 | tr_loss=0.7378 val_loss=0.7589 val_acc=0.6287 val_f1=0.6484 val_kappa=0.5711
+2026-06-18 10:03:34,504 | INFO |     [CropMLP][dofa_grid] epoch 010/100 | tr_loss=0.4373 val_loss=0.5319 val_acc=0.7408 val_f1=0.7656 val_kappa=0.6954
+2026-06-18 10:03:35,027 | INFO |     [CropMLP][dofa_grid] epoch 015/100 | tr_loss=0.3126 val_loss=0.4792 val_acc=0.7812 val_f1=0.8170 val_kappa=0.7397
+2026-06-18 10:03:35,542 | INFO |     [CropMLP][dofa_grid] epoch 020/100 | tr_loss=0.2610 val_loss=0.3876 val_acc=0.8162 val_f1=0.8585 val_kappa=0.7807
+2026-06-18 10:03:36,063 | INFO |     [CropMLP][dofa_grid] epoch 025/100 | tr_loss=0.2211 val_loss=0.4352 val_acc=0.8199 val_f1=0.8491 val_kappa=0.7851
+2026-06-18 10:03:36,569 | INFO |     [CropMLP][dofa_grid] epoch 030/100 | tr_loss=0.1927 val_loss=0.3638 val_acc=0.8548 val_f1=0.8721 val_kappa=0.8263
+2026-06-18 10:03:37,082 | INFO |     [CropMLP][dofa_grid] epoch 035/100 | tr_loss=0.1724 val_loss=0.4045 val_acc=0.8511 val_f1=0.7907 val_kappa=0.8220
+2026-06-18 10:03:37,590 | INFO |     [CropMLP][dofa_grid] epoch 040/100 | tr_loss=0.1295 val_loss=0.3644 val_acc=0.8824 val_f1=0.9070 val_kappa=0.8583
+2026-06-18 10:03:38,111 | INFO |     [CropMLP][dofa_grid] epoch 045/100 | tr_loss=0.1153 val_loss=0.3663 val_acc=0.8824 val_f1=0.8882 val_kappa=0.8587
+2026-06-18 10:03:38,617 | INFO |     [CropMLP][dofa_grid] epoch 050/100 | tr_loss=0.0855 val_loss=0.3606 val_acc=0.9007 val_f1=0.9052 val_kappa=0.8805
+2026-06-18 10:03:39,138 | INFO |     [CropMLP][dofa_grid] epoch 055/100 | tr_loss=0.0739 val_loss=0.3579 val_acc=0.8989 val_f1=0.9108 val_kappa=0.8780
+2026-06-18 10:03:39,659 | INFO |     [CropMLP][dofa_grid] epoch 060/100 | tr_loss=0.0655 val_loss=0.3867 val_acc=0.8934 val_f1=0.8152 val_kappa=0.8718
+2026-06-18 10:03:40,188 | INFO |     [CropMLP][dofa_grid] epoch 065/100 | tr_loss=0.0649 val_loss=0.3699 val_acc=0.9026 val_f1=0.9082 val_kappa=0.8828
+2026-06-18 10:03:40,729 | INFO |     [CropMLP][dofa_grid] epoch 070/100 | tr_loss=0.0525 val_loss=0.3565 val_acc=0.9118 val_f1=0.9216 val_kappa=0.8936
+2026-06-18 10:03:41,247 | INFO |     [CropMLP][dofa_grid] epoch 075/100 | tr_loss=0.0438 val_loss=0.3752 val_acc=0.9136 val_f1=0.8444 val_kappa=0.8958
+2026-06-18 10:03:41,764 | INFO |     [CropMLP][dofa_grid] epoch 080/100 | tr_loss=0.0431 val_loss=0.3806 val_acc=0.9099 val_f1=0.9199 val_kappa=0.8915
+2026-06-18 10:03:42,267 | INFO |     [CropMLP][dofa_grid] epoch 085/100 | tr_loss=0.0406 val_loss=0.3704 val_acc=0.9118 val_f1=0.9190 val_kappa=0.8936
+2026-06-18 10:03:42,783 | INFO |     [CropMLP][dofa_grid] epoch 090/100 | tr_loss=0.0383 val_loss=0.3863 val_acc=0.9136 val_f1=0.8377 val_kappa=0.8957
+2026-06-18 10:03:43,297 | INFO |     [CropMLP][dofa_grid] epoch 095/100 | tr_loss=0.0358 val_loss=0.3666 val_acc=0.9191 val_f1=0.9244 val_kappa=0.9024
+2026-06-18 10:03:43,816 | INFO |     [CropMLP][dofa_grid] epoch 100/100 | tr_loss=0.0359 val_loss=0.3863 val_acc=0.9173 val_f1=0.8406 val_kappa=0.9001
+2026-06-18 10:03:44,205 | INFO |   [CropMLP] Accuracy=0.2688  F1=0.1683  Kappa=0.1745
+
+========================================================================
+📋 RESULTS SUMMARY
++--------------+--------------------+--------+----------+---------+
+| Model+Mode   | Classifier         |    Acc |   F1-Mac |   Kappa |
++==============+====================+========+==========+=========+
+| dofa         | LogisticRegression | 0.2551 |   0.1564 |  0.1589 |
++--------------+--------------------+--------+----------+---------+
+| dofa         | KNN_k20            | 0.1613 |   0.1223 |  0.0385 |
++--------------+--------------------+--------+----------+---------+
+| dofa         | CropMLP_PyTorch    | 0.2688 |   0.1683 |  0.1745 |
++--------------+--------------------+--------+----------+---------+
+
+🏆 Best: dofa + CropMLP_PyTorch → Acc=0.2688  F1=0.1683
+(web_ui) priyanka@amgpus:~/crop_ml_experiments$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+resutls of version 4:
+
+2026-06-18 21:10:14,876 | INFO | Auto-detected models: ['prithvi', 'dofa', 'satmae', 'scalemae']
+2026-06-18 21:10:14,892 | INFO | 8-class filter: train 3927->3927 | test 1023 | classes=['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-06-18 21:10:14,934 | INFO | 
+=======================================================
+2026-06-18 21:10:14,934 | INFO | Evaluating prithvi_8cls on 2024 TEST set
+2026-06-18 21:10:14,934 | INFO | =======================================================
+2026-06-18 21:10:14,934 | INFO | 
+  Training LogisticRegression...
+2026-06-18 21:10:32,020 | INFO |      raw    : Acc=0.3431 F1=0.2776 Kappa=0.2349
+2026-06-18 21:10:32,020 | INFO |      masked : Acc=0.3431 F1=0.2776 Kappa=0.2349
+2026-06-18 21:10:32,410 | INFO | 
+  Training XGBoost...
+2026-06-18 21:14:53,457 | INFO |      raw    : Acc=0.3881 F1=0.3040 Kappa=0.2798
+2026-06-18 21:14:53,457 | INFO |      masked : Acc=0.3881 F1=0.3040 Kappa=0.2798
+2026-06-18 21:14:53,825 | INFO | 
+  Training KNN_k20...
+2026-06-18 21:15:01,309 | INFO |      raw    : Acc=0.1789 F1=0.1803 Kappa=0.0624
+2026-06-18 21:15:01,310 | INFO |      masked : Acc=0.1789 F1=0.1803 Kappa=0.0624
+2026-06-18 21:15:01,657 | INFO | 
+  Training CropMLP...
+2026-06-18 21:15:01,802 | INFO |   [CropMLP] prithvi_8cls_2024test | device=cuda | dim=768 | classes=8
+2026-06-18 21:15:02,990 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 001 | val_acc=0.4351 val_f1=0.3684
+2026-06-18 21:15:03,301 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 005 | val_acc=0.6819 val_f1=0.5854
+2026-06-18 21:15:03,685 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 010 | val_acc=0.7710 val_f1=0.7160
+2026-06-18 21:15:04,062 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 015 | val_acc=0.7761 val_f1=0.7121
+2026-06-18 21:15:04,441 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 020 | val_acc=0.7684 val_f1=0.7025
+2026-06-18 21:15:04,813 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 025 | val_acc=0.8244 val_f1=0.8160
+2026-06-18 21:15:05,191 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 030 | val_acc=0.8601 val_f1=0.8497
+2026-06-18 21:15:05,570 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 035 | val_acc=0.8422 val_f1=0.8315
+2026-06-18 21:15:05,950 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 040 | val_acc=0.8702 val_f1=0.8710
+2026-06-18 21:15:06,325 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 045 | val_acc=0.8677 val_f1=0.8671
+2026-06-18 21:15:06,704 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 050 | val_acc=0.8626 val_f1=0.8686
+2026-06-18 21:15:07,081 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 055 | val_acc=0.8830 val_f1=0.8801
+2026-06-18 21:15:07,460 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 060 | val_acc=0.8855 val_f1=0.8835
+2026-06-18 21:15:07,838 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 065 | val_acc=0.8855 val_f1=0.8788
+2026-06-18 21:15:08,215 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 070 | val_acc=0.9059 val_f1=0.9019
+2026-06-18 21:15:08,590 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 075 | val_acc=0.9135 val_f1=0.9044
+2026-06-18 21:15:08,964 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 080 | val_acc=0.8982 val_f1=0.8922
+2026-06-18 21:15:09,338 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 085 | val_acc=0.9008 val_f1=0.8955
+2026-06-18 21:15:09,413 | INFO |   Early stop at epoch 86
+2026-06-18 21:15:09,658 | INFO |   [CropMLP] raw: Acc=0.4213 F1=0.3316
+2026-06-18 21:15:09,658 | INFO |   [CropMLP] masked: Acc=0.4213 F1=0.3316
+2026-06-18 21:15:09,995 | INFO | 
+=======================================================
+2026-06-18 21:15:09,995 | INFO | Evaluating prithvi_8cls on INTERNAL split (2020-2023 80/20)
+2026-06-18 21:15:09,995 | INFO | =======================================================
+2026-06-18 21:15:10,027 | INFO | 
+  Training LogisticRegression...
+2026-06-18 21:15:21,219 | INFO |      raw    : Acc=0.8104 F1=0.7873 Kappa=0.7467
+2026-06-18 21:15:21,220 | INFO |      masked : Acc=0.8104 F1=0.7873 Kappa=0.7467
+2026-06-18 21:15:21,584 | INFO | 
+  Training XGBoost...
+2026-06-18 21:18:47,722 | INFO |      raw    : Acc=0.9300 F1=0.9151 Kappa=0.9052
+2026-06-18 21:18:47,723 | INFO |      masked : Acc=0.9300 F1=0.9151 Kappa=0.9052
+2026-06-18 21:18:48,066 | INFO | 
+  Training KNN_k20...
+2026-06-18 21:18:52,079 | INFO |      raw    : Acc=0.7850 F1=0.6615 Kappa=0.6961
+2026-06-18 21:18:52,079 | INFO |      masked : Acc=0.7850 F1=0.6615 Kappa=0.6961
+2026-06-18 21:18:52,430 | INFO | 
+  Training CropMLP...
+2026-06-18 21:18:52,430 | INFO |   [CropMLP] prithvi_8cls_internal | device=cuda | dim=768 | classes=8
+2026-06-18 21:18:52,519 | INFO |     [CropMLP][prithvi_8cls_internal] ep 001 | val_acc=0.3175 val_f1=0.2760
+2026-06-18 21:18:52,774 | INFO |     [CropMLP][prithvi_8cls_internal] ep 005 | val_acc=0.5937 val_f1=0.4718
+2026-06-18 21:18:53,091 | INFO |     [CropMLP][prithvi_8cls_internal] ep 010 | val_acc=0.6762 val_f1=0.5799
+2026-06-18 21:18:53,417 | INFO |     [CropMLP][prithvi_8cls_internal] ep 015 | val_acc=0.7238 val_f1=0.6659
+2026-06-18 21:18:53,735 | INFO |     [CropMLP][prithvi_8cls_internal] ep 020 | val_acc=0.7683 val_f1=0.7054
+2026-06-18 21:18:54,046 | INFO |     [CropMLP][prithvi_8cls_internal] ep 025 | val_acc=0.7873 val_f1=0.7568
+2026-06-18 21:18:54,363 | INFO |     [CropMLP][prithvi_8cls_internal] ep 030 | val_acc=0.7873 val_f1=0.7389
+2026-06-18 21:18:54,679 | INFO |     [CropMLP][prithvi_8cls_internal] ep 035 | val_acc=0.8000 val_f1=0.7901
+2026-06-18 21:18:54,990 | INFO |     [CropMLP][prithvi_8cls_internal] ep 040 | val_acc=0.8127 val_f1=0.7610
+2026-06-18 21:18:55,304 | INFO |     [CropMLP][prithvi_8cls_internal] ep 045 | val_acc=0.8000 val_f1=0.7444
+2026-06-18 21:18:55,614 | INFO |     [CropMLP][prithvi_8cls_internal] ep 050 | val_acc=0.8413 val_f1=0.7794
+2026-06-18 21:18:55,926 | INFO |     [CropMLP][prithvi_8cls_internal] ep 055 | val_acc=0.8222 val_f1=0.7829
+2026-06-18 21:18:56,238 | INFO |     [CropMLP][prithvi_8cls_internal] ep 060 | val_acc=0.8794 val_f1=0.8856
+2026-06-18 21:18:56,550 | INFO |     [CropMLP][prithvi_8cls_internal] ep 065 | val_acc=0.8730 val_f1=0.8302
+2026-06-18 21:18:56,861 | INFO |     [CropMLP][prithvi_8cls_internal] ep 070 | val_acc=0.8698 val_f1=0.8329
+2026-06-18 21:18:57,171 | INFO |     [CropMLP][prithvi_8cls_internal] ep 075 | val_acc=0.8794 val_f1=0.8406
+2026-06-18 21:18:57,484 | INFO |     [CropMLP][prithvi_8cls_internal] ep 080 | val_acc=0.8794 val_f1=0.8826
+2026-06-18 21:18:57,484 | INFO |   Early stop at epoch 80
+2026-06-18 21:18:57,758 | INFO |   [CropMLP] raw: Acc=0.8664 F1=0.8678
+2026-06-18 21:18:57,759 | INFO |   [CropMLP] masked: Acc=0.8664 F1=0.8678
+2026-06-18 21:18:58,104 | INFO | 8-class filter: train 3927->3927 | test 1023 | classes=['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-06-18 21:18:58,137 | INFO | 
+=======================================================
+2026-06-18 21:18:58,137 | INFO | Evaluating dofa_8cls on 2024 TEST set
+2026-06-18 21:18:58,137 | INFO | =======================================================
+2026-06-18 21:18:58,137 | INFO | 
+  Training LogisticRegression...
+2026-06-18 21:19:05,327 | INFO |      raw    : Acc=0.2805 F1=0.2239 Kappa=0.1766
+2026-06-18 21:19:05,328 | INFO |      masked : Acc=0.2805 F1=0.2239 Kappa=0.1766
+2026-06-18 21:19:05,702 | INFO | 
+  Training XGBoost...
+2026-06-18 21:23:25,172 | INFO |      raw    : Acc=0.2082 F1=0.2117 Kappa=0.0784
+2026-06-18 21:23:25,172 | INFO |      masked : Acc=0.2082 F1=0.2117 Kappa=0.0784
+2026-06-18 21:23:25,519 | INFO | 
+  Training KNN_k20...
+2026-06-18 21:23:30,261 | INFO |      raw    : Acc=0.1701 F1=0.1679 Kappa=0.0289
+2026-06-18 21:23:30,261 | INFO |      masked : Acc=0.1701 F1=0.1679 Kappa=0.0289
+2026-06-18 21:23:30,611 | INFO | 
+  Training CropMLP...
+2026-06-18 21:23:30,612 | INFO |   [CropMLP] dofa_8cls_2024test | device=cuda | dim=768 | classes=8
+2026-06-18 21:23:30,702 | INFO |     [CropMLP][dofa_8cls_2024test] ep 001 | val_acc=0.5140 val_f1=0.4599
+2026-06-18 21:23:31,015 | INFO |     [CropMLP][dofa_8cls_2024test] ep 005 | val_acc=0.7735 val_f1=0.7217
+2026-06-18 21:23:31,404 | INFO |     [CropMLP][dofa_8cls_2024test] ep 010 | val_acc=0.8601 val_f1=0.7815
+2026-06-18 21:23:31,787 | INFO |     [CropMLP][dofa_8cls_2024test] ep 015 | val_acc=0.8575 val_f1=0.7790
+2026-06-18 21:23:32,172 | INFO |     [CropMLP][dofa_8cls_2024test] ep 020 | val_acc=0.9084 val_f1=0.8782
+2026-06-18 21:23:32,552 | INFO |     [CropMLP][dofa_8cls_2024test] ep 025 | val_acc=0.9109 val_f1=0.8624
+2026-06-18 21:23:32,935 | INFO |     [CropMLP][dofa_8cls_2024test] ep 030 | val_acc=0.9211 val_f1=0.8912
+2026-06-18 21:23:33,312 | INFO |     [CropMLP][dofa_8cls_2024test] ep 035 | val_acc=0.9262 val_f1=0.8966
+2026-06-18 21:23:33,698 | INFO |     [CropMLP][dofa_8cls_2024test] ep 040 | val_acc=0.9364 val_f1=0.8930
+2026-06-18 21:23:34,080 | INFO |     [CropMLP][dofa_8cls_2024test] ep 045 | val_acc=0.9389 val_f1=0.9200
+2026-06-18 21:23:34,418 | INFO |     [CropMLP][dofa_8cls_2024test] ep 050 | val_acc=0.9313 val_f1=0.9047
+2026-06-18 21:23:34,785 | INFO |     [CropMLP][dofa_8cls_2024test] ep 055 | val_acc=0.9440 val_f1=0.9103
+2026-06-18 21:23:35,163 | INFO |     [CropMLP][dofa_8cls_2024test] ep 060 | val_acc=0.9415 val_f1=0.9153
+2026-06-18 21:23:35,542 | INFO |     [CropMLP][dofa_8cls_2024test] ep 065 | val_acc=0.9491 val_f1=0.9290
+2026-06-18 21:23:35,921 | INFO |     [CropMLP][dofa_8cls_2024test] ep 070 | val_acc=0.9491 val_f1=0.9263
+2026-06-18 21:23:36,302 | INFO |     [CropMLP][dofa_8cls_2024test] ep 075 | val_acc=0.9517 val_f1=0.9347
+2026-06-18 21:23:36,678 | INFO |     [CropMLP][dofa_8cls_2024test] ep 080 | val_acc=0.9542 val_f1=0.9370
+2026-06-18 21:23:37,055 | INFO |     [CropMLP][dofa_8cls_2024test] ep 085 | val_acc=0.9517 val_f1=0.9358
+2026-06-18 21:23:37,435 | INFO |     [CropMLP][dofa_8cls_2024test] ep 090 | val_acc=0.9517 val_f1=0.9306
+2026-06-18 21:23:37,736 | INFO |   Early stop at epoch 94
+2026-06-18 21:23:37,983 | INFO |   [CropMLP] raw: Acc=0.2610 F1=0.2214
+2026-06-18 21:23:37,984 | INFO |   [CropMLP] masked: Acc=0.2610 F1=0.2214
+2026-06-18 21:23:38,327 | INFO | 
+=======================================================
+2026-06-18 21:23:38,327 | INFO | Evaluating dofa_8cls on INTERNAL split (2020-2023 80/20)
+2026-06-18 21:23:38,327 | INFO | =======================================================
+2026-06-18 21:23:38,364 | INFO | 
+  Training LogisticRegression...
+2026-06-18 21:23:44,333 | INFO |      raw    : Acc=0.9211 F1=0.8963 Kappa=0.8943
+2026-06-18 21:23:44,333 | INFO |      masked : Acc=0.9211 F1=0.8963 Kappa=0.8943
+2026-06-18 21:23:44,699 | INFO | 
+  Training XGBoost...
+2026-06-18 21:27:48,910 | INFO |      raw    : Acc=0.8957 F1=0.8425 Kappa=0.8582
+2026-06-18 21:27:48,911 | INFO |      masked : Acc=0.8957 F1=0.8425 Kappa=0.8582
+2026-06-18 21:27:49,263 | INFO | 
+  Training KNN_k20...
+2026-06-18 21:27:53,028 | INFO |      raw    : Acc=0.7697 F1=0.5773 Kappa=0.6758
+2026-06-18 21:27:53,029 | INFO |      masked : Acc=0.7697 F1=0.5773 Kappa=0.6758
+2026-06-18 21:27:53,581 | INFO | 
+  Training CropMLP...
+2026-06-18 21:27:53,581 | INFO |   [CropMLP] dofa_8cls_internal | device=cuda | dim=768 | classes=8
+2026-06-18 21:27:53,652 | INFO |     [CropMLP][dofa_8cls_internal] ep 001 | val_acc=0.5714 val_f1=0.4691
+2026-06-18 21:27:53,907 | INFO |     [CropMLP][dofa_8cls_internal] ep 005 | val_acc=0.6762 val_f1=0.5305
+2026-06-18 21:27:54,226 | INFO |     [CropMLP][dofa_8cls_internal] ep 010 | val_acc=0.7905 val_f1=0.6297
+2026-06-18 21:27:54,538 | INFO |     [CropMLP][dofa_8cls_internal] ep 015 | val_acc=0.7937 val_f1=0.6449
+2026-06-18 21:27:54,857 | INFO |     [CropMLP][dofa_8cls_internal] ep 020 | val_acc=0.8032 val_f1=0.6427
+2026-06-18 21:27:55,176 | INFO |     [CropMLP][dofa_8cls_internal] ep 025 | val_acc=0.8222 val_f1=0.7802
+2026-06-18 21:27:55,489 | INFO |     [CropMLP][dofa_8cls_internal] ep 030 | val_acc=0.8730 val_f1=0.7134
+2026-06-18 21:27:55,801 | INFO |     [CropMLP][dofa_8cls_internal] ep 035 | val_acc=0.8794 val_f1=0.7178
+2026-06-18 21:27:56,113 | INFO |     [CropMLP][dofa_8cls_internal] ep 040 | val_acc=0.8889 val_f1=0.7326
+2026-06-18 21:27:56,362 | INFO |   Early stop at epoch 44
+2026-06-18 21:27:56,600 | INFO |   [CropMLP] raw: Acc=0.8931 F1=0.8341
+2026-06-18 21:27:56,600 | INFO |   [CropMLP] masked: Acc=0.8931 F1=0.8341
+2026-06-18 21:27:56,938 | INFO | 8-class filter: train 3927->3927 | test 1023 | classes=['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-06-18 21:27:56,983 | INFO | 
+=======================================================
+2026-06-18 21:27:56,983 | INFO | Evaluating satmae_8cls on 2024 TEST set
+2026-06-18 21:27:56,983 | INFO | =======================================================
+2026-06-18 21:27:56,983 | INFO | 
+  Training LogisticRegression...
+2026-06-18 21:28:08,616 | INFO |      raw    : Acc=0.1447 F1=0.0952 Kappa=-0.0123
+2026-06-18 21:28:08,616 | INFO |      masked : Acc=0.1447 F1=0.0952 Kappa=-0.0123
+2026-06-18 21:28:08,999 | INFO | 
+  Training XGBoost...
+2026-06-18 21:29:55,809 | INFO |      raw    : Acc=0.1486 F1=0.1074 Kappa=0.0065
+2026-06-18 21:29:55,809 | INFO |      masked : Acc=0.1486 F1=0.1074 Kappa=0.0065
+2026-06-18 21:29:56,171 | INFO | 
+  Training KNN_k20...
+2026-06-18 21:30:02,737 | INFO |      raw    : Acc=0.1134 F1=0.0559 Kappa=-0.0009
+2026-06-18 21:30:02,737 | INFO |      masked : Acc=0.1134 F1=0.0559 Kappa=-0.0009
+2026-06-18 21:30:03,078 | INFO | 
+  Training CropMLP...
+2026-06-18 21:30:03,079 | INFO |   [CropMLP] satmae_8cls_2024test | device=cuda | dim=1024 | classes=8
+2026-06-18 21:30:03,155 | INFO |     [CropMLP][satmae_8cls_2024test] ep 001 | val_acc=0.0458 val_f1=0.0382
+2026-06-18 21:30:03,427 | INFO |     [CropMLP][satmae_8cls_2024test] ep 005 | val_acc=0.1476 val_f1=0.0879
+2026-06-18 21:30:03,816 | INFO |     [CropMLP][satmae_8cls_2024test] ep 010 | val_acc=0.2494 val_f1=0.1075
+2026-06-18 21:30:04,201 | INFO |     [CropMLP][satmae_8cls_2024test] ep 015 | val_acc=0.2723 val_f1=0.1216
+2026-06-18 21:30:04,584 | INFO |     [CropMLP][satmae_8cls_2024test] ep 020 | val_acc=0.2774 val_f1=0.1217
+2026-06-18 21:30:04,972 | INFO |     [CropMLP][satmae_8cls_2024test] ep 025 | val_acc=0.2646 val_f1=0.1106
+2026-06-18 21:30:05,352 | INFO |     [CropMLP][satmae_8cls_2024test] ep 030 | val_acc=0.2977 val_f1=0.1262
+2026-06-18 21:30:05,737 | INFO |     [CropMLP][satmae_8cls_2024test] ep 035 | val_acc=0.2723 val_f1=0.1167
+2026-06-18 21:30:06,122 | INFO |     [CropMLP][satmae_8cls_2024test] ep 040 | val_acc=0.2926 val_f1=0.1233
+2026-06-18 21:30:06,502 | INFO |     [CropMLP][satmae_8cls_2024test] ep 045 | val_acc=0.2774 val_f1=0.1194
+2026-06-18 21:30:06,885 | INFO |     [CropMLP][satmae_8cls_2024test] ep 050 | val_acc=0.2748 val_f1=0.1129
+2026-06-18 21:30:07,266 | INFO |     [CropMLP][satmae_8cls_2024test] ep 055 | val_acc=0.2850 val_f1=0.1141
+2026-06-18 21:30:07,343 | INFO |   Early stop at epoch 56
+2026-06-18 21:30:07,587 | INFO |   [CropMLP] raw: Acc=0.1339 F1=0.0872
+2026-06-18 21:30:07,587 | INFO |   [CropMLP] masked: Acc=0.1339 F1=0.0872
+2026-06-18 21:30:07,925 | INFO | 
+=======================================================
+2026-06-18 21:30:07,925 | INFO | Evaluating satmae_8cls on INTERNAL split (2020-2023 80/20)
+2026-06-18 21:30:07,925 | INFO | =======================================================
+2026-06-18 21:30:07,961 | INFO | 
+  Training LogisticRegression...
+2026-06-18 21:30:15,600 | INFO |      raw    : Acc=0.2239 F1=0.1115 Kappa=-0.0079
+2026-06-18 21:30:15,600 | INFO |      masked : Acc=0.2239 F1=0.1115 Kappa=-0.0079
+2026-06-18 21:30:15,964 | INFO | 
+  Training XGBoost...
+2026-06-18 21:31:46,571 | INFO |      raw    : Acc=0.2481 F1=0.1237 Kappa=0.0086
+2026-06-18 21:31:46,572 | INFO |      masked : Acc=0.2481 F1=0.1237 Kappa=0.0086
+2026-06-18 21:31:46,915 | INFO | 
+  Training KNN_k20...
+2026-06-18 21:31:51,493 | INFO |      raw    : Acc=0.3499 F1=0.1078 Kappa=-0.0044
+2026-06-18 21:31:51,493 | INFO |      masked : Acc=0.3499 F1=0.1078 Kappa=-0.0044
+2026-06-18 21:31:51,827 | INFO | 
+  Training CropMLP...
+2026-06-18 21:31:51,828 | INFO |   [CropMLP] satmae_8cls_internal | device=cuda | dim=1024 | classes=8
+2026-06-18 21:31:51,895 | INFO |     [CropMLP][satmae_8cls_internal] ep 001 | val_acc=0.0984 val_f1=0.0840
+2026-06-18 21:31:52,155 | INFO |     [CropMLP][satmae_8cls_internal] ep 005 | val_acc=0.2000 val_f1=0.1403
+2026-06-18 21:31:52,471 | INFO |     [CropMLP][satmae_8cls_internal] ep 010 | val_acc=0.2794 val_f1=0.1617
+2026-06-18 21:31:52,789 | INFO |     [CropMLP][satmae_8cls_internal] ep 015 | val_acc=0.2508 val_f1=0.1272
+2026-06-18 21:31:53,103 | INFO |     [CropMLP][satmae_8cls_internal] ep 020 | val_acc=0.3111 val_f1=0.1684
+2026-06-18 21:31:53,420 | INFO |     [CropMLP][satmae_8cls_internal] ep 025 | val_acc=0.2286 val_f1=0.1259
+2026-06-18 21:31:53,733 | INFO |     [CropMLP][satmae_8cls_internal] ep 030 | val_acc=0.2603 val_f1=0.1475
+2026-06-18 21:31:54,050 | INFO |     [CropMLP][satmae_8cls_internal] ep 035 | val_acc=0.2921 val_f1=0.1471
+2026-06-18 21:31:54,364 | INFO |     [CropMLP][satmae_8cls_internal] ep 040 | val_acc=0.3175 val_f1=0.1823
+2026-06-18 21:31:54,688 | INFO |     [CropMLP][satmae_8cls_internal] ep 045 | val_acc=0.3016 val_f1=0.1603
+2026-06-18 21:31:55,003 | INFO |     [CropMLP][satmae_8cls_internal] ep 050 | val_acc=0.3048 val_f1=0.1636
+2026-06-18 21:31:55,317 | INFO |     [CropMLP][satmae_8cls_internal] ep 055 | val_acc=0.3016 val_f1=0.1585
+2026-06-18 21:31:55,633 | INFO |     [CropMLP][satmae_8cls_internal] ep 060 | val_acc=0.3016 val_f1=0.1601
+2026-06-18 21:31:55,822 | INFO |   Early stop at epoch 63
+2026-06-18 21:31:56,071 | INFO |   [CropMLP] raw: Acc=0.2888 F1=0.1316
+2026-06-18 21:31:56,071 | INFO |   [CropMLP] masked: Acc=0.2888 F1=0.1316
+2026-06-18 21:31:56,632 | INFO | 8-class filter: train 3927->3927 | test 1023 | classes=['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-06-18 21:31:56,681 | INFO | 
+=======================================================
+2026-06-18 21:31:56,681 | INFO | Evaluating scalemae_8cls on 2024 TEST set
+2026-06-18 21:31:56,681 | INFO | =======================================================
+2026-06-18 21:31:56,681 | INFO | 
+  Training LogisticRegression...
+2026-06-18 21:31:58,009 | INFO |      raw    : Acc=0.0704 F1=0.0164 Kappa=0.0000
+2026-06-18 21:31:58,009 | INFO |      masked : Acc=0.0704 F1=0.0164 Kappa=0.0000
+2026-06-18 21:31:58,376 | INFO | 
+  Training XGBoost...
+2026-06-18 21:32:06,872 | INFO |      raw    : Acc=0.1290 F1=0.0286 Kappa=0.0000
+2026-06-18 21:32:06,872 | INFO |      masked : Acc=0.1290 F1=0.0286 Kappa=0.0000
+2026-06-18 21:32:07,216 | INFO | 
+  Training KNN_k20...
+2026-06-18 21:32:15,947 | INFO |      raw    : Acc=0.1290 F1=0.0286 Kappa=0.0000
+2026-06-18 21:32:15,947 | INFO |      masked : Acc=0.1290 F1=0.0286 Kappa=0.0000
+2026-06-18 21:32:16,295 | INFO | 
+  Training CropMLP...
+2026-06-18 21:32:16,296 | INFO |   [CropMLP] scalemae_8cls_2024test | device=cuda | dim=1024 | classes=8
+2026-06-18 21:32:16,376 | INFO |     [CropMLP][scalemae_8cls_2024test] ep 001 | val_acc=0.1908 val_f1=0.0401
+2026-06-18 21:32:16,685 | INFO |     [CropMLP][scalemae_8cls_2024test] ep 005 | val_acc=0.0534 val_f1=0.0127
+2026-06-18 21:32:17,071 | INFO |     [CropMLP][scalemae_8cls_2024test] ep 010 | val_acc=0.0534 val_f1=0.0127
+2026-06-18 21:32:17,453 | INFO |     [CropMLP][scalemae_8cls_2024test] ep 015 | val_acc=0.0534 val_f1=0.0127
+2026-06-18 21:32:17,835 | INFO |     [CropMLP][scalemae_8cls_2024test] ep 020 | val_acc=0.3995 val_f1=0.0714
+2026-06-18 21:32:18,218 | INFO |     [CropMLP][scalemae_8cls_2024test] ep 025 | val_acc=0.0534 val_f1=0.0127
+2026-06-18 21:32:18,294 | INFO |   Early stop at epoch 26
+2026-06-18 21:32:18,540 | INFO |   [CropMLP] raw: Acc=0.0704 F1=0.0164
+2026-06-18 21:32:18,540 | INFO |   [CropMLP] masked: Acc=0.0704 F1=0.0164
+2026-06-18 21:32:18,864 | INFO | 
+=======================================================
+2026-06-18 21:32:18,865 | INFO | Evaluating scalemae_8cls on INTERNAL split (2020-2023 80/20)
+2026-06-18 21:32:18,865 | INFO | =======================================================
+2026-06-18 21:32:18,902 | INFO | 
+  Training LogisticRegression...
+2026-06-18 21:32:20,367 | INFO |      raw    : Acc=0.3995 F1=0.0714 Kappa=0.0000
+2026-06-18 21:32:20,367 | INFO |      masked : Acc=0.3995 F1=0.0714 Kappa=0.0000
+2026-06-18 21:32:20,759 | INFO | 
+  Training XGBoost...
+2026-06-18 21:32:28,474 | INFO |      raw    : Acc=0.1908 F1=0.0401 Kappa=0.0000
+2026-06-18 21:32:28,474 | INFO |      masked : Acc=0.1908 F1=0.0401 Kappa=0.0000
+2026-06-18 21:32:28,813 | INFO | 
+  Training KNN_k20...
+2026-06-18 21:32:35,850 | INFO |      raw    : Acc=0.2303 F1=0.0468 Kappa=0.0000
+2026-06-18 21:32:35,851 | INFO |      masked : Acc=0.2303 F1=0.0468 Kappa=0.0000
+2026-06-18 21:32:36,194 | INFO | 
+  Training CropMLP...
+2026-06-18 21:32:36,195 | INFO |   [CropMLP] scalemae_8cls_internal | device=cuda | dim=1024 | classes=8
+2026-06-18 21:32:36,258 | INFO |     [CropMLP][scalemae_8cls_internal] ep 001 | val_acc=0.0286 val_f1=0.0069
+2026-06-18 21:32:36,514 | INFO |     [CropMLP][scalemae_8cls_internal] ep 005 | val_acc=0.4000 val_f1=0.0714
+2026-06-18 21:32:36,829 | INFO |     [CropMLP][scalemae_8cls_internal] ep 010 | val_acc=0.4000 val_f1=0.0714
+2026-06-18 21:32:37,140 | INFO |     [CropMLP][scalemae_8cls_internal] ep 015 | val_acc=0.4000 val_f1=0.0714
+2026-06-18 21:32:37,452 | INFO |     [CropMLP][scalemae_8cls_internal] ep 020 | val_acc=0.4000 val_f1=0.0714
+2026-06-18 21:32:37,764 | INFO |     [CropMLP][scalemae_8cls_internal] ep 025 | val_acc=0.4000 val_f1=0.0714
+2026-06-18 21:32:37,764 | INFO |   Early stop at epoch 25
+2026-06-18 21:32:38,006 | INFO |   [CropMLP] raw: Acc=0.3995 F1=0.0714
+2026-06-18 21:32:38,006 | INFO |   [CropMLP] masked: Acc=0.3995 F1=0.0714
+2026-06-18 21:32:38,332 | INFO | 
+Results saved: /home/priyanka/crop_ml_experiments/results/baseline_results_v4.json
+2026-06-18 21:32:38,342 | INFO | Total time: 1343.5s
+
+
+
+
+// results form the prithiv baselien run on mask grid pooled
+
+2026-06-19 08:52:27,550 | INFO | 8-class filter: train 3927->3927 | test 1023 | classes=['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-06-19 08:52:27,593 | INFO | 
+=======================================================
+2026-06-19 08:52:27,593 | INFO | Evaluating prithvi_8cls on 2024 TEST set
+2026-06-19 08:52:27,593 | INFO | =======================================================
+2026-06-19 08:52:27,593 | INFO | 
+  Training LogisticRegression...
+2026-06-19 08:52:55,762 | INFO |      raw    : Acc=0.3294 F1=0.2751 Kappa=0.2340
+2026-06-19 08:52:55,763 | INFO |      masked : Acc=0.3294 F1=0.2751 Kappa=0.2340
+2026-06-19 08:52:56,255 | INFO | 
+  Training XGBoost...
+2026-06-19 08:56:13,273 | INFO |      raw    : Acc=0.2600 F1=0.2395 Kappa=0.1645
+2026-06-19 08:56:13,273 | INFO |      masked : Acc=0.2600 F1=0.2395 Kappa=0.1645
+2026-06-19 08:56:13,635 | INFO | 
+  Training KNN_k20...
+2026-06-19 08:56:21,866 | INFO |      raw    : Acc=0.2229 F1=0.1991 Kappa=0.0877
+2026-06-19 08:56:21,866 | INFO |      masked : Acc=0.2229 F1=0.1991 Kappa=0.0877
+2026-06-19 08:56:22,219 | INFO | 
+  Training CropMLP...
+2026-06-19 08:56:22,348 | INFO |   [CropMLP] prithvi_8cls_2024test | device=cuda | dim=768 | classes=8
+2026-06-19 08:56:24,096 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 001 | val_acc=0.3282 val_f1=0.2405
+2026-06-19 08:56:24,420 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 005 | val_acc=0.4860 val_f1=0.4258
+2026-06-19 08:56:24,804 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 010 | val_acc=0.5242 val_f1=0.4272
+2026-06-19 08:56:25,190 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 015 | val_acc=0.5598 val_f1=0.4692
+2026-06-19 08:56:25,584 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 020 | val_acc=0.5471 val_f1=0.4694
+2026-06-19 08:56:25,975 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 025 | val_acc=0.5394 val_f1=0.4757
+2026-06-19 08:56:26,366 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 030 | val_acc=0.5903 val_f1=0.4976
+2026-06-19 08:56:26,756 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 035 | val_acc=0.5827 val_f1=0.5249
+2026-06-19 08:56:27,138 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 040 | val_acc=0.5725 val_f1=0.5147
+2026-06-19 08:56:27,526 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 045 | val_acc=0.5954 val_f1=0.5364
+2026-06-19 08:56:27,902 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 050 | val_acc=0.6132 val_f1=0.5511
+2026-06-19 08:56:28,281 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 055 | val_acc=0.5903 val_f1=0.5372
+2026-06-19 08:56:28,662 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 060 | val_acc=0.6005 val_f1=0.5374
+2026-06-19 08:56:29,039 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 065 | val_acc=0.5980 val_f1=0.5612
+2026-06-19 08:56:29,420 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 070 | val_acc=0.6310 val_f1=0.5614
+2026-06-19 08:56:29,797 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 075 | val_acc=0.6031 val_f1=0.5422
+2026-06-19 08:56:30,178 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 080 | val_acc=0.6285 val_f1=0.5672
+2026-06-19 08:56:30,560 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 085 | val_acc=0.6387 val_f1=0.5794
+2026-06-19 08:56:30,939 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 090 | val_acc=0.6234 val_f1=0.5709
+2026-06-19 08:56:31,315 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 095 | val_acc=0.6310 val_f1=0.5790
+2026-06-19 08:56:31,701 | INFO |     [CropMLP][prithvi_8cls_2024test] ep 100 | val_acc=0.6285 val_f1=0.5775
+2026-06-19 08:56:31,952 | INFO |   [CropMLP] raw: Acc=0.3656 F1=0.3189
+2026-06-19 08:56:31,952 | INFO |   [CropMLP] masked: Acc=0.3656 F1=0.3189
+2026-06-19 08:56:32,289 | INFO | 
+=======================================================
+2026-06-19 08:56:32,289 | INFO | Evaluating prithvi_8cls on INTERNAL split (2020-2023 80/20)
+2026-06-19 08:56:32,289 | INFO | =======================================================
+2026-06-19 08:56:32,323 | INFO | 
+  Training LogisticRegression...
+2026-06-19 08:56:51,465 | INFO |      raw    : Acc=0.7468 F1=0.6883 Kappa=0.6719
+2026-06-19 08:56:51,465 | INFO |      masked : Acc=0.7468 F1=0.6883 Kappa=0.6719
+2026-06-19 08:56:51,826 | INFO | 
+  Training XGBoost...
+2026-06-19 08:59:53,914 | INFO |      raw    : Acc=0.9415 F1=0.9100 Kappa=0.9210
+2026-06-19 08:59:53,914 | INFO |      masked : Acc=0.9415 F1=0.9100 Kappa=0.9210
+2026-06-19 08:59:54,259 | INFO | 
+  Training KNN_k20...
+2026-06-19 08:59:58,687 | INFO |      raw    : Acc=0.8766 F1=0.7819 Kappa=0.8325
+2026-06-19 08:59:58,688 | INFO |      masked : Acc=0.8766 F1=0.7819 Kappa=0.8325
+2026-06-19 08:59:59,056 | INFO | 
+  Training CropMLP...
+2026-06-19 08:59:59,056 | INFO |   [CropMLP] prithvi_8cls_internal | device=cuda | dim=768 | classes=8
+2026-06-19 08:59:59,123 | INFO |     [CropMLP][prithvi_8cls_internal] ep 001 | val_acc=0.2984 val_f1=0.2254
+2026-06-19 08:59:59,335 | INFO |     [CropMLP][prithvi_8cls_internal] ep 005 | val_acc=0.3587 val_f1=0.3368
+2026-06-19 08:59:59,596 | INFO |     [CropMLP][prithvi_8cls_internal] ep 010 | val_acc=0.4952 val_f1=0.4213
+2026-06-19 08:59:59,914 | INFO |     [CropMLP][prithvi_8cls_internal] ep 015 | val_acc=0.5238 val_f1=0.4815
+2026-06-19 09:00:00,210 | INFO |     [CropMLP][prithvi_8cls_internal] ep 020 | val_acc=0.5143 val_f1=0.5637
+2026-06-19 09:00:00,528 | INFO |     [CropMLP][prithvi_8cls_internal] ep 025 | val_acc=0.5397 val_f1=0.5652
+2026-06-19 09:00:00,845 | INFO |     [CropMLP][prithvi_8cls_internal] ep 030 | val_acc=0.5556 val_f1=0.5675
+2026-06-19 09:00:01,165 | INFO |     [CropMLP][prithvi_8cls_internal] ep 035 | val_acc=0.5746 val_f1=0.5499
+2026-06-19 09:00:01,480 | INFO |     [CropMLP][prithvi_8cls_internal] ep 040 | val_acc=0.5873 val_f1=0.5949
+2026-06-19 09:00:01,793 | INFO |     [CropMLP][prithvi_8cls_internal] ep 045 | val_acc=0.5873 val_f1=0.5848
+2026-06-19 09:00:02,113 | INFO |     [CropMLP][prithvi_8cls_internal] ep 050 | val_acc=0.5619 val_f1=0.5860
+2026-06-19 09:00:02,427 | INFO |     [CropMLP][prithvi_8cls_internal] ep 055 | val_acc=0.6032 val_f1=0.6111
+2026-06-19 09:00:02,741 | INFO |     [CropMLP][prithvi_8cls_internal] ep 060 | val_acc=0.5810 val_f1=0.5862
+2026-06-19 09:00:03,058 | INFO |     [CropMLP][prithvi_8cls_internal] ep 065 | val_acc=0.5841 val_f1=0.5756
+2026-06-19 09:00:03,246 | INFO |   Early stop at epoch 68
+2026-06-19 09:00:03,515 | INFO |   [CropMLP] raw: Acc=0.5840 F1=0.5137
+2026-06-19 09:00:03,515 | INFO |   [CropMLP] masked: Acc=0.5840 F1=0.5137
+2026-06-19 09:00:03,847 | INFO | 
+Results saved: /home/priyanka/crop_ml_experiments/results/baseline_results_v4.json
+2026-06-19 09:00:03,856 | INFO | Total time: 456.3s
+================================================================================
+RESULTS SUMMARY
+================================================================================
++-----------------------+--------------------+--------+------------+---------+
+| Split                 | Classifier         |    Acc |   F1-Macro |   Kappa |
++=======================+====================+========+============+=========+
+| prithvi_8cls_2024test | LogisticRegression | 0.3294 |     0.2751 |  0.234  |
++-----------------------+--------------------+--------+------------+---------+
+| prithvi_8cls_2024test | XGBoost            | 0.26   |     0.2395 |  0.1645 |
++-----------------------+--------------------+--------+------------+---------+
+| prithvi_8cls_2024test | KNN_k20            | 0.2229 |     0.1991 |  0.0877 |
++-----------------------+--------------------+--------+------------+---------+
+| prithvi_8cls_2024test | CropMLP            | 0.3656 |     0.3189 |  0.2638 |
++-----------------------+--------------------+--------+------------+---------+
+| prithvi_8cls_internal | LogisticRegression | 0.7468 |     0.6883 |  0.6719 |
++-----------------------+--------------------+--------+------------+---------+
+| prithvi_8cls_internal | XGBoost            | 0.9415 |     0.91   |  0.921  |
++-----------------------+--------------------+--------+------------+---------+
+| prithvi_8cls_internal | KNN_k20            | 0.8766 |     0.7819 |  0.8325 |
++-----------------------+--------------------+--------+------------+---------+
+| prithvi_8cls_internal | CropMLP            | 0.584  |     0.5137 |  0.4639 |
++-----------------------+--------------------+--------+------------+---------+
+
+Best: prithvi_8cls_internal + XGBoost -> Acc=0.9415 F1=0.9100 Kappa=0.9210
+
+2026-06-19 09:00:03,856 | INFO | Total time: 456.3s
+(web_ui) priyanka@amgpus:~/crop_ml_experiments$ 
+
+
+
+
+
+// results from croma on pooled run 
+2026-06-19 20:27:05,049 | INFO | 8-class filter: train 3927->3927 | test 1023 | classes=['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-06-19 20:27:05,091 | INFO | 
+=======================================================
+2026-06-19 20:27:05,091 | INFO | Evaluating croma_8cls on 2024 TEST set
+2026-06-19 20:27:05,091 | INFO | =======================================================
+2026-06-19 20:27:05,091 | INFO | 
+  Training LogisticRegression...
+2026-06-19 20:27:12,836 | INFO |      raw    : Acc=0.4262 F1=0.3446 Kappa=0.3262
+2026-06-19 20:27:12,836 | INFO |      masked : Acc=0.4262 F1=0.3446 Kappa=0.3262
+2026-06-19 20:27:13,228 | INFO | 
+  Training XGBoost...
+2026-06-19 20:31:48,260 | INFO |      raw    : Acc=0.3656 F1=0.2649 Kappa=0.2433
+2026-06-19 20:31:48,260 | INFO |      masked : Acc=0.3656 F1=0.2649 Kappa=0.2433
+2026-06-19 20:31:48,612 | INFO | 
+  Training KNN_k20...
+2026-06-19 20:31:56,625 | INFO |      raw    : Acc=0.2874 F1=0.1893 Kappa=0.1385
+2026-06-19 20:31:56,625 | INFO |      masked : Acc=0.2874 F1=0.1893 Kappa=0.1385
+2026-06-19 20:31:56,979 | INFO | 
+  Training CropMLP...
+2026-06-19 20:31:57,115 | INFO |   [CropMLP] croma_8cls_2024test | device=cuda | dim=768 | classes=8
+2026-06-19 20:31:58,378 | INFO |     [CropMLP][croma_8cls_2024test] ep 001 | val_acc=0.5878 val_f1=0.5003
+2026-06-19 20:31:58,691 | INFO |     [CropMLP][croma_8cls_2024test] ep 005 | val_acc=0.8244 val_f1=0.7828
+2026-06-19 20:31:59,074 | INFO |     [CropMLP][croma_8cls_2024test] ep 010 | val_acc=0.8804 val_f1=0.8287
+2026-06-19 20:31:59,457 | INFO |     [CropMLP][croma_8cls_2024test] ep 015 | val_acc=0.8931 val_f1=0.8339
+2026-06-19 20:31:59,840 | INFO |     [CropMLP][croma_8cls_2024test] ep 020 | val_acc=0.9186 val_f1=0.9089
+2026-06-19 20:32:00,219 | INFO |     [CropMLP][croma_8cls_2024test] ep 025 | val_acc=0.9186 val_f1=0.8573
+2026-06-19 20:32:00,597 | INFO |     [CropMLP][croma_8cls_2024test] ep 030 | val_acc=0.9415 val_f1=0.9053
+2026-06-19 20:32:00,974 | INFO |     [CropMLP][croma_8cls_2024test] ep 035 | val_acc=0.9440 val_f1=0.9079
+2026-06-19 20:32:01,349 | INFO |     [CropMLP][croma_8cls_2024test] ep 040 | val_acc=0.9389 val_f1=0.8868
+2026-06-19 20:32:01,724 | INFO |     [CropMLP][croma_8cls_2024test] ep 045 | val_acc=0.9517 val_f1=0.9111
+2026-06-19 20:32:02,098 | INFO |     [CropMLP][croma_8cls_2024test] ep 050 | val_acc=0.9491 val_f1=0.9129
+2026-06-19 20:32:02,324 | INFO |   Early stop at epoch 53
+2026-06-19 20:32:02,569 | INFO |   [CropMLP] raw: Acc=0.4076 F1=0.3219
+2026-06-19 20:32:02,570 | INFO |   [CropMLP] masked: Acc=0.4076 F1=0.3219
+2026-06-19 20:32:02,901 | INFO | 
+=======================================================
+2026-06-19 20:32:02,901 | INFO | Evaluating croma_8cls on INTERNAL split (2020-2023 80/20)
+2026-06-19 20:32:02,901 | INFO | =======================================================
+2026-06-19 20:32:02,933 | INFO | 
+  Training LogisticRegression...
+2026-06-19 20:32:07,706 | INFO |      raw    : Acc=0.9033 F1=0.8593 Kappa=0.8711
+2026-06-19 20:32:07,707 | INFO |      masked : Acc=0.9033 F1=0.8593 Kappa=0.8711
+2026-06-19 20:32:08,256 | INFO | 
+  Training XGBoost...
+2026-06-19 20:36:11,125 | INFO |      raw    : Acc=0.8359 F1=0.7874 Kappa=0.7785
+2026-06-19 20:36:11,125 | INFO |      masked : Acc=0.8359 F1=0.7874 Kappa=0.7785
+2026-06-19 20:36:11,475 | INFO | 
+  Training KNN_k20...
+2026-06-19 20:36:15,528 | INFO |      raw    : Acc=0.7697 F1=0.5726 Kappa=0.6807
+2026-06-19 20:36:15,529 | INFO |      masked : Acc=0.7697 F1=0.5726 Kappa=0.6807
+2026-06-19 20:36:15,867 | INFO | 
+  Training CropMLP...
+2026-06-19 20:36:15,867 | INFO |   [CropMLP] croma_8cls_internal | device=cuda | dim=768 | classes=8
+2026-06-19 20:36:15,934 | INFO |     [CropMLP][croma_8cls_internal] ep 001 | val_acc=0.5651 val_f1=0.4562
+2026-06-19 20:36:16,180 | INFO |     [CropMLP][croma_8cls_internal] ep 005 | val_acc=0.7524 val_f1=0.7410
+2026-06-19 20:36:16,505 | INFO |     [CropMLP][croma_8cls_internal] ep 010 | val_acc=0.8032 val_f1=0.7887
+2026-06-19 20:36:16,829 | INFO |     [CropMLP][croma_8cls_internal] ep 015 | val_acc=0.8635 val_f1=0.8459
+2026-06-19 20:36:17,150 | INFO |     [CropMLP][croma_8cls_internal] ep 020 | val_acc=0.8603 val_f1=0.8491
+2026-06-19 20:36:17,469 | INFO |     [CropMLP][croma_8cls_internal] ep 025 | val_acc=0.8762 val_f1=0.8699
+2026-06-19 20:36:17,794 | INFO |     [CropMLP][croma_8cls_internal] ep 030 | val_acc=0.8730 val_f1=0.8589
+2026-06-19 20:36:18,112 | INFO |     [CropMLP][croma_8cls_internal] ep 035 | val_acc=0.8825 val_f1=0.8663
+2026-06-19 20:36:18,433 | INFO |     [CropMLP][croma_8cls_internal] ep 040 | val_acc=0.8762 val_f1=0.8614
+2026-06-19 20:36:18,761 | INFO |     [CropMLP][croma_8cls_internal] ep 045 | val_acc=0.8952 val_f1=0.8974
+2026-06-19 20:36:19,082 | INFO |     [CropMLP][croma_8cls_internal] ep 050 | val_acc=0.8857 val_f1=0.8725
+2026-06-19 20:36:19,402 | INFO |     [CropMLP][croma_8cls_internal] ep 055 | val_acc=0.8921 val_f1=0.8887
+2026-06-19 20:36:19,723 | INFO |     [CropMLP][croma_8cls_internal] ep 060 | val_acc=0.8889 val_f1=0.8724
+2026-06-19 20:36:20,040 | INFO |     [CropMLP][croma_8cls_internal] ep 065 | val_acc=0.8984 val_f1=0.8780
+2026-06-19 20:36:20,356 | INFO |     [CropMLP][croma_8cls_internal] ep 070 | val_acc=0.9111 val_f1=0.9058
+2026-06-19 20:36:20,673 | INFO |     [CropMLP][croma_8cls_internal] ep 075 | val_acc=0.9016 val_f1=0.8929
+2026-06-19 20:36:20,737 | INFO |   Early stop at epoch 76
+2026-06-19 20:36:20,993 | INFO |   [CropMLP] raw: Acc=0.9046 F1=0.8642
+2026-06-19 20:36:20,993 | INFO |   [CropMLP] masked: Acc=0.9046 F1=0.8642
+2026-06-19 20:36:21,314 | INFO | 
+Results saved: /home/priyanka/crop_ml_experiments/results/baseline_results_v4.json
+2026-06-19 20:36:21,323 | INFO | Total time: 556.3s
+================================================================================
+RESULTS SUMMARY
+================================================================================
++---------------------+--------------------+--------+------------+---------+
+| Split               | Classifier         |    Acc |   F1-Macro |   Kappa |
++=====================+====================+========+============+=========+
+| croma_8cls_2024test | LogisticRegression | 0.4262 |     0.3446 |  0.3262 |
++---------------------+--------------------+--------+------------+---------+
+| croma_8cls_2024test | XGBoost            | 0.3656 |     0.2649 |  0.2433 |
++---------------------+--------------------+--------+------------+---------+
+| croma_8cls_2024test | KNN_k20            | 0.2874 |     0.1893 |  0.1385 |
++---------------------+--------------------+--------+------------+---------+
+| croma_8cls_2024test | CropMLP            | 0.4076 |     0.3219 |  0.303  |
++---------------------+--------------------+--------+------------+---------+
+| croma_8cls_internal | LogisticRegression | 0.9033 |     0.8593 |  0.8711 |
++---------------------+--------------------+--------+------------+---------+
+| croma_8cls_internal | XGBoost            | 0.8359 |     0.7874 |  0.7785 |
++---------------------+--------------------+--------+------------+---------+
+| croma_8cls_internal | KNN_k20            | 0.7697 |     0.5726 |  0.6807 |
++---------------------+--------------------+--------+------------+---------+
+| croma_8cls_internal | CropMLP            | 0.9046 |     0.8642 |  0.8728 |
++---------------------+--------------------+--------+------------+---------+
+
+Best: croma_8cls_internal + CropMLP -> Acc=0.9046 F1=0.8642 Kappa=0.8728
+
+2026-06-19 20:36:21,323 | INFO | Total time: 556.3s
+(web_ui) priyanka@amgpus:~/crop_ml_experiments$ 
+
+
+///  result from croma on masked grid run
+
+priyanka@amgpus:~/crop_ml_experiments$ conda activate web_ui
+(web_ui) priyanka@amgpus:~/crop_ml_experiments$ python 02_run_baselines_v4.py --models croma
+=================================================================
+Step 2: Baseline Experiments (v4)
+=================================================================
+2026-06-19 20:47:25,650 | INFO | 8-class filter: train 3927->3927 | test 1023 | classes=['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', '
+Soybean', 'Wheat']
+2026-06-19 20:47:25,693 | INFO |
+=======================================================
+2026-06-19 20:47:25,693 | INFO | Evaluating croma_8cls on 2024 TEST set
+2026-06-19 20:47:25,693 | INFO | =======================================================
+2026-06-19 20:47:25,693 | INFO |
+  Training LogisticRegression...
+2026-06-19 20:47:32,740 | INFO |      raw    : Acc=0.4604 F1=0.3635 Kappa=0.3597
+2026-06-19 20:47:32,740 | INFO |      masked : Acc=0.4604 F1=0.3635 Kappa=0.3597
+2026-06-19 20:47:33,132 | INFO |
+  Training XGBoost...
+2026-06-19 20:52:09,719 | INFO |      raw    : Acc=0.4086 F1=0.3060 Kappa=0.2955
+2026-06-19 20:52:09,720 | INFO |      masked : Acc=0.4086 F1=0.3060 Kappa=0.2955
+2026-06-19 20:52:10,070 | INFO |
+  Training KNN_k20...
+2026-06-19 20:52:17,855 | INFO |      raw    : Acc=0.3275 F1=0.2458 Kappa=0.1745
+2026-06-19 20:52:17,855 | INFO |      masked : Acc=0.3275 F1=0.2458 Kappa=0.1745
+2026-06-19 20:52:18,221 | INFO |
+  Training CropMLP...
+2026-06-19 20:52:18,351 | INFO |   [CropMLP] croma_8cls_2024test | device=cuda | dim=768 | classes=8
+2026-06-19 20:52:19,664 | INFO |     [CropMLP][croma_8cls_2024test] ep 001 | val_acc=0.6641 val_f1=0.5675
+2026-06-19 20:52:19,990 | INFO |     [CropMLP][croma_8cls_2024test] ep 005 | val_acc=0.8906 val_f1=0.8543
+2026-06-19 20:52:20,393 | INFO |     [CropMLP][croma_8cls_2024test] ep 010 | val_acc=0.9440 val_f1=0.9075
+2026-06-19 20:52:20,778 | INFO |     [CropMLP][croma_8cls_2024test] ep 015 | val_acc=0.9491 val_f1=0.9077
+2026-06-19 20:52:21,159 | INFO |     [CropMLP][croma_8cls_2024test] ep 020 | val_acc=0.9669 val_f1=0.9613
+2026-06-19 20:52:21,557 | INFO |     [CropMLP][croma_8cls_2024test] ep 025 | val_acc=0.9644 val_f1=0.9540
+2026-06-19 20:52:21,948 | INFO |     [CropMLP][croma_8cls_2024test] ep 030 | val_acc=0.9746 val_f1=0.9425
+2026-06-19 20:52:22,344 | INFO |     [CropMLP][croma_8cls_2024test] ep 035 | val_acc=0.9771 val_f1=0.9687
+2026-06-19 20:52:22,725 | INFO |     [CropMLP][croma_8cls_2024test] ep 040 | val_acc=0.9695 val_f1=0.9381
+2026-06-19 20:52:23,106 | INFO |     [CropMLP][croma_8cls_2024test] ep 045 | val_acc=0.9746 val_f1=0.9668
+2026-06-19 20:52:23,490 | INFO |     [CropMLP][croma_8cls_2024test] ep 050 | val_acc=0.9771 val_f1=0.9680
+2026-06-19 20:52:23,876 | INFO |     [CropMLP][croma_8cls_2024test] ep 055 | val_acc=0.9822 val_f1=0.9760
+2026-06-19 20:52:24,260 | INFO |     [CropMLP][croma_8cls_2024test] ep 060 | val_acc=0.9771 val_f1=0.9679
+2026-06-19 20:52:24,644 | INFO |     [CropMLP][croma_8cls_2024test] ep 065 | val_acc=0.9771 val_f1=0.9679
+2026-06-19 20:52:25,027 | INFO |     [CropMLP][croma_8cls_2024test] ep 070 | val_acc=0.9771 val_f1=0.9706
+2026-06-19 20:52:25,412 | INFO |     [CropMLP][croma_8cls_2024test] ep 075 | val_acc=0.9796 val_f1=0.9718
+2026-06-19 20:52:25,412 | INFO |   Early stop at epoch 75
+2026-06-19 20:52:25,676 | INFO |   [CropMLP] raw: Acc=0.4712 F1=0.3815
+2026-06-19 20:52:25,676 | INFO |   [CropMLP] masked: Acc=0.4712 F1=0.3815
+2026-06-19 20:52:26,017 | INFO |
+=======================================================
+2026-06-19 20:52:26,017 | INFO | Evaluating croma_8cls on INTERNAL split (2020-2023 80/20)
+2026-06-19 20:52:26,017 | INFO | =======================================================
+2026-06-19 20:52:26,052 | INFO |
+  Training LogisticRegression...
+  Training LogisticRegression...
+2026-06-19 20:52:29,490 | INFO |      raw    : Acc=0.9402 F1=0.8946 Kappa=0.9196
+2026-06-19 20:52:29,490 | INFO |      masked : Acc=0.9402 F1=0.8946 Kappa=0.9196
+2026-06-19 20:52:29,849 | INFO |
+  Training XGBoost...
+2026-06-19 20:56:28,256 | INFO |      raw    : Acc=0.9059 F1=0.9037 Kappa=0.8722
+2026-06-19 20:56:28,257 | INFO |      masked : Acc=0.9059 F1=0.9037 Kappa=0.8722
+2026-06-19 20:56:28,596 | INFO |
+  Training KNN_k20...
+2026-06-19 20:56:32,427 | INFO |      raw    : Acc=0.8104 F1=0.6371 Kappa=0.7405
+2026-06-19 20:56:32,427 | INFO |      masked : Acc=0.8104 F1=0.6371 Kappa=0.7405
+2026-06-19 20:56:32,767 | INFO |
+  Training CropMLP...
+2026-06-19 20:56:32,767 | INFO |   [CropMLP] croma_8cls_internal | device=cuda | dim=768 | classes=8
+2026-06-19 20:56:32,842 | INFO |     [CropMLP][croma_8cls_internal] ep 001 | val_acc=0.6159 val_f1=0.4833
+2026-06-19 20:56:33,107 | INFO |     [CropMLP][croma_8cls_internal] ep 005 | val_acc=0.8762 val_f1=0.8677
+2026-06-19 20:56:33,436 | INFO |     [CropMLP][croma_8cls_internal] ep 010 | val_acc=0.8825 val_f1=0.8734
+2026-06-19 20:56:33,749 | INFO |     [CropMLP][croma_8cls_internal] ep 015 | val_acc=0.8952 val_f1=0.8825
+2026-06-19 20:56:34,062 | INFO |     [CropMLP][croma_8cls_internal] ep 020 | val_acc=0.9175 val_f1=0.9022
+2026-06-19 20:56:34,381 | INFO |     [CropMLP][croma_8cls_internal] ep 025 | val_acc=0.9238 val_f1=0.9134
+2026-06-19 20:56:34,695 | INFO |     [CropMLP][croma_8cls_internal] ep 030 | val_acc=0.9302 val_f1=0.9200
+2026-06-19 20:56:35,009 | INFO |     [CropMLP][croma_8cls_internal] ep 035 | val_acc=0.9111 val_f1=0.8967
+2026-06-19 20:56:35,320 | INFO |     [CropMLP][croma_8cls_internal] ep 040 | val_acc=0.9238 val_f1=0.9058
+2026-06-19 20:56:35,634 | INFO |     [CropMLP][croma_8cls_internal] ep 045 | val_acc=0.9206 val_f1=0.9007
+2026-06-19 20:56:35,944 | INFO |     [CropMLP][croma_8cls_internal] ep 050 | val_acc=0.9270 val_f1=0.9132
+2026-06-19 20:56:36,255 | INFO |     [CropMLP][croma_8cls_internal] ep 055 | val_acc=0.9365 val_f1=0.9307
+2026-06-19 20:56:36,572 | INFO |     [CropMLP][croma_8cls_internal] ep 060 | val_acc=0.9238 val_f1=0.9153
+2026-06-19 20:56:36,882 | INFO |     [CropMLP][croma_8cls_internal] ep 065 | val_acc=0.9270 val_f1=0.9180
+2026-06-19 20:56:37,193 | INFO |     [CropMLP][croma_8cls_internal] ep 070 | val_acc=0.9365 val_f1=0.9327
+2026-06-19 20:56:37,508 | INFO |     [CropMLP][croma_8cls_internal] ep 075 | val_acc=0.9333 val_f1=0.9238
+2026-06-19 20:56:37,818 | INFO |     [CropMLP][croma_8cls_internal] ep 080 | val_acc=0.9365 val_f1=0.9254
+2026-06-19 20:56:38,131 | INFO |     [CropMLP][croma_8cls_internal] ep 085 | val_acc=0.9365 val_f1=0.9269
+2026-06-19 20:56:38,443 | INFO |     [CropMLP][croma_8cls_internal] ep 090 | val_acc=0.9365 val_f1=0.9254
+2026-06-19 20:56:38,443 | INFO |   Early stop at epoch 90
+2026-06-19 20:56:38,678 | INFO |   [CropMLP] raw: Acc=0.9555 F1=0.9100
+2026-06-19 20:56:38,678 | INFO |   [CropMLP] masked: Acc=0.9555 F1=0.9100
+2026-06-19 20:56:39,002 | INFO |
+Results saved: /home/priyanka/crop_ml_experiments/results/baseline_results_v4.json
+
+================================================================================
+RESULTS SUMMARY
+================================================================================
++---------------------+--------------------+--------+------------+---------+
+| Split               | Classifier         |    Acc |   F1-Macro |   Kappa |
++=====================+====================+========+============+=========+
+| croma_8cls_2024test | LogisticRegression | 0.4604 |     0.3635 |  0.3597 |
++---------------------+--------------------+--------+------------+---------+
+| croma_8cls_2024test | XGBoost            | 0.4086 |     0.306  |  0.2955 |
++---------------------+--------------------+--------+------------+---------+
+| croma_8cls_2024test | KNN_k20            | 0.3275 |     0.2458 |  0.1745 |
++---------------------+--------------------+--------+------------+---------+
+| croma_8cls_2024test | CropMLP            | 0.4712 |     0.3815 |  0.3784 |
++---------------------+--------------------+--------+------------+---------+
+| croma_8cls_internal | LogisticRegression | 0.9402 |     0.8946 |  0.9196 |
++---------------------+--------------------+--------+------------+---------+
+| croma_8cls_internal | XGBoost            | 0.9059 |     0.9037 |  0.8722 |
++---------------------+--------------------+--------+------------+---------+
+| croma_8cls_internal | KNN_k20            | 0.8104 |     0.6371 |  0.7405 |
++---------------------+--------------------+--------+------------+---------+
+| croma_8cls_internal | CropMLP            | 0.9555 |     0.91   |  0.9401 |
++---------------------+--------------------+--------+------------+---------+
+
+Best: croma_8cls_internal + CropMLP -> Acc=0.9555 F1=0.9100 Kappa=0.9401
+
+2026-06-19 20:56:39,009 | INFO | Total time: 553.4s
+(web_ui) priyanka@amgpus:~/crop_ml_experiments$ 

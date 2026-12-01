@@ -1,0 +1,226 @@
+\chapter{Representational Complementarity}
+\label{ch:complementarity}
+
+This chapter answers the first half of Q2: are these foundation models representationally different
+from one another? The measurement is careful, was verified numerically, and its conclusion is
+unambiguous - \textbf{yes, all of them, on both datasets}.
+
+Chapter~\ref{ch:fusion} then shows that fusing them does not help, and Chapter~\ref{ch:handicap}
+explains why the inference from this chapter to that one is invalid. The three chapters must be read as
+one argument: \emph{the measurement here is correct and the conclusion drawn from it was not}.
+
+%==============================================================================
+\section{Method}
+%==============================================================================
+
+Two representational-similarity metrics, both computed on aligned samples - the same physical parcels
+through every backbone, which the Rabi aligned index (Chapter~\ref{ch:datasets}) exists to guarantee.
+
+\paragraph{Centred Kernel Alignment (CKA).} With $K = XX^{\!\top}$, $L = YY^{\!\top}$ and $H$ the
+centring matrix,
+\begin{equation}
+\mathrm{CKA}(X,Y) \;=\; \frac{\left\|Y^{\!\top}X\right\|_F^2}{\left\|X^{\!\top}X\right\|_F\left\|Y^{\!\top}Y\right\|_F}.
+\label{eq:cka}
+\end{equation}
+CKA compares the \emph{geometry} of two representations - whether pairs of samples that are close in
+one are close in the other. It is invariant to orthogonal transformation and isotropic scaling.
+
+\paragraph{Singular Vector CCA (SVCCA).} Reduce both representations to the principal subspace
+retaining a fixed variance fraction, then average the canonical correlations between the two subspaces.
+SVCCA asks whether the two spaces span the \emph{same linear directions}.
+
+The distinction matters, and one pair in the data makes it vivid: Prithvi--CROMA on DACIA5 has
+CKA $0.674$ (similar geometry) and SVCCA $0.022$ (near-orthogonal linear subspaces). The same pair of
+models, two metrics, opposite verdicts.
+
+\paragraph{The redundancy threshold.} A pair with CKA $>0.70$ is treated as redundant, and one of the
+two would be a pruning candidate. The threshold is conventional, not derived, and this report notes
+that explicitly.
+
+\subsection{Verification of the implementation}
+
+Because this chapter's conclusion drove a fusion campaign that then failed, the audit code was
+re-examined rather than assumed correct.
+
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item Ten bugs had been found and fixed in earlier sessions of \file{16\_cka\_svcca\_audit.py}.
+\item The SVCCA computation was checked numerically against an independent reference implementation:
+      agreement to $\sim\!3\times10^{-15}$.
+\item One specific alternative explanation for Prithvi's near-zero SVCCA was tested - that it might
+      be an artefact of Prithvi retaining more principal components than its partners.
+      \textbf{Disproved}: Prithvi retains 21 components, UniverSat 20.
+\end{itemize}
+
+\begin{findingbox}
+\textbf{The complementarity measurements are sound and stand as reported.} What follows in
+Chapter~\ref{ch:fusion} is not a measurement error. The error was the inference.
+\end{findingbox}
+
+%==============================================================================
+\section{DACIA5: 9 models, 36 pairs}
+%==============================================================================
+
+\begin{table}[h]
+\centering
+\caption{DACIA5 pairwise similarity, extract sorted by CKA. $\dagger$ marks pairs where SVCCA exceeds
+CKA substantially - ``unique'' by CKA while sharing an aligned principal subspace.
+Source: \file{cka\_svcca\_audit\_20260804\_085537.json}.}
+\label{tab:cka-dacia}
+\small
+\begin{tabular}{lrrl}
+\toprule
+Pair & CKA & SVCCA & Note \\
+\midrule
+Prithvi--CROMA     & $\mathbf{0.674}$ & $0.022$ & highest CKA in the roster; still below $0.70$ \\
+CROMA--AgriFM      & $0.545$ & $0.728$ & both metrics agree: most redundant pair \\
+AlphaEarth--Tessera& $0.515$ & $\mathbf{0.822}$ & both coordinate-keyed, same fetch pipeline \\
+CROMA--UniverSat   & $0.490$ & $0.682$ & $\dagger$ \\
+Prithvi--UniverSat & $0.401$ & $0.020$ & \\
+DOFA--UniverSat    & $0.393$ & $0.804$ & $\dagger$ \\
+Prithvi--DOFA      & $0.373$ & $0.023$ & \\
+DOFA--CROMA        & $0.314$ & $0.667$ & $\dagger$ \\
+Prithvi--AgriFM    & $0.258$ & $0.057$ & \\
+\midrule
+DOFA--AgriFM       & $0.030$ & $\mathbf{0.702}$ & $\dagger$ the widest divergence: CKA says unique, SVCCA says shared \\
+TerraMind--TerraFM & $0.015$ & $0.497$ & lowest CKA in the roster \\
+\midrule
+\multicolumn{4}{l}{\textbf{Pairs above the CKA $>0.70$ redundancy threshold: 0 of 36.}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==============================================================================
+\section{Rabi: 8 models, 28 pairs}
+%==============================================================================
+
+\begin{table}[h]
+\centering
+\caption{Rabi pairwise similarity, extract. 2{,}000 aligned samples.
+Source: \file{cka\_svcca\_audit\_20260804\_153531.json}.}
+\label{tab:cka-rabi}
+\small
+\begin{tabular}{lrrl}
+\toprule
+Pair & CKA & SVCCA & Note \\
+\midrule
+TerraFM--TerraMind & $\mathbf{0.584}$ & $0.611$ & highest CKA in the roster \\
+TerraMind--CROMA   & $0.491$ & $0.596$ & \\
+Prithvi--TerraMind & $0.446$ & $0.553$ & \\
+CROMA--UniverSat   & $0.438$ & $0.358$ & one of few pairs with SVCCA $<$ CKA \\
+TerraFM--CROMA     & $0.413$ & $0.695$ & $\dagger$ \\
+TerraFM--AlphaEarth& $0.364$ & $0.679$ & $\dagger$ \\
+Prithvi--TerraFM   & $0.210$ & $0.662$ & $\dagger$ \\
+DOFA--Prithvi      & $0.158$ & $0.549$ & $\dagger$ \\
+AgriFM--TerraFM    & $0.066$ & $\mathbf{0.666}$ & $\dagger$ widest divergence \\
+AlphaEarth--CROMA  & $0.039$ & $0.413$ & $\dagger$ \\
+AgriFM--AlphaEarth & $\mathbf{0.013}$ & $0.445$ & $\dagger$ lowest CKA in the roster \\
+\midrule
+\multicolumn{4}{l}{\textbf{Pairs above the CKA $>0.70$ redundancy threshold: 0 of 28.}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==============================================================================
+\section{Four findings}
+%==============================================================================
+
+\subsection{1. No pruning is required, on either dataset}
+
+\begin{findingbox}
+\textbf{Zero of 36 DACIA5 pairs and zero of 28 Rabi pairs exceed the CKA redundancy threshold.} Maxima
+are $0.674$ (Prithvi--CROMA) and $0.584$ (TerraFM--TerraMind). Every model in both rosters contributes
+some orthogonal representation of the data.
+
+This is a clean two-dataset replication, and it is the finding that motivated the fusion campaign. It
+is also true and useless for that purpose - see Chapter~\ref{ch:handicap}.
+\end{findingbox}
+
+\subsection{2. CKA systematically understates redundancy}
+
+On Rabi, \textbf{19 of 28 pairs} have SVCCA substantially above CKA. AgriFM--TerraFM (CKA $0.066$,
+SVCCA $0.666$) looks completely unique by CKA while sharing a large aligned principal subspace. DACIA5
+shows the same pattern (DOFA--AgriFM: CKA $0.030$, SVCCA $0.702$).
+
+The practical consequence is specific: a \emph{linear} fusion head operating on concatenated embeddings
+can double-count those shared top components. This is a mechanism, identified before the experiment,
+for why early fusion by SVD might fail - and Section~\ref{sec:sve-fails} reports that it fails
+consistently on both datasets, $0/5$ folds in every configuration.
+
+\begin{lessonbox}
+\textbf{Reporting one similarity metric is not enough.} CKA and SVCCA disagree on the majority of pairs
+in this study, and they disagree in a \emph{directional} way - CKA lower - so a single-metric audit
+systematically overstates complementarity. Prithvi--CROMA on DACIA5 (CKA $0.674$, SVCCA $0.022$) shows
+the disagreement can also run the other way.
+\end{lessonbox}
+
+\subsection{3. A headline claim from the abstract does not replicate}
+
+\begin{retiredbox}
+\textbf{``Prithvi is uniquely orthogonal'' is DACIA5-specific and must be removed or qualified.}
+
+On DACIA5, Prithvi's SVCCA against all eight other models is $0.011$--$0.057$ - an order of magnitude
+below any other pair, and the finding was described as the audit's ``standout''. \textbf{On Rabi,
+Prithvi's SVCCA is $0.404$--$0.662$}, entirely unremarkable within its roster.
+
+The alternative explanation (differing retained-component counts) was tested and disproved on DACIA5,
+so the DACIA5 measurement is not an artefact. But a property that holds on one dataset and vanishes on
+another is not a property of the model. Register~B2.
+\end{retiredbox}
+
+\subsection{4. Similarity is a property of the (pair, dataset), not of the pair}
+
+Prithvi--CROMA: CKA $0.674$ on DACIA5, $0.281$ on Rabi - the same two models, less than half as
+similar. AlphaEarth--CROMA: $0.039$ on Rabi.
+
+\begin{findingbox}
+\textbf{CKA and SVCCA values measured on one dataset do not transfer to another.} They describe how two
+encoders respond to a \emph{particular} data distribution, not an intrinsic relationship between the
+encoders. This parallels Chapter~\ref{ch:frozen}'s finding that backbone \emph{rank} does not transfer:
+neither absolute competence nor pairwise similarity is a portable model property.
+
+For practice: a published similarity audit cannot be reused to plan a fusion strategy on a new dataset.
+The audit costs minutes on cached embeddings and must be re-run.
+\end{findingbox}
+
+An observation supporting the input-form argument of Chapter~\ref{ch:fm}: AlphaEarth is the most
+orthogonal model in the Rabi roster (CKA $0.013$--$0.364$, and near-zero against every pixel backbone - AgriFM $0.013$, UniverSat $0.033$, CROMA $0.039$). It is also the only model consuming a temporal
+trajectory. \textbf{The orthogonality is a direct measurement of the input-modality difference}, which
+makes it the least surprising ``complementarity'' in the study and, notably, still does not translate
+into fusion benefit: adding AlphaEarth to the Rabi roster \emph{reduces} the Top-$K$ gain from $+1.97$
+to $+0.67$.
+
+%==============================================================================
+\section{The inference this chapter licences, and the one it does not}
+%==============================================================================
+
+\begin{table}[h]
+\centering
+\caption{What the complementarity audit does and does not establish.}
+\label{tab:cka-inference}
+\small
+\begin{tabular}{p{6.4cm}p{7.4cm}}
+\toprule
+Licensed & Not licensed \\
+\midrule
+The models encode partially non-overlapping information about these datasets. & That they make \emph{different mistakes}. CKA never sees labels. \\
+\addlinespace
+No model is a duplicate of another; none should be pruned on redundancy grounds. & That combining them will improve accuracy. \\
+\addlinespace
+A linear fusion head risks double-counting shared principal directions (from the CKA/SVCCA gap). & That the models are \emph{comparably competent}, which is the condition that actually decides fusion outcome. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The audit script's own output emitted \texttt{STRONG FUSION candidate} for 34 of 36 DACIA5 pairs. That
+recommendation is generated from a diversity measure alone, and it is wrong - not because the
+diversity number is wrong, but because the decision requires diversity \emph{and} competence spread
+together. Chapter~\ref{ch:handicap} supplies the missing quantity and shows it predicts the sign of the
+fusion outcome on both datasets across eight rosters.
+
+\begin{lessonbox}
+The failure mode here is worth naming because it is easy to reproduce: a tool that emits a
+\emph{recommendation} rather than a \emph{measurement} embeds an inference, and that inference then
+travels unchallenged into downstream work. The audit should have printed CKA, SVCCA and nothing else.
+The word ``STRONG FUSION candidate'' appearing 34 times is what made a week of fusion experiments feel
+pre-justified.
+\end{lessonbox}

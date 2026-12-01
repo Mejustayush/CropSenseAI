@@ -1,0 +1,344 @@
+2026-06-22 10:57:13,444 | INFO | ============================================================
+2026-06-22 10:57:13,444 | INFO | Step 12: Fisher-Regularized LoRA Adaptation
+2026-06-22 10:57:13,444 | INFO |   Shots: [5, 10, 20] | Lambda EWC: 1000.0 | LoRA rank: 8
+2026-06-22 10:57:13,444 | INFO | ============================================================
+2026-06-22 10:57:13,444 | INFO | Auto-detected: ['prithvi', 'dofa', 'satmae', 'scalemae', 'croma']
+2026-06-22 10:57:13,444 | INFO | 
+============================================================
+2026-06-22 10:57:13,444 | INFO | Fisher-LoRA Adaptation -- PRITHVI
+2026-06-22 10:57:13,444 | INFO |   shots=[5, 10, 20] | lambda_ewc=1000.0 | lora_r=8
+2026-06-22 10:57:13,444 | INFO | ============================================================
+2026-06-22 10:57:13,631 | INFO |   Phase 1: Pre-training on source (2020-2023)...
+2026-06-22 10:57:14,848 | INFO |     [Source] ep 001 | val_f1=0.4065
+2026-06-22 10:57:16,595 | INFO |     [Source] ep 020 | val_f1=0.8529
+2026-06-22 10:57:18,435 | INFO |     [Source] ep 040 | val_f1=0.8989
+2026-06-22 10:57:20,273 | INFO |     [Source] ep 060 | val_f1=0.9253
+2026-06-22 10:57:22,112 | INFO |     [Source] ep 080 | val_f1=0.9268
+2026-06-22 10:57:23,952 | INFO |     [Source] ep 100 | val_f1=0.9341
+2026-06-22 10:57:23,953 | INFO |     [Source] Best val F1: 0.9363
+2026-06-22 10:57:23,986 | INFO |   Frozen (no FT): Acc=0.3842 F1=0.3017
+2026-06-22 10:57:23,986 | INFO |   Phase 2: Computing Fisher diagonal on source data...
+2026-06-22 10:57:26,402 | INFO |     Fisher diagonal computed on 1000 samples
+2026-06-22 10:57:26,439 | INFO |       head.lora_B: ||F||=0.9982
+2026-06-22 10:57:26,439 | INFO |       proj.linear.weight: ||F||=0.1468
+2026-06-22 10:57:26,439 | INFO |       head.linear.weight: ||F||=0.1371
+2026-06-22 10:57:26,439 | INFO |       head.lora_A: ||F||=0.1119
+2026-06-22 10:57:26,439 | INFO |       proj.lora_B: ||F||=0.1054
+2026-06-22 10:57:26,440 | INFO | 
+  -- 5-shot adaptation (8 classes = 40 samples) --
+2026-06-22 10:57:26,678 | INFO |       [NaiveFT-5s-r0] best val acc: 1.0000
+2026-06-22 10:57:26,973 | INFO |       [FisherLoRA-5s-r0] best val acc: 0.7600
+2026-06-22 10:57:26,989 | INFO |     run 1: Frozen=0.387 NaiveFT=0.621 FisherLoRA=0.555
+2026-06-22 10:57:27,205 | INFO |       [NaiveFT-5s-r1] best val acc: 1.0000
+2026-06-22 10:57:27,510 | INFO |       [FisherLoRA-5s-r1] best val acc: 0.9200
+2026-06-22 10:57:27,528 | INFO |     run 2: Frozen=0.383 NaiveFT=0.654 FisherLoRA=0.583
+2026-06-22 10:57:27,728 | INFO |       [NaiveFT-5s-r2] best val acc: 1.0000
+2026-06-22 10:57:28,033 | INFO |       [FisherLoRA-5s-r2] best val acc: 0.8400
+2026-06-22 10:57:28,050 | INFO |     run 3: Frozen=0.381 NaiveFT=0.653 FisherLoRA=0.599
+2026-06-22 10:57:28,050 | INFO |   [5-shot avg] Frozen: Acc=0.3835 F1=0.3001
+2026-06-22 10:57:28,050 | INFO |   [5-shot avg] NaiveFT: Acc=0.6429 F1=0.5034
+2026-06-22 10:57:28,050 | INFO |   [5-shot avg] FisherLoRA: Acc=0.5792 F1=0.4321
+2026-06-22 10:57:28,050 | INFO | 
+  -- 10-shot adaptation (8 classes = 80 samples) --
+2026-06-22 10:57:28,381 | INFO |       [NaiveFT-10s-r0] best val acc: 1.0000
+2026-06-22 10:57:28,929 | INFO |       [FisherLoRA-10s-r0] best val acc: 0.8400
+2026-06-22 10:57:28,947 | INFO |     run 1: Frozen=0.384 NaiveFT=0.663 FisherLoRA=0.642
+2026-06-22 10:57:29,284 | INFO |       [NaiveFT-10s-r1] best val acc: 1.0000
+2026-06-22 10:57:29,880 | INFO |       [FisherLoRA-10s-r1] best val acc: 0.9200
+2026-06-22 10:57:29,900 | INFO |     run 2: Frozen=0.386 NaiveFT=0.728 FisherLoRA=0.664
+2026-06-22 10:57:30,238 | INFO |       [NaiveFT-10s-r2] best val acc: 1.0000
+2026-06-22 10:57:30,830 | INFO |       [FisherLoRA-10s-r2] best val acc: 0.9400
+2026-06-22 10:57:30,849 | INFO |     run 3: Frozen=0.384 NaiveFT=0.769 FisherLoRA=0.695
+2026-06-22 10:57:30,850 | INFO |   [10-shot avg] Frozen: Acc=0.3851 F1=0.3014
+2026-06-22 10:57:30,850 | INFO |   [10-shot avg] NaiveFT: Acc=0.7198 F1=0.6240
+2026-06-22 10:57:30,850 | INFO |   [10-shot avg] FisherLoRA: Acc=0.6670 F1=0.5594
+2026-06-22 10:57:30,850 | INFO | 
+  -- 20-shot adaptation (8 classes = 160 samples) --
+2026-06-22 10:57:31,692 | INFO |       [NaiveFT-20s-r0] best val acc: 1.0000
+2026-06-22 10:57:32,915 | INFO |       [FisherLoRA-20s-r0] best val acc: 0.8119
+2026-06-22 10:57:32,936 | INFO |     run 1: Frozen=0.383 NaiveFT=0.800 FisherLoRA=0.672
+2026-06-22 10:57:33,591 | INFO |       [NaiveFT-20s-r1] best val acc: 1.0000
+2026-06-22 10:57:34,786 | INFO |       [FisherLoRA-20s-r1] best val acc: 0.8515
+2026-06-22 10:57:34,806 | INFO |     run 2: Frozen=0.376 NaiveFT=0.792 FisherLoRA=0.681
+2026-06-22 10:57:35,507 | INFO |       [NaiveFT-20s-r2] best val acc: 1.0000
+2026-06-22 10:57:36,665 | INFO |       [FisherLoRA-20s-r2] best val acc: 0.8812
+2026-06-22 10:57:36,686 | INFO |     run 3: Frozen=0.375 NaiveFT=0.831 FisherLoRA=0.728
+2026-06-22 10:57:36,686 | INFO |   [20-shot avg] Frozen: Acc=0.3782 F1=0.2958
+2026-06-22 10:57:36,686 | INFO |   [20-shot avg] NaiveFT: Acc=0.8077 F1=0.7341
+2026-06-22 10:57:36,686 | INFO |   [20-shot avg] FisherLoRA: Acc=0.6938 F1=0.5851
+2026-06-22 10:57:37,022 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/fisher_lora_prithvi.png
+2026-06-22 10:57:37,022 | INFO | 
+============================================================
+2026-06-22 10:57:37,022 | INFO | Fisher-LoRA Adaptation -- DOFA
+2026-06-22 10:57:37,022 | INFO |   shots=[5, 10, 20] | lambda_ewc=1000.0 | lora_r=8
+2026-06-22 10:57:37,022 | INFO | ============================================================
+2026-06-22 10:57:37,062 | INFO |   Phase 1: Pre-training on source (2020-2023)...
+2026-06-22 10:57:37,166 | INFO |     [Source] ep 001 | val_f1=0.4711
+2026-06-22 10:57:38,911 | INFO |     [Source] ep 020 | val_f1=0.9030
+2026-06-22 10:57:40,669 | INFO |     [Source] ep 040 | val_f1=0.9224
+2026-06-22 10:57:42,511 | INFO |     [Source] ep 060 | val_f1=0.9226
+2026-06-22 10:57:44,350 | INFO |     [Source] ep 080 | val_f1=0.9271
+2026-06-22 10:57:44,442 | INFO |     [Source] Early stop at epoch 81
+2026-06-22 10:57:44,443 | INFO |     [Source] Best val F1: 0.9365
+2026-06-22 10:57:44,458 | INFO |   Frozen (no FT): Acc=0.2542 F1=0.2216
+2026-06-22 10:57:44,458 | INFO |   Phase 2: Computing Fisher diagonal on source data...
+2026-06-22 10:57:46,994 | INFO |     Fisher diagonal computed on 1000 samples
+2026-06-22 10:57:46,995 | INFO |       proj.lora_A: ||F||=1.0043
+2026-06-22 10:57:46,995 | INFO |       head.lora_B: ||F||=0.9213
+2026-06-22 10:57:46,995 | INFO |       proj.linear.weight: ||F||=0.1590
+2026-06-22 10:57:46,996 | INFO |       head.linear.weight: ||F||=0.1138
+2026-06-22 10:57:46,996 | INFO |       head.lora_A: ||F||=0.0481
+2026-06-22 10:57:46,996 | INFO | 
+  -- 5-shot adaptation (8 classes = 40 samples) --
+2026-06-22 10:57:47,279 | INFO |       [NaiveFT-5s-r0] best val acc: 1.0000
+2026-06-22 10:57:47,588 | INFO |       [FisherLoRA-5s-r0] best val acc: 0.9200
+2026-06-22 10:57:47,603 | INFO |     run 1: Frozen=0.252 NaiveFT=0.481 FisherLoRA=0.436
+2026-06-22 10:57:47,816 | INFO |       [NaiveFT-5s-r1] best val acc: 1.0000
+2026-06-22 10:57:48,120 | INFO |       [FisherLoRA-5s-r1] best val acc: 0.8000
+2026-06-22 10:57:48,134 | INFO |     run 2: Frozen=0.255 NaiveFT=0.602 FisherLoRA=0.482
+2026-06-22 10:57:48,347 | INFO |       [NaiveFT-5s-r2] best val acc: 1.0000
+2026-06-22 10:57:48,651 | INFO |       [FisherLoRA-5s-r2] best val acc: 0.8400
+2026-06-22 10:57:48,666 | INFO |     run 3: Frozen=0.255 NaiveFT=0.528 FisherLoRA=0.444
+2026-06-22 10:57:48,666 | INFO |   [5-shot avg] Frozen: Acc=0.2535 F1=0.2208
+2026-06-22 10:57:48,666 | INFO |   [5-shot avg] NaiveFT: Acc=0.5371 F1=0.4019
+2026-06-22 10:57:48,666 | INFO |   [5-shot avg] FisherLoRA: Acc=0.4539 F1=0.3362
+2026-06-22 10:57:48,666 | INFO | 
+  -- 10-shot adaptation (8 classes = 80 samples) --
+2026-06-22 10:57:49,032 | INFO |       [NaiveFT-10s-r0] best val acc: 1.0000
+2026-06-22 10:57:49,625 | INFO |       [FisherLoRA-10s-r0] best val acc: 0.8400
+2026-06-22 10:57:49,643 | INFO |     run 1: Frozen=0.246 NaiveFT=0.591 FisherLoRA=0.482
+2026-06-22 10:57:50,025 | INFO |       [NaiveFT-10s-r1] best val acc: 1.0000
+2026-06-22 10:57:50,634 | INFO |       [FisherLoRA-10s-r1] best val acc: 0.8000
+2026-06-22 10:57:50,652 | INFO |     run 2: Frozen=0.253 NaiveFT=0.676 FisherLoRA=0.555
+2026-06-22 10:57:51,036 | INFO |       [NaiveFT-10s-r2] best val acc: 1.0000
+2026-06-22 10:57:51,636 | INFO |       [FisherLoRA-10s-r2] best val acc: 0.7200
+2026-06-22 10:57:51,654 | INFO |     run 3: Frozen=0.254 NaiveFT=0.678 FisherLoRA=0.544
+2026-06-22 10:57:51,654 | INFO |   [10-shot avg] Frozen: Acc=0.2508 F1=0.2195
+2026-06-22 10:57:51,654 | INFO |   [10-shot avg] NaiveFT: Acc=0.6485 F1=0.5255
+2026-06-22 10:57:51,654 | INFO |   [10-shot avg] FisherLoRA: Acc=0.5269 F1=0.3925
+2026-06-22 10:57:51,654 | INFO | 
+  -- 20-shot adaptation (8 classes = 160 samples) --
+2026-06-22 10:57:52,372 | INFO |       [NaiveFT-20s-r0] best val acc: 1.0000
+2026-06-22 10:57:53,590 | INFO |       [FisherLoRA-20s-r0] best val acc: 0.7921
+2026-06-22 10:57:53,609 | INFO |     run 1: Frozen=0.246 NaiveFT=0.750 FisherLoRA=0.567
+2026-06-22 10:57:54,332 | INFO |       [NaiveFT-20s-r1] best val acc: 1.0000
+2026-06-22 10:57:55,553 | INFO |       [FisherLoRA-20s-r1] best val acc: 0.8218
+2026-06-22 10:57:55,572 | INFO |     run 2: Frozen=0.249 NaiveFT=0.678 FisherLoRA=0.574
+2026-06-22 10:57:56,299 | INFO |       [NaiveFT-20s-r2] best val acc: 1.0000
+2026-06-22 10:57:57,500 | INFO |       [FisherLoRA-20s-r2] best val acc: 0.8020
+2026-06-22 10:57:57,520 | INFO |     run 3: Frozen=0.249 NaiveFT=0.735 FisherLoRA=0.607
+2026-06-22 10:57:57,520 | INFO |   [20-shot avg] Frozen: Acc=0.2484 F1=0.2161
+2026-06-22 10:57:57,521 | INFO |   [20-shot avg] NaiveFT: Acc=0.7209 F1=0.6163
+2026-06-22 10:57:57,521 | INFO |   [20-shot avg] FisherLoRA: Acc=0.5828 F1=0.4445
+2026-06-22 10:57:57,837 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/fisher_lora_dofa.png
+2026-06-22 10:57:57,837 | INFO | 
+============================================================
+2026-06-22 10:57:57,837 | INFO | Fisher-LoRA Adaptation -- SATMAE
+2026-06-22 10:57:57,837 | INFO |   shots=[5, 10, 20] | lambda_ewc=1000.0 | lora_r=8
+2026-06-22 10:57:57,837 | INFO | ============================================================
+2026-06-22 10:57:57,885 | INFO |   Phase 1: Pre-training on source (2020-2023)...
+2026-06-22 10:57:57,995 | INFO |     [Source] ep 001 | val_f1=0.1042
+2026-06-22 10:57:59,758 | INFO |     [Source] ep 020 | val_f1=0.1272
+2026-06-22 10:58:01,618 | INFO |     [Source] ep 040 | val_f1=0.1153
+2026-06-22 10:58:02,824 | INFO |     [Source] Early stop at epoch 53
+2026-06-22 10:58:02,825 | INFO |     [Source] Best val F1: 0.1412
+2026-06-22 10:58:02,840 | INFO |   Frozen (no FT): Acc=0.1339 F1=0.0834
+2026-06-22 10:58:02,840 | INFO |   Phase 2: Computing Fisher diagonal on source data...
+2026-06-22 10:58:05,382 | INFO |     Fisher diagonal computed on 1000 samples
+2026-06-22 10:58:05,383 | INFO |       head.lora_B: ||F||=7.6690
+2026-06-22 10:58:05,384 | INFO |       proj.linear.weight: ||F||=3.7245
+2026-06-22 10:58:05,384 | INFO |       head.linear.weight: ||F||=1.1451
+2026-06-22 10:58:05,384 | INFO |       proj.lora_B: ||F||=0.9270
+2026-06-22 10:58:05,384 | INFO |       head.lora_A: ||F||=0.6466
+2026-06-22 10:58:05,384 | INFO | 
+  -- 5-shot adaptation (8 classes = 40 samples) --
+2026-06-22 10:58:05,664 | INFO |       [NaiveFT-5s-r0] best val acc: 1.0000
+2026-06-22 10:58:05,975 | INFO |       [FisherLoRA-5s-r0] best val acc: 0.5600
+2026-06-22 10:58:05,990 | INFO |     run 1: Frozen=0.134 NaiveFT=0.145 FisherLoRA=0.146
+2026-06-22 10:58:06,206 | INFO |       [NaiveFT-5s-r1] best val acc: 1.0000
+2026-06-22 10:58:06,514 | INFO |       [FisherLoRA-5s-r1] best val acc: 0.7200
+2026-06-22 10:58:06,530 | INFO |     run 2: Frozen=0.133 NaiveFT=0.138 FisherLoRA=0.138
+2026-06-22 10:58:06,745 | INFO |       [NaiveFT-5s-r2] best val acc: 1.0000
+2026-06-22 10:58:07,050 | INFO |       [FisherLoRA-5s-r2] best val acc: 0.4800
+2026-06-22 10:58:07,065 | INFO |     run 3: Frozen=0.136 NaiveFT=0.140 FisherLoRA=0.131
+2026-06-22 10:58:07,065 | INFO |   [5-shot avg] Frozen: Acc=0.1346 F1=0.0843
+2026-06-22 10:58:07,065 | INFO |   [5-shot avg] NaiveFT: Acc=0.1413 F1=0.0986
+2026-06-22 10:58:07,065 | INFO |   [5-shot avg] FisherLoRA: Acc=0.1386 F1=0.0899
+2026-06-22 10:58:07,065 | INFO | 
+  -- 10-shot adaptation (8 classes = 80 samples) --
+2026-06-22 10:58:07,437 | INFO |       [NaiveFT-10s-r0] best val acc: 1.0000
+2026-06-22 10:58:08,049 | INFO |       [FisherLoRA-10s-r0] best val acc: 0.4000
+2026-06-22 10:58:08,067 | INFO |     run 1: Frozen=0.135 NaiveFT=0.141 FisherLoRA=0.151
+2026-06-22 10:58:08,447 | INFO |       [NaiveFT-10s-r1] best val acc: 1.0000
+2026-06-22 10:58:09,041 | INFO |       [FisherLoRA-10s-r1] best val acc: 0.4400
+2026-06-22 10:58:09,059 | INFO |     run 2: Frozen=0.136 NaiveFT=0.126 FisherLoRA=0.138
+2026-06-22 10:58:09,438 | INFO |       [NaiveFT-10s-r2] best val acc: 1.0000
+2026-06-22 10:58:10,026 | INFO |       [FisherLoRA-10s-r2] best val acc: 0.3000
+2026-06-22 10:58:10,044 | INFO |     run 3: Frozen=0.138 NaiveFT=0.155 FisherLoRA=0.139
+2026-06-22 10:58:10,044 | INFO |   [10-shot avg] Frozen: Acc=0.1360 F1=0.0846
+2026-06-22 10:58:10,044 | INFO |   [10-shot avg] NaiveFT: Acc=0.1408 F1=0.0940
+2026-06-22 10:58:10,044 | INFO |   [10-shot avg] FisherLoRA: Acc=0.1425 F1=0.0907
+2026-06-22 10:58:10,044 | INFO | 
+  -- 20-shot adaptation (8 classes = 160 samples) --
+2026-06-22 10:58:10,765 | INFO |       [NaiveFT-20s-r0] best val acc: 1.0000
+2026-06-22 10:58:11,976 | INFO |       [FisherLoRA-20s-r0] best val acc: 0.2871
+2026-06-22 10:58:11,995 | INFO |     run 1: Frozen=0.133 NaiveFT=0.154 FisherLoRA=0.145
+2026-06-22 10:58:12,639 | INFO |       [NaiveFT-20s-r1] best val acc: 1.0000
+2026-06-22 10:58:13,859 | INFO |       [FisherLoRA-20s-r1] best val acc: 0.2277
+2026-06-22 10:58:13,877 | INFO |     run 2: Frozen=0.137 NaiveFT=0.157 FisherLoRA=0.146
+2026-06-22 10:58:14,731 | INFO |       [NaiveFT-20s-r2] best val acc: 1.0000
+2026-06-22 10:58:15,958 | INFO |       [FisherLoRA-20s-r2] best val acc: 0.2376
+2026-06-22 10:58:15,977 | INFO |     run 3: Frozen=0.139 NaiveFT=0.155 FisherLoRA=0.137
+2026-06-22 10:58:15,977 | INFO |   [20-shot avg] Frozen: Acc=0.1363 F1=0.0830
+2026-06-22 10:58:15,977 | INFO |   [20-shot avg] NaiveFT: Acc=0.1555 F1=0.1031
+2026-06-22 10:58:15,977 | INFO |   [20-shot avg] FisherLoRA: Acc=0.1428 F1=0.0924
+2026-06-22 10:58:16,287 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/fisher_lora_satmae.png
+2026-06-22 10:58:16,288 | INFO | 
+============================================================
+2026-06-22 10:58:16,288 | INFO | Fisher-LoRA Adaptation -- SCALEMAE
+2026-06-22 10:58:16,288 | INFO |   shots=[5, 10, 20] | lambda_ewc=1000.0 | lora_r=8
+2026-06-22 10:58:16,288 | INFO | ============================================================
+2026-06-22 10:58:16,332 | INFO |   Phase 1: Pre-training on source (2020-2023)...
+2026-06-22 10:58:16,441 | INFO |     [Source] ep 001 | val_f1=0.0714
+2026-06-22 10:58:18,200 | INFO |     [Source] ep 020 | val_f1=0.0714
+2026-06-22 10:58:18,293 | INFO |     [Source] Early stop at epoch 21
+2026-06-22 10:58:18,294 | INFO |     [Source] Best val F1: 0.0714
+2026-06-22 10:58:18,309 | INFO |   Frozen (no FT): Acc=0.0704 F1=0.0164
+2026-06-22 10:58:18,310 | INFO |   Phase 2: Computing Fisher diagonal on source data...
+2026-06-22 10:58:20,865 | INFO |     Fisher diagonal computed on 1000 samples
+2026-06-22 10:58:20,867 | INFO |       proj.linear.bias: ||F||=23.6202
+2026-06-22 10:58:20,867 | INFO |       head.linear.weight: ||F||=4.0475
+2026-06-22 10:58:20,867 | INFO |       head.lora_B: ||F||=0.3576
+2026-06-22 10:58:20,867 | INFO |       head.linear.bias: ||F||=0.3482
+2026-06-22 10:58:20,867 | INFO |       ln.weight: ||F||=0.0184
+2026-06-22 10:58:20,867 | INFO | 
+  -- 5-shot adaptation (8 classes = 40 samples) --
+2026-06-22 10:58:21,147 | INFO |       [NaiveFT-5s-r0] best val acc: 0.2000
+2026-06-22 10:58:21,457 | INFO |       [FisherLoRA-5s-r0] best val acc: 0.1200
+2026-06-22 10:58:21,472 | INFO |     run 1: Frozen=0.069 NaiveFT=0.325 FisherLoRA=0.069
+2026-06-22 10:58:21,688 | INFO |       [NaiveFT-5s-r1] best val acc: 0.2000
+2026-06-22 10:58:21,992 | INFO |       [FisherLoRA-5s-r1] best val acc: 0.1200
+2026-06-22 10:58:22,007 | INFO |     run 2: Frozen=0.069 NaiveFT=0.325 FisherLoRA=0.069
+2026-06-22 10:58:22,221 | INFO |       [NaiveFT-5s-r2] best val acc: 0.2000
+2026-06-22 10:58:22,528 | INFO |       [FisherLoRA-5s-r2] best val acc: 0.1200
+2026-06-22 10:58:22,543 | INFO |     run 3: Frozen=0.069 NaiveFT=0.325 FisherLoRA=0.069
+2026-06-22 10:58:22,543 | INFO |   [5-shot avg] Frozen: Acc=0.0691 F1=0.0162
+2026-06-22 10:58:22,543 | INFO |   [5-shot avg] NaiveFT: Acc=0.3246 F1=0.0613
+2026-06-22 10:58:22,543 | INFO |   [5-shot avg] FisherLoRA: Acc=0.0691 F1=0.0162
+2026-06-22 10:58:22,543 | INFO | 
+  -- 10-shot adaptation (8 classes = 80 samples) --
+2026-06-22 10:58:22,915 | INFO |       [NaiveFT-10s-r0] best val acc: 0.2000
+2026-06-22 10:58:23,511 | INFO |       [FisherLoRA-10s-r0] best val acc: 0.2000
+2026-06-22 10:58:23,531 | INFO |     run 1: Frozen=0.068 NaiveFT=0.328 FisherLoRA=0.125
+2026-06-22 10:58:23,871 | INFO |       [NaiveFT-10s-r1] best val acc: 0.2000
+2026-06-22 10:58:24,470 | INFO |       [FisherLoRA-10s-r1] best val acc: 0.2000
+2026-06-22 10:58:24,488 | INFO |     run 2: Frozen=0.068 NaiveFT=0.328 FisherLoRA=0.125
+2026-06-22 10:58:24,845 | INFO |       [NaiveFT-10s-r2] best val acc: 0.2000
+2026-06-22 10:58:25,445 | INFO |       [FisherLoRA-10s-r2] best val acc: 0.2000
+2026-06-22 10:58:25,463 | INFO |     run 3: Frozen=0.068 NaiveFT=0.328 FisherLoRA=0.125
+2026-06-22 10:58:25,463 | INFO |   [10-shot avg] Frozen: Acc=0.0678 F1=0.0159
+2026-06-22 10:58:25,463 | INFO |   [10-shot avg] NaiveFT: Acc=0.3279 F1=0.0617
+2026-06-22 10:58:25,463 | INFO |   [10-shot avg] FisherLoRA: Acc=0.1254 F1=0.0279
+2026-06-22 10:58:25,463 | INFO | 
+  -- 20-shot adaptation (8 classes = 160 samples) --
+2026-06-22 10:58:26,150 | INFO |       [NaiveFT-20s-r0] best val acc: 0.1980
+2026-06-22 10:58:27,356 | INFO |       [FisherLoRA-20s-r0] best val acc: 0.1980
+2026-06-22 10:58:27,376 | INFO |     run 1: Frozen=0.066 NaiveFT=0.335 FisherLoRA=0.335
+2026-06-22 10:58:28,046 | INFO |       [NaiveFT-20s-r1] best val acc: 0.1980
+2026-06-22 10:58:29,221 | INFO |       [FisherLoRA-20s-r1] best val acc: 0.1980
+2026-06-22 10:58:29,240 | INFO |     run 2: Frozen=0.066 NaiveFT=0.335 FisherLoRA=0.335
+2026-06-22 10:58:29,918 | INFO |       [NaiveFT-20s-r2] best val acc: 0.1980
+2026-06-22 10:58:31,090 | INFO |       [FisherLoRA-20s-r2] best val acc: 0.1980
+2026-06-22 10:58:31,108 | INFO |     run 3: Frozen=0.066 NaiveFT=0.335 FisherLoRA=0.335
+2026-06-22 10:58:31,108 | INFO |   [20-shot avg] Frozen: Acc=0.0662 F1=0.0155
+2026-06-22 10:58:31,109 | INFO |   [20-shot avg] NaiveFT: Acc=0.3351 F1=0.0628
+2026-06-22 10:58:31,109 | INFO |   [20-shot avg] FisherLoRA: Acc=0.3351 F1=0.0628
+2026-06-22 10:58:31,421 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/fisher_lora_scalemae.png
+2026-06-22 10:58:31,421 | INFO | 
+============================================================
+2026-06-22 10:58:31,422 | INFO | Fisher-LoRA Adaptation -- CROMA
+2026-06-22 10:58:31,422 | INFO |   shots=[5, 10, 20] | lambda_ewc=1000.0 | lora_r=8
+2026-06-22 10:58:31,422 | INFO | ============================================================
+2026-06-22 10:58:31,455 | INFO |   Phase 1: Pre-training on source (2020-2023)...
+2026-06-22 10:58:31,553 | INFO |     [Source] ep 001 | val_f1=0.5384
+2026-06-22 10:58:33,293 | INFO |     [Source] ep 020 | val_f1=0.9293
+2026-06-22 10:58:35,146 | INFO |     [Source] ep 040 | val_f1=0.9397
+2026-06-22 10:58:35,423 | INFO |     [Source] Early stop at epoch 43
+2026-06-22 10:58:35,424 | INFO |     [Source] Best val F1: 0.9407
+2026-06-22 10:58:35,439 | INFO |   Frozen (no FT): Acc=0.4448 F1=0.3511
+2026-06-22 10:58:35,439 | INFO |   Phase 2: Computing Fisher diagonal on source data...
+2026-06-22 10:58:37,944 | INFO |     Fisher diagonal computed on 1000 samples
+2026-06-22 10:58:37,946 | INFO |       head.lora_B: ||F||=0.4826
+2026-06-22 10:58:37,946 | INFO |       head.linear.weight: ||F||=0.0867
+2026-06-22 10:58:37,946 | INFO |       proj.linear.weight: ||F||=0.0859
+2026-06-22 10:58:37,946 | INFO |       proj.lora_A: ||F||=0.0529
+2026-06-22 10:58:37,946 | INFO |       head.lora_A: ||F||=0.0251
+2026-06-22 10:58:37,946 | INFO | 
+  -- 5-shot adaptation (8 classes = 40 samples) --
+2026-06-22 10:58:38,228 | INFO |       [NaiveFT-5s-r0] best val acc: 1.0000
+2026-06-22 10:58:38,534 | INFO |       [FisherLoRA-5s-r0] best val acc: 1.0000
+2026-06-22 10:58:38,548 | INFO |     run 1: Frozen=0.445 NaiveFT=0.625 FisherLoRA=0.626
+2026-06-22 10:58:38,762 | INFO |       [NaiveFT-5s-r1] best val acc: 1.0000
+2026-06-22 10:58:39,067 | INFO |       [FisherLoRA-5s-r1] best val acc: 1.0000
+2026-06-22 10:58:39,081 | INFO |     run 2: Frozen=0.440 NaiveFT=0.650 FisherLoRA=0.615
+2026-06-22 10:58:39,295 | INFO |       [NaiveFT-5s-r2] best val acc: 1.0000
+2026-06-22 10:58:39,600 | INFO |       [FisherLoRA-5s-r2] best val acc: 1.0000
+2026-06-22 10:58:39,615 | INFO |     run 3: Frozen=0.444 NaiveFT=0.651 FisherLoRA=0.640
+2026-06-22 10:58:39,615 | INFO |   [5-shot avg] Frozen: Acc=0.4429 F1=0.3483
+2026-06-22 10:58:39,615 | INFO |   [5-shot avg] NaiveFT: Acc=0.6423 F1=0.4973
+2026-06-22 10:58:39,615 | INFO |   [5-shot avg] FisherLoRA: Acc=0.6273 F1=0.4730
+2026-06-22 10:58:39,615 | INFO | 
+  -- 10-shot adaptation (8 classes = 80 samples) --
+2026-06-22 10:58:39,986 | INFO |       [NaiveFT-10s-r0] best val acc: 1.0000
+2026-06-22 10:58:40,592 | INFO |       [FisherLoRA-10s-r0] best val acc: 1.0000
+2026-06-22 10:58:40,609 | INFO |     run 1: Frozen=0.439 NaiveFT=0.757 FisherLoRA=0.674
+2026-06-22 10:58:40,994 | INFO |       [NaiveFT-10s-r1] best val acc: 1.0000
+2026-06-22 10:58:41,605 | INFO |       [FisherLoRA-10s-r1] best val acc: 0.9800
+2026-06-22 10:58:41,623 | INFO |     run 2: Frozen=0.442 NaiveFT=0.758 FisherLoRA=0.718
+2026-06-22 10:58:42,009 | INFO |       [NaiveFT-10s-r2] best val acc: 1.0000
+2026-06-22 10:58:42,621 | INFO |       [FisherLoRA-10s-r2] best val acc: 1.0000
+2026-06-22 10:58:42,639 | INFO |     run 3: Frozen=0.441 NaiveFT=0.736 FisherLoRA=0.706
+2026-06-22 10:58:42,639 | INFO |   [10-shot avg] Frozen: Acc=0.4405 F1=0.3469
+2026-06-22 10:58:42,639 | INFO |   [10-shot avg] NaiveFT: Acc=0.7506 F1=0.6134
+2026-06-22 10:58:42,639 | INFO |   [10-shot avg] FisherLoRA: Acc=0.6996 F1=0.5460
+2026-06-22 10:58:42,639 | INFO | 
+  -- 20-shot adaptation (8 classes = 160 samples) --
+2026-06-22 10:58:43,370 | INFO |       [NaiveFT-20s-r0] best val acc: 1.0000
+2026-06-22 10:58:44,610 | INFO |       [FisherLoRA-20s-r0] best val acc: 0.9703
+2026-06-22 10:58:44,629 | INFO |     run 1: Frozen=0.444 NaiveFT=0.851 FisherLoRA=0.780
+2026-06-22 10:58:45,365 | INFO |       [NaiveFT-20s-r1] best val acc: 1.0000
+2026-06-22 10:58:46,600 | INFO |       [FisherLoRA-20s-r1] best val acc: 1.0000
+2026-06-22 10:58:46,618 | INFO |     run 2: Frozen=0.439 NaiveFT=0.833 FisherLoRA=0.791
+2026-06-22 10:58:47,354 | INFO |       [NaiveFT-20s-r2] best val acc: 1.0000
+2026-06-22 10:58:48,586 | INFO |       [FisherLoRA-20s-r2] best val acc: 0.9901
+2026-06-22 10:58:48,605 | INFO |     run 3: Frozen=0.439 NaiveFT=0.825 FisherLoRA=0.782
+2026-06-22 10:58:48,605 | INFO |   [20-shot avg] Frozen: Acc=0.4407 F1=0.3435
+2026-06-22 10:58:48,605 | INFO |   [20-shot avg] NaiveFT: Acc=0.8366 F1=0.7186
+2026-06-22 10:58:48,605 | INFO |   [20-shot avg] FisherLoRA: Acc=0.7842 F1=0.6490
+2026-06-22 10:58:48,926 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/fisher_lora_croma.png
+2026-06-22 10:58:48,927 | INFO | Results saved: /home/priyanka/crop_ml_experiments/results/fisher_lora_results.json
+===============================================================================================
+FISHER-LoRA ADAPTATION SUMMARY (2024 Test)
+===============================================================================================
+Model       Shot Frozen Acc  Frozen F1  NaiveFT Acc  NaiveFT F1  FLoRA Acc  FLoRA F1 60%
+-----------------------------------------------------------------------------------------------
+prithvi        5         0.3835     0.3001       0.6429      0.5034     0.5792    0.4321 ✓
+prithvi       10         0.3851     0.3014       0.7198      0.6240     0.6670    0.5594 ✓
+prithvi       20         0.3782     0.2958       0.8077      0.7341     0.6938    0.5851 ✓
+dofa           5         0.2535     0.2208       0.5371      0.4019     0.4539    0.3362 ✗
+dofa          10         0.2508     0.2195       0.6485      0.5255     0.5269    0.3925 ✓
+dofa          20         0.2484     0.2161       0.7209      0.6163     0.5828    0.4445 ✓
+satmae         5         0.1346     0.0843       0.1413      0.0986     0.1386    0.0899 ✗
+satmae        10         0.1360     0.0846       0.1408      0.0940     0.1425    0.0907 ✗
+satmae        20         0.1363     0.0830       0.1555      0.1031     0.1428    0.0924 ✗
+scalemae       5         0.0691     0.0162       0.3246      0.0613     0.0691    0.0162 ✗
+scalemae      10         0.0678     0.0159       0.3279      0.0617     0.1254    0.0279 ✗
+scalemae      20         0.0662     0.0155       0.3351      0.0628     0.3351    0.0628 ✗
+croma          5         0.4429     0.3483       0.6423      0.4973     0.6273    0.4730 ✓
+croma         10         0.4405     0.3469       0.7506      0.6134     0.6996    0.5460 ✓
+croma         20         0.4407     0.3435       0.8366      0.7186     0.7842    0.6490 ✓
+===============================================================================================
+60% threshold: techniques below 60% accuracy are marked ✗ DISCARD
+(web_ui) priyanka@amgpus:~/crop_ml_experiments$ 
+
+// very first exp that we run, for 20 shorts and by manuarlly fix the lr and labda etc 

@@ -1,0 +1,24 @@
+{
+  "model_id": "us_counties_gse_v1",
+  "backbone": "alphaearth",
+  "embed_dim": 64,
+  "n_classes": 25,
+  "version": "1.0.0",
+  "placeholder": false,
+  "trained_on": "37233 AlphaEarth embeddings from us_counties",
+  "protocol": "spatial GroupKFold, 5 folds, 0.1 deg cells",
+  "cv_scores": {
+    "accuracy": 0.6228,
+    "accuracy_std": 0.0297,
+    "kappa": 0.5662,
+    "macro_f1": 0.5566
+  },
+  "region_name": "United States (CA, KS, IA, NE)",
+  "region_bbox": [
+    -120.82155927473832,
+    33.482892661932055,
+    -88.41178125308028,
+    41.09489414356517
+  ],
+  "priority": 8
+}

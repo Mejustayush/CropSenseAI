@@ -1,0 +1,103 @@
+\chapter{Metric-Based Meta-Learning}
+\label{ch:meta}
+
+Chapter~\ref{ch:peft} showed that a few labels plus a weight update recovers most of the temporal
+collapse. This short chapter asks whether the weight update is necessary, or whether the labels alone
+suffice. The answer is a clean negative, and it isolates \emph{which} of the two ingredients does the
+work.
+
+%==============================================================================
+\section{Method}
+%==============================================================================
+
+A Prototypical Network needs no gradient step at inference. For each class $k$, average the embeddings
+of its support examples into a prototype, then classify a query by nearest prototype:
+\begin{equation}
+c_k \;=\; \frac{1}{|S_k|}\sum_{i\in S_k} f_\theta(x_i),
+\qquad
+\hat y \;=\; \arg\min_k \left\| f_\theta(x) - c_k \right\|_2 .
+\label{eq:protonet}
+\end{equation}
+
+This is the ideal deployment method for the constraint in Chapter~\ref{ch:problem}: zero trainable
+parameters, no optimiser, adaptation cost is one forward pass per support example, and adding a new
+region means computing $K$ means. If it worked, nothing else in Part~III would be needed.
+
+The experimental setting is matched to Chapter~\ref{ch:peft} - 20 shots per class, same folds, same
+frozen backbones - so the comparison is direct.
+
+%==============================================================================
+\section{Results}
+%==============================================================================
+
+\begin{table}[h]
+\centering
+\caption{ProtoNet, 20-shot, DACIA5. \emph{Fisher-DoRA} is the matched 20-shot PEFT result from
+Table~\ref{tab:peft-dacia-temporal}. Sources: \file{protonet\_cv\_results\_20260624\_085010.json},
+\file{protonet\_best\_table.md}.}
+\label{tab:protonet}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{ProtoNet} & \multicolumn{2}{c}{Reference (20-shot)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & Temporal & Spatial & Frozen probe & Fisher-DoRA \\
+\midrule
+CROMA   & $50.32 \pm 5.34$ & $78.02 \pm 7.81$ & $65.68$ & $\mathbf{90.65}$ \\
+Prithvi & $48.06 \pm 5.72$ & $58.84 \pm 6.74$ & $41.03$ & $\mathbf{74.57}$ \\
+DOFA    & $43.52 \pm 6.81$ & $58.37 \pm 7.79$ & $34.28$ & $\mathbf{75.63}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reading the table}
+
+\textbf{ProtoNet helps the weak backbones and hurts the strong one.} Against the frozen probe it gains
+$+9.2$ on DOFA and $+7.0$ on Prithvi temporally, but \emph{loses} $15.4$ on CROMA
+($65.68 \rightarrow 50.32$). A nearest-centroid rule is a strong classifier when the probe is
+struggling and a weak one when the probe is good, because Equation~\ref{eq:protonet} imposes an
+isotropic Euclidean metric with equal class covariances - assumptions a trained head does not need to
+make. CROMA's embedding space evidently rewards a more flexible decision boundary.
+
+\textbf{It does not close the temporal gap.} All three models remain below the \pct{60} deployment
+threshold, and Fisher-DoRA beats ProtoNet by $24$--$40$ points on the same 20 labels.
+
+\textbf{Fold variance is large}: $\pm5.3$ to $\pm7.8$ points, against $\pm3.5$ for the frozen probe
+spatially. With one prototype per class estimated from 20 examples, the prototype is a high-variance
+estimate, and DACIA5's rarest classes have fewer than 20 examples in some folds - so the support set
+is not always full.
+
+\begin{findingbox}
+\textbf{Twenty labels per class are worth $24$--$40$ accuracy points more when they are used to update
+weights than when they are used to place prototypes.} ProtoNet and Fisher-DoRA consume identical
+information; the only difference is whether $f_\theta$ is allowed to change. ProtoNet reaches
+\pct{50.32} on CROMA, Fisher-DoRA \pct{90.65}.
+
+\textbf{The mechanism is geometric.} Temporal shift is covariate shift (Chapter~\ref{ch:ood}): the
+class-conditional \emph{geometry} of the frozen space has moved. Recomputing prototypes moves the
+class centres to their new locations but leaves the metric - and hence every decision boundary's
+orientation - exactly as the source pre-training fixed it. If the shift rotated or rescaled the
+class manifolds rather than translating them, no choice of centroid can compensate. Adaptation must be
+allowed to change the \emph{space}, not merely the reference points within it.
+\end{findingbox}
+
+This is why Part~III's effort went into PEFT rather than into metric learning, and it is a stronger
+argument for PEFT than PEFT's own numbers, because it rules out the cheaper alternative on the same
+label budget.
+
+\subsection{Where ProtoNet is still the right choice}
+
+Stated so the negative result is not over-read. CROMA spatial ProtoNet reaches \pct{78.02} with zero
+trainable parameters and no optimiser. For deployment into a \emph{new region within the same season} - the spatial regime, where Chapter~\ref{ch:peft} found unregularised adaptation to be neutral or
+harmful and where Rabi found it catastrophic - a nearest-prototype rule is attractive precisely
+because it cannot overfit or forget. It fails at the temporal problem, which is the problem this
+project is about.
+
+\begin{btpbox}
+Two variants would test the geometric explanation rather than assume it. \textbf{(a)} A learned Mahalanobis
+metric, or a linear projection fitted on the support set before prototype computation: this adds a small
+number of parameters and would show whether the failure is the isotropy assumption specifically or the
+frozen space generally. \textbf{(b)} ProtoNet on top of a PEFT-adapted backbone - the two are
+orthogonal, since one changes the space and the other the decision rule, and the combination has not
+been tried. Neither has been run.
+\end{btpbox}

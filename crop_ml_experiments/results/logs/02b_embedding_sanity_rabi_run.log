@@ -1,0 +1,117 @@
+2026-08-04 13:55:17 | INFO | Run ID: 20260804_135517 | Log: /home/priyanka/crop_ml_experiments/results/logs/02b_embedding_sanity_rabi_sanity_20260804_135517.log
+2026-08-04 13:55:17 | INFO | Models: ['agrifm', 'dofa', 'prithvi', 'terrafm', 'terramind'] | probe: mlp | blocks: 20
+  [Spatial blocks] cached metadata_spatial_blocks_k20_seed42_core.npy has 23677 rows but 23910 were requested - recomputing.
+2026-08-04 13:55:17 | INFO | Samples: 23910 | classes: 10
+2026-08-04 13:55:17 | INFO | Class distribution: {'Chickpea/Lentil': 231, 'Fallow': 104, 'Mango Orchard': 129, 'Mustard': 5381, 'Pea': 480, 'Pigeon pea': 381, 'Potato': 1151, 'Sugarcane': 2326, 'Vegetable': 137, 'Wheat': 13590}
+2026-08-04 13:55:17 | INFO | MAJORITY CLASS 'Wheat' = 56.84% of data. Any accuracy must be read against this number.
+2026-08-04 13:55:17 | INFO | [Baseline] always-majority : acc 0.5684 | bal.acc 0.1000 | macroF1 0.0725
+2026-08-04 13:55:17 | INFO | [Baseline] stratified-random: acc 0.3823 | bal.acc 0.0960
+2026-08-04 13:55:17 | INFO | 
+======================================================================
+agrifm
+======================================================================
+2026-08-04 13:55:18 | INFO |   [Structure] 23910x1024 | distinct rows 23910 (100.0%) | constant dims 0 | non-finite rows 0
+2026-08-04 13:56:18 | INFO |   [Real]        acc 0.5994 | bal.acc 0.2032 | macroF1 0.2320 | kappa 0.2247
+2026-08-04 13:56:18 | INFO |   [Lift over majority] +0.0310 accuracy points
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/priyanka/anaconda3/envs/web_ui/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:406: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+2026-08-04 13:58:32 | INFO |   [LogReg balanced] acc 0.3883 | bal.acc 0.3819 | macroF1 0.2349
+2026-08-04 13:59:10 | INFO |   [Permuted labels] acc 0.5670 (majority baseline 0.5684, excess -0.0014)
+2026-08-04 13:59:10 | INFO |   [Permutation OK] collapses to the majority baseline as it should - no evidence of leakage through the fold structure.
+2026-08-04 13:59:10 | INFO | 
+======================================================================
+dofa
+======================================================================
+2026-08-04 13:59:10 | INFO |   [Structure] 23910x768 | distinct rows 23910 (100.0%) | constant dims 0 | non-finite rows 0
+2026-08-04 13:59:34 | INFO |   [Real]        acc 0.5491 | bal.acc 0.1723 | macroF1 0.1887 | kappa 0.1102
+2026-08-04 13:59:34 | INFO |   [Lift over majority] -0.0193 accuracy points
+2026-08-04 14:00:52 | INFO |   [LogReg balanced] acc 0.3649 | bal.acc 0.3003 | macroF1 0.2180
+2026-08-04 14:01:15 | INFO |   [Permuted labels] acc 0.5434 (majority baseline 0.5684, excess -0.0250)
+2026-08-04 14:01:15 | INFO |   [Permutation OK] collapses to the majority baseline as it should - no evidence of leakage through the fold structure.
+2026-08-04 14:01:15 | INFO | 
+======================================================================
+prithvi
+======================================================================
+2026-08-04 14:01:16 | INFO |   [Structure] 23910x768 | distinct rows 23910 (100.0%) | constant dims 0 | non-finite rows 0
+2026-08-04 14:01:43 | INFO |   [Real]        acc 0.5853 | bal.acc 0.2213 | macroF1 0.2409 | kappa 0.2251
+2026-08-04 14:01:43 | INFO |   [Lift over majority] +0.0169 accuracy points
+2026-08-04 14:03:23 | INFO |   [LogReg balanced] acc 0.4314 | bal.acc 0.3832 | macroF1 0.2702
+2026-08-04 14:03:44 | INFO |   [Permuted labels] acc 0.5582 (majority baseline 0.5684, excess -0.0102)
+2026-08-04 14:03:44 | INFO |   [Permutation OK] collapses to the majority baseline as it should - no evidence of leakage through the fold structure.
+2026-08-04 14:03:44 | INFO | 
+======================================================================
+terrafm
+======================================================================
+2026-08-04 14:03:45 | INFO |   [Structure] 23910x768 | distinct rows 23910 (100.0%) | constant dims 0 | non-finite rows 0
+2026-08-04 14:04:11 | INFO |   [Real]        acc 0.5639 | bal.acc 0.2180 | macroF1 0.2412 | kappa 0.2278
+2026-08-04 14:04:11 | INFO |   [Lift over majority] -0.0045 accuracy points
+2026-08-04 14:05:05 | INFO |   [LogReg balanced] acc 0.4481 | bal.acc 0.3211 | macroF1 0.2564
+2026-08-04 14:05:22 | INFO |   [Permuted labels] acc 0.5394 (majority baseline 0.5684, excess -0.0290)
+2026-08-04 14:05:22 | INFO |   [Permutation OK] collapses to the majority baseline as it should - no evidence of leakage through the fold structure.
+2026-08-04 14:05:22 | INFO | 
+======================================================================
+terramind
+======================================================================
+2026-08-04 14:05:22 | INFO |   [Structure] 23910x384 | distinct rows 23910 (100.0%) | constant dims 0 | non-finite rows 0
+2026-08-04 14:05:38 | INFO |   [Real]        acc 0.5742 | bal.acc 0.2456 | macroF1 0.2734 | kappa 0.2433
+2026-08-04 14:05:38 | INFO |   [Lift over majority] +0.0058 accuracy points
+2026-08-04 14:06:03 | INFO |   [LogReg balanced] acc 0.3982 | bal.acc 0.3424 | macroF1 0.2379
+2026-08-04 14:06:15 | INFO |   [Permuted labels] acc 0.5503 (majority baseline 0.5684, excess -0.0181)
+2026-08-04 14:06:15 | INFO |   [Permutation OK] collapses to the majority baseline as it should - no evidence of leakage through the fold structure.
+2026-08-04 14:06:15 | INFO | 
+============================================================================================================
+2026-08-04 14:06:15 | INFO | SANITY SUMMARY  (majority baseline = 56.84%)
+2026-08-04 14:06:15 | INFO | ============================================================================================================
+2026-08-04 14:06:15 | INFO | | Model      | Distinct | Acc     | Lift vs maj | Bal.Acc | MacroF1 | Kappa  | Permuted | Verdict |
+2026-08-04 14:06:15 | INFO | |------------|----------|---------|-------------|---------|---------|--------|----------|---------|
+2026-08-04 14:06:15 | INFO | | agrifm     |  100.0% | 59.94% |     +3.10% | 20.32% | 23.20% |  0.225 |  56.70% | REAL    |
+2026-08-04 14:06:15 | INFO | | dofa       |  100.0% | 54.91% |     -1.93% | 17.23% | 18.87% |  0.110 |  54.34% | WEAK    |
+2026-08-04 14:06:15 | INFO | | prithvi    |  100.0% | 58.53% |     +1.69% | 22.13% | 24.09% |  0.225 |  55.82% | REAL    |
+2026-08-04 14:06:15 | INFO | | terrafm    |  100.0% | 56.39% |     -0.45% | 21.80% | 24.12% |  0.228 |  53.94% | WEAK    |
+2026-08-04 14:06:15 | INFO | | terramind  |  100.0% | 57.42% |     +0.58% | 24.56% | 27.34% |  0.243 |  55.03% | WEAK    |
+2026-08-04 14:06:15 | INFO | ============================================================================================================
+2026-08-04 14:06:15 | INFO | Saved to /home/priyanka/crop_ml_experiments/results/results_json/sanity_checks_rabi_sanity_20260804_135517.json
+2026-08-04 14:06:15 | INFO | Saved markdown to /home/priyanka/crop_ml_experiments/results_tables/sanity_checks_rabi_sanity_20260804_135517.md

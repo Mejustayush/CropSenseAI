@@ -1,0 +1,348 @@
+================================================================================
+WHAT WE ARE DOING — Complete Project Context
+================================================================================
+Last Updated: 2026-07-07
+Author: Krishnakant Sahu (PhD Intern, IIT Kharagpur)
+Supervisor: Prof. Adway Mitra (IIT KGP) & Prof. Priyanka (Mam)
+
+This file is a one-stop reference for any AI agent or collaborator to understand
+the full project scope, current status, methodology, and environment.
+
+================================================================================
+1. PROJECT GOAL
+================================================================================
+
+We are building a CLASSIFICATION HEAD that can predict CROP TYPE from satellite 
+imagery embeddings. The embeddings come from various Remote Sensing Foundation 
+Models (RSFMs). The ultimate goal is to have a deployable classifier that works 
+as the backend engine for a crop classification web UI.
+
+Publication Target: Remote Sensing Letter (peer-reviewed journal)
+Key Claim: Foundation Models used as frozen feature extractors + lightweight 
+adaptation heads can achieve robust crop classification even under severe 
+temporal distribution shifts.
+
+================================================================================
+2. DATASETS
+================================================================================
+
+PRIMARY: AI4AGRI DACIA5 (Currently using)
+  - Location: Brasov, Romania
+  - Years: 2020-2024 (train on 2020-2023, test on 2024)
+  - Patches: 6,454 total (5,431 train + 1,023 test)
+  - Crops: 12 classes (Wheat, Corn, Soybean, Rapeseed, etc.)
+  - Sensor: Sentinel-2 MSI (12 bands), 32x32 pixel patches
+  - Critical Issue: Only 8 of 12 classes present in 2024 test set
+  
+PLANNED: Rabi Crop Dataset (UP, India)
+  - Will test our methods on this dataset next
+  - 27,921 polygons, 7 crop classes
+  - Rabi season: Nov 2023 - Mar 2024
+  
+PLANNED: Other datasets for generalization testing
+
+================================================================================
+3. FOUNDATION MODELS USED
+================================================================================
+
+We extract frozen embeddings from these Foundation Models (FMs):
+
+Core 3 (most tested):
+  - Prithvi-100M (IBM-NASA): 768-dim, ViT architecture, S2 6-band input
+  - DOFA (Dynamic One-For-All): 768-dim, flexible band configuration
+  - CROMA: 768-dim, S1+S2 co-registered input
+
+Extended Models (also extracted):
+  - AgriFM: 768-dim, agriculture-specific FM
+  - SatMAE: 768-dim (weak performance, mostly dropped)
+  - ScaleMAE: 1024-dim (failed on our pipeline, dropped)
+  - TerraFM, TerraMind: newer FMs
+  - GSE/AlphaEarth (Google): precomputed annual embeddings
+  - Tessera: precomputed embeddings
+  - UniverSat: 14-band fused S1+S2 input
+
+All models extracted via 01_generate_embeddings_v5.py which is the master 
+embedding script supporting all 11 models through different routes.
+
+================================================================================
+4. THE CORE PROBLEM & RESEARCH JOURNEY
+================================================================================
+
+PROBLEM: Temporal Distribution Shift
+  - Models trained on 2020-2023 data FAIL on 2024 data
+  - Internal split accuracy: ~93% (Prithvi+XGBoost on 2020-2023)
+  - 2024 test accuracy: ~38-42% (catastrophic drop!)
+  - Cause: Different weather, phenology, planting dates in 2024
+
+KEY DISCOVERY: Oracle Centroid Alignment proved the shift is a PURE AFFINE 
+TRANSLATION. The internal geometric relationships between crop clusters are 
+perfectly preserved. The entire embedding space just shifted uniformly.
+  - Prithvi: 36.3% -> 69.4% (+33.0%)
+  - DOFA: 28.0% -> 80.4% (+52.4%)
+  - CROMA: 46.4% -> 85.5% (+39.1%)
+
+================================================================================
+5. METHODS TRIED & THEIR STATUS (Chronological)
+================================================================================
+
+--- Phase 1: Baselines (DONE) ---
+  Script: 02_run_baselines.py
+  Methods: LogReg, XGBoost, KNN, CropMLP on frozen embeddings
+  Result: ~38% on 2024 (confirms temporal shift problem)
+  Status: DONE - validated the problem
+
+--- Phase 2: OOD Detection (DONE) ---
+  MLLS Correction (07_mlls_correction.py): Confirmed OOD exists
+  EDL Uncertainty (08_edl_uncertainty.py): Confirmed models are OOD on 2024
+  Status: DONE - OOD confirmed
+
+--- Phase 3: Unsupervised Domain Adaptation Attempts (ALL FAILED) ---
+  GTCR (09_gtcr_laplacian.py): Graph smoothing - FAILED (~37-45%)
+  L2,1 Group Sparsity (10_group_sparse.py): Feature dropping - FAILED
+  nnPU (11_nnpu_realignment.py): PU learning - FAILED (~37-45%)
+  Kitchen Sink (09_domain_adaptation.py): All combined - ACTIVELY WORSE
+  Status: ALL FAILED - unsupervised methods cannot handle the severity of 
+  agricultural temporal shifts
+
+--- Phase 4: Supervised PEFT Methods (SUCCEEDED!) ---
+  Fisher-LoRA (12_fisher_lora.py, 13_fisher_lora_grid_cv.py):
+    - 20-shot per class = 160 labeled samples from 2024
+    - CROMA: 83.66% accuracy (from 46%!)
+    - HISTORICAL NOTE: "Fisher" was actually standard LoRA (EWC=0.0 bug)
+  
+  ProtoNet with CV (14_protonet_cv.py):
+    - Outstanding spatial baseline (~78% CROMA)
+    - FAILED on temporal shift
+  
+  IA3 (15_ia3_cv.py): 
+    - Multiplicative scaling - COMPLETELY FAILED on temporal (~49%)
+  
+  AdaLoRA (16_adalora_cv.py):
+    - SVD-based rank pruning - moderate results
+  
+  DoRA (17_dora_cv.py):
+    - Weight-Decomposed LoRA - THE CHAMPION
+    - CROMA: 75.32% Temporal, 86.21% Spatial (20-shot, Rank 16)
+    - Strictly outperformed Fisher-LoRA on weaker backbones
+  
+  Fisher-DoRA (17_fisher_dora_optuna_cv.py):
+    - DoRA + EWC on directional adapters only
+    - Allows magnitude to freely adapt while anchoring direction
+  
+  Status: SUCCEEDED - supervised PEFT with 20 shots solves the problem
+
+--- Phase 5: Unsupervised Domain Adaptation (Better Methods) ---
+  
+  DISC (10_disc_domain_adapt_cv.py):
+    - Decoupled Inferred Shift Conditioning with FiLM layers
+    - SPATIAL: SUCCEEDED (CROMA 89.04%, +5.36%)
+    - TEMPORAL: FAILED (peaked at 48.08%)
+    - Status: PARTIALLY SUCCEEDED (spatial only)
+  
+  THIS IS WHERE WE ARE NOW. Since LoRA/DoRA requires supervised 20-shot data,
+  and the optimal approach should be UNSUPERVISED, we are now trying advanced
+  unsupervised methods to solve the TEMPORAL shift:
+
+--- Phase 6: Solving Temporal Shift Unsupervised (CURRENT WORK) ---
+
+  Mega-Pipeline DISC+EDL+nnPU (19_disc_edl_nnpu_cv.py):
+    - 3-stage: DISC features -> EDL uncertainty -> nnPU pseudo-labeling
+    - Upgraded to OpenMatch OVA architecture (8 independent binary heads)
+    - Status: FAILED on temporal shift
+  
+  EviPU (20_evipu_cv.py):
+    - Evidential PU learning with soft evidence instead of hard pseudo-labels
+    - Status: FAILED (Average temporal accuracy dropped by -1.08%; EMA teacher was confidently wrong)
+  
+  Optimal Transport (20_optimal_transport_cv.py):
+    - Sinkhorn OT to mathematically project source -> target domain
+    - Status: TO BE TESTED
+  
+  OpenMatch SOCR (21_openmatch_socr_cv.py):
+    - Soft Open-set Consistency Regularization + FreeMatch SAT
+    - Two stochastic views + adaptive thresholding
+    - Status: PARTIAL SUCCESS (CROMA reached 67.41% on temporal shift, +5.75% gain. Best unsupervised method tested so far)
+  
+  ZeroMatch Self-Distillation (22_zeromatch_stub_cv.py):
+    - Multi-model ensemble teacher -> DISC student distillation
+    - Status: TO BE TESTED
+
+================================================================================
+6. CURRENT STATUS (as of July 7, 2026)
+================================================================================
+
+WHAT WORKS:
+  - Supervised PEFT (LoRA/DoRA): Solves temporal shift with 20 labeled samples
+  - DISC: Solves spatial shift unsupervised (zero-shot)
+  - Baselines: Excellent on in-distribution data (~93%)
+  - Embedding pipeline: All 11 FMs extracted for DACIA5
+
+WHAT DOESNT WORK YET:
+  - Unsupervised temporal adaptation: No unsupervised method has fully matched the supervised DoRA baseline (75.32%).
+  - EviPU and DISC+EDL+nnPU mega-pipelines: FAILED on temporal shift.
+
+CURRENT FOCUS:
+  OpenMatch SOCR is the current best unsupervised method (67.41% on CROMA).
+  Testing Optimal Transport and ZeroMatch to see if they can push the 
+  unsupervised boundary past 70%.
+
+WHY UNSUPERVISED MATTERS:
+  - LoRA/DoRA requires 20 labeled samples from the target year
+  - In real deployment, we may not have ANY labeled data for new years
+  - True unsupervised adaptation = scalable, no human labeling needed
+  - If unsupervised fails, LoRA/DoRA with 20-shot is the fallback plan
+
+BEST RESULTS SO FAR:
+  | Method        | Type         | CROMA Spatial | CROMA Temporal |
+  |---------------|--------------|---------------|----------------|
+  | Baseline      | Frozen       | ~83%          | ~46%           |
+  | DISC          | Unsupervised | 89.04%        | 48.08%         |
+  | EviPU         | Unsupervised | 87.53%        | 57.67%         |
+  | OpenMatch SOCR| Unsupervised | 93.55%        | 67.41%         |
+  | LoRA (20s)    | Supervised   | ~84%          | ~75%           |
+  | DoRA (20s)    | Supervised   | 86.21%        | 75.32%         |
+  | Oracle        | Cheating     | N/A           | 85.5%          |
+
+================================================================================
+7. DEVELOPMENT ENVIRONMENT
+================================================================================
+
+LOCAL (Windows):
+  - Path: c:\Users\User\Desktop\ui_crop_clf_lab\crop_ml_experiments\   OR Path: c:\Desktop\ui_crop_clf\crop_ml_experiments\ 
+  - Structure: Hierarchical (experiment scripts are organized inside a `scripts/` subfolder, legacy in `not_using/`)
+  - Purpose: Code editing ONLY, no training/inference
+  - Workflow: I edit all code locally on Windows, then sync to the server.
+
+SERVER (Linux):
+  - SSH: amgpus server (10.71.9.15, IIT KGP)
+  - Code path: /home/priyanka/crop_ml_experiments/
+  - Structure: FLAT (all scripts from local `scripts/`, `not_using/`, and root directories are kept directly in the root of this folder on the server)
+  - GPU: NVIDIA A40 (46 GiB VRAM)
+  - Conda env: web_ui (Python 3.12)
+  - Purpose: ALL training, inference, and experiment runs happen here
+
+STORAGE (NAS - Network Attached Storage):
+  - Embeddings path: /home/priyanka/nas/crop_ml_experiments_extension/
+  - Why NAS: Server /home has limited storage (4TB nearly full)
+  - Embeddings are stored on NAS to avoid disk overflow
+  - Subdirectory layout:
+    /home/priyanka/nas/crop_ml_experiments_extension/
+      embeddings_dacia/
+        prithvi/
+          prithvi_train_X.npy
+          prithvi_train_labels_y.npy
+          ...
+        dofa/
+        croma/
+        agrifm/
+        ...
+      embeddings_rabi/
+        gse/
+        ...
+
+WORKFLOW:
+  1. Edit code locally on Windows
+  2. Push/sync changes to the server
+  3. SSH into server, activate conda env, run experiments
+  4. Results/logs are saved on server
+  5. Pull results back to local for analysis
+
+CONFIG:
+  - overall wahtever chagnes we made in local we do not wnat to edit the fiel to run them on local we just edit the code so they can work or run on the server better.
+  - config_v4.py is the master configuration file
+  - Handles OS-dependent path switching (Windows vs Linux)
+  - Maps EMBEDDINGS_DIR to NAS on Linux, local on Windows
+  - get_model_emb_dir(model_id) returns per-model subdirectory
+
+================================================================================
+8. KEY SCRIPTS REFERENCE
+================================================================================
+
+Embedding Generation:
+  01_generate_embeddings_v5.py  - Master script for all 11 FMs
+  01_gee_shapefile_extraction.py - GEE-based extraction for shapefiles
+  01b_extract_patch_stats.py     - Patch statistics for DISC
+  use_croma.py                   - Direct CROMA loading (bypasses rs-embed)
+
+Baselines & Analysis:
+  02_run_baselines.py           - LogReg, XGBoost, KNN, CropMLP
+  16_cka_svcca_audit.py         - FM similarity/redundancy analysis
+
+OOD Detection:
+  07_mlls_correction.py         - Maximum Likelihood Label Shift
+  08_edl_uncertainty.py         - Evidential Deep Learning uncertainty
+
+Unsupervised Methods (Phase 3):
+  09_gtcr_laplacian.py          - GTCR graph smoothing (FAILED)
+  10_group_sparse.py            - L2,1 group sparsity (FAILED)
+  11_nnpu_realignment.py        - nnPU learning (FAILED)
+  09_domain_adaptation.py       - Kitchen sink (FAILED)
+
+Supervised PEFT (Phase 4):
+  12_fisher_lora.py             - Fisher-LoRA (actually standard LoRA)
+  13_fisher_lora_grid_cv.py     - LoRA grid search CV
+  14_protonet_cv.py             - ProtoNet with CV
+  15_ia3_cv.py                  - IA3 scaling adapters (FAILED temporal)
+  16_adalora_cv.py              - AdaLoRA SVD adapters
+  17_dora_cv.py                 - DoRA (BEST supervised method)
+  17_fisher_dora_optuna_cv.py   - Fisher-DoRA + Optuna
+
+Unsupervised v2 (Phase 5-6, Current):
+  10_disc_domain_adapt_cv.py    - DISC with FiLM (spatial success)
+  19_disc_edl_nnpu_cv.py        - DISC+EDL+nnPU mega-pipeline (FAILED)
+  20_evipu_cv.py                - EviPU (TO TEST)
+  20_optimal_transport_cv.py    - Optimal Transport (TO TEST)
+  21_openmatch_socr_cv.py       - OpenMatch SOCR (TO TEST)
+  22_zeromatch_stub_cv.py       - ZeroMatch distillation (TO TEST)
+
+================================================================================
+9. KEY TECHNICAL DISCOVERIES
+================================================================================
+
+1. AFFINE TRANSLATION: The temporal shift is purely an affine translation.
+   Crop clusters maintain perfect internal geometry, just shifted uniformly.{as we have the test data so we know it but in real case we not able to find it}
+
+2. FISHER-LORA PARADOX: The "Fisher-LoRA" results were actually standard LoRA.
+   EWC penalty was mathematically 0.0 because adapters were excluded from the 
+   EWC list. This accidentally proved LoRA's low-rank constraint naturally 
+   prevents catastrophic overfitting without EWC.
+
+3. DEAD NEURONS: ReLU caused dead neurons in MLPs. Switched to GELU everywhere.
+
+4. BATCHNORM FAILURE: BatchNorm stores running statistics from training data.
+   On OOD 2024 data, these stale statistics caused normalization mismatch.
+   Switched to LayerNorm (per-sample normalization) everywhere.
+
+5. DISC SPATIAL SUCCESS: The FiLM modulation in DISC perfectly filters 
+   atmospheric noise in spatial shifts. But phenological changes in temporal
+   shifts are too severe for zero-shot covariate modulation.
+
+6. DoRA SUPERIORITY: DoRA (magnitude + direction decomposition) strictly 
+   outperformed LoRA by allowing magnitude to stretch freely while keeping
+   direction stable via EWC anchoring.
+
+================================================================================
+10. FOR AI AGENTS: QUICK START
+================================================================================
+
+IF YOU ARE AN AI AGENT HELPING WITH THIS PROJECT:
+
+1. Read this file first for full context
+2. Check daily_changes.md for the latest progress and bug fixes
+3. The config is config_v4.py - understand the path logic
+4. All experiments run on the Linux server, NOT locally on Windows
+5. Embeddings are on NAS: /home/priyanka/nas/crop_ml_experiments_extension/
+6. Current work: EviPU failed. OpenMatch SOCR is the current unsupervised baseline (67.4%). Testing Optimal Transport and ZeroMatch.
+7. The key question: Can we solve temporal shift WITHOUT labeled target data? (OpenMatch got us to 67%, DoRA supervised is 75%)
+8. If unsupervised fails, DoRA with 20-shot is the proven fallback
+
+DO NOT:
+  - Change paths without understanding the Windows/Linux/NAS split
+  - Assume embeddings are in the local folder (they're on NAS)
+  - Use ReLU (use GELU) or BatchNorm (use LayerNorm)
+  - Ignore the 12->8 class mismatch in DACIA5 test set
+  - Forget to log results, save checkpoints, and track experiments
+
+================================================================================
+END OF FILE
+================================================================================

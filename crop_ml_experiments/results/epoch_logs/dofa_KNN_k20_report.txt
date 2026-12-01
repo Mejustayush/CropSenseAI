@@ -1,0 +1,23 @@
+=== KNN_k20 on dofa ===
+Accuracy: 0.2307
+F1 (macro): 0.1479
+Kappa: 0.1244
+
+                precision    recall  f1-score   support
+
+       Alfalfa       0.12      0.62      0.20        72
+        Barley       0.00      0.00      0.00         0
+         Beans       0.24      0.10      0.14        48
+        Clover       0.00      0.00      0.00        52
+          Corn       0.10      0.06      0.08        16
+        Fallow       0.00      0.00      0.00         0
+Grass_mixtures       0.00      0.00      0.00         0
+       Pasture       0.89      0.35      0.51        71
+      Rapeseed       0.67      0.01      0.03       303
+       Soybean       0.28      0.18      0.22       329
+     Sunflower       0.00      0.00      0.00         0
+         Wheat       0.51      0.73      0.60       132
+
+      accuracy                           0.23      1023
+     macro avg       0.23      0.17      0.15      1023
+  weighted avg       0.44      0.23      0.21      1023

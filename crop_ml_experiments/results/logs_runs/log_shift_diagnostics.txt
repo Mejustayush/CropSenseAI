@@ -1,0 +1,8 @@
+################ DACIA ################
+2026-08-10 09:50:52 | INFO | Run ID: 20260810_095052 | Log: /home/priyanka/crop_ml_experiments/results/logs/24_shift_diagnostics_shift_dacia_20260810_095052.log
+2026-08-10 09:50:55 | INFO | spatial key = KMeans blocks (k=20) over 116 field centroids
+2026-08-10 09:50:55 | INFO | Dataset: dacia | models ['prithvi', 'croma', 'dofa', 'terrafm', 'terramind', 'agrifm'] | 4950 rows | 8 classes
+2026-08-10 09:50:55 | INFO | 
+========================================================================
+TEMPORAL
+========================================================================

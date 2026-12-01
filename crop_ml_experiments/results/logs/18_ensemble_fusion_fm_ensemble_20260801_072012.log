@@ -1,0 +1,38 @@
+2026-08-01 07:20:12 | INFO | Run ID: 20260801_072012
+2026-08-01 07:20:12 | INFO | Starting Ensemble CV: fm_ensemble_20260801_072012
+2026-08-01 07:20:12 | INFO | Models: ['prithvi', 'croma', 'dofa', 'universat', 'agrifm', 'terramind', 'terrafm']
+2026-08-01 07:20:12 | INFO | Top-K: 3 | SVE Dims: 128 | Seed: 42 | Inner CV folds for scoring: 5
+2026-08-01 07:20:12 | INFO | Loading prithvi...
+2026-08-01 07:20:13 | INFO | Loading croma...
+2026-08-01 07:20:13 | INFO | Loading dofa...
+2026-08-01 07:20:13 | INFO | Loading universat...
+2026-08-01 07:20:13 | INFO | Loading agrifm...
+2026-08-01 07:20:13 | INFO | Loading terramind...
+2026-08-01 07:20:13 | INFO | Loading terrafm...
+2026-08-01 07:20:13 | INFO | 
+##################################################
+## STARTING TEMPORAL CV
+##################################################
+2026-08-01 07:20:13 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2020
+========================================
+2026-08-01 07:20:13 | INFO |   Train samples: 4149 | Test samples: 801 | Models: ['prithvi', 'croma', 'dofa', 'universat', 'agrifm', 'terramind', 'terrafm']
+2026-08-01 07:44:03 | INFO |   [Source CV] scores: {'prithvi': 0.8272, 'croma': 0.9682, 'dofa': 0.9267, 'universat': 0.8865, 'agrifm': 0.1097, 'terramind': 0.4059, 'terrafm': 0.6949}
+2026-08-01 07:45:47 | INFO |   [Baseline] prithvi    | Target Acc: 0.1985 | Source CV Acc: 0.8272
+2026-08-01 07:46:28 | INFO |   [Baseline] croma      | Target Acc: 0.4070 | Source CV Acc: 0.9682
+2026-08-01 07:47:28 | INFO |   [Baseline] dofa       | Target Acc: 0.2697 | Source CV Acc: 0.9267
+2026-08-01 07:47:48 | INFO |   [Baseline] universat  | Target Acc: 0.2472 | Source CV Acc: 0.8865
+2026-08-01 07:48:44 | INFO |   [Baseline] agrifm     | Target Acc: 0.0112 | Source CV Acc: 0.1097
+2026-08-01 07:48:51 | INFO |   [Baseline] terramind  | Target Acc: 0.0949 | Source CV Acc: 0.4059
+2026-08-01 07:49:10 | INFO |   [Baseline] terrafm    | Target Acc: 0.2210 | Source CV Acc: 0.6949
+2026-08-01 07:49:10 | INFO |   --> Best Single Model (source CV): croma
+2026-08-01 07:49:10 | INFO |   [Ensemble] Top-3 Models: ['croma', 'dofa', 'universat']
+2026-08-01 07:49:10 | INFO |   --> Top-3 Target Acc: 0.3258
+2026-08-01 07:49:10 | INFO |   --> Weighted Target Acc: 0.3046 (weights: {'prithvi': np.float64(0.172), 'croma': np.float64(0.201), 'dofa': np.float64(0.192), 'universat': np.float64(0.184), 'agrifm': np.float64(0.023), 'terramind': np.float64(0.084), 'terrafm': np.float64(0.144)})
+2026-08-01 07:49:16 | INFO |   --> SVE Target Acc: 0.2160 (Dims: 128)
+2026-08-01 07:49:16 | INFO | 
+========================================
+Starting Fold: Temporal_Year_2021
+========================================
+2026-08-01 07:49:16 | INFO |   Train samples: 3969 | Test samples: 981 | Models: ['prithvi', 'croma', 'dofa', 'universat', 'agrifm', 'terramind', 'terrafm']

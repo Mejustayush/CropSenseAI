@@ -1,0 +1,25 @@
+=== CropMLP (PyTorch, weighted loss) on prithvi ===
+hidden_dim=256, dropout=0.3, epochs=200, lr=0.001
+
+Accuracy: 0.4066
+F1 macro: 0.2183
+Kappa: 0.3053
+
+                precision    recall  f1-score   support
+
+       Alfalfa       0.33      0.60      0.42        72
+        Barley       0.00      0.00      0.00         0
+         Beans       0.22      0.54      0.32        48
+        Clover       0.00      0.00      0.00        52
+          Corn       0.01      0.06      0.02        16
+        Fallow       0.00      0.00      0.00         0
+Grass_mixtures       0.00      0.00      0.00         0
+       Pasture       0.62      0.65      0.63        71
+      Rapeseed       0.37      0.05      0.09       303
+       Soybean       0.75      0.61      0.67       329
+     Sunflower       0.00      0.00      0.00         0
+         Wheat       0.37      0.64      0.47       132
+
+      accuracy                           0.41      1023
+     macro avg       0.22      0.26      0.22      1023
+  weighted avg       0.47      0.41      0.39      1023

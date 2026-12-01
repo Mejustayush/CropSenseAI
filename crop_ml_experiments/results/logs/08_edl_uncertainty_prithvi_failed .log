@@ -1,0 +1,78 @@
+2026-06-20 06:30:01,697 | INFO | ============================================================
+2026-06-20 06:30:01,697 | INFO | Step 8: EDL Uncertainty Quantification (Post-hoc Diagnosis 2)
+2026-06-20 06:30:01,697 | INFO |   Question: Is the model OOD-confused or confidently-wrong on 2024?
+2026-06-20 06:30:01,697 | INFO | ============================================================
+2026-06-20 06:30:01,697 | INFO | 
+============================================================
+2026-06-20 06:30:01,697 | INFO | EDL Uncertainty -- PRITHVI
+2026-06-20 06:30:01,697 | INFO | ============================================================
+2026-06-20 06:30:01,712 | INFO |   Train: (3927, 768), Test: (1023, 768), Classes: 8
+2026-06-20 06:30:01,894 | INFO |   Training EDL head on cuda
+2026-06-20 06:30:03,261 | INFO |     ep 001 | loss=0.8842 | val_acc=0.5460
+2026-06-20 06:30:05,915 | INFO |     ep 020 | loss=0.7574 | val_acc=0.5746
+2026-06-20 06:30:06,499 | INFO |     Early stop at epoch 24
+2026-06-20 06:30:06,504 | INFO |   Best val acc: 0.6000 | Saved: EDL_prithvi_best.pt
+2026-06-20 06:30:06,520 | INFO |   Internal (2020-23): Acc=0.6260 u_mean=0.8292 (correct=0.7773, wrong=0.9160)
+2026-06-20 06:30:06,534 | INFO |   2024 Test:          Acc=0.2972 u_mean=0.8573 (correct=0.8706, wrong=0.8516)
+2026-06-20 06:30:06,534 | INFO |   Uncertainty ratio (2024/internal): 1.03x
+2026-06-20 06:30:07,028 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/edl_uncertainty_prithvi.png
+2026-06-20 06:30:07,028 | INFO | 
+  *******************************************************
+2026-06-20 06:30:07,028 | INFO |   VERDICT: Confidently wrong. 2024 uncertainty (0.857) not significantly higher than internal (0.829). Model predicts with false confidence. Check: band scaling, sensor cross-calibration, atmospheric correction differences between 2020-23 and 2024.
+2026-06-20 06:30:07,028 | INFO |   *******************************************************
+2026-06-20 06:30:07,028 | INFO | 
+============================================================
+2026-06-20 06:30:07,029 | INFO | EDL Uncertainty -- DOFA
+2026-06-20 06:30:07,029 | INFO | ============================================================
+2026-06-20 06:30:07,038 | INFO |   Train: (3927, 768), Test: (1023, 768), Classes: 8
+2026-06-20 06:30:07,075 | INFO |   Training EDL head on cuda
+2026-06-20 06:30:07,178 | INFO |     ep 001 | loss=0.8280 | val_acc=0.6317
+2026-06-20 06:30:09,891 | INFO |     ep 020 | loss=0.6058 | val_acc=0.7714
+2026-06-20 06:30:12,788 | INFO |     ep 040 | loss=0.5069 | val_acc=0.7937
+2026-06-20 06:30:15,679 | INFO |     ep 060 | loss=0.3914 | val_acc=0.8127
+2026-06-20 06:30:15,970 | INFO |     Early stop at epoch 62
+2026-06-20 06:30:15,974 | INFO |   Best val acc: 0.8222 | Saved: EDL_dofa_best.pt
+2026-06-20 06:30:15,993 | INFO |   Internal (2020-23): Acc=0.8079 u_mean=0.6173 (correct=0.5493, wrong=0.9030)
+2026-06-20 06:30:16,009 | INFO |   2024 Test:          Acc=0.1965 u_mean=0.7269 (correct=0.6748, wrong=0.7397)
+2026-06-20 06:30:16,009 | INFO |   Uncertainty ratio (2024/internal): 1.18x
+2026-06-20 06:30:16,491 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/edl_uncertainty_dofa.png
+2026-06-20 06:30:16,491 | INFO | 
+  *******************************************************
+2026-06-20 06:30:16,491 | INFO |   VERDICT: Mild OOD signal. Uncertainty delta = 0.110. Some spectral shift but model partially handles it. Fisher-LoRA adaptation likely to help.
+2026-06-20 06:30:16,492 | INFO |   *******************************************************
+2026-06-20 06:30:16,492 | INFO | 
+============================================================
+2026-06-20 06:30:16,492 | INFO | EDL Uncertainty -- CROMA
+2026-06-20 06:30:16,492 | INFO | ============================================================
+2026-06-20 06:30:16,503 | INFO |   Train: (3927, 768), Test: (1023, 768), Classes: 8
+2026-06-20 06:30:16,540 | INFO |   Training EDL head on cuda
+2026-06-20 06:30:16,658 | INFO |     ep 001 | loss=0.8049 | val_acc=0.6825
+2026-06-20 06:30:19,394 | INFO |     ep 020 | loss=0.3965 | val_acc=0.8286
+2026-06-20 06:30:22,314 | INFO |     ep 040 | loss=0.3612 | val_acc=0.8444
+2026-06-20 06:30:25,226 | INFO |     ep 060 | loss=0.2734 | val_acc=0.8603
+2026-06-20 06:30:28,123 | INFO |     ep 080 | loss=0.2600 | val_acc=0.8762
+2026-06-20 06:30:30,166 | INFO |     Early stop at epoch 94
+2026-06-20 06:30:30,170 | INFO |   Best val acc: 0.8794 | Saved: EDL_croma_best.pt
+2026-06-20 06:30:30,188 | INFO |   Internal (2020-23): Acc=0.8728 u_mean=0.4371 (correct=0.3784, wrong=0.8395)
+2026-06-20 06:30:30,203 | INFO |   2024 Test:          Acc=0.3959 u_mean=0.6454 (correct=0.5249, wrong=0.7245)
+2026-06-20 06:30:30,204 | INFO |   Uncertainty ratio (2024/internal): 1.48x
+2026-06-20 06:30:30,845 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/edl_uncertainty_croma.png
+2026-06-20 06:30:30,845 | INFO | 
+  *******************************************************
+2026-06-20 06:30:30,845 | INFO |   VERDICT: Genuine OOD. 2024 uncertainty (0.645) is 1.5x higher than internal (0.437). Model knows it doesn't know. Proceed to Fisher-LoRA adaptation (script 09).
+2026-06-20 06:30:30,845 | INFO |   *******************************************************
+2026-06-20 06:30:31,090 | INFO | Summary plot: /home/priyanka/crop_ml_experiments/results/plots/edl_summary_all_models.png
+2026-06-20 06:30:31,091 | INFO | 
+Results saved: /home/priyanka/crop_ml_experiments/results/edl_uncertainty_results.json
+======================================================================
+EDL UNCERTAINTY SUMMARY
+======================================================================
+Model         Int Acc   Int u  T24 Acc   T24 u  u Ratio Verdict
+----------------------------------------------------------------------
+prithvi        0.6260  0.8292   0.2972  0.8573     1.03x  CONFIDENTLY_WRONG
+dofa           0.8079  0.6173   0.1965  0.7269     1.18x  MILD_OOD
+croma          0.8728  0.4371   0.3959  0.6454     1.48x  OOD_CONFUSED
+======================================================================
+OOD_CONFUSED  : 2024 u >> internal u -> genuine OOD, adapt model
+CONFIDENTLY_WRONG : u similar -> check data pipeline
+======================================================================

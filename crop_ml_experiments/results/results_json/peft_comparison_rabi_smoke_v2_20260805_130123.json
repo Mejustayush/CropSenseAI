@@ -1,0 +1,147 @@
+{
+  "run_id": "20260805_130123",
+  "dataset": "rabi",
+  "embeddings_dir": "/home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi",
+  "rabi_clean_index": false,
+  "models": [
+    "prithvi",
+    "croma"
+  ],
+  "methods": [
+    "lora",
+    "unfrozen_lora",
+    "fisher_lora"
+  ],
+  "ranks": [
+    8
+  ],
+  "shots": [
+    0,
+    20
+  ],
+  "n_runs": 1,
+  "n_classes": 10,
+  "class_names": [
+    "Chickpea/Lentil",
+    "Fallow",
+    "Mango Orchard",
+    "Mustard",
+    "Pea",
+    "Pigeon pea",
+    "Potato",
+    "Sugarcane",
+    "Vegetable",
+    "Wheat"
+  ],
+  "excluded": {},
+  "scaler_fit": "source_split_only",
+  "adapt_steps": 200,
+  "balanced_source_loss": true,
+  "lambda_ewc": 1000.0,
+  "results": {
+    "prithvi": {
+      "spatial": {
+        "8": {
+          "0": {
+            "lora": {
+              "accuracy": 0.49306813385283876,
+              "accuracy_std": 0.026740723080645977,
+              "f1_macro": 0.2572982016596358,
+              "kappa": 0.2508404715820494,
+              "n": 5
+            },
+            "unfrozen_lora": {
+              "accuracy": 0.49306813385283876,
+              "accuracy_std": 0.026740723080645977,
+              "f1_macro": 0.2572982016596358,
+              "kappa": 0.2508404715820494,
+              "n": 5
+            },
+            "fisher_lora": {
+              "accuracy": 0.49306813385283876,
+              "accuracy_std": 0.026740723080645977,
+              "f1_macro": 0.2572982016596358,
+              "kappa": 0.2508404715820494,
+              "n": 5
+            }
+          },
+          "20": {
+            "lora": {
+              "accuracy": 0.33616735274844156,
+              "accuracy_std": 0.03587367146231619,
+              "f1_macro": 0.1855570494514588,
+              "kappa": 0.17506982531182783,
+              "n": 5
+            },
+            "unfrozen_lora": {
+              "accuracy": 0.37763290006308703,
+              "accuracy_std": 0.04893729868775424,
+              "f1_macro": 0.20283330907259622,
+              "kappa": 0.191003104566644,
+              "n": 5
+            },
+            "fisher_lora": {
+              "accuracy": 0.3752425684372861,
+              "accuracy_std": 0.043961096587801375,
+              "f1_macro": 0.20220995032821584,
+              "kappa": 0.19541425877307655,
+              "n": 5
+            }
+          }
+        }
+      }
+    },
+    "croma": {
+      "spatial": {
+        "8": {
+          "0": {
+            "lora": {
+              "accuracy": 0.4044455337631657,
+              "accuracy_std": 0.034562465174488216,
+              "f1_macro": 0.2177750838769831,
+              "kappa": 0.1941790993795463,
+              "n": 5
+            },
+            "unfrozen_lora": {
+              "accuracy": 0.4044455337631657,
+              "accuracy_std": 0.034562465174488216,
+              "f1_macro": 0.2177750838769831,
+              "kappa": 0.1941790993795463,
+              "n": 5
+            },
+            "fisher_lora": {
+              "accuracy": 0.4044455337631657,
+              "accuracy_std": 0.034562465174488216,
+              "f1_macro": 0.2177750838769831,
+              "kappa": 0.1941790993795463,
+              "n": 5
+            }
+          },
+          "20": {
+            "lora": {
+              "accuracy": 0.29273953142628767,
+              "accuracy_std": 0.06669703229355896,
+              "f1_macro": 0.15908894695870948,
+              "kappa": 0.14207576352229062,
+              "n": 5
+            },
+            "unfrozen_lora": {
+              "accuracy": 0.3163881039433805,
+              "accuracy_std": 0.06663544733404839,
+              "f1_macro": 0.1684505884663551,
+              "kappa": 0.15206351664854276,
+              "n": 5
+            },
+            "fisher_lora": {
+              "accuracy": 0.3261956006058199,
+              "accuracy_std": 0.06324656845042849,
+              "f1_macro": 0.16708036504560012,
+              "kappa": 0.16174063171313569,
+              "n": 5
+            }
+          }
+        }
+      }
+    }
+  }
+}

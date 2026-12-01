@@ -1,0 +1,18 @@
+# Nothing here is needed to build or serve the web application, and Vercel
+# uploads the whole repository otherwise.
+crop_ml_experiments/
+paper/
+reports/
+archive/
+master_docs/
+graphify-out/
+for_cv/
+crop_fm_embeddings_DELIVERY_for_maitreyee/
+crop_fm_embeddings_DELIVERY.tar
+*.pdf
+*.tex
+backend/tests/
+backend/qdrant_store/
+backend/secrets/
+backend/.env
+frontend/node_modules/

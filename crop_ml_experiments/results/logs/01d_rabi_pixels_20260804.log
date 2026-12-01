@@ -1,0 +1,113 @@
+2026-08-04 08:51:51,878 | INFO | ============================================================
+2026-08-04 08:51:51,878 | INFO | 01d rabi pixel embeddings | Run 20260804_085151 | log /home/priyanka/crop_ml_experiments/results/logs/01d_rabi_pixels_20260804.log
+2026-08-04 08:51:51,878 | INFO | stage=both models=['croma', 'universat']
+2026-08-04 08:51:51,878 | INFO | ============================================================
+2026-08-04 08:51:55,788 | INFO | Google Earth Engine initialised.
+2026-08-04 08:51:55,802 | INFO | Temporal: RANGE(2023-11-01 -> 2024-03-31) median composite
+2026-08-04 08:51:55,802 | INFO | S2 bands (12): ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B8A', 'B9', 'B11', 'B12']
+2026-08-04 08:51:56,163 | INFO | Polygons: 24695
+2026-08-04 08:51:57,793 | INFO | --limit 20: smoke test only
+2026-08-04 08:53:47,578 | INFO | Saved patch chunk 0000: s2=(20, 12, 32, 32)
+2026-08-04 08:53:47,579 | INFO | Fetch done. attempted=20 failed=0 cache=/home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/_raw_patches
+2026-08-04 08:53:49,161 | INFO | Device: cuda
+2026-08-04 08:53:49,161 | INFO | Cached patch chunks: 1
+2026-08-04 08:53:49,164 | INFO | CROMA checkpoint: /home/priyanka/crop_ml_experiments/CROMA_base.pt
+2026-08-04 08:53:50,989 | INFO | UniverSat via torch.hub: gastruc/UniverSat / from_pretrained
+2026-08-04 08:53:56,817 | INFO | croma: 20 embeddings in 0.1s -> /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/croma
+2026-08-04 08:53:56,817 | INFO |   next: python concat_chunks.py --model croma --base-dir /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi
+2026-08-04 08:53:56,955 | INFO | universat: 20 embeddings in 0.1s -> /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/universat
+2026-08-04 08:53:56,956 | INFO |   next: python concat_chunks.py --model universat --base-dir /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi
+2026-08-04 08:54:50,763 | INFO | ============================================================
+2026-08-04 08:54:50,763 | INFO | 01d rabi pixel embeddings | Run 20260804_085450 | log /home/priyanka/crop_ml_experiments/results/logs/01d_rabi_pixels_20260804.log
+2026-08-04 08:54:50,763 | INFO | stage=fetch models=['croma', 'universat']
+2026-08-04 08:54:50,763 | INFO | ============================================================
+2026-08-04 08:54:54,808 | INFO | Google Earth Engine initialised.
+2026-08-04 08:54:54,811 | INFO | Temporal: RANGE(2023-11-01 -> 2024-03-31) median composite
+2026-08-04 08:54:54,812 | INFO | S2 bands (12): ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B8A', 'B9', 'B11', 'B12']
+2026-08-04 08:54:55,065 | INFO | Polygons: 24695
+2026-08-04 09:03:41,404 | INFO | Saved patch chunk 0000: s2=(500, 12, 32, 32)
+2026-08-04 09:11:54,486 | INFO | Saved patch chunk 0001: s2=(500, 12, 32, 32)
+2026-08-04 09:20:44,929 | INFO | Saved patch chunk 0002: s2=(500, 12, 32, 32)
+2026-08-04 09:28:42,414 | INFO | Saved patch chunk 0003: s2=(500, 12, 32, 32)
+2026-08-04 09:36:14,181 | INFO | Saved patch chunk 0004: s2=(500, 12, 32, 32)
+2026-08-04 09:44:53,003 | INFO | Saved patch chunk 0005: s2=(500, 12, 32, 32)
+2026-08-04 09:51:46,773 | INFO | Saved patch chunk 0006: s2=(500, 12, 32, 32)
+2026-08-04 09:58:46,815 | INFO | Saved patch chunk 0007: s2=(500, 12, 32, 32)
+2026-08-04 10:05:58,622 | INFO | Saved patch chunk 0008: s2=(500, 12, 32, 32)
+2026-08-04 10:13:01,903 | INFO | Saved patch chunk 0009: s2=(500, 12, 32, 32)
+2026-08-04 10:21:00,484 | INFO | Saved patch chunk 0010: s2=(500, 12, 32, 32)
+2026-08-04 10:28:07,651 | INFO | Saved patch chunk 0011: s2=(500, 12, 32, 32)
+2026-08-04 10:35:53,180 | INFO | Saved patch chunk 0012: s2=(500, 12, 32, 32)
+2026-08-04 10:43:25,842 | INFO | Saved patch chunk 0013: s2=(500, 12, 32, 32)
+2026-08-04 10:52:44,517 | INFO | Saved patch chunk 0014: s2=(500, 12, 32, 32)
+2026-08-04 11:02:54,611 | INFO | Saved patch chunk 0015: s2=(500, 12, 32, 32)
+2026-08-04 11:11:27,658 | INFO | Saved patch chunk 0016: s2=(500, 12, 32, 32)
+2026-08-04 11:18:36,609 | INFO | Saved patch chunk 0017: s2=(500, 12, 32, 32)
+2026-08-04 11:25:30,071 | INFO | Saved patch chunk 0018: s2=(500, 12, 32, 32)
+2026-08-04 11:31:54,685 | INFO | Saved patch chunk 0019: s2=(500, 12, 32, 32)
+2026-08-04 11:39:47,720 | INFO | Saved patch chunk 0020: s2=(500, 12, 32, 32)
+2026-08-04 11:48:43,357 | INFO | Saved patch chunk 0021: s2=(500, 12, 32, 32)
+2026-08-04 11:57:05,834 | INFO | Saved patch chunk 0022: s2=(500, 12, 32, 32)
+2026-08-04 12:05:59,101 | INFO | Saved patch chunk 0023: s2=(500, 12, 32, 32)
+2026-08-04 12:12:07,662 | INFO | Patch cache: /tmp/rabi_patch_backup
+2026-08-04 12:12:07,662 | INFO | ============================================================
+2026-08-04 12:12:07,662 | INFO | 01d rabi pixel embeddings | Run 20260804_121207 | log /home/priyanka/crop_ml_experiments/results/logs/01d_rabi_pixels_20260804.log
+2026-08-04 12:12:07,662 | INFO | stage=fetch models=['croma', 'universat']
+2026-08-04 12:12:07,663 | INFO | ============================================================
+2026-08-04 12:12:13,006 | INFO | Google Earth Engine initialised.
+2026-08-04 12:12:13,008 | INFO | Temporal: RANGE(2023-11-01 -> 2024-03-31) median composite
+2026-08-04 12:12:13,008 | INFO | S2 bands (12): ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B8A', 'B9', 'B11', 'B12']
+2026-08-04 12:12:13,820 | INFO | Polygons: 24695
+2026-08-04 12:12:13,821 | INFO | Resuming: 24 chunks cached, from polygon 12000
+2026-08-04 12:22:02,015 | INFO | Saved patch chunk 0024: s2=(500, 12, 32, 32)
+2026-08-04 12:30:10,968 | INFO | Saved patch chunk 0025: s2=(500, 12, 32, 32)
+2026-08-04 12:38:12,596 | INFO | Saved patch chunk 0026: s2=(500, 12, 32, 32)
+2026-08-04 12:45:37,952 | INFO | Saved patch chunk 0027: s2=(500, 12, 32, 32)
+2026-08-04 12:56:15,890 | INFO | Saved patch chunk 0028: s2=(500, 12, 32, 32)
+2026-08-04 13:08:31,773 | INFO | Saved patch chunk 0029: s2=(500, 12, 32, 32)
+2026-08-04 13:15:35,577 | INFO | Patch cache: /tmp/rabi_patch_backup
+2026-08-04 13:15:35,578 | INFO | ============================================================
+2026-08-04 13:15:35,578 | INFO | 01d rabi pixel embeddings | Run 20260804_131535 | log /home/priyanka/crop_ml_experiments/results/logs/01d_rabi_pixels_20260804.log
+2026-08-04 13:15:35,578 | INFO | stage=fetch models=['croma', 'universat']
+2026-08-04 13:15:35,578 | INFO | ============================================================
+2026-08-04 13:15:40,586 | INFO | Google Earth Engine initialised.
+2026-08-04 13:15:40,589 | INFO | Temporal: RANGE(2023-11-01 -> 2024-03-31) median composite
+2026-08-04 13:15:40,589 | INFO | S2 bands (12): ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B8A', 'B9', 'B11', 'B12']
+2026-08-04 13:15:40,838 | INFO | Polygons: 24695
+2026-08-04 13:15:40,839 | INFO | Resuming: 30 chunks cached, from polygon 15000
+2026-08-04 13:21:21,503 | INFO | Saved patch chunk 0030: s2=(500, 12, 32, 32)
+2026-08-04 13:25:41,053 | INFO | Saved patch chunk 0031: s2=(500, 12, 32, 32)
+2026-08-04 13:29:36,763 | INFO | Saved patch chunk 0032: s2=(500, 12, 32, 32)
+2026-08-04 13:34:49,292 | INFO | Saved patch chunk 0033: s2=(500, 12, 32, 32)
+2026-08-04 13:41:45,928 | INFO | Saved patch chunk 0034: s2=(500, 12, 32, 32)
+2026-08-04 13:49:17,699 | INFO | Saved patch chunk 0035: s2=(500, 12, 32, 32)
+2026-08-04 14:00:31,170 | INFO | Saved patch chunk 0036: s2=(500, 12, 32, 32)
+2026-08-04 14:16:30,234 | INFO | Saved patch chunk 0037: s2=(500, 12, 32, 32)
+2026-08-04 14:16:30,235 | WARNING | idx 19027 ([81.17815054343826, 26.06359296003257]) failed: Too Many Requests: Request was rejected because the concurrency limit was exceeded. Learn more at https://developers.google.com/earth-engine/guides/usage#concurrent_interactive_requests.
+2026-08-04 14:16:30,236 | WARNING | idx 19065 ([80.8864500348217, 26.169042713894164]) failed: Too Many Requests: Request was rejected because the concurrency limit was exceeded. Learn more at https://developers.google.com/earth-engine/guides/usage#concurrent_interactive_requests.
+2026-08-04 14:23:38,896 | INFO | Saved patch chunk 0038: s2=(500, 12, 32, 32)
+2026-08-04 14:30:48,355 | INFO | Saved patch chunk 0039: s2=(500, 12, 32, 32)
+2026-08-04 14:36:49,113 | INFO | Saved patch chunk 0040: s2=(500, 12, 32, 32)
+2026-08-04 14:42:40,982 | INFO | Saved patch chunk 0041: s2=(500, 12, 32, 32)
+2026-08-04 14:48:44,209 | INFO | Saved patch chunk 0042: s2=(500, 12, 32, 32)
+2026-08-04 14:53:18,506 | INFO | Saved patch chunk 0043: s2=(500, 12, 32, 32)
+2026-08-04 14:57:57,990 | INFO | Saved patch chunk 0044: s2=(500, 12, 32, 32)
+2026-08-04 15:02:57,018 | INFO | Saved patch chunk 0045: s2=(500, 12, 32, 32)
+2026-08-04 15:07:52,953 | INFO | Saved patch chunk 0046: s2=(500, 12, 32, 32)
+2026-08-04 15:12:26,723 | INFO | Saved patch chunk 0047: s2=(500, 12, 32, 32)
+2026-08-04 15:16:49,766 | INFO | Saved patch chunk 0048: s2=(500, 12, 32, 32)
+2026-08-04 15:18:44,367 | INFO | Saved patch chunk 0049: s2=(193, 12, 32, 32)
+2026-08-04 15:18:44,368 | INFO | Fetch done. attempted=9695 failed=2 cache=/tmp/rabi_patch_backup
+2026-08-04 15:30:01,420 | INFO | Patch cache: /tmp/rabi_patch_backup
+2026-08-04 15:30:01,420 | INFO | ============================================================
+2026-08-04 15:30:01,420 | INFO | 01d rabi pixel embeddings | Run 20260804_153001 | log /home/priyanka/crop_ml_experiments/results/logs/01d_rabi_pixels_20260804.log
+2026-08-04 15:30:01,420 | INFO | stage=embed models=['croma', 'universat']
+2026-08-04 15:30:01,420 | INFO | ============================================================
+2026-08-04 15:30:03,041 | INFO | Device: cuda
+2026-08-04 15:30:03,042 | INFO | Cached patch chunks: 50
+2026-08-04 15:30:03,045 | INFO | CROMA checkpoint: /home/priyanka/crop_ml_experiments/CROMA_base.pt
+2026-08-04 15:30:05,003 | INFO | UniverSat via torch.hub: gastruc/UniverSat / from_pretrained
+2026-08-04 15:30:17,943 | INFO | croma: 24693 embeddings in 6.8s -> /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/croma
+2026-08-04 15:30:17,943 | INFO |   next: python concat_chunks.py --model croma --base-dir /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi
+2026-08-04 15:32:18,610 | INFO | universat: 24693 embeddings in 120.7s -> /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/universat
+2026-08-04 15:32:18,610 | INFO |   next: python concat_chunks.py --model universat --base-dir /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi

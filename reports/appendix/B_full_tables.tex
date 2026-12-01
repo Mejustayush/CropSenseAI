@@ -1,0 +1,269 @@
+\chapter{Full Result Tables}
+\label{app:tables}
+
+Tables that support a claim in the body but were too long to place there, plus the provenance mapping
+from every headline number to the file that produced it.
+
+%==============================================================================
+\section{The peer-group controls in full}
+%==============================================================================
+
+Chapter~\ref{ch:handicap} quotes only the Top-$K$ spatial deltas from these runs. The complete tables
+matter because \textbf{all four fusion methods flip sign together}, which is what makes the effect a
+property of the roster rather than of one averaging rule.
+
+\begin{table}[h]
+\centering
+\caption{Peer-group fusion, DACIA5 \textbf{spatial}, MLP probe, $K=3$. Paired per-fold delta against
+honest \texttt{Best\_Single}. Sources: \file{ensemble\_results\_mlp\_pair\_20260803\_124655.json},
+\file{...mlp\_trio\_20260803\_125131.json}, \file{...mlp\_quad\_20260803\_125901.json},
+\file{...top5mlp\_20260803\_121555.json}.}
+\label{tab:app-peer-spatial}
+\small
+\begin{tabular}{lrrrl}
+\toprule
+Roster & Method & Mean $\Delta$ & W/T/L & $p$ \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{Prithvi $+$ DOFA\\$H=2.4$}}
+ & \textbf{Top-$K$} & $\mathbf{+8.50}$ & \textbf{5/0/0} & $0.0006$ \\
+ & Stacking & $+6.72$ & 5/0/0 & $0.0019$ \\
+ & Weighted & $+4.83$ & 5/0/0 & $0.0008$ \\
+ & SVE & $-3.68$ & 0/0/5 & $0.0200$ \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{$+$ UniverSat\\$H=5.9$}}
+ & \textbf{Top-$K$} & $\mathbf{+13.21}$ & \textbf{5/0/0} & $<0.0001$ \\
+ & Stacking & $+10.52$ & 5/0/0 & $0.0005$ \\
+ & Weighted & $+7.51$ & 5/0/0 & $0.0030$ \\
+ & SVE & $-0.29$ & 2/0/3 & $0.7967$ \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{$+$ TerraFM\\$H=9.6$}}
+ & \textbf{Top-$K$} & $\mathbf{+13.21}$ & \textbf{5/0/0} & $<0.0001$ \\
+ & Stacking & $+11.15$ & 5/0/0 & $0.0003$ \\
+ & Weighted & $+7.51$ & 5/0/0 & $0.0030$ \\
+ & SVE & $-1.73$ & 1/0/4 & $0.2620$ \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{\textbf{$+$ CROMA}\\$\mathbf{H=18.6}$}}
+ & \textbf{Top-$K$} & $\mathbf{-5.21}$ & \textbf{0/0/5} & $0.0004$ \\
+ & Stacking & $-2.69$ & 0/0/5 & $0.0016$ \\
+ & Weighted & $-0.06$ & 1/2/2 & $0.4267$ \\
+ & SVE & $-15.82$ & 0/0/5 & $<0.0001$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three properties of this table are load-bearing for Chapter~\ref{ch:handicap}:
+
+\textbf{Top-$K$, Stacking and Weighted all invert at the same roster}, and only when CROMA is added.
+Three different combination rules cannot be simultaneously mis-implemented in the same direction.
+
+\textbf{The trio and quad rows are identical} for Top-$K$ and Weighted, because $K=3$ selects the same
+three members in both. This is not a copying error; SVE and Stacking, which use all members, do differ.
+
+\textbf{SVE is the exception that proves the rule.} It is negative in \emph{every} roster including the
+peer groups where the other three methods gain $+5$ to $+13$. SVE's failure mode
+(Section~\ref{sec:sve-fails}) is unrelated to the handicap - it is variance-versus-discriminability - so it correctly does not track $H$.
+
+\begin{table}[h]
+\centering
+\caption{The same rosters, DACIA5 \textbf{temporal}. Gains are smaller and never significant, but the
+sign pattern matches. Note that \texttt{Best\_Single} on the peer rosters is \pct{34.68}, not the best
+member - honest inner-CV selection picks wrong here, which is why \texttt{Oracle\_Single} appears and
+differs.}
+\label{tab:app-peer-temporal}
+\small
+\begin{tabular}{lrrrl}
+\toprule
+Roster & Method & Mean $\Delta$ & W/T/L & $p$ \\
+\midrule
+Prithvi $+$ DOFA & Top-$K$ & $+3.27$ & 3/0/2 & $0.288$ \\
+$+$ UniverSat    & Top-$K$ & $+5.85$ & 4/0/1 & $0.115$ \\
+$+$ TerraFM      & Top-$K$ & $+5.85$ & 4/0/1 & $0.115$ \\
+\textbf{$+$ CROMA} & \textbf{Top-$K$} & $\mathbf{-8.02}$ & \textbf{0/0/5} & $0.012$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent replication under the linear probe}
+
+The same sign flip was obtained with logistic regression instead of the MLP: $+6.8$, $+5.7$, $+10.7$
+points for the peer groups, and $-2.6$ with CROMA included
+(\file{ensemble\_results\_peer2/peer3/nocroma\_20260803\_11*.json}). Different probe, same inversion, so
+the effect is not a probe artefact.
+
+%==============================================================================
+\section{Roster sweep across both datasets}
+%==============================================================================
+
+\begin{table}[h]
+\centering
+\caption{The handicap-to-delta relationship, all eight rosters. $H = \bar{E} - E_{\text{best}}$ computed
+from individual scores only, before any fusion. Rabi rosters are spatial;
+DACIA5 rosters are spatial. Sources: \file{handicap\_analysis\_rabi\_final\_20260804\_162717.json} and
+the ensemble JSONs above.}
+\label{tab:app-roster-sweep}
+\small
+\begin{tabular}{llrrrl}
+\toprule
+Dataset & Roster & $H$ (pt) & Top-$K$ $\Delta$ & W/T/L & $p$ \\
+\midrule
+Rabi   & AgriFM $+$ Prithvi $+$ TerraMind & $1.59$ & $+1.95$ & 5/0/0 & $0.016$ \\
+Rabi   & 5 models                         & $2.79$ & $+1.95$ & 5/0/0 & $0.016$ \\
+Rabi   & 7 models (no AlphaEarth)         & $3.61$ & $+1.97$ & 4/0/1 & $0.106$ \\
+Rabi   & 8 models (with AlphaEarth)       & $4.28$ & $+0.67$ & 4/0/1 & $0.315$ \\
+\midrule
+DACIA5 & Prithvi $+$ DOFA                 & $2.40$ & $+8.50$ & 5/0/0 & $0.0006$ \\
+DACIA5 & $+$ UniverSat                    & $5.87$ & $+13.21$ & 5/0/0 & $<0.0001$ \\
+DACIA5 & $+$ TerraFM                      & $9.59$ & $+13.21$ & 5/0/0 & $<0.0001$ \\
+DACIA5 & \textbf{$+$ CROMA}               & $\mathbf{18.60}$ & $\mathbf{-5.21}$ & \textbf{0/0/5} & $0.0004$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The decay is monotonic within each dataset and the sign flips once, between $H=9.59$ and $H=18.60$ (with
+an intermediate roster placing it between $9.6$ and $11.2$). \textbf{Rabi never crosses its own
+threshold} - its handicaps span $1.59$--$4.28$ against DACIA5's $2.40$--$18.60$ - so Rabi confirms
+the ``win'' side and does not locate a second sign flip. This is why Chapter~\ref{ch:conclusions} claims
+the direction and not the constant.
+
+%==============================================================================
+\section{Rabi matched-count robustness check}
+%==============================================================================
+
+Because DACIA5 has 8 classes and Rabi 10, a matched-count run was performed - Rabi trimmed to its 8
+largest classes - to check whether the fusion conclusion depends on class count.
+
+\begin{table}[h]
+\centering
+\caption{Rabi 5-model roster, 10 classes against 8. Source:
+\file{ensemble\_results\_rabi\_5model\_8class\_20260804\_133149.json}.}
+\label{tab:app-rabi-8class}
+\small
+\begin{tabular}{lrr}
+\toprule
+& 10 classes (23{,}910 rows) & 8 classes ($\approx$\pct{99} of rows) \\
+\midrule
+Top-$K$ $\Delta$ vs best single & $+1.95$ & $+2.86$ \\
+Folds won & 5/0/0 & 5/0/0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Dropping two rare classes removes about \pct{1} of rows and moves the Top-$K$ delta by $+0.91$ points
+without changing the sign, the win count or the conclusion. Reported as a footnote rather than a headline
+because \textbf{it does not make Rabi comparable with DACIA5} - the two class sets share only Wheat,
+and chance level differs (\pct{12.5} against \pct{10}). All cross-dataset comparison in this report is on
+the handicap-to-delta \emph{relationship}, which is computed within a dataset on identical folds and is
+therefore invariant to class count.
+
+%==============================================================================
+\section{Rabi probe sweep, full}
+%==============================================================================
+
+The 63-row sweep is in \file{probe\_sweep\_heads\_20260804\_170000.json}. The extract in
+Table~\ref{tab:probe-sweep} shows the extremes; the property worth recording in full is the
+\emph{ordering inversion} between accuracy and balanced accuracy.
+
+\begin{table}[h]
+\centering
+\caption{Rabi probe sweep: top five by accuracy against top five by balanced accuracy. \textbf{No model
+appears in both lists in the same position, and the accuracy leader is 24 points below the
+balanced-accuracy leader on balanced accuracy.}}
+\label{tab:app-probe-inversion}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Rank & Configuration & Acc & Bal.\ acc & Macro $F_1$ \\
+\midrule
+\multicolumn{5}{l}{\textbf{Ranked by accuracy}} \\
+1 & agrifm / standard / logreg   & $\mathbf{62.23}$ & $22.31$ & $24.89$ \\
+2 & gse / l2norm / mlp           & $62.16$ & $28.30$ & $30.20$ \\
+3 & gse / standard / mlp         & $62.03$ & $27.87$ & $29.50$ \\
+4 & agrifm / l2norm / logreg     & $61.96$ & $22.13$ & $24.61$ \\
+5 & gse / standard / logreg      & $61.49$ & $29.00$ & $31.46$ \\
+\midrule
+\multicolumn{5}{l}{\textbf{Ranked by balanced accuracy}} \\
+1 & gse / l2norm / torchmlp      & $45.11$ & $\mathbf{46.19}$ & $29.22$ \\
+2 & gse / standard / torchmlp    & $45.82$ & $46.17$ & $29.30$ \\
+3 & gse / l2norm / logreg\_bal   & $39.98$ & $45.32$ & $26.61$ \\
+4 & gse / standard / logreg\_bal & $39.67$ & $44.91$ & $26.49$ \\
+5 & gse / pca\_whiten / logreg\_bal & $38.87$ & $43.61$ & $25.85$ \\
+\midrule
+\multicolumn{5}{l}{\emph{Reference: majority-class floor}} \\
+ & always ``Wheat''             & $56.84$ & $10.00$ & $7.25$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Four of the five entries in the second list score \emph{below} the majority floor on accuracy, and every
+entry in the first scores at roughly half the second list's balanced accuracy. All five
+balanced-accuracy leaders happen to be \texttt{gse}, but the discriminating factor is the \emph{head}:
+\texttt{torchmlp} and \texttt{logreg\_bal} are the two class-weighted heads in the sweep, and they occupy
+all five positions. \textbf{The weighting decides the metric; the backbone does not.}
+
+%==============================================================================
+\section{Provenance map}
+%==============================================================================
+
+Every headline number in the body, traced to its file. Where two runs of the same experiment exist, the
+later and methodologically cleaner one is listed and the superseded one appears in
+Appendix~\ref{app:register}~\S F.
+
+\begin{longtable}{p{5.6cm}p{7.4cm}}
+\caption{Number-to-file provenance.}\label{tab:app-provenance}\\
+\toprule
+Claim & Source file \\
+\midrule
+\endfirsthead
+\toprule
+Claim & Source file \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+DACIA5 frozen benchmark; 28--40 pt temporal collapse & \file{ensemble\_results\_top5mlp\_20260803\_121555.json} \\
+DACIA5 spatial under corrected group key & \file{ensemble\_results\_top5mlp\_centroid\_20260803\_202539.json} \\
+Linear-probe contrast (Prithvi $+19.5$) & \file{ensemble\_results\_top5logreg\_20260803\_122649.json} \\
+Rabi 8-model benchmark and fusion & \file{ensemble\_results\_rabi\_full8\_20260804\_153534.json} \\
+Rabi 7-model benchmark and fusion & \file{ensemble\_results\_rabi\_nogse7\_20260804\_153533.json} \\
+Rabi trio / 5-model rosters & \file{ensemble\_results\_rabi\_trio\_20260804\_093907.json}, \file{...\_5model\_20260804\_131629.json} \\
+Rabi matched 8-class check & \file{ensemble\_results\_rabi\_5model\_8class\_20260804\_133149.json} \\
+Peer-group controls (MLP) & \file{ensemble\_results\_mlp\_pair/trio/quad\_20260803\_12*.json} \\
+Peer-group controls (linear) & \file{ensemble\_results\_peer2/peer3/nocroma\_20260803\_11*.json} \\
+v2 fusion methods, smoke & \file{ensemble\_results\_smoke\_v2\_20260805\_083947.json} \\
+Handicap analysis, roster sweep & \file{handicap\_analysis\_rabi\_final\_20260804\_162717.json} \\
+Label permutation, distinct rows, baselines & \file{sanity\_checks\_rabi\_sanity\_20260804\_135517.json} \\
+Rabi probe sweep & \file{probe\_sweep\_heads\_20260804\_170000.json} \\
+CKA / SVCCA, DACIA5 & \file{cka\_svcca\_audit\_20260804\_085537.json} \\
+CKA / SVCCA, Rabi & \file{cka\_svcca\_audit\_20260804\_153531.json} \\
+MLLS, covariate-shift verdict & \file{mlls\_correction\_results.json} \\
+EDL uncertainty-gap collapse & \file{edl\_uncertainty\_results.json} \\
+GTCR Laplacian & \file{gtcr\_laplacian\_results.json} \\
+GTCR $+\ \ell_{2,1}$ & \file{group\_sparse\_results.json} \\
+nnPU realignment & \file{nnpu\_realignment\_results.json} \\
+DISC (FiLM), 3-way tuning & \file{disc\_cv\_results\_disc\_cv\_20260701\_062634.json} \\
+EviPU & \file{evipu\_20260707\_104749.json} \\
+OpenMatch SOCR & \file{openmatch\_socr\_20260713\_112625.json} \\
+ZeroMatch & \file{zeromatch\_stub\_20260721\_185819.json} \\
+Sinkhorn optimal transport & \file{optimal\_transport\_20260727\_233514.json} \\
+\textbf{PEFT ablation} (the chapter's argument) & \file{peft\_comparison\_dacia\_ablation\_r8\_20260805\_105427.json} \\
+PEFT 4-method, DACIA5 & \file{peft\_comparison\_dacia\_g\{1,2,3\}\_20260804\_195556.json} \\
+PEFT 4-method, Rabi & \file{peft\_comparison\_rabi\_r\{1,2\}\_20260804\_213837.json}, \file{...r3\_20260804\_214015.json} \\
+ProtoNet & \file{protonet\_cv\_results\_20260624\_085010.json} \\
+IA\textsuperscript{3} (pre-correction) & \file{ia3\_results\_table.md} \\
+AdaLoRA (pre-correction) & \file{adalora\_grid\_cv\_results\_multi\_full\_grid\_20260625\_103206.json} \\
+Inference latency & \file{scripts/18\_benchmark\_speed.py} output \\
+\end{longtable}
+
+%==============================================================================
+\section{A note on what is not in this appendix}
+%==============================================================================
+
+\file{results/results\_json/} contains 110 files and \file{results\_tables/} contains 55. The majority are
+superseded intermediates from the same experiment run at different stages of correctness - for example
+ten \file{dora\_grid\_cv\_results\_multi\_dora\_grid\_20260629\_07*.json} files written within 90 minutes
+during a debugging session.
+
+They are retained rather than deleted so that a stale number appearing in an old document can be traced
+to its origin instead of being treated as an unexplained discrepancy. \textbf{None of them should be
+quoted}, and Appendix~\ref{app:register}~\S F lists the classes of superseded artefact and why each is
+superseded.

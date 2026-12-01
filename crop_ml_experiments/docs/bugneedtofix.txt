@@ -1,0 +1,364 @@
+
+
+
+
+
+
+
+Bugs That Need To Be Fixed Later
+==================================
+
+This file tracks known bugs that I am NOT fixing right now because
+I am currently using the old embeddings and pipeline. When I switch
+to the new v5 embeddings on the NAS, I MUST come back to this file
+and fix every single item listed here.
+
+
+==================================================================================================
+BUG 2: 12b_extract_metadata.py loads the wrong label filename
+==================================================================================================
+
+File: scripts/12b_extract_metadata.py
+Line: 63
+
+What is happening:
+  Line 63 says: emb = np.load(config.EMBEDDINGS_DIR / "labels_y.npy")
+  But the new v5 embedding pipeline (01_generate_embeddings_v5.py) saves labels as:
+    - train_labels_y.npy
+    - test_labels_y.npy
+  NOT as "labels_y.npy"
+
+Why it exists:
+  The old pipeline (v3/v4) saved labels as "labels_y.npy" in a single file.
+  When I wrote 12b_extract_metadata.py, I used the old naming convention.
+  The v5 pipeline changed the naming convention to include "train_" and "test_" prefixes
+  to prevent label file collisions when multiple models share the same embeddings folder.
+
+What breaks:
+  The verification check at line 63-71 will crash with FileNotFoundError because the
+  file "labels_y.npy" no longer exists in the v5 embeddings folder.
+  The actual metadata output (metadata_years.npy and metadata_patch_ids.npy) is NOT
+  affected because those are saved at lines 73-74 regardless of the verification step.
+
+What to fix:
+  Change line 63 from:
+    emb = np.load(config.EMBEDDINGS_DIR / "labels_y.npy")
+  To:
+    tr_labels = np.load(config.EMBEDDINGS_DIR / "train_labels_y.npy")
+    te_labels = np.load(config.EMBEDDINGS_DIR / "test_labels_y.npy")
+    emb = np.concatenate([tr_labels, te_labels])
+
+When to fix:
+  When I switch to using the v5 embeddings from the NAS folder as my primary data source.
+
+
+==================================================================================================
+BUG 5: remove_overlaps.py has hardcoded file paths
+==================================================================================================
+
+File: scripts/remove_overlaps.py
+Lines: 6-7
+
+What is happening:
+  Lines 6-7 hardcode the input and output shapefile paths:
+    input_shp = "/home/priyanka/UP_cm/Rabi_gt_2024.shp"
+    output_shp = "/home/priyanka/UP_cm/Rabi_gt_2024_cleaned.shp"
+
+  Every other script in this project reads paths from config_v4.py (e.g., config.RABI_SHAPEFILE).
+  This script does not import config_v4 at all.
+
+Why it exists:
+  I only needed to run this script once to clean the Rabi shapefile before GEE extraction.
+  Since it was a one-time task, I hardcoded the paths for convenience.
+
+What breaks:
+  Nothing currently. But if I ever need to clean a different shapefile (e.g., AgriFieldNet
+  or a new Kharif dataset), I would need to manually edit lines 6-7 instead of just
+  passing a command line argument.
+
+What to fix:
+  Option A (Simple): Add argparse arguments:
+    parser.add_argument("--input", type=str, required=True, help="Path to input shapefile")
+    parser.add_argument("--output", type=str, required=True, help="Path to output shapefile")
+
+  Option B (Config-based): Import config_v4 and use config.RABI_SHAPEFILE:
+    input_shp = config.RABI_SHAPEFILE.replace("_cleaned", "")
+    output_shp = config.RABI_SHAPEFILE
+
+When to fix:
+  When I need to process a second shapefile (AgriFieldNet, Kharif, or another region).
+
+
+==================================================================================================
+BUG 3 and BUG 4: concat_chunks.py has Rabi workflow issues
+==================================================================================================
+
+File: concat_chunks.py
+
+Issue 3 - Missing metadata JSON:
+  After concatenation, no {model}_metadata.json is created.
+  The DACIA gse/ folder has gse_metadata.json because 01_generate_embeddings_v5.py creates it.
+  But concat_chunks.py does NOT create this JSON after concatenation.
+  This is why the Rabi GSE folder is missing the JSON file.
+
+Issue 4 - Wrong class_names.json path:
+  Line 87 loads config.EMBEDDINGS_DIR / "class_names.json" which points to the DACIA
+  embeddings folder. For Rabi crops, the class names are COMPLETELY DIFFERENT:
+    DACIA classes: Wheat, Alfalfa, Barley, Beans, Rapeseed, Clover, Grass_mixtures,
+                   Corn, Sunflower, Soybean, Fallow, Pasture
+    Rabi classes:  Wheat, Mustard, Potato, Gram, Pea, Sugarcane, etc.
+  If a DACIA class_names.json exists, it will encode Rabi labels using the WRONG
+  class mapping, silently producing garbage integer labels.
+
+Issue - EMBEDDINGS_DIR mismatch:
+  config.EMBEDDINGS_DIR points to the DACIA local embeddings folder.
+  But Rabi embeddings are stored at:
+    /home/priyanka/nas/crop_ml_experiments_extension/embeddings_rabi/
+  The script needs to override EMBEDDINGS_DIR for Rabi, or accept a --base-dir argument.
+
+Status: FIXED on 01-07-2026
+  Added --base-dir argument to concat_chunks.py so Rabi path can be specified.
+  Added metadata JSON generation after concatenation.
+  Fixed class_names.json to be read from the model-specific BASE_DIR, not from DACIA folder.
+
+
+==================================================================================================
+BUG 7: 15_ia3_cv.py still uses ReLU instead of GELU
+==================================================================================================
+
+File: scripts/15_ia3_cv.py
+Line: 103
+
+What is happening:
+  The IA3MLP class uses nn.ReLU() as its activation function.
+  Every other script in the project was updated to use nn.GELU() on 2026-06-21
+  after we discovered that ReLU causes "dead neurons" by zeroing out all negative
+  activations, leading to vanishing gradients.
+
+Why it exists:
+  When we did the GELU fix across 09_gtcr, 10_group_sparse, and 10_disc, we
+  missed 15_ia3_cv.py because it was already written with fixed hyperparameters
+  and we were focused on the Domain Adaptation branch.
+
+What breaks:
+  IA3 may be underperforming partially because of dead neurons in the hidden layer.
+  This could be inflating GELU-based methods (DoRA, Fisher-LoRA) in the comparison
+  tables while unfairly penalizing IA3.
+
+What to fix:
+  Change line 103 from:
+    self.relu = nn.ReLU()
+  To:
+    self.relu = nn.GELU()
+  And rename the variable to self.act for consistency.
+
+When to fix:
+  Before running any new IA3 experiments or before including IA3 results in the paper.
+
+
+==================================================================================================
+BUG 8: 16_adalora_cv.py log filename says "17" instead of "16"
+==================================================================================================
+
+File: scripts/16_adalora_cv.py
+Line: 85
+
+What is happening:
+  The log file handler creates: 17_adalora_cv_{exp_name}.log
+  But the script number is 16, not 17.
+  So the log file will be named "17_adalora_cv_..." which is confusing because
+  there is a separate script 17_dora_cv.py.
+
+What to fix:
+  Change line 85 from:
+    fh = logging.FileHandler(config.LOGS_DIR / f"17_adalora_cv_{exp_name}.log", mode="w")
+  To:
+    fh = logging.FileHandler(config.LOGS_DIR / f"16_adalora_cv_{exp_name}.log", mode="w")
+
+Severity: LOW - cosmetic, logs will still be written correctly.
+
+
+==================================================================================================
+BUG 9: 17_fisher_dora_optuna_cv.py overrides EMBEDDINGS_DIR at module level
+==================================================================================================
+
+File: scripts/17_fisher_dora_optuna_cv.py
+Line: 19
+
+What is happening:
+  Line 19 says: config.EMBEDDINGS_DIR = config.EXP_ROOT / "embeddings"
+  This was a hotfix to force the script to use the local embeddings folder on the
+  server instead of the NAS folder. But it permanently overwrites the config value
+  for any script that imports or runs after this one.
+
+Why it exists:
+  The server had a stale config_v4.py that was routing to a nonexistent NAS directory.
+  This was the quickest fix to make it work on the server.
+
+What breaks:
+  If the embeddings are ever moved to NAS (which is the plan), this override will
+  force the script to look in the wrong place. It also affects any script that
+  imports fisher_lora after this module is loaded.
+
+What to fix:
+  Remove line 19 once the server config_v4.py is updated with correct NAS paths.
+  Or move this override inside main() so it does not pollute the global config.
+
+When to fix:
+  When the server config_v4.py is synchronized with the local version.
+
+
+==================================================================================================
+BUG 10: 03_run_protonet.py uses basicConfig for logging at module level
+==================================================================================================
+
+File: scripts/03_run_protonet.py
+Lines: 50-57
+
+What is happening:
+  The script uses logging.basicConfig() at the module level (outside any function).
+  This configures the ROOT logger the moment the file is imported.
+  If another script ever imports 03_run_protonet.py (e.g., to reuse ProjectionMLP),
+  it will hijack that script's logging configuration.
+
+Why it matters:
+  Most other scripts (12_fisher_lora.py, 15_ia3_cv.py, etc.) use a named logger
+  with setup_logging() function that only configures __name__ logger. This is safer.
+
+What to fix:
+  Replace the basicConfig block with a named logger pattern:
+    log = logging.getLogger(__name__)
+    def setup_logging(exp_name):
+        ...
+
+Severity: LOW - only matters if the script is imported, not run directly.
+
+Status: FIXED on 01-07-2026
+  Replaced logging.basicConfig() with named logger + setup_logging() function.
+  Moved RUN_TS generation inside main() so importing the module is safe.
+
+
+==================================================================================================
+BUG 11: 16_cka_svcca_audit.py is in the WRONG FOLDER
+==================================================================================================
+
+File: 16_cka_svcca_audit.py (currently at crop_ml_experiments/ root)
+
+What is happening:
+  This script lives at crop_ml_experiments/16_cka_svcca_audit.py (the project root).
+  But ALL other numbered scripts live inside crop_ml_experiments/scripts/ folder.
+  The daily_changes.md even says "Moved to scripts/16_cka_svcca_audit.py" but the
+  file was never actually moved.
+
+  The script does sys.path.insert(0, str(Path(__file__).parent)) which works from
+  the root, but the usage docstring says "python scripts/16_cka_svcca_audit.py"
+  which would fail because the file is not in scripts/.
+
+Why it matters:
+  Confusing to anyone looking in the scripts/ folder for script 16.
+  The usage command in the header is wrong.
+
+What to fix:
+  Move the file from:
+    crop_ml_experiments/16_cka_svcca_audit.py
+  To:
+    crop_ml_experiments/scripts/16_cka_svcca_audit.py
+  And update the sys.path line from:
+    sys.path.insert(0, str(Path(__file__).parent))
+  To:
+    sys.path.insert(0, str(Path(__file__).parent.parent))
+
+Severity: LOW - cosmetic, script works fine from the root.
+
+Status: FIXED on 01-07-2026
+  Moved file to scripts/16_cka_svcca_audit.py.
+  Updated sys.path from parent to parent.parent.
+  Updated usage docstrings.
+
+
+==================================================================================================
+BUG 12: 16_cka_svcca_audit.py uses basicConfig at module level (same as BUG 10)
+==================================================================================================
+
+File: 16_cka_svcca_audit.py
+Lines: 62-69
+
+What is happening:
+  Same problem as BUG 10 (03_run_protonet.py). Uses logging.basicConfig() at
+  module level which configures the ROOT logger.
+
+Severity: LOW - same as BUG 10.
+
+Status: FIXED on 01-07-2026
+  Replaced logging.basicConfig() with named logger + setup_logging() function.
+  Moved RUN_ID generation inside main().
+
+
+==================================================================================================
+BUG 13: 18_benchmark_speed.py depends on rs-embed internal APIs and peft library
+==================================================================================================
+
+File: 18_benchmark_speed.py
+Lines: 15, 26, 103, 118
+
+What is happening:
+  1. Line 15 imports "from peft import LoraConfig, IA3Config, get_peft_model".
+     The peft library (HuggingFace Parameter-Efficient Fine-Tuning) is NOT in our
+     requirements.txt. If peft is not installed, the script crashes immediately.
+
+  2. Lines 103 and 118 import rs-embed INTERNAL private functions:
+       from rs_embed.embedders.onthefly_prithvi import _load_prithvi
+       from rs_embed.embedders.onthefly_dofa import _load_dofa_model
+     Functions prefixed with underscore (_) are internal implementation details.
+     If rs-embed updates its internal structure, these imports will break silently.
+
+  3. Line 133: CROMA loads from 'CROMA_base.pt' without a full path. This assumes
+     the file is in the current working directory. If you run from a different
+     folder (e.g., scripts/), it will crash with FileNotFoundError.
+
+  4. The script does NOT save any results to JSON or CSV. It only prints to console.
+     If the terminal is closed, the results are lost forever.
+
+  5. The script does NOT have a --models argument. The model list is hardcoded on
+     line 63 as ["prithvi", "dofa", "croma"]. To test a different model, you must
+     edit the source code.
+
+What to fix:
+  - Add "peft" to requirements.txt.
+  - Add --models argument via argparse.
+  - Save results to JSON with timestamp.
+  - Use full path for CROMA weights (config.CHECKPOINTS_DIR / "CROMA_base.pt").
+  - Add error handling for missing rs-embed internal imports.
+
+When to fix:
+  Before running the benchmark again or including speed numbers in the paper.
+  The existing results from the 2026-06-27 run are valid and already recorded.
+
+Status: FIXED on 01-07-2026
+  Added peft import guard with graceful fallback.
+  Added --models and --iterations argparse arguments.
+  Saves results to results/speed_benchmark_{RUN_ID}.json.
+  Uses config.EXP_ROOT / "checkpoints" / "CROMA_base.pt" for CROMA weights.
+  Added error handling for all model loading.
+  Moved file from root to scripts/18_benchmark_speed.py.
+  Updated sys.path for scripts/ location.
+
+
+==================================================================================================
+BUG 14: 18_benchmark_speed.py has no docstring header about inputs/outputs
+==================================================================================================
+
+File: 18_benchmark_speed.py
+Lines: 1-9
+
+What is happening:
+  The header only says "Measures inference time and parameter counts" but does not
+  specify any Input, Output, or Prerequisites like every other script.
+  It also does not list the exact "Usage" command.
+
+Severity: LOW - documentation only.
+
+Status: FIXED on 01-07-2026
+  Added full docstring with Input, Output, Prerequisites, and Usage sections.
+
+

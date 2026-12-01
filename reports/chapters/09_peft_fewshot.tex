@@ -1,0 +1,540 @@
+\chapter{Parameter-Efficient Few-Shot Adaptation}
+\label{ch:peft}
+
+This chapter answers Q3. It contains the report's largest positive effect ($+29.4$ accuracy points),
+its largest negative effect ($-24.4$ points from the same code on a different dataset), and its
+cleanest example of an ablation overturning the project's own conclusion.
+
+The organising result is not ``which adapter is best''. It is \textbf{when to adapt at all}.
+
+%==============================================================================
+\section{Protocol}
+%==============================================================================
+
+Few-shot domain adaptation, per cross-validation fold:
+
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item Pre-train the full model on the \textbf{source} split, all weights unfrozen, giving $\theta^*$.
+\item Estimate the diagonal empirical Fisher $F$ on the source split.
+\item Sample \texttt{n\_shot} labelled rows \textbf{per class} from the target split - the support
+      set.
+\item Adapt with each method, \textbf{on the support set only}.
+\item Evaluate once on the remaining target rows, disjoint from the support set.
+\end{enumerate}
+
+\texttt{n\_shot}$\,=0$ is the frozen source model applied directly, so it is the no-adaptation
+baseline and all methods must agree there by construction. Grid: ranks $\{4,8,16\}$ $\times$ shots
+$\{0,1,5,10,15,20\}$ $\times$ 3 runs $\times$ 5 folds per protocol.
+
+\subsection{The nine methods}
+
+\begin{table}[h]
+\centering
+\caption{Methods in \file{peft\_methods.py}. The \texttt{unfrozen\_*} row is the ablation that makes
+this chapter's central claim testable, and it exists only because the Fisher attribution was
+questioned.}
+\label{tab:peft-methods}
+\small
+\begin{tabular}{llll}
+\toprule
+Method & Base weights & Adapter & EWC penalty \\
+\midrule
+\texttt{lora}            & frozen    & LoRA $A$,$B$ & none \\
+\texttt{unfrozen\_lora}  & \textbf{trainable} & LoRA $A$,$B$ & \textbf{none} \\
+\texttt{fisher\_lora}    & trainable & LoRA $A$,$B$ & Fisher-weighted \\
+\texttt{dora}            & frozen    & LoRA $+$ magnitude & none \\
+\texttt{unfrozen\_dora}  & \textbf{trainable} & LoRA $+$ magnitude & \textbf{none} \\
+\texttt{fisher\_dora}    & trainable & LoRA $+$ magnitude & Fisher-weighted \\
+\texttt{ia3}             & frozen    & per-channel rescaling & none \\
+\texttt{unfrozen\_ia3}   & trainable & per-channel rescaling & none \\
+\texttt{fisher\_ia3}     & trainable & per-channel rescaling & Fisher-weighted \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Fisher (EWC) objective, applied to base weights only - adapters exist in order to change and are
+not penalised:
+\begin{equation}
+\mathcal{L} \;=\; \mathrm{CE}\!\left(y, f(x)\right) \;+\; \frac{\lambda}{2}\sum_i F_i\left(\theta_i-\theta^*_i\right)^2,
+\qquad \lambda = 1000.
+\label{eq:ewc}
+\end{equation}
+Hard-freezing the base is the $\lambda\rightarrow\infty$ limit of Equation~\ref{eq:ewc}; EWC is its
+soft, importance-weighted version. That framing matters - it means \texttt{lora},
+\texttt{unfrozen\_lora} and \texttt{fisher\_lora} are three points on one axis (infinite, zero, and
+intermediate regularisation strength), not three unrelated methods.
+
+\subsection{Why the file is split into methods and harness}
+
+\file{peft\_methods.py} owns \texttt{METHOD\_SPECS} and one \texttt{finetune()};
+\file{23\_peft\_comparison\_cv.py} owns the cross-validation, shot sampling, scaling and reporting.
+The alternative - one script per method, which is how scripts 13--17 were originally written - was
+tried first and abandoned for a concrete reason: with six near-duplicate scripts, a fix to the shot
+sampler had to be applied six times, and a divergence between copies is invisible until two tables
+disagree. The project has a documented instance of exactly this (Section~\ref{sec:fisher-zero}).
+Sharing one \texttt{finetune()} means a method difference \emph{is} a \texttt{METHOD\_SPECS} entry and
+cannot be anything else.
+
+%==============================================================================
+\section{Four bugs that had to be fixed before any number was trustworthy}
+%==============================================================================
+
+\subsection{The Fisher penalty was mathematically zero}
+\label{sec:fisher-zero}
+
+\begin{retiredbox}
+\file{12\_fisher\_lora.py} called \texttt{finetune(freeze\_base=True)}, which sets
+\texttt{requires\_grad=False} on every base weight. It then built the EWC target set with a
+\texttt{p.requires\_grad} filter - so the set came out \textbf{empty and the penalty was exactly
+$0.0$}.
+
+\textbf{Every ``Fisher-LoRA'' number produced before August was standard LoRA compared against
+itself.} The 1~August conclusion that ``the Fisher contribution is around half a point, and negative
+in one case'' was measuring a term that did not exist. All pre-August Fisher numbers are retired
+(register~A3).
+\end{retiredbox}
+
+\texttt{finetune()} now \textbf{raises} when a Fisher method's EWC target set is empty or when
+$\lambda \le 0$. The failure cannot recur silently, which is the only acceptable fix for a bug whose
+symptom was a plausible number.
+
+\subsection{Test-set model selection}
+
+The predecessor scripts passed the held-out split into \texttt{finetune()} as \texttt{X\_eval} and
+selected the best checkpoint by target-test macro-$F_1$. Measured inflation by controlled experiment:
+$\mathbf{+1.47}$ macro-$F_1$ points (Section~\ref{sec:selection-leak}).
+\texttt{peft\_methods.finetune()} has \textbf{no \texttt{X\_eval} parameter at all} - the leak is
+removed by making it inexpressible rather than by remembering not to do it. The \pct{75.32} and
+\pct{86.21} DoRA headline figures are retired.
+
+\subsection{The scaler was fitted on all rows}
+
+\texttt{StandardScaler} was fitted once outside the fold loop, over source and target together. Every
+fold's normalisation therefore saw the test split's mean and variance. Corrected to fit inside the
+loop on the source split only:
+
+\begin{lstlisting}[language=Python]
+scaler  = StandardScaler().fit(X_raw[tr])          # source split of THIS fold
+X_src_s = scaler.transform(X_raw[tr])
+X_tgt_s = scaler.transform(X_raw[te])
+\end{lstlisting}
+
+Recorded in every results JSON as \texttt{scaler\_fit: "source\_split\_only"}, so a file can be
+checked rather than trusted.
+
+\subsection{The shots/drift confound}
+
+Adaptation ran for a fixed number of \emph{epochs} over the support set. A 20-shot support set is
+$20\times$ larger than a 1-shot one, so 20-shot runs took $20\times$ as many gradient steps. Any
+shot-curve therefore conflated ``more labels'' with ``more drift from source''.
+
+\texttt{--adapt-steps} fixes the gradient-step budget across shot counts (200 in the ablation), making
+the shot axis measure information rather than optimisation. A guard
+(\texttt{step\_wise\_lr = adapt\_steps is not None}) keeps the legacy per-epoch schedule when the flag
+is absent, so older runs remain exactly reproducible instead of silently shifting.
+
+\begin{lessonbox}
+All four bugs produced \emph{plausible numbers}. None crashed. Two of them (the zero penalty and the
+shots/drift confound) invented an effect that was not there; two (test selection, scaler) inflated one
+that was. The chapter's headline result survives only because the ablation in
+Section~\ref{sec:peft-ablation} was run \emph{after} all four were fixed.
+\end{lessonbox}
+
+%==============================================================================
+\section{DACIA5 temporal: where adaptation works}
+%==============================================================================
+
+\begin{table}[h]
+\centering
+\caption{DACIA5 temporal CV, rank 16, 20-shot. Six backbones, degenerate models excluded.
+Source: \file{peft\_comparison\_dacia\_g\{1,2,3\}\_20260804\_195556.json}.}
+\label{tab:peft-dacia-temporal}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Frozen & LoRA & Fisher-LoRA & DoRA & Fisher-DoRA \\
+\midrule
+CROMA     & $65.68$ & $82.23$ & $89.32$ & $85.60$ & $\mathbf{90.65}$ \\
+UniverSat & $40.01$ & $63.05$ & $74.51$ & $66.19$ & $\mathbf{76.12}$ \\
+DOFA      & $34.28$ & $62.81$ & $73.37$ & $66.04$ & $\mathbf{75.63}$ \\
+Prithvi   & $41.03$ & $62.71$ & $73.67$ & $63.03$ & $\mathbf{74.57}$ \\
+TerraFM   & $32.33$ & $43.80$ & $48.75$ & $46.74$ & $\mathbf{52.22}$ \\
+TerraMind & $20.96$ & $38.53$ & $41.30$ & $37.62$ & $\mathbf{41.34}$ \\
+\midrule
+\textbf{Mean} & $\mathbf{39.05}$ & $58.85$ & $66.82$ & $60.87$ & $\mathbf{68.42}$ \\
+vs frozen & - & $+19.81$ & $+27.77$ & $+21.82$ & $\mathbf{+29.37}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Secondary metrics confirm the effect is not an accuracy artefact: mean macro-$F_1$
+$35.22 \rightarrow 46.34$ and $\kappa$ $0.438 \rightarrow 0.559$ from LoRA to Fisher-DoRA. The method
+ordering $\texttt{fisher\_dora} > \texttt{fisher\_lora} > \texttt{dora} > \texttt{lora}$ never inverts - across both datasets, both protocols, all ranks and all shot counts.
+
+\begin{table}[h]
+\centering
+\caption{Shot curve, DACIA5 temporal, rank 16, mean of 6 models.}
+\label{tab:peft-shots}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+Shots & LoRA & Fisher-LoRA & DoRA & Fisher-DoRA \\
+\midrule
+0  & $39.05$ & $39.05$ & $39.21$ & $39.21$ \\
+1  & $\mathbf{37.59}$ & $38.70$ & $39.59$ & $39.03$ \\
+5  & $42.43$ & $52.14$ & $44.93$ & $\mathbf{53.80}$ \\
+10 & $50.00$ & $58.82$ & $52.27$ & $\mathbf{60.90}$ \\
+15 & $54.90$ & $63.32$ & $56.62$ & $\mathbf{65.29}$ \\
+20 & $58.85$ & $66.82$ & $60.87$ & $\mathbf{68.42}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two properties of this curve are worth naming. At \textbf{0 shots all methods are identical}, which is
+a built-in check that the harness does not differentiate methods before adaptation - it did not, in
+every run. At \textbf{1 shot, LoRA is worse than frozen} ($37.59$ against $39.05$): one example per
+class is enough to disturb the model and not enough to adapt it. The Fisher variants are the ones that
+survive 1-shot, which is the first hint of what the ablation later confirms.
+
+\textbf{Rank barely matters.} At 20 shots the spread across ranks 4/8/16 is under $1.2$ points for
+every method (LoRA $57.67/58.43/58.85$; Fisher-DoRA $68.23/68.50/68.42$). Rank 4 is sufficient, and
+the Fisher gain is $8$--$9$ points at \emph{every} rank. Capacity in the adapter is not the limiting
+factor.
+
+%==============================================================================
+\section{The ablation that overturned the project's own conclusion}
+\label{sec:peft-ablation}
+%==============================================================================
+
+Table~\ref{tab:peft-dacia-temporal} was read as ``the Fisher penalty is worth $+7.97$ points''. But
+\texttt{fisher\_lora} differs from \texttt{lora} in \emph{two} ways: the penalty is added
+\textbf{and the base weights are unfrozen}. The comparison cannot separate them.
+
+\texttt{unfrozen\_lora} and \texttt{unfrozen\_dora} - trainable base, no penalty - were added
+specifically to do so. Three backbones, rank 8, corrected harness (source-only scaler,
+\texttt{adapt\_steps=200}, no test selection), 3 runs $\times$ 5 folds.
+
+\begin{table}[h]
+\centering
+\caption{The decomposition. DACIA5, rank 8, mean of CROMA/DOFA/Prithvi.
+Source: \file{peft\_comparison\_dacia\_ablation\_r8\_20260805\_105427.json}.}
+\label{tab:peft-ablation}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Temporal (real shift)} & \multicolumn{3}{c}{Spatial (little shift)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & 5-shot & 10-shot & 20-shot & 5-shot & 10-shot & 20-shot \\
+\midrule
+frozen (0-shot)      & \multicolumn{3}{c}{$46.45$} & \multicolumn{3}{c}{$77.59$} \\
+\midrule
+\texttt{lora}            & $59.99$ & $64.67$ & $69.78$ & $71.10$ & $73.28$ & $75.86$ \\
+\texttt{unfrozen\_lora}  & $64.12$ & $\mathbf{72.21}$ & $\mathbf{80.60}$ & $67.35$ & $73.45$ & $79.75$ \\
+\texttt{fisher\_lora}    & $63.91$ & $70.89$ & $79.40$ & $\mathbf{72.23}$ & $\mathbf{76.07}$ & $\mathbf{80.61}$ \\
+\midrule
+\texttt{dora}            & $62.49$ & $66.63$ & $71.87$ & $71.56$ & $74.16$ & $76.97$ \\
+\texttt{unfrozen\_dora}  & $64.68$ & $\mathbf{73.09}$ & $\mathbf{81.45}$ & $65.74$ & $72.99$ & $79.37$ \\
+\texttt{fisher\_dora}    & $\mathbf{65.47}$ & $73.00$ & $80.82$ & $\mathbf{71.64}$ & $\mathbf{76.20}$ & $\mathbf{80.82}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Decomposing the 20-shot temporal ``Fisher gain'' into its two components:
+
+\begin{table}[h]
+\centering
+\caption{Where the gain actually comes from. \textbf{Capacity} $=$ \texttt{unfrozen} $-$ frozen-base;
+\textbf{penalty} $=$ \texttt{fisher} $-$ \texttt{unfrozen}.}
+\label{tab:peft-decomp}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Protocol & Pair & Total gain & \textbf{Capacity} & \textbf{Penalty} \\
+\midrule
+Temporal, 20-shot & LoRA family & $+9.62$ & $\mathbf{+10.82}$ & $\mathbf{-1.20}$ \\
+Temporal, 20-shot & DoRA family & $+8.95$ & $\mathbf{+9.58}$  & $\mathbf{-0.63}$ \\
+\midrule
+Spatial, 20-shot  & LoRA family & $+4.75$ & $+3.89$ & $+0.86$ \\
+Spatial, 20-shot  & DoRA family & $+3.85$ & $+2.40$ & $+1.45$ \\
+\midrule
+Spatial, 5-shot   & LoRA family & $+1.13$ & $\mathbf{-3.75}$ & $\mathbf{+4.88}$ \\
+Spatial, 5-shot   & DoRA family & $+0.08$ & $\mathbf{-5.82}$ & $\mathbf{+5.90}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{retiredbox}
+\textbf{The claim ``the Fisher penalty is worth $+7.97$ accuracy points'' is withdrawn.} Under strong
+temporal shift, essentially the entire gain is \textbf{trainable capacity from unfreezing the base},
+and the Fisher penalty is \textbf{negative}: $-1.20$ (LoRA) and $-0.63$ (DoRA). \texttt{unfrozen\_lora}
+at $80.60$ \emph{beats} \texttt{fisher\_lora} at $79.40$. Register~A3.
+\end{retiredbox}
+
+\begin{findingbox}
+\textbf{The corrected finding is sharper than the one it replaces, and it is regime-dependent.}
+
+Under \textbf{strong shift} the source weights are the \emph{wrong} weights. Anchoring to them via
+Equation~\ref{eq:ewc} is a cost, not a benefit - which is exactly what a penalty pulling toward
+$\theta^*$ should do when $\theta^*$ is stale. Capacity to move is what pays.
+
+Under \textbf{weak shift with few labels} the source weights are nearly right and the support set is
+too small to re-estimate them, so unconstrained unfreezing overfits: \texttt{unfrozen\_lora} at 5-shot
+spatial \emph{loses} $3.75$ points to plain LoRA, and \texttt{unfrozen\_dora} loses $5.82$. Here the
+penalty is worth $+4.88$ and $+5.90$ - \textbf{the largest genuine Fisher effects measured in the
+project}, and they appear in exactly the regime where the earlier framing did not look.
+
+\textbf{Fisher regularisation is damage limitation, not improvement.} It is most valuable where
+adaptation is least warranted, and mildly harmful where adaptation is most warranted. One mechanism,
+both signs, predicted by which regime you are in.
+\end{findingbox}
+
+A second correction falls out of the same table. The 4-method report concluded ``on spatial CV every
+method loses to doing nothing'' ($70.11$ frozen against $68.50$ best adapted). In the corrected
+harness, on these three backbones, \texttt{fisher\_dora} reaches $80.82$ against a frozen $77.59$ - \textbf{$+3.23$, a gain}. The model sets differ (three backbones against six, excluding the two worst)
+and the rank differs, so the two tables are not directly comparable; but \emph{within} the ablation's
+paired design the conclusion is that \textbf{regularised spatial adaptation helps and unregularised
+spatial adaptation does not}. The blanket ``do not adapt without shift'' rule is too coarse and is
+replaced by Table~\ref{tab:peft-regimes}.
+
+\subsection{DoRA against LoRA, isolated}
+
+With capacity held constant, DoRA's magnitude/direction decomposition is worth
+$\texttt{unfrozen\_dora} - \texttt{unfrozen\_lora} = +0.85$ points at 20-shot temporal, against the
+$+2.09$ suggested by the frozen-base comparison. \textbf{Half of DoRA's apparent advantage over LoRA
+is an interaction with base trainability rather than the decomposition itself.} DoRA remains ahead
+everywhere, but by roughly one point, not two.
+
+%==============================================================================
+\section{Rabi: where adaptation is catastrophic}
+%==============================================================================
+
+\begin{table}[h]
+\centering
+\caption{Rabi spatial CV, rank 16, 20-shot, 8 backbones. Frozen wins on \emph{every} model.
+Source: \file{peft\_comparison\_rabi\_r\{1,2,3\}\_20260804\_21*.json}.
+\textbf{Caveat:} AgriFM and AlphaEarth sit on the \texttt{all\_clean} index (20{,}874 rows) and the
+other six on \texttt{core} (23{,}908), so the mean row averages two sample sets - register~A9.}
+\label{tab:peft-rabi}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Frozen & LoRA & Fisher-LoRA & DoRA & Fisher-DoRA \\
+\midrule
+AlphaEarth & $\mathbf{61.32}$ & $40.14$ & $40.95$ & $42.06$ & $42.92$ \\
+AgriFM     & $\mathbf{59.98}$ & $29.80$ & $33.69$ & $33.50$ & $36.11$ \\
+UniverSat  & $\mathbf{59.63}$ & $34.13$ & $37.88$ & $37.54$ & $39.41$ \\
+Prithvi    & $\mathbf{58.53}$ & $34.84$ & $38.84$ & $37.05$ & $39.19$ \\
+TerraMind  & $\mathbf{57.93}$ & $35.62$ & $37.64$ & $38.10$ & $38.94$ \\
+CROMA      & $\mathbf{56.97}$ & $32.09$ & $36.20$ & $35.10$ & $37.21$ \\
+TerraFM    & $\mathbf{56.94}$ & $35.80$ & $38.89$ & $37.79$ & $38.89$ \\
+DOFA       & $\mathbf{54.37}$ & $28.42$ & $32.22$ & $30.75$ & $32.65$ \\
+\midrule
+\textbf{Mean} & $\mathbf{58.21}$ & $33.86$ & $37.04$ & $36.48$ & $38.17$ \\
+vs frozen & - & $\mathbf{-24.35}$ & $-21.17$ & $-21.73$ & $\mathbf{-20.04}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The damage is monotonic in the amount of adaptation - $58.21 \rightarrow 56.88 \rightarrow 47.08
+\rightarrow 36.73 \rightarrow 33.86$ for LoRA at $0/1/5/10/20$ shots. \textbf{More labels make it
+worse.} That is the signature of a systematic bias, not of insufficient data.
+
+\subsection{The mechanism, and a hypothesis that was wrong}
+
+The support set is sampled \textbf{balanced}, \texttt{n\_shot} per class. Rabi's test distribution is
+\pct{55} Wheat. The model is therefore fine-tuned toward a uniform 10-class prior and evaluated
+against a heavily skewed one. It duly starts predicting minority classes and accuracy falls. More
+shots means a stronger pull toward the wrong prior. DACIA5's $23\!:\!1$ imbalance is mild enough that
+the same mechanism costs only $1.6$ points.
+
+\begin{retiredbox}
+\textbf{A hypothesis of mine, stated and then refuted by the experiment.} I predicted that
+\texttt{--balanced-source-loss} - class-weighting the \emph{source} pre-training loss so that source
+and support priors agree - would recover most of the macro-$F_1$. Measured on the Rabi smoke run, it
+bought $\mathbf{0.013}$ macro-$F_1$ for $\mathbf{8.6}$ accuracy points. The flag is not recommended
+and the hypothesis was wrong: matching the source prior to the support prior does not help, because
+the mismatch that matters is between the support prior and the \emph{test} prior.
+\end{retiredbox}
+
+The correct fix follows from that: sample the support set to match the estimated target prior, or
+correct the posterior after adaptation. Both are Chapter~\ref{ch:future} work, and until one is run
+\textbf{the Rabi absolute PEFT numbers measure a sampling artefact as much as a method}
+(register~A5). The \emph{relative} method ordering is unaffected - Fisher-DoRA is best on 8 of 8
+models, and the Fisher variants recover $3.2$--$4.3$ points of the loss, consistent with the
+damage-limitation reading.
+
+%==============================================================================
+\section{The regime table - the chapter's actual result}
+%==============================================================================
+
+\begin{table}[h]
+\centering
+\caption{When to adapt. This is the chapter's deliverable: the same code produces $+29$ or $-24$
+depending only on the regime, and the regime is identifiable in advance from the shift magnitude and
+the class balance.}
+\label{tab:peft-regimes}
+\small
+\begin{tabular}{p{4.6cm}rrp{5.4cm}}
+\toprule
+Regime & Frozen & Best PEFT & Verdict \\
+\midrule
+DACIA temporal - genuine shift & $39.05$ & $\mathbf{68.42}$ & \textbf{adapt}, $+29.4$; use unfrozen base, penalty optional and slightly harmful \\
+\addlinespace
+DACIA spatial - little shift, balanced classes & $77.59$ & $\mathbf{80.82}$ & adapt \emph{with} the Fisher penalty ($+3.2$); unregularised adaptation is neutral to harmful \\
+\addlinespace
+Rabi spatial - little shift, \pct{55} majority & $\mathbf{58.21}$ & $38.17$ & \textbf{do not adapt}, $-20.0$; fix the support sampling before re-testing \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{findingbox}
+\textbf{Few-shot PEFT is not uniformly beneficial, and the deciding variables are the magnitude of the
+shift and the class balance of the target - both measurable before adapting.} With genuine shift it
+is the most effective method in this entire report. Without it, adaptation destroys source knowledge:
+mildly where classes are balanced, catastrophically where they are not.
+
+This is a more useful result than a method ranking, because the method ranking
+($\texttt{fisher\_dora} > \texttt{fisher\_lora} > \texttt{dora} > \texttt{lora}$) is stable and
+therefore decides little, whereas the \emph{decision to adapt} swings the outcome by 50 points.
+\end{findingbox}
+
+%==============================================================================
+\section{IA\texorpdfstring{$^3$}{3} and AdaLoRA}
+%==============================================================================
+
+Two lower-capacity methods were evaluated under the earlier harness.
+
+\begin{table}[h]
+\centering
+\caption{IA\textsuperscript{3} and AdaLoRA, DACIA5 temporal, 20-shot. \textbf{Pre-correction harness} - these runs predate the scaler fix, the test-selection fix and \texttt{--adapt-steps}.
+Sources: \file{ia3\_results\_table.md}, \file{adalora\_table\_server.md}.}
+\label{tab:ia3-adalora}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Frozen & IA\textsuperscript{3} & $\Delta$ & AdaLoRA (r8) & $\Delta$ \\
+\midrule
+CROMA   & $46.35$ & $49.26$ & $+2.91$ & $48.63$ & $+2.75$ \\
+Prithvi & $41.76$ & $43.70$ & $+1.94$ & $40.59$ & $+2.55$ \\
+DOFA    & $32.45$ & $34.62$ & $+2.17$ & $35.04$ & $+1.25$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both give $+1$ to $+3$ points where LoRA gives $+20$ and Fisher-DoRA $+29$. Two readings:
+
+\textbf{The gap is consistent with the ablation.} IA\textsuperscript{3} learns only per-channel
+multiplicative rescaling - the lowest-capacity method in the roster - and produces the smallest
+gain. The ablation attributed the large gains to \emph{trainable capacity}. Two independent
+experiments, on different axes, pointing the same way.
+
+\textbf{Both trade $F_1$ for accuracy.} IA\textsuperscript{3} on DOFA: accuracy
+$32.45\rightarrow34.62$ while macro-$F_1$ falls $20.50\rightarrow19.93$. AdaLoRA on Prithvi at rank 4:
+accuracy $+1.52$, $F_1$ $-0.70$. Under the report's convention (Chapter~\ref{ch:protocol}) a sign
+disagreement between accuracy and $F_1$ is \textbf{not} an improvement. Read that way, neither method
+improves anything.
+
+\begin{pendingbox}
+\label{sec:ia3-pending}
+IA\textsuperscript{3} and AdaLoRA had \textbf{not} been re-run under the corrected harness when the
+numbers above were taken. IA\textsuperscript{3} now is: all three of its arms are in the
+5~August relaunch. AdaLoRA is not.
+\texttt{ia3}, \texttt{unfrozen\_ia3} and \texttt{fisher\_ia3} exist in \texttt{METHOD\_SPECS} and pass
+the 43-assertion property test, so the run is a command away. Their numbers above should be treated as
+indicative of magnitude only. AdaLoRA is not yet ported into \file{peft\_methods.py} at all, because
+its rank-allocation schedule does not fit the shared \texttt{finetune()} signature - that port is a
+BTP task (register~G).
+\end{pendingbox}
+
+%==============================================================================
+\section{Negative control: PEFT cannot rescue degenerate embeddings}
+%==============================================================================
+
+Run deliberately, on the DACIA5 models excluded elsewhere.
+
+\begin{table}[h]
+\centering
+\caption{Negative control, DACIA5 temporal, rank 16. \emph{Distinct} is the distinct-row fraction from
+Table~\ref{tab:distinct-rows}.}
+\label{tab:peft-negcontrol}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Distinct & 0-shot & LoRA & Fisher-LoRA & DoRA & Fisher-DoRA \\
+\midrule
+AlphaEarth & \pct{17.6} & $28.96$ & $30.66$ & $30.66$ & $30.66$ & $30.66$ \\
+AgriFM     & \pct{13.2} & $13.28$ & $23.43$ & $22.24$ & $23.19$ & $20.52$ \\
+Tessera    & \pct{6.9}  & $84.54$ & $\mathbf{100.00}$ & $100.00$ & $100.00$ & $100.00$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three things this control establishes, none of which would be visible from the main tables:
+
+\textbf{All four methods return bit-identical numbers} for AlphaEarth and Tessera. With duplicated
+inputs there is no information for any adapter to exploit, so the scores measure the data, not the
+method - and a table showing four methods agreeing to eight decimal places is a data problem, not a
+method result.
+
+\textbf{Tessera reaching exactly \pct{100.00}} is duplicate-row leakage in its purest form. 373
+distinct vectors serve 5{,}431 patches in label-pure groups, so the support set contains rows
+\emph{bit-identical} to test rows. The model performs lookup, not classification. This is the cleanest
+demonstration in the report of why the distinct-row audit is run before any accuracy is read.
+
+\textbf{AgriFM inverts the Fisher ordering} ($22.24 < 23.43$; $20.52 < 23.19$) - the only place in
+either dataset where it inverts. The reading is a boundary condition: with degenerate features the
+source model learned little worth protecting, so anchoring to $\theta^*$ costs rather than helps.
+\textbf{This is the same mechanism the ablation found under strong temporal shift}, reached from the
+opposite direction: Fisher helps exactly when the source solution is worth keeping.
+
+%==============================================================================
+\section{Caveats}
+%==============================================================================
+
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Do not mix these numbers with any pre-August DoRA table.} CROMA's temporal frozen
+      baseline is \pct{65.68} here against \pct{44.78} in the 29~June table, because two CROMA
+      extractions exist on the server with the same shape and different values
+      (\texttt{np.array\_equal == False}). Everything here uses the NAS copy. This also resolves the
+      previously unexplained ``17-point DoRA discrepancy''. Register~A2.
+\item \textbf{$\lambda = 1000$ is fixed, not tuned.} No claim is made that it is optimal. Given that
+      the ablation shows the penalty's sign depends on the regime, a $\lambda$ sweep is the single
+      highest-value remaining experiment in this chapter, and it has not been run (register~E4).
+\item \textbf{\texttt{embeddings\_dir} is \texttt{null} in the DACIA JSONs}, because the provenance
+      guard was added after those groups launched. All three run logs show the NAS path, so provenance
+      is established from logs rather than from the results file. Rabi JSONs carry the field.
+\item \textbf{The ablation covers three backbones at rank 8.} The direction is consistent across all
+      three and across four shot counts and both protocols, but the full grid under the corrected
+      harness is still executing.
+\item \textbf{The Rabi table mixes two sample indices.} The 4~August groups were launched with
+      \texttt{--rabi-clean-index} on the AgriFM/AlphaEarth group only, so those two models are
+      evaluated on the \texttt{all\_clean} index (20{,}874 rows) while the other six are on
+      \texttt{core} (23{,}908). The 8-model mean in Table~\ref{tab:peft-rabi} therefore averages
+      across two different row sets. The relaunch corrects it (register~A9).
+\end{enumerate}
+
+\begin{pendingbox}
+\textbf{Three corrected runs launched 5~August 18:48--18:50, confirmed resident on the A40}
+(\texttt{device: cuda} in all three logs, NAS embeddings path in both datasets):
+
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item \texttt{rabi\_gpu\_full} - 8 backbones, \texttt{--rabi-clean-index} for \emph{all} of them, so
+      the index defect above is fixed.
+\item \texttt{dacia\_gpu\_g1} (croma, dofa, prithvi) and \texttt{dacia\_gpu\_g2}
+      (terrafm, universat, terramind).
+\end{itemize}
+
+All three run the \textbf{full nine-method roster} - including \texttt{ia3},
+\texttt{unfrozen\_ia3} and \texttt{fisher\_ia3}, which closes the IA\textsuperscript{3} gap noted in
+Section~\ref{sec:ia3-pending} - at rank 4, shots $\{0,1,5,10,20\}$, 3 runs,
+\texttt{--adapt-steps 200}, source-only scaler, and no \texttt{--balanced-source-loss}.
+
+Rank is restricted to 4 because the measured spread across ranks 4/8/16 is under $1.2$ points for
+every method, so ranks 8 and 16 cost $3\times$ the compute for no information. Shots 15 is dropped as
+an interpolation of 10 and 20.
+
+\textbf{No conclusion in this chapter depends on these runs.} The ablation that carries the argument
+is complete and already uses the corrected harness; the grids will sharpen the numbers in
+Tables~\ref{tab:peft-dacia-temporal} and~\ref{tab:peft-rabi} and put IA\textsuperscript{3} on the same
+footing, rather than change any direction.
+\end{pendingbox}

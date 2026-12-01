@@ -1,0 +1,292 @@
+% ============================================================================
+% CropSense AI — BibTeX References
+% Compiled for Remote Sensing Letter submission
+% ============================================================================
+
+% ──── Foundation Models ────────────────────────────────────────────────────
+
+@article{jakubik2023prithvi,
+  title     = {Foundation Models for Generalist Geospatial Artificial Intelligence},
+  author    = {Jakubik, Johannes and Roy, Sujit and Phillips, C.E. and others},
+  journal   = {arXiv preprint arXiv:2310.18660},
+  year      = {2023},
+  note      = {Prithvi-100M: IBM-NASA geospatial foundation model}
+}
+
+@article{xiong2024dofa,
+  title     = {{DOFA}: A Foundation Model for Earth Observation},
+  author    = {Xiong, Zhitong and Wang, Yi and Zhang, Fahong and Zhu, Xiao Xiang},
+  journal   = {arXiv preprint arXiv:2403.15356},
+  year      = {2024},
+  note      = {Dynamic One-For-All multi-sensor foundation model}
+}
+
+@inproceedings{fuller2024croma,
+  title     = {{CROMA}: Remote Sensing Representations with Contrastive Radar-Optical Masked Autoencoders},
+  author    = {Fuller, Anthony and Millard, Koreen and Green, James R.},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2024}
+}
+
+@article{reed2023scalemae,
+  title     = {{Scale-MAE}: A Scale-Aware Masked Autoencoder for Multiscale Geospatial Representation Learning},
+  author    = {Reed, Colorado J. and Gupta, Ritwik and Li, Shufan and others},
+  journal   = {arXiv preprint arXiv:2212.14532},
+  year      = {2023}
+}
+
+@article{cong2022satmae,
+  title     = {{SatMAE}: Pre-training Transformers for Temporal and Multi-Spectral Satellite Imagery},
+  author    = {Cong, Yezhen and Khanna, Samar and Meng, Chenlin and others},
+  journal   = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2022}
+}
+
+@article{mendieta2024gfm,
+  title     = {Towards Geospatial Foundation Models via Continual Pretraining},
+  author    = {Mendieta, Matias and Han, Boran and Shi, Xingjian and others},
+  journal   = {arXiv preprint arXiv:2302.04476},
+  year      = {2023},
+  note      = {AgriFM / GeoPlex agriculture-specific FM}
+}
+
+@article{li2024terramind,
+  title     = {{TerraMind}: Large-Scale Generative Multimodality for Earth Observation},
+  author    = {Li, Yu and others},
+  journal   = {arXiv preprint},
+  year      = {2024},
+  note      = {TerraMind multimodal geospatial FM}
+}
+
+@article{wang2024universat,
+  title     = {{UniverSat}: Universal Multi-Sensor Satellite Embeddings},
+  author    = {Wang, Yi and others},
+  journal   = {arXiv preprint},
+  year      = {2024},
+  note      = {UniverSat fused S1+S2 14-band FM}
+}
+
+% ──── PEFT Methods ─────────────────────────────────────────────────────────
+
+@inproceedings{hu2022lora,
+  title     = {{LoRA}: Low-Rank Adaptation of Large Language Models},
+  author    = {Hu, Edward J. and Shen, Yelong and Wallis, Phillip and others},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2022}
+}
+
+@article{liu2024dora,
+  title     = {{DoRA}: Weight-Decomposed Low-Rank Adaptation},
+  author    = {Liu, Shih-Yang and Wang, Chien-Yi and Yin, Hongxu and others},
+  journal   = {arXiv preprint arXiv:2402.09353},
+  year      = {2024}
+}
+
+@inproceedings{liu2022ia3,
+  title     = {Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning},
+  author    = {Liu, Haokun and Tam, Derek and Muqeeth, Mohammed and others},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2022},
+  note      = {IA3: Infused Adapter by Inhibiting and Amplifying Inner Activations}
+}
+
+@article{zhang2023adalora,
+  title     = {{AdaLoRA}: Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning},
+  author    = {Zhang, Qingru and Chen, Minshuo and Bukharin, Alexander and others},
+  journal   = {arXiv preprint arXiv:2303.10512},
+  year      = {2023}
+}
+
+@inproceedings{kirkpatrick2017ewc,
+  title     = {Overcoming catastrophic forgetting in neural networks},
+  author    = {Kirkpatrick, James and Pascanu, Razvan and Rabinowitz, Neil and others},
+  booktitle = {Proceedings of the National Academy of Sciences},
+  volume    = {114},
+  number    = {13},
+  pages     = {3521--3526},
+  year      = {2017},
+  note      = {Elastic Weight Consolidation (EWC) / Fisher Information regularization}
+}
+
+% ──── Domain Adaptation & OOD Detection ────────────────────────────────────
+
+@article{lipton2018bbse,
+  title     = {Detecting and Correcting for Label Shift with Black Box Predictors},
+  author    = {Lipton, Zachary and Wang, Yu-Xiang and Smola, Alexander},
+  journal   = {International Conference on Machine Learning (ICML)},
+  year      = {2018},
+  note      = {BBSE / MLLS label-shift correction}
+}
+
+@inproceedings{sensoy2018edl,
+  title     = {Evidential Deep Learning to Quantify Classification Uncertainty},
+  author    = {Sensoy, Murat and Kaplan, Lance and Kandemir, Melih},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2018},
+  note      = {Dirichlet-based evidential uncertainty}
+}
+
+@article{ma2023disc,
+  title     = {{DISC}: Domain-Informed Self-Supervised Pre-training for Remote Sensing Image Scene Classification},
+  author    = {Ma, Xiao and others},
+  journal   = {IEEE Transactions on Geoscience and Remote Sensing},
+  year      = {2023},
+  note      = {FiLM-based shift conditioning for domain adaptation}
+}
+
+@article{perez2018film,
+  title     = {{FiLM}: Visual Reasoning with a General Conditioning Layer},
+  author    = {Perez, Ethan and Strub, Florian and De Vries, Harm and Dumoulin, Vincent and Bengio, Aaron},
+  journal   = {AAAI Conference on Artificial Intelligence},
+  year      = {2018},
+  note      = {Feature-wise Linear Modulation}
+}
+
+@article{saito2021openmatch,
+  title     = {{OpenMatch}: Open-Set Semi-supervised Learning with Open-set Consistency Regularization},
+  author    = {Saito, Kuniaki and Kim, Donghyun and Saenko, Kate},
+  journal   = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2021},
+  note      = {SOCR: Soft Open-set Consistency Regularization}
+}
+
+@article{wang2023freematch,
+  title     = {{FreeMatch}: Self-adaptive Thresholding for Semi-supervised Learning},
+  author    = {Wang, Yidong and Chen, Hao and Heng, Qiang and others},
+  journal   = {International Conference on Learning Representations (ICLR)},
+  year      = {2023},
+  note      = {Self-Adaptive Thresholding (SAT)}
+}
+
+@article{kiryo2017nnpu,
+  title     = {Positive-Unlabeled Learning with Non-Negative Risk Estimator},
+  author    = {Kiryo, Ryuichi and Niu, Gang and du Plessis, Marthinus C. and Sugiyama, Masashi},
+  journal   = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2017},
+  note      = {Non-negative PU (nnPU) learning}
+}
+
+@article{cuturi2013sinkhorn,
+  title     = {Sinkhorn Distances: Lightspeed Computation of Optimal Transport},
+  author    = {Cuturi, Marco},
+  journal   = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2013},
+  note      = {Sinkhorn optimal transport}
+}
+
+@article{courty2017ot,
+  title     = {Optimal Transport for Domain Adaptation},
+  author    = {Courty, Nicolas and Flamary, R{\'e}mi and Tuia, Devis and Rakotomamonjy, Alain},
+  journal   = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume    = {39},
+  number    = {9},
+  pages     = {1853--1865},
+  year      = {2017}
+}
+
+% ──── Meta-Learning ────────────────────────────────────────────────────────
+
+@inproceedings{snell2017protonet,
+  title     = {Prototypical Networks for Few-Shot Learning},
+  author    = {Snell, Jake and Swersky, Kevin and Zemel, Richard},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2017}
+}
+
+% ──── Representation Analysis ──────────────────────────────────────────────
+
+@article{kornblith2019cka,
+  title     = {Similarity of Neural Network Representations Revisited},
+  author    = {Kornblith, Simon and Norouzi, Mohammad and Lee, Honglak and Hinton, Geoffrey},
+  journal   = {International Conference on Machine Learning (ICML)},
+  year      = {2019},
+  note      = {Centered Kernel Alignment (CKA)}
+}
+
+@inproceedings{raghu2017svcca,
+  title     = {{SVCCA}: Singular Vector Canonical Correlation Analysis for Deep Learning Dynamics and Interpretability},
+  author    = {Raghu, Maithra and Gilmer, Justin and Yosinski, Jason and Sohl-Dickstein, Jascha},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2017}
+}
+
+% ──── Datasets ─────────────────────────────────────────────────────────────
+
+@article{ai4agri2024dacia5,
+  title     = {{DACIA5}: A Dense Agricultural Crop Inventory for 5 Years in Romania},
+  author    = {{AI4AGRI Consortium}},
+  journal   = {AI4AGRI DACIA5 Dataset},
+  year      = {2024},
+  note      = {Sentinel-2 MSI patches, 32$\times$32 pixels, Brasov Romania, 2020--2024}
+}
+
+@article{drusch2012sentinel2,
+  title     = {Sentinel-2: {ESA}'s Optical High-Resolution Mission for {GMES} Operational Services},
+  author    = {Drusch, M. and Del Bello, U. and Carlier, S. and others},
+  journal   = {Remote Sensing of Environment},
+  volume    = {120},
+  pages     = {25--36},
+  year      = {2012}
+}
+
+% ──── General ML / Optimisation ────────────────────────────────────────────
+
+@article{loshchilov2019adamw,
+  title     = {Decoupled Weight Decay Regularization},
+  author    = {Loshchilov, Ilya and Hutter, Frank},
+  journal   = {International Conference on Learning Representations (ICLR)},
+  year      = {2019},
+  note      = {AdamW optimizer}
+}
+
+@article{akiba2019optuna,
+  title     = {Optuna: A Next-generation Hyperparameter Optimization Framework},
+  author    = {Akiba, Takuya and Sano, Shotaro and Yanase, Toshihiko and others},
+  journal   = {KDD},
+  year      = {2019}
+}
+
+@article{chen2016xgboost,
+  title     = {{XGBoost}: A Scalable Tree Boosting System},
+  author    = {Chen, Tianqi and Guestrin, Carlos},
+  journal   = {ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
+  year      = {2016}
+}
+
+@article{brown2022dynamicworld,
+  title     = {Dynamic World, Near Real-time Global 10 m Land Use Land Cover Mapping},
+  author    = {Brown, Christopher F. and Brumby, Steven P. and Guzder-Williams, Brookie and others},
+  journal   = {Scientific Data},
+  volume    = {9},
+  number    = {251},
+  year      = {2022}
+}
+
+% ──── AGROVOC / Ontology ───────────────────────────────────────────────────
+
+@article{caracciolo2013agrovoc,
+  title     = {{AGROVOC}: A Historical Review},
+  author    = {Caracciolo, Caterina and Stellato, Armando and Morshed, Ahsan and others},
+  journal   = {Journal of Agricultural \& Food Information},
+  volume    = {14},
+  number    = {2},
+  pages     = {137--156},
+  year      = {2013},
+  note      = {FAO multilingual agricultural vocabulary}
+}
+
+% ──── Semi-supervised Learning ─────────────────────────────────────────────
+
+@article{sohn2020fixmatch,
+  title     = {{FixMatch}: Simplifying Semi-Supervised Learning with Consistency and Confidence},
+  author    = {Sohn, Kihyuk and Berthelot, David and Carlini, Nicholas and others},
+  journal   = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2020}
+}
+
+@article{zhang2021flexmatch,
+  title     = {{FlexMatch}: Boosting Semi-Supervised Learning with Curriculum Pseudo Labeling},
+  author    = {Zhang, Bowen and Wang, Yidong and Hou, Wenxin and others},
+  journal   = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2021}
+}

@@ -1,0 +1,38 @@
+{
+  "run_id": "20260702_172547",
+  "split": "train",
+  "max_samples": 100,
+  "models": [
+    "prithvi",
+    "dofa"
+  ],
+  "elapsed_s": 0.57,
+  "cka_matrix": {
+    "prithvi": {
+      "prithvi": 1.0,
+      "dofa": 0.358097
+    },
+    "dofa": {
+      "prithvi": 0.358097,
+      "dofa": 1.0
+    }
+  },
+  "svcca_matrix": {
+    "prithvi": {
+      "prithvi": 1.0,
+      "dofa": 0.852233
+    },
+    "dofa": {
+      "prithvi": 0.852233,
+      "dofa": 1.0
+    }
+  },
+  "fusion_recommendations": {
+    "prithvi vs dofa": {
+      "cka": 0.3581,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "prithvi_acc": 0.0,
+      "dofa_acc": 0.0
+    }
+  }
+}

@@ -1,0 +1,437 @@
+{
+  "run_id": "20260709_210646",
+  "split": "train",
+  "max_samples": 2000,
+  "models": [
+    "prithvi",
+    "dofa",
+    "croma",
+    "agrifm",
+    "terramind",
+    "terrafm",
+    "gse",
+    "tessera",
+    "universat"
+  ],
+  "elapsed_s": 28.12,
+  "cka_matrix": {
+    "prithvi": {
+      "prithvi": 1.0,
+      "dofa": 0.372657,
+      "croma": 0.673896,
+      "agrifm": 0.258117,
+      "terramind": 0.248822,
+      "terrafm": 0.095821,
+      "gse": 0.086485,
+      "tessera": 0.143872,
+      "universat": 0.4006
+    },
+    "dofa": {
+      "prithvi": 0.372657,
+      "dofa": 1.0,
+      "croma": 0.313833,
+      "agrifm": 0.029472,
+      "terramind": 0.179954,
+      "terrafm": 0.061458,
+      "gse": 0.069647,
+      "tessera": 0.111417,
+      "universat": 0.392729
+    },
+    "croma": {
+      "prithvi": 0.673896,
+      "dofa": 0.313833,
+      "croma": 1.0,
+      "agrifm": 0.545243,
+      "terramind": 0.15392,
+      "terrafm": 0.112682,
+      "gse": 0.08577,
+      "tessera": 0.148066,
+      "universat": 0.489845
+    },
+    "agrifm": {
+      "prithvi": 0.258117,
+      "dofa": 0.029472,
+      "croma": 0.545243,
+      "agrifm": 1.0,
+      "terramind": 0.021442,
+      "terrafm": 0.019857,
+      "gse": 0.020446,
+      "tessera": 0.047835,
+      "universat": 0.314429
+    },
+    "terramind": {
+      "prithvi": 0.248822,
+      "dofa": 0.179954,
+      "croma": 0.15392,
+      "agrifm": 0.021442,
+      "terramind": 1.0,
+      "terrafm": 0.014756,
+      "gse": 0.042088,
+      "tessera": 0.053905,
+      "universat": 0.141779
+    },
+    "terrafm": {
+      "prithvi": 0.095821,
+      "dofa": 0.061458,
+      "croma": 0.112682,
+      "agrifm": 0.019857,
+      "terramind": 0.014756,
+      "terrafm": 1.0,
+      "gse": 0.020828,
+      "tessera": 0.038402,
+      "universat": 0.090022
+    },
+    "gse": {
+      "prithvi": 0.086485,
+      "dofa": 0.069647,
+      "croma": 0.08577,
+      "agrifm": 0.020446,
+      "terramind": 0.042088,
+      "terrafm": 0.020828,
+      "gse": 1.0,
+      "tessera": 0.514759,
+      "universat": 0.051363
+    },
+    "tessera": {
+      "prithvi": 0.143872,
+      "dofa": 0.111417,
+      "croma": 0.148066,
+      "agrifm": 0.047835,
+      "terramind": 0.053905,
+      "terrafm": 0.038402,
+      "gse": 0.514759,
+      "tessera": 1.0,
+      "universat": 0.093326
+    },
+    "universat": {
+      "prithvi": 0.4006,
+      "dofa": 0.392729,
+      "croma": 0.489845,
+      "agrifm": 0.314429,
+      "terramind": 0.141779,
+      "terrafm": 0.090022,
+      "gse": 0.051363,
+      "tessera": 0.093326,
+      "universat": 1.0
+    }
+  },
+  "svcca_matrix": {
+    "prithvi": {
+      "prithvi": 1.0,
+      "dofa": 0.02331,
+      "croma": 0.022028,
+      "agrifm": 0.057383,
+      "terramind": 0.025636,
+      "terrafm": 0.019586,
+      "gse": 0.01092,
+      "tessera": 0.013144,
+      "universat": 0.019769
+    },
+    "dofa": {
+      "prithvi": 0.02331,
+      "dofa": 1.0,
+      "croma": 0.666752,
+      "agrifm": 0.701894,
+      "terramind": 0.694333,
+      "terrafm": 0.350742,
+      "gse": 0.600743,
+      "tessera": 0.582222,
+      "universat": 0.804075
+    },
+    "croma": {
+      "prithvi": 0.022028,
+      "dofa": 0.666752,
+      "croma": 1.0,
+      "agrifm": 0.727906,
+      "terramind": 0.494761,
+      "terrafm": 0.442009,
+      "gse": 0.475134,
+      "tessera": 0.442852,
+      "universat": 0.681823
+    },
+    "agrifm": {
+      "prithvi": 0.057383,
+      "dofa": 0.701894,
+      "croma": 0.727906,
+      "agrifm": 1.0,
+      "terramind": 0.580794,
+      "terrafm": 0.519808,
+      "gse": 0.369229,
+      "tessera": 0.427814,
+      "universat": 0.721742
+    },
+    "terramind": {
+      "prithvi": 0.025636,
+      "dofa": 0.694333,
+      "croma": 0.494761,
+      "agrifm": 0.580794,
+      "terramind": 1.0,
+      "terrafm": 0.497057,
+      "gse": 0.254438,
+      "tessera": 0.309496,
+      "universat": 0.506734
+    },
+    "terrafm": {
+      "prithvi": 0.019586,
+      "dofa": 0.350742,
+      "croma": 0.442009,
+      "agrifm": 0.519808,
+      "terramind": 0.497057,
+      "terrafm": 1.0,
+      "gse": 0.423537,
+      "tessera": 0.415058,
+      "universat": 0.584293
+    },
+    "gse": {
+      "prithvi": 0.01092,
+      "dofa": 0.600743,
+      "croma": 0.475134,
+      "agrifm": 0.369229,
+      "terramind": 0.254438,
+      "terrafm": 0.423537,
+      "gse": 1.0,
+      "tessera": 0.822435,
+      "universat": 0.276415
+    },
+    "tessera": {
+      "prithvi": 0.013144,
+      "dofa": 0.582222,
+      "croma": 0.442852,
+      "agrifm": 0.427814,
+      "terramind": 0.309496,
+      "terrafm": 0.415058,
+      "gse": 0.822435,
+      "tessera": 1.0,
+      "universat": 0.370806
+    },
+    "universat": {
+      "prithvi": 0.019769,
+      "dofa": 0.804075,
+      "croma": 0.681823,
+      "agrifm": 0.721742,
+      "terramind": 0.506734,
+      "terrafm": 0.584293,
+      "gse": 0.276415,
+      "tessera": 0.370806,
+      "universat": 1.0
+    }
+  },
+  "fusion_recommendations": {
+    "prithvi vs dofa": {
+      "cka": 0.3727,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "prithvi_acc": 0.0,
+      "dofa_acc": 0.0
+    },
+    "prithvi vs croma": {
+      "cka": 0.6739,
+      "recommendation": "EARLY FUSION or Mixture-of-Experts (complementary but correlated)",
+      "prithvi_acc": 0.0,
+      "croma_acc": 0.0
+    },
+    "prithvi vs agrifm": {
+      "cka": 0.2581,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "prithvi_acc": 0.0,
+      "agrifm_acc": 0.0
+    },
+    "prithvi vs terramind": {
+      "cka": 0.2488,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "prithvi_acc": 0.0,
+      "terramind_acc": 0.0
+    },
+    "prithvi vs terrafm": {
+      "cka": 0.0958,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "prithvi_acc": 0.0,
+      "terrafm_acc": 0.0
+    },
+    "prithvi vs gse": {
+      "cka": 0.0865,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "prithvi_acc": 0.0,
+      "gse_acc": 0.0
+    },
+    "prithvi vs tessera": {
+      "cka": 0.1439,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "prithvi_acc": 0.0,
+      "tessera_acc": 0.0
+    },
+    "prithvi vs universat": {
+      "cka": 0.4006,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "prithvi_acc": 0.0,
+      "universat_acc": 0.0
+    },
+    "dofa vs croma": {
+      "cka": 0.3138,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "dofa_acc": 0.0,
+      "croma_acc": 0.0
+    },
+    "dofa vs agrifm": {
+      "cka": 0.0295,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "dofa_acc": 0.0,
+      "agrifm_acc": 0.0
+    },
+    "dofa vs terramind": {
+      "cka": 0.18,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "dofa_acc": 0.0,
+      "terramind_acc": 0.0
+    },
+    "dofa vs terrafm": {
+      "cka": 0.0615,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "dofa_acc": 0.0,
+      "terrafm_acc": 0.0
+    },
+    "dofa vs gse": {
+      "cka": 0.0696,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "dofa_acc": 0.0,
+      "gse_acc": 0.0
+    },
+    "dofa vs tessera": {
+      "cka": 0.1114,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "dofa_acc": 0.0,
+      "tessera_acc": 0.0
+    },
+    "dofa vs universat": {
+      "cka": 0.3927,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "dofa_acc": 0.0,
+      "universat_acc": 0.0
+    },
+    "croma vs agrifm": {
+      "cka": 0.5452,
+      "recommendation": "EARLY FUSION or Mixture-of-Experts (complementary but correlated)",
+      "croma_acc": 0.0,
+      "agrifm_acc": 0.0
+    },
+    "croma vs terramind": {
+      "cka": 0.1539,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "croma_acc": 0.0,
+      "terramind_acc": 0.0
+    },
+    "croma vs terrafm": {
+      "cka": 0.1127,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "croma_acc": 0.0,
+      "terrafm_acc": 0.0
+    },
+    "croma vs gse": {
+      "cka": 0.0858,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "croma_acc": 0.0,
+      "gse_acc": 0.0
+    },
+    "croma vs tessera": {
+      "cka": 0.1481,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "croma_acc": 0.0,
+      "tessera_acc": 0.0
+    },
+    "croma vs universat": {
+      "cka": 0.4898,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "croma_acc": 0.0,
+      "universat_acc": 0.0
+    },
+    "agrifm vs terramind": {
+      "cka": 0.0214,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "agrifm_acc": 0.0,
+      "terramind_acc": 0.0
+    },
+    "agrifm vs terrafm": {
+      "cka": 0.0199,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "agrifm_acc": 0.0,
+      "terrafm_acc": 0.0
+    },
+    "agrifm vs gse": {
+      "cka": 0.0204,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "agrifm_acc": 0.0,
+      "gse_acc": 0.0
+    },
+    "agrifm vs tessera": {
+      "cka": 0.0478,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "agrifm_acc": 0.0,
+      "tessera_acc": 0.0
+    },
+    "agrifm vs universat": {
+      "cka": 0.3144,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "agrifm_acc": 0.0,
+      "universat_acc": 0.0
+    },
+    "terramind vs terrafm": {
+      "cka": 0.0148,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "terramind_acc": 0.0,
+      "terrafm_acc": 0.0
+    },
+    "terramind vs gse": {
+      "cka": 0.0421,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "terramind_acc": 0.0,
+      "gse_acc": 0.0
+    },
+    "terramind vs tessera": {
+      "cka": 0.0539,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "terramind_acc": 0.0,
+      "tessera_acc": 0.0
+    },
+    "terramind vs universat": {
+      "cka": 0.1418,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "terramind_acc": 0.0,
+      "universat_acc": 0.0
+    },
+    "terrafm vs gse": {
+      "cka": 0.0208,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "terrafm_acc": 0.0,
+      "gse_acc": 0.0
+    },
+    "terrafm vs tessera": {
+      "cka": 0.0384,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "terrafm_acc": 0.0,
+      "tessera_acc": 0.0
+    },
+    "terrafm vs universat": {
+      "cka": 0.09,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "terrafm_acc": 0.0,
+      "universat_acc": 0.0
+    },
+    "gse vs tessera": {
+      "cka": 0.5148,
+      "recommendation": "EARLY FUSION or Mixture-of-Experts (complementary but correlated)",
+      "gse_acc": 0.0,
+      "tessera_acc": 0.0
+    },
+    "gse vs universat": {
+      "cka": 0.0514,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "gse_acc": 0.0,
+      "universat_acc": 0.0
+    },
+    "tessera vs universat": {
+      "cka": 0.0933,
+      "recommendation": "STRONG FUSION candidate (each model carries unique signal)",
+      "tessera_acc": 0.0,
+      "universat_acc": 0.0
+    }
+  }
+}

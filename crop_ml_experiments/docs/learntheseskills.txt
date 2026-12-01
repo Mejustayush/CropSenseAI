@@ -1,0 +1,433 @@
+Skills, Tools, Languages, and Libraries I Must Learn to Fully Understand and Work on This Project
+==================================================================================================
+
+This file is a complete roadmap. If I learn everything listed here, I will be able to understand
+every single line of code in this project, explain it to anyone, and write my own scripts
+from scratch without needing AI assistance.
+
+I have organized this into levels. Level 1 is the foundation. I cannot skip to Level 3 without
+understanding Level 1 and Level 2 first.
+
+
+==================================================================================================
+LEVEL 1: PYTHON FOUNDATIONS (I Already Know Python, But These Are Must-Know for ML)
+==================================================================================================
+
+1. NumPy (numpy)
+   What it is: The core library for all numerical computing in Python.
+   Why I need it: Every single script in this project uses numpy arrays (np.ndarray) to store
+   embeddings, labels, stats, and results. I cannot understand this project without knowing numpy.
+   What to learn:
+     - np.array, np.zeros, np.ones, np.stack, np.concatenate
+     - Array indexing: arr[mask], arr[:, 0], arr[0:10]
+     - Boolean masking: np.isin(), np.where(), arr[arr > 0]
+     - Shape manipulation: arr.reshape(), arr.flatten(), arr.shape
+     - Math: np.mean, np.std, np.clip, np.unique, np.argsort
+     - Saving and loading: np.save(), np.load()
+     - Random: np.random.default_rng(), np.random.seed()
+   Where it is used: Every single .py file in this project
+
+2. Pandas (pandas)
+   What it is: A library for reading and manipulating tabular data (like Excel spreadsheets).
+   Why I need it: We read CSV files (train.csv, test.csv) that contain patch filenames and their
+   crop labels. Pandas reads these CSVs and helps us map filenames to labels.
+   What to learn:
+     - pd.read_csv() to read a CSV file
+     - df.iterrows() to loop over rows
+     - df["column_name"] to access a column
+     - pd.DataFrame() to create tables from dictionaries
+     - df.to_csv() to save results
+   Where it is used: 01_generate_embeddings_v5.py, 01b_extract_patch_stats.py, 02_run_baselines_v4.py
+
+3. Pathlib (from pathlib import Path)
+   What it is: A modern way to handle file paths in Python.
+   Why I need it: Every script uses pathlib to construct file paths for loading data and saving results.
+   What to learn:
+     - Path(__file__).parent to get the directory of the current script
+     - path / "subfolder" / "file.npy" to join paths
+     - path.exists() to check if a file exists
+     - path.mkdir(parents=True, exist_ok=True) to create directories
+   Where it is used: Every single .py file
+
+4. argparse
+   What it is: A library for parsing command-line arguments.
+   Why I need it: Almost every script accepts command-line flags like --models prithvi --n-runs 3
+   What to learn:
+     - parser = argparse.ArgumentParser()
+     - parser.add_argument("--models", nargs="+", type=str)
+     - parser.add_argument("--tune", action="store_true")
+     - args = parser.parse_args()
+   Where it is used: 01_generate_embeddings_v5.py, 02_run_baselines_v4.py, 10_disc_domain_adapt_cv.py, etc.
+
+5. logging
+   What it is: Python's built-in logging system (better than print statements).
+   Why I need it: Every script uses the logging module to write timestamped messages to both
+   the console and a log file simultaneously.
+   What to learn:
+     - logging.basicConfig() to set up logging
+     - log = logging.getLogger(__name__)
+     - log.info(), log.warning(), log.error()
+     - logging.FileHandler() to write logs to a file
+     - logging.StreamHandler() to print to console
+     - logging.Formatter() to add timestamps
+   Where it is used: Every single .py file
+
+6. json
+   What it is: A way to save and load structured data (dictionaries and lists) as text files.
+   Why I need it: All experiment results (accuracy, F1 scores, hyperparameters) are saved as .json files.
+   What to learn:
+     - json.dump(data, file, indent=2) to save
+     - json.load(file) to load
+   Where it is used: Every experiment script saves results as JSON
+
+7. glob (from glob import glob)
+   What it is: A way to find all files matching a pattern (like all .tif files in a folder).
+   Why I need it: The embedding script uses glob to find all satellite image patches.
+   What to learn:
+     - glob("path/to/folder/*.tif") returns a list of all .tif files
+   Where it is used: 01_generate_embeddings_v5.py, 01b_extract_patch_stats.py
+
+8. importlib (Dynamic Module Loading)
+   What it is: A way to import Python files that have numbers in their names (like 12_fisher_lora.py).
+   Why I need it: Normal python import does not work for files starting with numbers.
+   What to learn:
+     - importlib.util.spec_from_file_location()
+     - importlib.util.module_from_spec()
+     - spec.loader.exec_module()
+   Where it is used: 10_disc_domain_adapt_cv.py, 13_fisher_lora_grid_cv.py, 15_ia3_cv.py, etc.
+
+
+==================================================================================================
+LEVEL 2: MACHINE LEARNING FUNDAMENTALS (Scikit-Learn)
+==================================================================================================
+
+9. Scikit-Learn (sklearn)
+   What it is: The most important machine learning library in Python. It has pre-built classifiers,
+   data splitting tools, scaling tools, and evaluation metrics.
+   Why I need it: We use it for baseline classifiers, data preprocessing, and evaluation.
+   What to learn:
+
+   a) Data Splitting:
+     - train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
+       Splits data into train/test sets. stratify ensures proportional class distribution.
+     - GroupKFold(n_splits=5) for spatial cross-validation (groups patches by location)
+     - StratifiedShuffleSplit for maintaining class balance in K-Fold
+
+   b) Data Preprocessing:
+     - StandardScaler() to normalize data (mean=0, std=1)
+       scaler.fit_transform(X_train) to learn and apply normalization on training data
+       scaler.transform(X_test) to apply the SAME normalization on test data (no fit on test!)
+
+   c) Classifiers:
+     - LogisticRegression (linear classifier)
+     - KNeighborsClassifier (K-Nearest Neighbors)
+     - RandomizedSearchCV for hyperparameter tuning
+
+   d) Evaluation Metrics (MOST IMPORTANT TO UNDERSTAND):
+     - accuracy_score(y_true, y_pred): percentage of correct predictions
+     - f1_score(y_true, y_pred, average="macro"): balanced accuracy across all classes
+     - cohen_kappa_score(y_true, y_pred): how much better than random guessing
+     - classification_report(): per-class precision, recall, F1
+     - confusion_matrix(): matrix showing where the model gets confused
+
+   Where it is used: 02_run_baselines_v4.py, all CV scripts (10, 13, 14, 15, 16, 17)
+
+10. XGBoost (xgboost)
+    What it is: A very powerful gradient boosting classifier (tree-based, not neural network).
+    Why I need it: It is one of our baseline classifiers.
+    What to learn:
+      - XGBClassifier() to create the model
+      - model.fit(X_train, y_train) to train
+      - model.predict(X_test) to predict
+      - Key hyperparameters: max_depth, learning_rate, n_estimators, subsample
+    Where it is used: 02_run_baselines_v4.py
+
+
+==================================================================================================
+LEVEL 3: DEEP LEARNING (PyTorch)
+==================================================================================================
+
+11. PyTorch (torch)
+    What it is: The core deep learning framework. This is where ALL neural networks are built.
+    Why I need it: Every advanced script (DISC, LoRA, DoRA, ProtoNet, etc.) is written in PyTorch.
+    What to learn:
+
+    a) Tensors (The GPU-Accelerated Arrays):
+      - torch.tensor() to create a tensor
+      - tensor.to(device) to move data to GPU
+      - tensor.cpu().numpy() to bring data back from GPU to numpy
+      - torch.float32, torch.long for data types
+      - torch.cat() to concatenate tensors
+      - torch.chunk() to split a tensor in half
+
+    b) Neural Network Building (torch.nn):
+      - nn.Module: the base class for ALL neural networks in PyTorch
+      - nn.Linear(in_features, out_features): a fully connected layer
+      - nn.LayerNorm: normalizes activations (better than BatchNorm for our use case)
+      - nn.Dropout(p): randomly zeroes neurons during training to prevent overfitting
+      - nn.Sequential(): chains multiple layers together
+      - nn.GELU(): activation function (smooth version of ReLU)
+      - nn.CrossEntropyLoss(): the loss function for classification problems
+      - self.forward(): the method that defines how data flows through the network
+
+    c) Training Loop:
+      - model.train(): sets model to training mode
+      - model.eval(): sets model to evaluation mode
+      - torch.no_grad(): disables gradient computation (for evaluation)
+      - optimizer.zero_grad(): clears old gradients
+      - loss.backward(): computes gradients via backpropagation
+      - optimizer.step(): updates the weights using the gradients
+      - model.state_dict(): gets all the learned weights as a dictionary
+      - model.load_state_dict(state): loads saved weights back into the model
+
+    d) Data Loading:
+      - TensorDataset(X_tensor, y_tensor): wraps tensors into a dataset
+      - DataLoader(dataset, batch_size=128, shuffle=True): feeds batches to the training loop
+
+    e) Optimizers:
+      - torch.optim.AdamW: the best general-purpose optimizer (Adam + weight decay)
+      - Parameter groups: different learning rates for different parts of the network
+
+    f) Learning Rate Schedulers:
+      - CosineAnnealingLR: slowly decreases the learning rate like a cosine wave
+
+    g) Model Saving and Loading:
+      - torch.save(model.state_dict(), "model.pt"): save weights to a file
+      - model.load_state_dict(torch.load("model.pt")): load weights from a file
+
+    Where it is used: Every script except 01b and pure sklearn baselines
+
+
+==================================================================================================
+LEVEL 4: GEOSPATIAL AND REMOTE SENSING
+==================================================================================================
+
+12. Rasterio (rasterio)
+    What it is: A library for reading satellite imagery files (.tif / GeoTIFF format).
+    Why I need it: All our satellite data is stored as .tif files with multiple spectral bands.
+    What to learn:
+      - rasterio.open(path) to open a .tif file
+      - src.read() to read all bands as a numpy array (shape: bands, height, width)
+      - src.crs to get the coordinate reference system
+      - src.bounds to get the geographic bounding box
+      - transform_bounds() to convert between coordinate systems (e.g., local to lat/lon)
+    Where it is used: 01_generate_embeddings_v5.py, 01b_extract_patch_stats.py
+
+13. GeoPandas (geopandas)
+    What it is: Pandas but for geographic data (shapefiles with polygons and points).
+    Why I need it: We load shapefiles (.shp) containing crop field boundaries and labels.
+    What to learn:
+      - gpd.read_file("shapefile.shp") to load a shapefile
+      - gdf.geometry for the polygon shapes
+      - gdf["column"] for attributes like crop type
+    Where it is used: 01_gee_shapefile_extraction.py
+
+14. Google Earth Engine (earthengine-api)
+    What it is: Google's cloud platform for accessing satellite imagery worldwide.
+    Why I need it: Some foundation models (AlphaEarth/GSE, Tessera) fetch precomputed embeddings
+    directly from Google's servers using GEE.
+    What to learn:
+      - ee.Initialize() to authenticate
+      - TemporalSpec.year() vs TemporalSpec.range() for different models
+      - PointBuffer(lon, lat, buffer_m) to define a geographic area
+    Where it is used: 01_gee_shapefile_extraction.py, cloud model paths in 01_generate_embeddings_v5.py
+
+
+==================================================================================================
+LEVEL 5: DOMAIN ADAPTATION AND PEFT TECHNIQUES
+==================================================================================================
+
+15. LoRA (Low-Rank Adaptation)
+    What it is: A technique to adapt a large pretrained model by only training tiny "adapter" matrices.
+    Why I need it: LoRA is the core of our Fisher-LoRA, AdaLoRA, DoRA, and IA3 scripts.
+    What to learn:
+      - Instead of updating W directly, we learn W_new = W_base + A @ B
+      - A is (input_dim, rank) and B is (rank, output_dim), where rank is very small (4 or 8)
+      - W_base is FROZEN, only A and B are trained
+      - This means we only train (input_dim * rank + rank * output_dim) parameters instead of (input_dim * output_dim)
+    Where it is used: 12_fisher_lora.py, 13_fisher_lora_grid_cv.py
+
+16. DoRA (Weight-Decomposed Low-Rank Adaptation)
+    What it is: An improvement over LoRA that separates the magnitude and direction of weights.
+    Why I need it: Script 17_dora_cv.py implements this.
+    What to learn:
+      - W = m * (W_base + delta_W) / norm(W_base + delta_W)
+      - m is a learned magnitude vector
+      - delta_W = A @ B is the standard LoRA delta
+      - This gives finer control over the decision boundary
+    Where it is used: 17_dora_cv.py, 17_fisher_dora_optuna_cv.py
+
+17. IA3 (Infused Adapter by Inhibiting and Amplifying Inner Activations)
+    What it is: An even lighter adapter that only learns a per-feature scaling vector.
+    Why I need it: Script 15_ia3_cv.py implements this.
+    What to learn:
+      - Instead of adding A @ B, we just multiply by a learned vector: x * scale_vector
+      - Extremely few parameters (just one vector per layer)
+    Where it is used: 15_ia3_cv.py
+
+18. AdaLoRA (Adaptive LoRA)
+    What it is: LoRA but the rank is automatically adjusted per layer using SVD decomposition.
+    Why I need it: Script 16_adalora_cv.py implements this.
+    What to learn:
+      - SVD (Singular Value Decomposition): W = U * S * V_T
+      - AdaLoRA prunes small singular values to automatically determine the best rank per layer
+    Where it is used: 16_adalora_cv.py
+
+19. DISC (Domain Shift Compensation)
+    What it is: A model that uses patch statistics to fix weather and crop distribution shifts.
+    Why I need it: Script 10_disc_domain_adapt_cv.py implements this.
+    What to learn:
+      - FiLM modulation: (embedding * gamma) + beta
+      - Shift Encoder, Covariate Branch, Label Branch
+      - See myunderstandig.txt for full explanation
+    Where it is used: 10_disc_domain_adapt_cv.py
+
+20. Fisher Information Matrix (EWC - Elastic Weight Consolidation)
+    What it is: A mathematical technique to protect important weights from being overwritten.
+    Why I need it: Used in Fisher-LoRA and Continual Learning (DER++/EWC).
+    What to learn:
+      - F_i = E[(d/dtheta_i * log p(y|x))^2] (the diagonal of the Fisher Information Matrix)
+      - Loss = CE_loss + (lambda/2) * sum(F_i * (theta_i - theta_star_i)^2)
+      - This penalizes the model for changing weights that were important for the old task
+    Where it is used: 12_fisher_lora.py, 04_run_continual.py
+
+21. ProtoNet (Prototypical Networks for Few-Shot Learning)
+    What it is: A meta-learning approach where each class is represented by a "prototype"
+    (the average embedding of all support examples for that class).
+    Why I need it: Script 03_run_protonet.py and 14_protonet_cv.py implement this.
+    What to learn:
+      - Episodic training: sample N classes, K examples per class (called "support set")
+      - Compute prototype = mean of support embeddings per class
+      - Classify query by finding the nearest prototype (Euclidean distance)
+      - N-way K-shot: N classes, K support examples
+    Where it is used: 03_run_protonet.py, 14_protonet_cv.py
+
+22. Continual Learning (DER++ and EWC)
+    What it is: Training on new tasks without forgetting old ones (Catastrophic Forgetting problem).
+    Why I need it: Script 04_run_continual.py implements this.
+    What to learn:
+      - Naive Fine-Tuning: just train on new data (forgets everything)
+      - EWC: uses Fisher Information to protect important weights
+      - DER++: stores a replay buffer of old data and replays it during new training
+      - BWT (Backward Transfer): the metric that measures how much the model forgot
+    Where it is used: 04_run_continual.py
+
+
+==================================================================================================
+LEVEL 6: HYPERPARAMETER OPTIMIZATION AND VISUALIZATION
+==================================================================================================
+
+23. Optuna
+    What it is: An automatic hyperparameter tuning library.
+    Why I need it: Many scripts use Optuna to find the best learning rate, weight decay, etc.
+    What to learn:
+      - optuna.create_study(direction="maximize") for maximizing F1
+      - study.optimize(objective, n_trials=10) to run the search
+      - trial.suggest_float("lr", 1e-4, 1e-2, log=True) to suggest a value
+      - study.best_params, study.best_value to get results
+    Where it is used: 10_disc_domain_adapt_cv.py, 17_fisher_dora_optuna_cv.py
+
+24. Matplotlib (matplotlib.pyplot)
+    What it is: The standard plotting library in Python.
+    Why I need it: Every script generates plots (confusion matrices, training curves, bar charts).
+    What to learn:
+      - plt.figure(figsize=(10, 8)) to create a figure
+      - plt.plot(), plt.bar() for charts
+      - plt.savefig("plot.png") to save
+      - plt.close() to free memory
+      - matplotlib.use("Agg") for headless servers (no display)
+    Where it is used: Every experiment script
+
+25. Seaborn (seaborn / sns)
+    What it is: A beautiful plotting library built on top of matplotlib.
+    Why I need it: Used for confusion matrix heatmaps and styled bar charts.
+    What to learn:
+      - sns.heatmap(confusion_matrix, annot=True) for confusion matrices
+    Where it is used: 02_run_baselines_v4.py, CV scripts
+
+26. tqdm
+    What it is: A library that shows a progress bar in the terminal.
+    Why I need it: When loading thousands of .tif patches, tqdm shows how many are done.
+    What to learn:
+      - for item in tqdm(items, desc="Loading"): shows a progress bar
+    Where it is used: 01_generate_embeddings_v5.py, 01b_extract_patch_stats.py
+
+
+==================================================================================================
+LEVEL 7: REMOTE SENSING FOUNDATION MODELS
+==================================================================================================
+
+27. rs-embed Library
+    What it is: A Python library that gives one-line access to multiple Remote Sensing Foundation
+    Models (Prithvi, DOFA, CROMA, ScaleMAE, SatMAE, AgriFM, TerraMind, TerraFM, OlmoEarth).
+    Why I need it: This is how we extract 768-dim embeddings from satellite patches.
+    What to learn:
+      - get_embedder_cls(model_id) to get a model class
+      - embedder.get_embedding(spatial=..., temporal=..., output=..., device="cuda")
+      - OutputSpec.pooled() vs OutputSpec.grid()
+      - Different models need different band configurations (see config_v4.py MODELS_CONFIG)
+
+28. Foundation Model Concepts I Must Understand:
+    - Vision Transformer (ViT): The architecture behind Prithvi, DOFA, CROMA etc.
+    - Masked Autoencoder (MAE): The pretraining method (mask part of image, predict the rest)
+    - Frozen Feature Extraction: We do NOT train the foundation model. We only use its output.
+    - Embedding: A fixed-size numerical summary of an image (e.g., 768 numbers)
+    - Sentinel-1 vs Sentinel-2: S1 = SAR radar (sees through clouds), S2 = optical multispectral
+    - Bands: Different wavelengths of light (Blue, Green, Red, NIR, SWIR, etc.)
+    - Reflectance: How much light bounces back from the ground (stored as DN values in .tif files)
+
+29. Coordinate Reference Systems (CRS)
+    What it is: Different ways to represent locations on Earth (latitude/longitude vs meters).
+    Why I need it: The satellite patches use a projected CRS, but GEE uses EPSG:4326 (lat/lon).
+    What to learn:
+      - EPSG:4326 = WGS84 (latitude, longitude in degrees)
+      - EPSG:6933 = equal-area projection (for measuring area in square meters)
+      - pyproj and rasterio.warp.transform_bounds() for converting between CRS
+
+
+==================================================================================================
+LEVEL 8: GIT AND VERSION CONTROL
+==================================================================================================
+
+30. Git
+    What it is: A version control system that tracks all changes to code.
+    Why I need it: I push code to GitHub and pull updates from sric-origin.
+    What to learn:
+      - git add . to stage all changes
+      - git commit -m "message" to save a snapshot
+      - git push origin main to upload to GitHub
+      - git pull sric-origin main to download updates from the sric repo
+      - git remote -v to see all configured remotes
+      - git branch --set-upstream-to=sric-origin/main main to change default pull target
+      - git log -n 5 to see the last 5 commits
+      - git diff to see what changed
+      - git stash to temporarily save uncommitted changes
+
+
+==================================================================================================
+RECOMMENDED LEARNING ORDER
+==================================================================================================
+
+Week 1: NumPy, Pandas, Pathlib, argparse, logging, json, glob (Level 1)
+Week 2: Scikit-Learn (train_test_split, StandardScaler, metrics) (Level 2)
+Week 3: PyTorch basics (nn.Module, training loop, tensors, DataLoader) (Level 3)
+Week 4: Rasterio, understanding .tif files, CRS basics (Level 4)
+Week 5: LoRA concept, FiLM modulation, Fisher Information (Level 5)
+Week 6: Optuna, matplotlib, seaborn (Level 6)
+Week 7: rs-embed, Foundation Model concepts, ViT (Level 7)
+Week 8: Git workflow (Level 8)
+
+
+==================================================================================================
+FREE RESOURCES TO LEARN
+==================================================================================================
+
+NumPy: https://numpy.org/doc/stable/user/quickstart.html
+Pandas: https://pandas.pydata.org/docs/getting_started/intro_tutorials/
+PyTorch: https://pytorch.org/tutorials/beginner/basics/intro.html (Official PyTorch Tutorial)
+Scikit-Learn: https://scikit-learn.org/stable/getting_started.html
+Rasterio: https://rasterio.readthedocs.io/en/stable/quickstart.html
+Optuna: https://optuna.readthedocs.io/en/stable/tutorial/
+Git: https://learngitbranching.js.org/ (Interactive visual tutorial)
+LoRA Paper: https://arxiv.org/abs/2106.09685 (Read the abstract and introduction)
+DoRA Paper: https://arxiv.org/abs/2402.09353

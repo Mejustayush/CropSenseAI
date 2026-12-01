@@ -1,0 +1,223 @@
+Subject: AGU26 abstract - fusion results are in, but not what we expected. Need your decision by 4 Aug.
+
+
+Respected Ma'am,
+
+I have finished running the ensemble/fusion experiments on the amgpus server. The
+results are complete and reliable, but they are not what we expected. I want to
+explain what happened before I submit anything, and ask which direction you would
+prefer for the AGU abstract. The deadline is 5 August.
+
+
+-------------------------------------------------------------------------------
+1. WHAT I RAN
+-------------------------------------------------------------------------------
+
+All three parts of our plan, on DACIA5 (Sentinel-2, Romania, 2020-2024, 6,454
+patches, 8 crop classes), using the NAS embeddings. Two protocols: 5-fold spatial
+GroupKFold and leave-one-year-out temporal CV.
+
+
+-------------------------------------------------------------------------------
+2. PART 1 - INDIVIDUAL RESULTS (worked)
+-------------------------------------------------------------------------------
+
+   Model        Spatial    Temporal    Drop
+   ---------------------------------------------
+   CROMA         92.4%       58.9%     -33.5
+   UniverSat     78.8%       39.1%     -39.7
+   Prithvi       72.4%       38.9%     -33.5
+   DOFA          67.6%       32.4%     -35.2
+   TerraFM       58.0%       29.6%     -28.4
+
+Every model loses 28-40 points when the test YEAR changes. Crop year is a much
+harder problem than crop location.
+
+One correction I should report: I initially used a linear probe (logistic
+regression) and got Prithvi at 52.9%. With an MLP head it reaches 72.4%. Prithvi's
+embeddings are not linearly separable. Reporting 52.9% would have been an error in
+the paper. All numbers above now use the same MLP head for every model.
+
+
+-------------------------------------------------------------------------------
+3. PART 2 - COMPLEMENTARITY (worked)
+-------------------------------------------------------------------------------
+
+   Highest CKA of any pair:      0.674  (Prithvi-CROMA)
+   Pairs above the 0.70 threshold: none
+   Prithvi SVCCA vs all others:  0.011 - 0.057
+
+The models genuinely are different from each other. I re-checked this code because
+of what happened next, and it is correct - the SVCCA formula matches an independent
+reference implementation to about 3e-15.
+
+
+-------------------------------------------------------------------------------
+4. PART 3 - ENSEMBLING (did NOT work)
+-------------------------------------------------------------------------------
+
+Every fusion method performed WORSE than simply using CROMA alone.
+
+   Method       Accuracy    Change vs CROMA    Folds won
+   ---------------------------------------------------------
+   CROMA alone   92.44%           -                -
+   Weighted      92.38%        -0.06%           1 of 5
+   Stacking      89.75%        -2.69%           0 of 5
+   Top-K         87.23%        -5.21%           0 of 5
+   SVE           76.62%       -15.82%           0 of 5
+
+I reproduced this across 10 different configurations (K = 2 and 3; 2, 3, 4, 5 and
+7 models; linear and MLP probes). It is stable, not a one-off.
+
+
+-------------------------------------------------------------------------------
+5. I CHECKED WHETHER THIS WAS A BUG - IT IS NOT
+-------------------------------------------------------------------------------
+
+I did not want to report a negative result from broken code, so I validated the
+fusion code on synthetic data with known ground truth, using the same function as
+the real experiment:
+
+  Test 1: three equally-strong models with independent errors
+          -> ensembling MUST win.  Result: Top-K +8.50%, SVE +9.00%.  PASSED
+
+  Test 2: one strong + two weak models (like our real data)
+          -> ensembling should lose.  Result: Top-K -1.67%.  PASSED
+
+Test 1 proves the code does produce gains when the conditions for ensembling hold.
+So the failure is a property of our models, not a bug.
+
+I did find and fix four genuine bugs before these runs. The most serious was that
+predictions were being silently mislabelled whenever a crop class was missing from
+a training fold - this affected every ensemble prediction. All fixes are recorded
+in daily_changes.md.
+
+
+-------------------------------------------------------------------------------
+6. WHY IT FAILED - AND THE USEFUL FINDING THAT CAME OUT OF IT
+-------------------------------------------------------------------------------
+
+CROMA is far stronger than the others. Averaging gives every model an equal vote,
+so the weaker models out-vote CROMA on the cases where they disagree - and CROMA
+was usually the one that was right.
+
+To confirm this is the cause, I re-ran the identical method on groups of models
+with SIMILAR accuracy:
+
+   Models fused                          Handicap   Top-K change   Folds won
+   --------------------------------------------------------------------------
+   Prithvi + DOFA                          2.4 p       +8.50%        5 of 5
+   UniverSat + Prithvi + DOFA              5.9 p      +13.21%        5 of 5
+   UniverSat + Prithvi + DOFA + TerraFM    9.6 p      +13.21%        5 of 5
+   CROMA + UniverSat + Prithvi            11.2 p       -5.21%        0 of 5
+   All five, including CROMA              18.6 p       -5.21%        0 of 5
+
+Same algorithm, same data, same protocol. Only the quality gap changes, and the
+sign of the result flips.
+
+"Handicap" is from the classical ambiguity decomposition (Krogh & Vedelsby, 1995):
+fusion must overcome the mean individual error minus the best individual error. On
+our data the sign flips between 9.6 and 11.2 points. Because the handicap uses only
+the individual model scores, it predicts whether fusion will help BEFORE building
+any ensemble.
+
+I also measured why CKA did not predict this. CKA asks "do the models compute
+different features?" Ensembling needs "do the models make different MISTAKES?"
+Those are not the same. Across all 10 model pairs, errors co-occur 2.15 times more
+often than if they were independent - all models fail on the same genuinely hard
+fields (mixed pixels, field boundaries, crops that look alike in Sentinel-2). CKA
+cannot see this because it never looks at the labels.
+
+Important caveat: no ensemble ever beat CROMA alone. The best peer ensemble reaches
+about 86.5% against CROMA's 92.4%. Fusion lifts weaker models toward the leader but
+never past it. So the practical recommendation is still to use CROMA.
+
+
+-------------------------------------------------------------------------------
+7. THE DECISION I NEED FROM YOU
+-------------------------------------------------------------------------------
+
+OPTION A - Submit the fusion abstract, reframed around the handicap finding.
+
+  Instead of "ensembling improves accuracy", the abstract says: "ensemble gain is
+  governed by how equal the models are, not by how different their representations
+  are - and here is a calculation that predicts it in advance."
+
+  For:     Results are complete, verified, and reproduced 10 times. All three of
+           our planned parts are covered. The controlled experiment shows both
+           signs of the effect, so it is a mechanism, not an excuse. The finding
+           that CKA does not predict fusion benefit is genuinely useful to others.
+  Against: It is a partly negative headline. Some reviewers dislike that.
+
+
+OPTION B - Switch the abstract to Fisher-LoRA / DoRA instead.
+
+  I checked what we actually have on the server, and I must be honest about it:
+
+  - Plain LoRA and DoRA results are solid (20-shot, CROMA reaching 75.3% temporal
+    in the June grid runs).
+
+  - TRUE Fisher-LoRA has NEVER completed. The bug fix that makes it real Fisher
+    LoRA (unfreezing the base weights) was applied on 1 August, but no successful
+    run exists. The most recent Fisher-LoRA result file is from 23 June and is
+    from the older version where the EWC penalty was mathematically zero - that
+    is standard LoRA, not Fisher LoRA.
+
+  - Fisher-DoRA ran, but only finished 3 of 7 models, and the gain over plain
+    DoRA is very small:
+
+       Temporal, 20-shot, rank 16:
+         Prithvi:  NaiveDoRA 62.08%  vs  FisherDoRA 59.77%   (Fisher is WORSE)
+         CROMA:    NaiveDoRA 58.18%  vs  FisherDoRA 59.03%   (+0.85)
+       Spatial, 20-shot, rank 16:
+         Prithvi:  Naive 71.51%  vs  Fisher 71.92%   (+0.41)
+         CROMA:    Naive 85.01%  vs  Fisher 85.66%   (+0.65)
+
+    So the "Fisher" contribution is around half a point, and negative in one case.
+
+  - There is also an inconsistency I cannot yet explain: the June DoRA grid reports
+    CROMA at 75.32% temporal (20-shot, rank 16), while the August Fisher-DoRA run
+    reports the same configuration at 58.18%. That is a 17-point gap between two
+    runs of what should be the same setting. I would need to resolve this before
+    publishing any DoRA number.
+
+  For:     A positive headline, which is easier to present.
+  Against: Fisher-LoRA has no results at all. Fisher-DoRA is incomplete and its
+           gain is within noise. The 17-point DoRA discrepancy is unresolved. With
+           two days left I do not think I can fix all of this properly.
+
+
+MY RECOMMENDATION: Option A.
+
+The fusion work is finished, verified, and internally consistent, and the handicap
+result is a real contribution rather than just a null. Option B would mean
+submitting numbers I cannot currently defend, and the Fisher component - which is
+the novel part - either does not exist or does not help.
+
+If you prefer Option B, I would suggest we drop "Fisher" entirely and write a plain
+LoRA vs DoRA abstract - but I would still need to resolve the 17-point discrepancy
+first.
+
+
+-------------------------------------------------------------------------------
+8. TWO SMALLER QUESTIONS
+-------------------------------------------------------------------------------
+
+1. Section: I plan to submit to ESSI (Earth and Space Science Informatics), since
+   this is a methods contribution. GC (Global Environmental Change) is also
+   possible. AGU allows two abstracts per first author if they go to different
+   sections.
+
+2. Should I test one more fusion variant before submitting? Confidence-gated fusion
+   (use the ensemble only where CROMA is uncertain) is the one approach not ruled
+   out by my diagnosis. It needs about 30 minutes.
+
+
+I have attached the draft abstract and the full technical report. All experiments
+were run on the amgpus server; every number can be traced to a specific results
+file.
+
+Thank you for your guidance.
+
+Regards,
+Krishnkant Sahu

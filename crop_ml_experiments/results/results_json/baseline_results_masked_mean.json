@@ -1,0 +1,21 @@
+{
+  "experiment": "Method 3.1 \u2014 v2",
+  "embedding_mode": "masked_mean",
+  "total_time_sec": 0.0,
+  "random_seed": 42,
+  "train_config": {
+    "hidden_dim": 256,
+    "dropout": 0.3,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "epochs": 300,
+    "batch_size": 128,
+    "save_every_n_epochs": 50,
+    "log_every_n_epochs": 1,
+    "early_stop_patience": 40,
+    "scheduler": "cosine",
+    "step_size": 100,
+    "gamma": 0.5
+  },
+  "results": {}
+}

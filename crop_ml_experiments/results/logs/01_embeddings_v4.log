@@ -1,0 +1,23 @@
+2026-06-19 21:28:30,028 | INFO | 
+=======================================================
+2026-06-19 21:28:30,028 | INFO | Model: DOFA | bands=None | pooling=direct
+2026-06-19 21:28:30,028 | INFO | =======================================================
+2026-06-19 21:28:30,042 | INFO | Loaded CSV: train.csv (5431 rows)
+2026-06-19 21:28:30,267 | INFO | Matched 5431 tiff files to CSV labels
+2026-06-19 21:28:41,219 | INFO | Loaded 5431 patches | (5431, 12, 32, 32) | 12 classes
+2026-06-19 21:28:41,219 | INFO | Real GT masks found: 5431/5431 (100.0%)
+2026-06-19 21:28:41,229 | INFO | Loaded CSV: test.csv (1023 rows)
+2026-06-19 21:28:41,273 | INFO | Matched 1023 tiff files to CSV labels
+2026-06-19 21:28:43,275 | INFO | Loaded 1023 patches | (1023, 12, 32, 32) | 8 classes
+2026-06-19 21:28:43,275 | INFO | Real GT masks found: 1023/1023 (100.0%)
+2026-06-19 21:28:43,406 | INFO | Generating embeddings: model=dofa pooling=direct device=cuda
+2026-06-19 21:28:43,406 | INFO | Input shape: (5431, 12, 32, 32)
+2026-06-19 21:28:44,780 | INFO | Loading DOFA model (direct path)...
+2026-06-19 21:28:46,163 | INFO | HTTP Request: HEAD https://huggingface.co/earthflow/DOFA/resolve/main/DOFA_ViT_base_e100.pth "HTTP/1.1 302 Found"
+2026-06-19 21:29:21,306 | INFO | DOFA done: (5431, 768) | 37.9s (7.0 ms/sample)
+2026-06-19 21:29:21,319 | INFO | Saved dofa_train_X.npy
+2026-06-19 21:29:21,320 | INFO | Generating embeddings: model=dofa pooling=direct device=cuda
+2026-06-19 21:29:21,320 | INFO | Input shape: (1023, 12, 32, 32)
+2026-06-19 21:29:21,320 | INFO | Loading DOFA model (direct path)...
+2026-06-19 21:29:27,613 | INFO | DOFA done: (1023, 768) | 6.3s (6.2 ms/sample)
+2026-06-19 21:29:27,616 | INFO | Saved dofa_test_X.npy

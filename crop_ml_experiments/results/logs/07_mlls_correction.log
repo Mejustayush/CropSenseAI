@@ -1,0 +1,144 @@
+2026-06-19 21:31:35,814 | INFO | ============================================================
+2026-06-19 21:31:35,814 | INFO | Step 7: Post-hoc Diagnosis - MLLS Label Shift Correction
+2026-06-19 21:31:35,814 | INFO |   Method: BBSE (Lipton et al. 2018)
+2026-06-19 21:31:35,814 | INFO |   Question: Is the 2024 accuracy drop explained by P(Y) shift?
+2026-06-19 21:31:35,814 | INFO | ============================================================
+2026-06-19 21:31:35,814 | INFO | 
+============================================================
+2026-06-19 21:31:35,815 | INFO | MLLS Correction -- PRITHVI
+2026-06-19 21:31:35,815 | INFO | ============================================================
+2026-06-19 21:31:35,831 | INFO |   Train: (3927, 768), 3927 labels
+2026-06-19 21:31:35,831 | INFO |   Test:  (1023, 768), 1023 labels
+2026-06-19 21:31:35,831 | INFO |   Classes (8): ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-06-19 21:31:35,862 | INFO |   Fitting LogReg on full training data...
+2026-06-19 21:31:38,372 | INFO |   Fit done in 2.5s
+2026-06-19 21:31:38,384 | INFO |   Raw 2024 accuracy:  0.3636  F1=0.2932
+2026-06-19 21:31:38,384 | INFO |   Estimating confusion matrix via 5-fold CV on source data...
+2026-06-19 21:31:47,041 | INFO |   CV source accuracy: 0.7897
+2026-06-19 21:31:47,042 | INFO |   mu_target (mean test softmax): [0.198 0.167 0.006 0.118 0.078 0.035 0.248 0.149]
+2026-06-19 21:31:47,072 | INFO |   NNLS residual: 0.000000
+2026-06-19 21:31:47,072 | INFO |   Importance weights w (clipped to 4 dec):
+2026-06-19 21:31:47,073 | INFO |     Alfalfa             : w=0.1851  [DOWN]
+2026-06-19 21:31:47,073 | INFO |     Beans               : w=0.1937  [DOWN]
+2026-06-19 21:31:47,073 | INFO |     Clover              : w=0.0051  [DOWN]
+2026-06-19 21:31:47,073 | INFO |     Corn                : w=0.1278  [DOWN]
+2026-06-19 21:31:47,073 | INFO |     Pasture             : w=0.0672  [DOWN]
+2026-06-19 21:31:47,074 | INFO |     Rapeseed            : w=0.0040  [DOWN]
+2026-06-19 21:31:47,074 | INFO |     Soybean             : w=0.2775  [DOWN]
+2026-06-19 21:31:47,074 | INFO |     Wheat               : w=0.1397  [DOWN]
+2026-06-19 21:31:47,074 | INFO |   Source vs estimated target distribution:
+2026-06-19 21:31:47,074 | INFO |     Alfalfa             : source=0.399  target_est=0.410  w=0.185
+2026-06-19 21:31:47,075 | INFO |     Beans               : source=0.030  target_est=0.032  w=0.194
+2026-06-19 21:31:47,075 | INFO |     Clover              : source=0.005  target_est=0.000  w=0.005
+2026-06-19 21:31:47,075 | INFO |     Corn                : source=0.053  target_est=0.038  w=0.128
+2026-06-19 21:31:47,075 | INFO |     Pasture             : source=0.041  target_est=0.015  w=0.067
+2026-06-19 21:31:47,076 | INFO |     Rapeseed            : source=0.051  target_est=0.001  w=0.004
+2026-06-19 21:31:47,076 | INFO |     Soybean             : source=0.231  target_est=0.356  w=0.278
+2026-06-19 21:31:47,076 | INFO |     Wheat               : source=0.191  target_est=0.148  w=0.140
+2026-06-19 21:31:47,083 | INFO |   MLLS-corrected acc: 0.3705  F1=0.2826
+2026-06-19 21:31:47,084 | INFO |   Delta accuracy:     +0.0069
+2026-06-19 21:31:47,084 | INFO | 
+  *******************************************************
+2026-06-19 21:31:47,085 | INFO |   VERDICT: P(X|Y) failure. MLLS barely helps (37.0%). 2024 spectral phenology is OOD. Proceed to EDL uncertainty head to characterize the OOD regions, then use Fisher-LoRA adaptation.
+2026-06-19 21:31:47,085 | INFO |   *******************************************************
+2026-06-19 21:31:47,479 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/mlls_label_shift_prithvi.png
+2026-06-19 21:31:47,480 | INFO | 
+============================================================
+2026-06-19 21:31:47,480 | INFO | MLLS Correction -- DOFA
+2026-06-19 21:31:47,480 | INFO | ============================================================
+2026-06-19 21:31:47,490 | INFO |   Train: (3927, 768), 3927 labels
+2026-06-19 21:31:47,491 | INFO |   Test:  (1023, 768), 1023 labels
+2026-06-19 21:31:47,491 | INFO |   Classes (8): ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-06-19 21:31:47,515 | INFO |   Fitting LogReg on full training data...
+2026-06-19 21:31:48,455 | INFO |   Fit done in 0.9s
+2026-06-19 21:31:48,462 | INFO |   Raw 2024 accuracy:  0.2805  F1=0.2239
+2026-06-19 21:31:48,462 | INFO |   Estimating confusion matrix via 5-fold CV on source data...
+2026-06-19 21:31:52,358 | INFO |   CV source accuracy: 0.9211
+2026-06-19 21:31:52,359 | INFO |   mu_target (mean test softmax): [0.227 0.128 0.007 0.087 0.123 0.014 0.193 0.221]
+2026-06-19 21:31:52,359 | INFO |   NNLS residual: 0.000000
+2026-06-19 21:31:52,359 | INFO |   Importance weights w (clipped to 4 dec):
+2026-06-19 21:31:52,359 | INFO |     Alfalfa             : w=0.2211  [DOWN]
+2026-06-19 21:31:52,359 | INFO |     Beans               : w=0.1491  [DOWN]
+2026-06-19 21:31:52,360 | INFO |     Clover              : w=0.0060  [DOWN]
+2026-06-19 21:31:52,360 | INFO |     Corn                : w=0.0917  [DOWN]
+2026-06-19 21:31:52,360 | INFO |     Pasture             : w=0.1288  [DOWN]
+2026-06-19 21:31:52,360 | INFO |     Rapeseed            : w=0.0072  [DOWN]
+2026-06-19 21:31:52,360 | INFO |     Soybean             : w=0.1750  [DOWN]
+2026-06-19 21:31:52,360 | INFO |     Wheat               : w=0.2210  [DOWN]
+2026-06-19 21:31:52,360 | INFO |   Source vs estimated target distribution:
+2026-06-19 21:31:52,361 | INFO |     Alfalfa             : source=0.399  target_est=0.475  w=0.221
+2026-06-19 21:31:52,361 | INFO |     Beans               : source=0.030  target_est=0.024  w=0.149
+2026-06-19 21:31:52,361 | INFO |     Clover              : source=0.005  target_est=0.000  w=0.006
+2026-06-19 21:31:52,361 | INFO |     Corn                : source=0.053  target_est=0.026  w=0.092
+2026-06-19 21:31:52,361 | INFO |     Pasture             : source=0.041  target_est=0.028  w=0.129
+2026-06-19 21:31:52,361 | INFO |     Rapeseed            : source=0.051  target_est=0.002  w=0.007
+2026-06-19 21:31:52,361 | INFO |     Soybean             : source=0.231  target_est=0.217  w=0.175
+2026-06-19 21:31:52,361 | INFO |     Wheat               : source=0.191  target_est=0.227  w=0.221
+2026-06-19 21:31:52,366 | INFO |   MLLS-corrected acc: 0.2786  F1=0.2245
+2026-06-19 21:31:52,366 | INFO |   Delta accuracy:     -0.0019
+2026-06-19 21:31:52,366 | INFO | 
+  *******************************************************
+2026-06-19 21:31:52,366 | INFO |   VERDICT: P(X|Y) failure. MLLS barely helps (27.9%). 2024 spectral phenology is OOD. Proceed to EDL uncertainty head to characterize the OOD regions, then use Fisher-LoRA adaptation.
+2026-06-19 21:31:52,366 | INFO |   *******************************************************
+2026-06-19 21:31:52,715 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/mlls_label_shift_dofa.png
+2026-06-19 21:31:52,715 | INFO | 
+============================================================
+2026-06-19 21:31:52,715 | INFO | MLLS Correction -- CROMA
+2026-06-19 21:31:52,715 | INFO | ============================================================
+2026-06-19 21:31:52,726 | INFO |   Train: (3927, 768), 3927 labels
+2026-06-19 21:31:52,726 | INFO |   Test:  (1023, 768), 1023 labels
+2026-06-19 21:31:52,726 | INFO |   Classes (8): ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-06-19 21:31:52,754 | INFO |   Fitting LogReg on full training data...
+2026-06-19 21:31:53,249 | INFO |   Fit done in 0.5s
+2026-06-19 21:31:53,256 | INFO |   Raw 2024 accuracy:  0.4643  F1=0.3745
+2026-06-19 21:31:53,256 | INFO |   Estimating confusion matrix via 5-fold CV on source data...
+2026-06-19 21:31:55,208 | INFO |   CV source accuracy: 0.9246
+2026-06-19 21:31:55,208 | INFO |   mu_target (mean test softmax): [0.154 0.151 0.011 0.091 0.048 0.074 0.242 0.23 ]
+2026-06-19 21:31:55,209 | INFO |   NNLS residual: 0.000000
+2026-06-19 21:31:55,209 | INFO |   Importance weights w (clipped to 4 dec):
+2026-06-19 21:31:55,209 | INFO |     Alfalfa             : w=0.1459  [DOWN]
+2026-06-19 21:31:55,209 | INFO |     Beans               : w=0.1875  [DOWN]
+2026-06-19 21:31:55,209 | INFO |     Clover              : w=0.0118  [DOWN]
+2026-06-19 21:31:55,209 | INFO |     Corn                : w=0.0924  [DOWN]
+2026-06-19 21:31:55,209 | INFO |     Pasture             : w=0.0435  [DOWN]
+2026-06-19 21:31:55,209 | INFO |     Rapeseed            : w=0.0731  [DOWN]
+2026-06-19 21:31:55,209 | INFO |     Soybean             : w=0.2276  [DOWN]
+2026-06-19 21:31:55,209 | INFO |     Wheat               : w=0.2183  [DOWN]
+2026-06-19 21:31:55,209 | INFO |   Source vs estimated target distribution:
+2026-06-19 21:31:55,209 | INFO |     Alfalfa             : source=0.399  target_est=0.346  w=0.146
+2026-06-19 21:31:55,209 | INFO |     Beans               : source=0.030  target_est=0.033  w=0.187
+2026-06-19 21:31:55,209 | INFO |     Clover              : source=0.005  target_est=0.000  w=0.012
+2026-06-19 21:31:55,209 | INFO |     Corn                : source=0.053  target_est=0.029  w=0.092
+2026-06-19 21:31:55,209 | INFO |     Pasture             : source=0.041  target_est=0.011  w=0.043
+2026-06-19 21:31:55,210 | INFO |     Rapeseed            : source=0.051  target_est=0.022  w=0.073
+2026-06-19 21:31:55,210 | INFO |     Soybean             : source=0.231  target_est=0.312  w=0.228
+2026-06-19 21:31:55,210 | INFO |     Wheat               : source=0.191  target_est=0.247  w=0.218
+2026-06-19 21:31:55,214 | INFO |   MLLS-corrected acc: 0.4526  F1=0.3505
+2026-06-19 21:31:55,215 | INFO |   Delta accuracy:     -0.0117
+2026-06-19 21:31:55,215 | INFO | 
+  *******************************************************
+2026-06-19 21:31:55,215 | INFO |   VERDICT: P(X|Y) failure. MLLS barely helps (45.3%). 2024 spectral phenology is OOD. Proceed to EDL uncertainty head to characterize the OOD regions, then use Fisher-LoRA adaptation.
+2026-06-19 21:31:55,215 | INFO |   *******************************************************
+2026-06-19 21:31:55,583 | INFO |   Plot saved: /home/priyanka/crop_ml_experiments/results/plots/mlls_label_shift_croma.png
+2026-06-19 21:31:55,584 | INFO | 
+Results saved: /home/priyanka/crop_ml_experiments/results/mlls_correction_results.json
+2026-06-19 21:31:55,746 | INFO | Comparison plot saved: /home/priyanka/crop_ml_experiments/results/plots/mlls_accuracy_comparison.png
+2026-06-19 21:31:55,746 | INFO | Total time: 19.9s
+===========================================================================
+MLLS CORRECTION SUMMARY -- 2024 Test Set
+===========================================================================
+Model          Raw Acc   MLLS Acc    Delta   F1 Raw   F1 MLLS Verdict
+---------------------------------------------------------------------------
+prithvi         0.3636     0.3705  +0.0069   0.2932    0.2826 COVARIATE_SHIFT
+dofa            0.2805     0.2786  -0.0019   0.2239    0.2245 COVARIATE_SHIFT
+croma           0.4643     0.4526  -0.0117   0.3745    0.3505 COVARIATE_SHIFT
+---------------------------------------------------------------------------
+
+VERDICT KEY:
+  PURE_LABEL_SHIFT  : corrected >= 70% -> crop mix changed, spectral stable
+  PARTIAL_SHIFT     : 50-70% -> both P(Y) and P(X|Y) contribute
+  COVARIATE_SHIFT   : < 50% -> 2024 spectral phenology is OOD
+===========================================================================
+
+2026-06-19 21:31:55,746 | INFO | Total time: 19.9s
+(web_ui) priyanka@amgpus:~/crop_ml_experiments$ cp results/baseline_results_v4.json results/baseline_results_v4_pooled.json

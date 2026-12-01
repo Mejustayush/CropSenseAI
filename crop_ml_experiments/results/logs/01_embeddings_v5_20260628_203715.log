@@ -1,0 +1,58 @@
+2026-06-28 20:37:15,965 | INFO | Run ID: 20260628_203715 | Log: /home/priyanka/crop_ml_experiments/results/logs/01_embeddings_v5_20260628_203715.log
+2026-06-28 20:37:15,967 | INFO | ============================================================
+2026-06-28 20:37:15,967 | INFO | DACIA5 FM Embedding Generation v5 | Run ID: 20260628_203715
+2026-06-28 20:37:15,967 | INFO | Models : ['croma', 'universat', 'tessera']
+2026-06-28 20:37:15,967 | INFO | Resume : True
+2026-06-28 20:37:15,967 | INFO | NAS dir: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_dacia
+2026-06-28 20:37:15,967 | INFO | ============================================================
+2026-06-28 20:37:15,967 | INFO |   OK Train S2: /home/priyanka/crop_ml_experiments/data/DACIA5/Dataset_DACIA5/32x32_patches/32x32_SAR+MSI_patches/problem1/training_2020-2023/sentinel2_patches_tiff
+2026-06-28 20:37:15,967 | INFO |   OK Test S2: /home/priyanka/crop_ml_experiments/data/DACIA5/Dataset_DACIA5/32x32_patches/32x32_SAR+MSI_patches/problem1/test_2024/sentinel2_patches_tiff
+2026-06-28 20:37:15,967 | INFO |   OK Train CSV: /home/priyanka/crop_ml_experiments/data/DACIA5/Dataset_DACIA5/32x32_patches/32x32_SAR+MSI_patches/problem1/training_2020-2023/train.csv
+2026-06-28 20:37:15,967 | INFO |   OK Test CSV: /home/priyanka/crop_ml_experiments/data/DACIA5/Dataset_DACIA5/32x32_patches/32x32_SAR+MSI_patches/problem1/test_2024/test.csv
+2026-06-28 20:37:15,983 | INFO | Device : cuda
+2026-06-28 20:37:15,983 | INFO | Building global class name list from CSVs...
+2026-06-28 20:37:16,193 | INFO | Global class names (12): ['Alfalfa', 'Barley', 'Beans', 'Clover', 'Corn', 'Fallow', 'Grass_mixtures', 'Pasture', 'Rapeseed', 'Soybean', 'Sunflower', 'Wheat']
+2026-06-28 20:37:16,193 | INFO | 
+=======================================================
+2026-06-28 20:37:16,193 | INFO |   [1/3] CROMA | route=direct_croma | dim=768
+2026-06-28 20:37:16,193 | INFO | =======================================================
+2026-06-28 20:37:16,193 | INFO | Loading TRAIN patches for CROMA...
+2026-06-28 20:37:16,201 | INFO | CSV: train.csv (5431 rows)
+2026-06-28 20:37:16,424 | INFO | Matched 5431 tiff files to CSV
+2026-06-28 20:37:26,515 | INFO | HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-06-28 20:37:26,758 | INFO | HTTP Request: HEAD https://huggingface.co/antofuller/CROMA/resolve/main/CROMA_base.pt "HTTP/1.1 302 Found"
+2026-06-28 20:37:26,759 | WARNING | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-06-28 20:38:15,876 | INFO | Saved croma_train_X.npy (5431, 768)
+2026-06-28 20:38:15,877 | INFO | Loading TEST patches for CROMA...
+2026-06-28 20:38:15,881 | INFO | CSV: test.csv (1023 rows)
+2026-06-28 20:38:15,925 | INFO | Matched 1023 tiff files to CSV
+2026-06-28 20:38:18,121 | INFO | HTTP Request: HEAD https://huggingface.co/antofuller/CROMA/resolve/main/CROMA_base.pt "HTTP/1.1 302 Found"
+2026-06-28 20:38:25,593 | INFO | Saved croma_test_X.npy (1023, 768)
+2026-06-28 20:38:25,593 | INFO | ✅ CROMA done in 69.4s (12.8 ms/sample)
+2026-06-28 20:38:25,593 | INFO | 
+=======================================================
+2026-06-28 20:38:25,594 | INFO |   [2/3] UNIVERSAT | route=torch_hub | dim=768
+2026-06-28 20:38:25,594 | INFO | =======================================================
+2026-06-28 20:38:25,594 | INFO | Loading fused 14-band TRAIN patches (S1-first)...
+2026-06-28 20:38:43,296 | INFO | Loading gastruc/UniverSat/universat_b via torch.hub...
+2026-06-28 20:38:46,024 | ERROR | ❌ FAILED universat: Cannot find callable universat_b in hubconf
+2026-06-28 20:38:46,025 | INFO | 
+=======================================================
+2026-06-28 20:38:46,025 | INFO |   [3/3] TESSERA | route=rs_embed_cloud | dim=128
+2026-06-28 20:38:46,025 | INFO | =======================================================
+2026-06-28 20:38:46,049 | INFO | Cloud fetch: tessera → canonical ID: tessera
+2026-06-28 20:38:54,299 | WARNING | tessera failed (25.5383,45.6978) year=2020: tessera is precomputed; use backend='auto'.
+2026-06-28 20:38:54,299 | WARNING | tessera failed (25.5305,45.6833) year=2020: tessera is precomputed; use backend='auto'.
+2026-06-28 20:38:54,299 | WARNING | tessera failed (25.5325,45.6834) year=2020: tessera is precomputed; use backend='auto'.
+2026-06-28 20:38:54,299 | WARNING | tessera failed (25.5346,45.6834) year=2020: tessera is precomputed; use backend='auto'.
+2026-06-28 20:38:54,299 | WARNING | tessera failed (25.5366,45.6834) year=2020: tessera is precomputed; use backend='auto'.
+2026-06-28 20:38:54,299 | ERROR | ❌ FAILED tessera: No embeddings fetched for tessera! Check GEE auth.
+2026-06-28 20:38:54,303 | INFO | 
+============================================================
+2026-06-28 20:38:54,303 | INFO | Done. Total time: 98.3s
+2026-06-28 20:38:54,303 | INFO | Embeddings: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_dacia
+2026-06-28 20:38:54,303 | INFO | Models summary:
+2026-06-28 20:38:54,303 | INFO |   ✅ croma            dim=768  train=5431  test=1023  69.4s
+2026-06-28 20:38:54,303 | INFO |   ❌ universat        Cannot find callable universat_b in hubconf
+2026-06-28 20:38:54,303 | INFO |   ❌ tessera          No embeddings fetched for tessera! Check GEE auth.
+2026-06-28 20:38:54,303 | INFO | ============================================================

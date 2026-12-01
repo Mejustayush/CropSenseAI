@@ -1,0 +1,59 @@
+{
+  "classes": [
+    {
+      "index": 0,
+      "name": "Fallow",
+      "train_count": 2780
+    },
+    {
+      "index": 1,
+      "name": "Garlic",
+      "train_count": 80
+    },
+    {
+      "index": 2,
+      "name": "Gram",
+      "train_count": 96
+    },
+    {
+      "index": 3,
+      "name": "Green pea",
+      "train_count": 40
+    },
+    {
+      "index": 4,
+      "name": "Lentil",
+      "train_count": 180
+    },
+    {
+      "index": 5,
+      "name": "Maize",
+      "train_count": 508
+    },
+    {
+      "index": 6,
+      "name": "Mustard",
+      "train_count": 1680
+    },
+    {
+      "index": 7,
+      "name": "Potato",
+      "train_count": 72
+    },
+    {
+      "index": 8,
+      "name": "Rice",
+      "train_count": 222
+    },
+    {
+      "index": 9,
+      "name": "Sugarcane",
+      "train_count": 282
+    },
+    {
+      "index": 10,
+      "name": "Wheat",
+      "train_count": 3442
+    }
+  ]
+}

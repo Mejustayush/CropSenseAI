@@ -1,0 +1,254 @@
+2026-06-22 06:20:02,877 | INFO | ============================================================
+2026-06-22 06:20:02,878 | INFO | Step 9: GTCR Laplacian (Patch-Topology Graph Smoothing)
+2026-06-22 06:20:02,878 | INFO |   lambda_gtcr = 0.01
+2026-06-22 06:20:02,878 | INFO |   60% discard threshold = 0.6
+2026-06-22 06:20:02,878 | INFO |   Variants: Baseline MLP | GTCR MLP
+2026-06-22 06:20:02,878 | INFO |   Note: Centroid approach dropped (2023 centroids misalign with 2024 clusters)
+2026-06-22 06:20:02,878 | INFO |   Question: Does graph-based smoothing improve 2024 classification?
+2026-06-22 06:20:02,878 | INFO | ============================================================
+2026-06-22 06:20:02,878 | INFO | Auto-detected: ['prithvi', 'dofa', 'satmae', 'scalemae', 'croma']
+2026-06-22 06:20:02,878 | INFO | 
+============================================================
+2026-06-22 06:20:02,878 | INFO | GTCR Laplacian -- PRITHVI
+2026-06-22 06:20:02,878 | INFO | ============================================================
+2026-06-22 06:20:03,206 | INFO |   Train: (3927, 768), Test: (1023, 768), Classes: 8
+2026-06-22 06:20:03,245 | INFO | 
+  Training Baseline MLP (no GTCR)...
+2026-06-22 06:20:11,160 | INFO |     [Baseline-prithvi] ep 001 | ce=1.3308 | val_acc=0.6565
+2026-06-22 06:20:12,465 | INFO |     [Baseline-prithvi] ep 020 | ce=0.2820 | val_acc=0.8651
+2026-06-22 06:20:13,778 | INFO |     [Baseline-prithvi] ep 040 | ce=0.1355 | val_acc=0.9122
+2026-06-22 06:20:15,120 | INFO |     [Baseline-prithvi] ep 060 | ce=0.0542 | val_acc=0.9288
+2026-06-22 06:20:16,462 | INFO |     [Baseline-prithvi] ep 080 | ce=0.0359 | val_acc=0.9377
+2026-06-22 06:20:16,803 | INFO |     [Baseline-prithvi] Early stop at epoch 85
+2026-06-22 06:20:16,803 | INFO |     [Baseline-prithvi] Best val acc: 0.9415
+2026-06-22 06:20:16,833 | INFO |   Baseline Internal: Acc=0.9415 F1=0.9397
+2026-06-22 06:20:16,852 | INFO |   Baseline 2024 Test: Acc=0.3939 F1=0.3041 Kappa=0.2811
+2026-06-22 06:20:16,853 | INFO | 
+  Training GTCR MLP (lambda=0.01)...
+2026-06-22 06:20:18,023 | INFO |     [GTCR-prithvi] ep 001 | ce=1.3092 gtcr=2.7336 | val_acc=0.6667
+2026-06-22 06:20:19,843 | INFO |     [GTCR-prithvi] ep 020 | ce=0.2785 gtcr=3.8694 | val_acc=0.8588
+2026-06-22 06:20:21,716 | INFO |     [GTCR-prithvi] ep 040 | ce=0.1086 gtcr=3.8377 | val_acc=0.9224
+2026-06-22 06:20:23,591 | INFO |     [GTCR-prithvi] ep 060 | ce=0.0472 gtcr=3.1577 | val_acc=0.9364
+2026-06-22 06:20:25,370 | INFO |     [GTCR-prithvi] Early stop at epoch 79
+2026-06-22 06:20:25,370 | INFO |     [GTCR-prithvi] Best val acc: 0.9453
+2026-06-22 06:20:25,389 | INFO |   GTCR Internal: Acc=0.9453 F1=0.9453
+2026-06-22 06:20:25,407 | INFO |   GTCR 2024 Test: Acc=0.3900 F1=0.2988 Kappa=0.2741
+2026-06-22 06:20:25,407 | INFO | 
+  ────────────────────────────────────────────────────────────
+2026-06-22 06:20:25,407 | INFO |   DELTA SUMMARY (vs Baseline):
+2026-06-22 06:20:25,407 | INFO |     GTCR MLP            : ΔAcc=-0.0039  ΔF1=-0.0053
+2026-06-22 06:20:25,407 | INFO | 
+  Per-class F1 (Baseline → GTCR MLP):
+2026-06-22 06:20:25,408 | INFO |     Alfalfa        : 0.335 → 0.324  (Δ=-0.011)
+2026-06-22 06:20:25,408 | INFO |     Beans          : 0.252 → 0.254  (Δ=+0.002)
+2026-06-22 06:20:25,408 | INFO |     Clover         : 0.000 → 0.000  (Δ=+0.000)
+2026-06-22 06:20:25,408 | INFO |     Corn           : 0.000 → 0.000  (Δ=+0.000)
+2026-06-22 06:20:25,408 | INFO |     Pasture        : 0.683 → 0.661  (Δ=-0.022)
+2026-06-22 06:20:25,408 | INFO |     Rapeseed       : 0.068 → 0.057  (Δ=-0.011)
+2026-06-22 06:20:25,408 | INFO |     Soybean        : 0.616 → 0.602  (Δ=-0.015)
+2026-06-22 06:20:25,408 | INFO |     Wheat          : 0.480 → 0.493  (Δ=+0.013)
+2026-06-22 06:20:25,408 | INFO |   [✗] Baseline            : Acc=39.4% F1=0.304 → DISCARD (below 60%)
+2026-06-22 06:20:25,408 | INFO |   [✗] GTCR MLP            : Acc=39.0% F1=0.299 → DISCARD (below 60%)
+2026-06-22 06:20:25,408 | INFO | 
+  *******************************************************
+2026-06-22 06:20:25,408 | INFO |   GTCR_NEUTRAL: GTCR had no significant effect (-0.4%). The FM patch topology may already be smooth, or the shift affects dimensions orthogonal to the graph structure.
+2026-06-22 06:20:25,408 | INFO |   *******************************************************
+2026-06-22 06:20:25,883 | INFO |   Comparison plot saved: /home/priyanka/crop_ml_experiments/results/plots/gtcr_comparison_prithvi.png
+2026-06-22 06:20:25,884 | INFO | 
+============================================================
+2026-06-22 06:20:25,884 | INFO | GTCR Laplacian -- DOFA
+2026-06-22 06:20:25,884 | INFO | ============================================================
+2026-06-22 06:20:25,973 | INFO |   Train: (3927, 768), Test: (1023, 768), Classes: 8
+2026-06-22 06:20:26,012 | INFO | 
+  Training Baseline MLP (no GTCR)...
+2026-06-22 06:20:26,084 | INFO |     [Baseline-dofa] ep 001 | ce=1.1840 | val_acc=0.6743
+2026-06-22 06:20:27,239 | INFO |     [Baseline-dofa] ep 020 | ce=0.0916 | val_acc=0.9237
+2026-06-22 06:20:28,450 | INFO |     [Baseline-dofa] ep 040 | ce=0.0408 | val_acc=0.9377
+2026-06-22 06:20:29,659 | INFO |     [Baseline-dofa] ep 060 | ce=0.0154 | val_acc=0.9542
+2026-06-22 06:20:30,805 | INFO |     [Baseline-dofa] Early stop at epoch 79
+2026-06-22 06:20:30,805 | INFO |     [Baseline-dofa] Best val acc: 0.9593
+2026-06-22 06:20:30,823 | INFO |   Baseline Internal: Acc=0.9593 F1=0.9406
+2026-06-22 06:20:30,842 | INFO |   Baseline 2024 Test: Acc=0.2561 F1=0.2277 Kappa=0.1497
+2026-06-22 06:20:30,843 | INFO | 
+  Training GTCR MLP (lambda=0.01)...
+2026-06-22 06:20:30,937 | INFO |     [GTCR-dofa] ep 001 | ce=1.1763 gtcr=1.9268 | val_acc=0.6972
+2026-06-22 06:20:32,595 | INFO |     [GTCR-dofa] ep 020 | ce=0.1077 gtcr=2.3057 | val_acc=0.9364
+2026-06-22 06:20:34,340 | INFO |     [GTCR-dofa] ep 040 | ce=0.0299 gtcr=2.0999 | val_acc=0.9440
+2026-06-22 06:20:36,079 | INFO |     [GTCR-dofa] ep 060 | ce=0.0091 gtcr=1.7250 | val_acc=0.9478
+2026-06-22 06:20:37,937 | INFO |     [GTCR-dofa] ep 080 | ce=0.0047 gtcr=1.4648 | val_acc=0.9567
+2026-06-22 06:20:38,499 | INFO |     [GTCR-dofa] Early stop at epoch 86
+2026-06-22 06:20:38,500 | INFO |     [GTCR-dofa] Best val acc: 0.9593
+2026-06-22 06:20:38,518 | INFO |   GTCR Internal: Acc=0.9593 F1=0.9453
+2026-06-22 06:20:38,537 | INFO |   GTCR 2024 Test: Acc=0.2688 F1=0.2339 Kappa=0.1590
+2026-06-22 06:20:38,537 | INFO | 
+  ────────────────────────────────────────────────────────────
+2026-06-22 06:20:38,537 | INFO |   DELTA SUMMARY (vs Baseline):
+2026-06-22 06:20:38,537 | INFO |     GTCR MLP            : ΔAcc=+0.0127  ΔF1=+0.0062
+2026-06-22 06:20:38,537 | INFO | 
+  Per-class F1 (Baseline → GTCR MLP):
+2026-06-22 06:20:38,537 | INFO |     Alfalfa        : 0.151 → 0.163  (Δ=+0.011)
+2026-06-22 06:20:38,537 | INFO |     Beans          : 0.205 → 0.128  (Δ=-0.077)
+2026-06-22 06:20:38,537 | INFO |     Clover         : 0.000 → 0.000  (Δ=+0.000)
+2026-06-22 06:20:38,537 | INFO |     Corn           : 0.091 → 0.091  (Δ=+0.000)
+2026-06-22 06:20:38,537 | INFO |     Pasture        : 0.649 → 0.715  (Δ=+0.066)
+2026-06-22 06:20:38,537 | INFO |     Rapeseed       : 0.013 → 0.013  (Δ=-0.000)
+2026-06-22 06:20:38,537 | INFO |     Soybean        : 0.350 → 0.381  (Δ=+0.030)
+2026-06-22 06:20:38,537 | INFO |     Wheat          : 0.362 → 0.381  (Δ=+0.019)
+2026-06-22 06:20:38,537 | INFO |   [✗] Baseline            : Acc=25.6% F1=0.228 → DISCARD (below 60%)
+2026-06-22 06:20:38,538 | INFO |   [✗] GTCR MLP            : Acc=26.9% F1=0.234 → DISCARD (below 60%)
+2026-06-22 06:20:38,538 | INFO | 
+  *******************************************************
+2026-06-22 06:20:38,538 | INFO |   GTCR_MARGINAL: GTCR MLP gave a small improvement (+1.3%). Graph structure helps slightly but the shift is too large for topology-only smoothing. Layer on nnPU and Fisher-LoRA.
+2026-06-22 06:20:38,538 | INFO |   *******************************************************
+2026-06-22 06:20:38,854 | INFO |   Comparison plot saved: /home/priyanka/crop_ml_experiments/results/plots/gtcr_comparison_dofa.png
+2026-06-22 06:20:38,855 | INFO | 
+============================================================
+2026-06-22 06:20:38,855 | INFO | GTCR Laplacian -- SATMAE
+2026-06-22 06:20:38,855 | INFO | ============================================================
+2026-06-22 06:20:38,951 | INFO |   Train: (3927, 1024), Test: (1023, 1024), Classes: 8
+2026-06-22 06:20:38,996 | INFO | 
+  Training Baseline MLP (no GTCR)...
+2026-06-22 06:20:39,074 | INFO |     [Baseline-satmae] ep 001 | ce=1.7501 | val_acc=0.3753
+2026-06-22 06:20:40,368 | INFO |     [Baseline-satmae] ep 020 | ce=0.0291 | val_acc=0.3270
+2026-06-22 06:20:40,503 | INFO |     [Baseline-satmae] Early stop at epoch 22
+2026-06-22 06:20:40,504 | INFO |     [Baseline-satmae] Best val acc: 0.3766
+2026-06-22 06:20:40,522 | INFO |   Baseline Internal: Acc=0.3766 F1=0.1035
+2026-06-22 06:20:40,541 | INFO |   Baseline 2024 Test: Acc=0.1026 F1=0.0479 Kappa=-0.0020
+2026-06-22 06:20:40,541 | INFO | 
+  Training GTCR MLP (lambda=0.01)...
+2026-06-22 06:20:40,640 | INFO |     [GTCR-satmae] ep 001 | ce=1.7566 gtcr=2.1372 | val_acc=0.3906
+2026-06-22 06:20:42,449 | INFO |     [GTCR-satmae] ep 020 | ce=0.0282 gtcr=1.8306 | val_acc=0.3155
+2026-06-22 06:20:42,545 | INFO |     [GTCR-satmae] Early stop at epoch 21
+2026-06-22 06:20:42,545 | INFO |     [GTCR-satmae] Best val acc: 0.3906
+2026-06-22 06:20:42,563 | INFO |   GTCR Internal: Acc=0.3906 F1=0.0972
+2026-06-22 06:20:42,582 | INFO |   GTCR 2024 Test: Acc=0.1095 F1=0.0455 Kappa=-0.0012
+2026-06-22 06:20:42,582 | INFO | 
+  ────────────────────────────────────────────────────────────
+2026-06-22 06:20:42,582 | INFO |   DELTA SUMMARY (vs Baseline):
+2026-06-22 06:20:42,582 | INFO |     GTCR MLP            : ΔAcc=+0.0069  ΔF1=-0.0024
+2026-06-22 06:20:42,582 | INFO | 
+  Per-class F1 (Baseline → GTCR MLP):
+2026-06-22 06:20:42,582 | INFO |     Alfalfa        : 0.127 → 0.129  (Δ=+0.002)
+2026-06-22 06:20:42,582 | INFO |     Beans          : 0.000 → 0.000  (Δ=+0.000)
+2026-06-22 06:20:42,582 | INFO |     Clover         : 0.000 → 0.000  (Δ=+0.000)
+2026-06-22 06:20:42,582 | INFO |     Corn           : 0.000 → 0.000  (Δ=+0.000)
+2026-06-22 06:20:42,582 | INFO |     Pasture        : 0.000 → 0.000  (Δ=+0.000)
+2026-06-22 06:20:42,582 | INFO |     Rapeseed       : 0.000 → 0.000  (Δ=+0.000)
+2026-06-22 06:20:42,582 | INFO |     Soybean        : 0.172 → 0.209  (Δ=+0.037)
+2026-06-22 06:20:42,582 | INFO |     Wheat          : 0.084 → 0.026  (Δ=-0.058)
+2026-06-22 06:20:42,582 | INFO |   [✗] Baseline            : Acc=10.3% F1=0.048 → DISCARD (below 60%)
+2026-06-22 06:20:42,582 | INFO |   [✗] GTCR MLP            : Acc=10.9% F1=0.045 → DISCARD (below 60%)
+2026-06-22 06:20:42,582 | INFO | 
+  *******************************************************
+2026-06-22 06:20:42,582 | INFO |   GTCR_NEUTRAL: GTCR had no significant effect (+0.7%). The FM patch topology may already be smooth, or the shift affects dimensions orthogonal to the graph structure.
+2026-06-22 06:20:42,582 | INFO |   *******************************************************
+2026-06-22 06:20:42,896 | INFO |   Comparison plot saved: /home/priyanka/crop_ml_experiments/results/plots/gtcr_comparison_satmae.png
+2026-06-22 06:20:42,896 | INFO | 
+============================================================
+2026-06-22 06:20:42,896 | INFO | GTCR Laplacian -- SCALEMAE
+2026-06-22 06:20:42,896 | INFO | ============================================================
+2026-06-22 06:20:43,001 | INFO |   Train: (3927, 1024), Test: (1023, 1024), Classes: 8
+2026-06-22 06:20:43,037 | INFO | 
+  Training Baseline MLP (no GTCR)...
+2026-06-22 06:20:43,114 | INFO |     [Baseline-scalemae] ep 001 | ce=1.6867 | val_acc=0.3995
+2026-06-22 06:20:44,420 | INFO |     [Baseline-scalemae] ep 020 | ce=1.5966 | val_acc=0.3995
+2026-06-22 06:20:44,488 | INFO |     [Baseline-scalemae] Early stop at epoch 21
+2026-06-22 06:20:44,489 | INFO |     [Baseline-scalemae] Best val acc: 0.3995
+2026-06-22 06:20:44,506 | INFO |   Baseline Internal: Acc=0.3995 F1=0.0714
+2026-06-22 06:20:44,525 | INFO |   Baseline 2024 Test: Acc=0.0704 F1=0.0164 Kappa=0.0000
+2026-06-22 06:20:44,526 | INFO | 
+  Training GTCR MLP (lambda=0.01)...
+2026-06-22 06:20:44,622 | INFO |     [GTCR-scalemae] ep 001 | ce=1.6508 gtcr=-0.0000 | val_acc=0.3995
+2026-06-22 06:20:46,436 | INFO |     [GTCR-scalemae] ep 020 | ce=1.5947 gtcr=-0.0000 | val_acc=0.3995
+2026-06-22 06:20:46,531 | INFO |     [GTCR-scalemae] Early stop at epoch 21
+2026-06-22 06:20:46,532 | INFO |     [GTCR-scalemae] Best val acc: 0.3995
+2026-06-22 06:20:46,550 | INFO |   GTCR Internal: Acc=0.3995 F1=0.0714
+2026-06-22 06:20:46,569 | INFO |   GTCR 2024 Test: Acc=0.0704 F1=0.0164 Kappa=0.0000
+2026-06-22 06:20:46,569 | INFO | 
+  ────────────────────────────────────────────────────────────
+2026-06-22 06:20:46,569 | INFO |   DELTA SUMMARY (vs Baseline):
+2026-06-22 06:20:46,569 | INFO |     GTCR MLP            : ΔAcc=+0.0000  ΔF1=+0.0000
+2026-06-22 06:20:46,569 | INFO | 
+  Per-class F1 (Baseline → GTCR MLP):
+2026-06-22 06:20:46,569 | INFO |     Alfalfa        : 0.132 → 0.132  (Δ=+0.000)
+2026-06-22 06:20:46,569 | INFO |     Beans          : 0.000 → 0.000  (Δ=+0.000)
+2026-06-22 06:20:46,569 | INFO |     Clover         : 0.000 → 0.000  (Δ=+0.000)
+2026-06-22 06:20:46,569 | INFO |     Corn           : 0.000 → 0.000  (Δ=+0.000)
+2026-06-22 06:20:46,569 | INFO |     Pasture        : 0.000 → 0.000  (Δ=+0.000)
+2026-06-22 06:20:46,569 | INFO |     Rapeseed       : 0.000 → 0.000  (Δ=+0.000)
+2026-06-22 06:20:46,569 | INFO |     Soybean        : 0.000 → 0.000  (Δ=+0.000)
+2026-06-22 06:20:46,569 | INFO |     Wheat          : 0.000 → 0.000  (Δ=+0.000)
+2026-06-22 06:20:46,569 | INFO |   [✗] Baseline            : Acc=7.0% F1=0.016 → DISCARD (below 60%)
+2026-06-22 06:20:46,569 | INFO |   [✗] GTCR MLP            : Acc=7.0% F1=0.016 → DISCARD (below 60%)
+2026-06-22 06:20:46,569 | INFO | 
+  *******************************************************
+2026-06-22 06:20:46,569 | INFO |   GTCR_NEUTRAL: GTCR had no significant effect (+0.0%). The FM patch topology may already be smooth, or the shift affects dimensions orthogonal to the graph structure.
+2026-06-22 06:20:46,569 | INFO |   *******************************************************
+2026-06-22 06:20:46,878 | INFO |   Comparison plot saved: /home/priyanka/crop_ml_experiments/results/plots/gtcr_comparison_scalemae.png
+2026-06-22 06:20:46,878 | INFO | 
+============================================================
+2026-06-22 06:20:46,878 | INFO | GTCR Laplacian -- CROMA
+2026-06-22 06:20:46,878 | INFO | ============================================================
+2026-06-22 06:20:47,069 | INFO |   Train: (3927, 768), Test: (1023, 768), Classes: 8
+2026-06-22 06:20:47,098 | INFO | 
+  Training Baseline MLP (no GTCR)...
+2026-06-22 06:20:47,176 | INFO |     [Baseline-croma] ep 001 | ce=1.0938 | val_acc=0.7506
+2026-06-22 06:20:48,450 | INFO |     [Baseline-croma] ep 020 | ce=0.0099 | val_acc=0.9707
+2026-06-22 06:20:49,782 | INFO |     [Baseline-croma] ep 040 | ce=0.0019 | val_acc=0.9682
+2026-06-22 06:20:49,782 | INFO |     [Baseline-croma] Early stop at epoch 40
+2026-06-22 06:20:49,782 | INFO |     [Baseline-croma] Best val acc: 0.9707
+2026-06-22 06:20:49,800 | INFO |   Baseline Internal: Acc=0.9707 F1=0.9515
+2026-06-22 06:20:49,819 | INFO |   Baseline 2024 Test: Acc=0.4516 F1=0.3588 Kappa=0.3525
+2026-06-22 06:20:49,819 | INFO | 
+  Training GTCR MLP (lambda=0.01)...
+2026-06-22 06:20:49,918 | INFO |     [GTCR-croma] ep 001 | ce=1.0574 gtcr=1.7172 | val_acc=0.7595
+2026-06-22 06:20:51,702 | INFO |     [GTCR-croma] ep 020 | ce=0.0131 gtcr=1.3972 | val_acc=0.9567
+2026-06-22 06:20:53,577 | INFO |     [GTCR-croma] ep 040 | ce=0.0062 gtcr=1.2616 | val_acc=0.9707
+2026-06-22 06:20:54,608 | INFO |     [GTCR-croma] Early stop at epoch 51
+2026-06-22 06:20:54,608 | INFO |     [GTCR-croma] Best val acc: 0.9746
+2026-06-22 06:20:54,625 | INFO |   GTCR Internal: Acc=0.9746 F1=0.9492
+2026-06-22 06:20:54,644 | INFO |   GTCR 2024 Test: Acc=0.4545 F1=0.3583 Kappa=0.3572
+2026-06-22 06:20:54,644 | INFO | 
+  ────────────────────────────────────────────────────────────
+2026-06-22 06:20:54,644 | INFO |   DELTA SUMMARY (vs Baseline):
+2026-06-22 06:20:54,644 | INFO |     GTCR MLP            : ΔAcc=+0.0029  ΔF1=-0.0005
+2026-06-22 06:20:54,644 | INFO | 
+  Per-class F1 (Baseline → GTCR MLP):
+2026-06-22 06:20:54,644 | INFO |     Alfalfa        : 0.470 → 0.486  (Δ=+0.016)
+2026-06-22 06:20:54,644 | INFO |     Beans          : 0.385 → 0.384  (Δ=-0.000)
+2026-06-22 06:20:54,644 | INFO |     Clover         : 0.073 → 0.000  (Δ=-0.073)
+2026-06-22 06:20:54,644 | INFO |     Corn           : 0.000 → 0.057  (Δ=+0.057)
+2026-06-22 06:20:54,644 | INFO |     Pasture        : 0.610 → 0.583  (Δ=-0.027)
+2026-06-22 06:20:54,644 | INFO |     Rapeseed       : 0.225 → 0.220  (Δ=-0.005)
+2026-06-22 06:20:54,644 | INFO |     Soybean        : 0.699 → 0.689  (Δ=-0.010)
+2026-06-22 06:20:54,644 | INFO |     Wheat          : 0.409 → 0.447  (Δ=+0.037)
+2026-06-22 06:20:54,644 | INFO |   [✗] Baseline            : Acc=45.2% F1=0.359 → DISCARD (below 60%)
+2026-06-22 06:20:54,644 | INFO |   [✗] GTCR MLP            : Acc=45.5% F1=0.358 → DISCARD (below 60%)
+2026-06-22 06:20:54,644 | INFO | 
+  *******************************************************
+2026-06-22 06:20:54,644 | INFO |   GTCR_NEUTRAL: GTCR had no significant effect (+0.3%). The FM patch topology may already be smooth, or the shift affects dimensions orthogonal to the graph structure.
+2026-06-22 06:20:54,644 | INFO |   *******************************************************
+2026-06-22 06:20:55,110 | INFO |   Comparison plot saved: /home/priyanka/crop_ml_experiments/results/plots/gtcr_comparison_croma.png
+2026-06-22 06:20:55,131 | INFO | 
+Results saved: /home/priyanka/crop_ml_experiments/results/gtcr_laplacian_results.json
+====================================================================================================
+GTCR LAPLACIAN SUMMARY (2024 Test Set) — Centroid approach dropped
+====================================================================================================
+Model         Base Acc   Base F1  GTCR Acc   GTCR F1    Δ Acc     Δ F1  60% Check    Verdict
+----------------------------------------------------------------------------------------------------
+prithvi         0.3939    0.3041    0.3900    0.2988  -0.0039  -0.0053  GTCR:✗       GTCR_NEUTRAL
+dofa            0.2561    0.2277    0.2688    0.2339  +0.0127  +0.0062  GTCR:✗       GTCR_MARGINAL
+satmae          0.1026    0.0479    0.1095    0.0455  +0.0069  -0.0024  GTCR:✗       GTCR_NEUTRAL
+scalemae        0.0704    0.0164    0.0704    0.0164  +0.0000  +0.0000  GTCR:✗       GTCR_NEUTRAL
+croma           0.4516    0.3588    0.4545    0.3583  +0.0029  -0.0005  GTCR:✗       GTCR_NEUTRAL
+====================================================================================================
+lambda_gtcr = 0.01 | 60% threshold = 0.6
+GTCR_EFFECTIVE : Δ Acc > +5%  -> graph smoothing helps, add L2,1 next
+GTCR_MARGINAL  : Δ Acc 1-5%   -> helps slightly, needs more techniques
+GTCR_NEUTRAL   : Δ Acc ≈ 0    -> no effect from topology smoothing
+GTCR_HARMFUL   : Δ Acc < -1%  -> over-smoothing, reduce lambda or skip
+60% check: ✓ = KEEP (above threshold) | ✗ = DISCARD (below threshold)
+Note: Centroid approach was evaluated and dropped — 2023 centroids
+      do not align with 2024 clusters due to temporal domain shift.
+====================================================================================================
+(web_ui) priyanka@amgpus:~/crop_ml_experiments$ 

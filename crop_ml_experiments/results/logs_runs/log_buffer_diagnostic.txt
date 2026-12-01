@@ -1,0 +1,669 @@
+===================== BUFFER 0 m =====================
+2026-08-09 23:01:18 | INFO | Run ID: 20260809_230118 | Log: /home/priyanka/crop_ml_experiments/results/logs/23_peft_comparison_buffer_0m_20260809_230118.log
+2026-08-09 23:01:18 | INFO | Dataset: dacia | device: cuda | embeddings: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_dacia
+2026-08-09 23:01:18 | INFO | Models: ['terramind', 'croma']
+2026-08-09 23:01:18 | INFO | Methods: ['lora', 'fisher_dora'] | ranks [4] | shots [20] | runs 3
+2026-08-09 23:01:18 | INFO | Scaler: fitted on the SOURCE split of each fold only | adapt_steps: 200 | source loss: unweighted | lambda_ewc: 1000.0
+2026-08-09 23:01:18 | WARNING | No unfrozen_* arm in --methods. Every fisher_* method differs from its plain counterpart in TWO ways (trainable base AND the EWC penalty), so any gap measured here cannot be attributed to Fisher alone. Add unfrozen_lora / unfrozen_dora / unfrozen_ia3 to separate the two.
+2026-08-09 23:01:18 | INFO |    lora         layer=lora  base_trainable=False ewc=False
+2026-08-09 23:01:18 | INFO |    fisher_dora  layer=dora  base_trainable=True ewc=True
+2026-08-09 23:01:18 | INFO | spatial key = KMeans blocks (k=20) over 116 field centroids
+2026-08-09 23:01:18 | INFO | Samples: 4950 | classes: 8 | ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-08-09 23:01:18 | INFO | Class distribution: [1640, 164, 70, 225, 231, 503, 1235, 882]
+2026-08-09 23:01:18 | INFO | 
+##############################################################################
+## MODEL: TERRAMIND
+##############################################################################
+2026-08-09 23:01:18 | INFO | 
+================================================================
+Fold: terramind/temporal/Year_2020 | source 4149 | target 801
+================================================================
+2026-08-09 23:01:31 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:01:37 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:01:43 | INFO |   [rank 4] 20-shot lora         acc 0.8682
+2026-08-09 23:01:43 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9251
+2026-08-09 23:01:43 | INFO | 
+================================================================
+Fold: terramind/temporal/Year_2021 | source 3969 | target 981
+================================================================
+2026-08-09 23:01:51 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:01:55 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:02:02 | INFO |   [rank 4] 20-shot lora         acc 0.8932
+2026-08-09 23:02:02 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9244
+2026-08-09 23:02:02 | INFO | 
+================================================================
+Fold: terramind/temporal/Year_2022 | source 4215 | target 735
+================================================================
+2026-08-09 23:02:11 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:02:18 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:02:25 | INFO |   [rank 4] 20-shot lora         acc 0.9476
+2026-08-09 23:02:25 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9711
+2026-08-09 23:02:25 | INFO | 
+================================================================
+Fold: terramind/temporal/Year_2023 | source 3540 | target 1410
+================================================================
+2026-08-09 23:02:31 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:02:37 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:02:44 | INFO |   [rank 4] 20-shot lora         acc 0.9300
+2026-08-09 23:02:44 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9633
+2026-08-09 23:02:44 | INFO | 
+================================================================
+Fold: terramind/temporal/Year_2024 | source 3927 | target 1023
+================================================================
+2026-08-09 23:02:52 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:02:57 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:03:03 | INFO |   [rank 4] 20-shot lora         acc 0.8904
+2026-08-09 23:03:03 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9600
+2026-08-09 23:03:03 | INFO | 
+================================================================
+Fold: terramind/spatial/Fold_0 | source 3968 | target 982
+================================================================
+2026-08-09 23:03:10 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:03:16 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:03:23 | INFO |   [rank 4] 20-shot lora         acc 0.9248
+2026-08-09 23:03:23 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9532
+2026-08-09 23:03:23 | INFO | 
+================================================================
+Fold: terramind/spatial/Fold_1 | source 3955 | target 995
+================================================================
+2026-08-09 23:03:32 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:03:38 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:03:44 | INFO |   [rank 4] 20-shot lora         acc 0.9724
+2026-08-09 23:03:44 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9721
+2026-08-09 23:03:44 | INFO | 
+================================================================
+Fold: terramind/spatial/Fold_2 | source 3977 | target 973
+================================================================
+2026-08-09 23:03:54 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:03:58 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:04:05 | INFO |   [rank 4] 20-shot lora         acc 0.9386
+2026-08-09 23:04:05 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9406
+2026-08-09 23:04:05 | INFO | 
+================================================================
+Fold: terramind/spatial/Fold_3 | source 3946 | target 1004
+================================================================
+2026-08-09 23:04:16 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:04:21 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:04:28 | INFO |   [rank 4] 20-shot lora         acc 0.9091
+2026-08-09 23:04:28 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9315
+2026-08-09 23:04:28 | INFO | 
+================================================================
+Fold: terramind/spatial/Fold_4 | source 3954 | target 996
+================================================================
+2026-08-09 23:04:35 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:04:41 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:04:44 | INFO |   [rank 4] 20-shot lora         acc 0.8910
+2026-08-09 23:04:44 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9291
+2026-08-09 23:04:44 | INFO | 
+====================================================================================================
+TEMPORAL — TERRAMIND
+====================================================================================================
+2026-08-09 23:04:44 | INFO | | Rank | Shots | lora         | fisher_dora  |
+2026-08-09 23:04:44 | INFO | |--------------------------------------------|
+2026-08-09 23:04:44 | INFO | |    4 |    20 | 0.9059 ±0.031 | 0.9488 ±0.023 |
+2026-08-09 23:04:44 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/peft_temporal_terramind_20260809_230118.png
+2026-08-09 23:04:44 | INFO | 
+====================================================================================================
+SPATIAL — TERRAMIND
+====================================================================================================
+2026-08-09 23:04:44 | INFO | | Rank | Shots | lora         | fisher_dora  |
+2026-08-09 23:04:44 | INFO | |--------------------------------------------|
+2026-08-09 23:04:44 | INFO | |    4 |    20 | 0.9272 ±0.032 | 0.9453 ±0.020 |
+2026-08-09 23:04:44 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/peft_spatial_terramind_20260809_230118.png
+2026-08-09 23:04:44 | INFO |   [checkpoint] results written to /home/priyanka/crop_ml_experiments/results/results_json/peft_comparison_buffer_0m_20260809_230118.json
+2026-08-09 23:04:44 | INFO | 
+##############################################################################
+## MODEL: CROMA
+##############################################################################
+2026-08-09 23:04:45 | INFO | 
+================================================================
+Fold: croma/temporal/Year_2020 | source 4149 | target 801
+================================================================
+2026-08-09 23:04:53 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:04:59 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:05:02 | INFO |   [rank 4] 20-shot lora         acc 0.7675
+2026-08-09 23:05:02 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.8784
+2026-08-09 23:05:02 | INFO | 
+================================================================
+Fold: croma/temporal/Year_2021 | source 3969 | target 981
+================================================================
+2026-08-09 23:05:09 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:05:15 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:05:18 | INFO |   [rank 4] 20-shot lora         acc 0.8138
+2026-08-09 23:05:18 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.8548
+2026-08-09 23:05:18 | INFO | 
+================================================================
+Fold: croma/temporal/Year_2022 | source 4215 | target 735
+================================================================
+2026-08-09 23:05:27 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:05:32 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:05:37 | INFO |   [rank 4] 20-shot lora         acc 0.8989
+2026-08-09 23:05:37 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9518
+2026-08-09 23:05:37 | INFO | 
+================================================================
+Fold: croma/temporal/Year_2023 | source 3540 | target 1410
+================================================================
+2026-08-09 23:05:45 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:05:52 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:05:59 | INFO |   [rank 4] 20-shot lora         acc 0.7965
+2026-08-09 23:05:59 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9225
+2026-08-09 23:05:59 | INFO | 
+================================================================
+Fold: croma/temporal/Year_2024 | source 3927 | target 1023
+================================================================
+2026-08-09 23:06:10 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:06:17 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:06:23 | INFO |   [rank 4] 20-shot lora         acc 0.8524
+2026-08-09 23:06:23 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9185
+2026-08-09 23:06:23 | INFO | 
+================================================================
+Fold: croma/spatial/Fold_0 | source 3968 | target 982
+================================================================
+2026-08-09 23:06:36 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:06:45 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:06:52 | INFO |   [rank 4] 20-shot lora         acc 0.8888
+2026-08-09 23:06:52 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9237
+2026-08-09 23:06:52 | INFO | 
+================================================================
+Fold: croma/spatial/Fold_1 | source 3955 | target 995
+================================================================
+2026-08-09 23:07:08 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:07:18 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:07:25 | INFO |   [rank 4] 20-shot lora         acc 0.9385
+2026-08-09 23:07:25 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9579
+2026-08-09 23:07:25 | INFO | 
+================================================================
+Fold: croma/spatial/Fold_2 | source 3977 | target 973
+================================================================
+2026-08-09 23:07:42 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:07:51 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:07:58 | INFO |   [rank 4] 20-shot lora         acc 0.9027
+2026-08-09 23:07:58 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9195
+2026-08-09 23:07:58 | INFO | 
+================================================================
+Fold: croma/spatial/Fold_3 | source 3946 | target 1004
+================================================================
+2026-08-09 23:08:15 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:08:25 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:08:32 | INFO |   [rank 4] 20-shot lora         acc 0.7490
+2026-08-09 23:08:32 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.8358
+2026-08-09 23:08:32 | INFO | 
+================================================================
+Fold: croma/spatial/Fold_4 | source 3954 | target 996
+================================================================
+2026-08-09 23:08:46 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:08:55 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:09:02 | INFO |   [rank 4] 20-shot lora         acc 0.8084
+2026-08-09 23:09:02 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.8867
+2026-08-09 23:09:02 | INFO | 
+====================================================================================================
+TEMPORAL — CROMA
+====================================================================================================
+2026-08-09 23:09:02 | INFO | | Rank | Shots | lora         | fisher_dora  |
+2026-08-09 23:09:02 | INFO | |--------------------------------------------|
+2026-08-09 23:09:02 | INFO | |    4 |    20 | 0.8258 ±0.050 | 0.9052 ±0.036 |
+2026-08-09 23:09:02 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/peft_temporal_croma_20260809_230118.png
+2026-08-09 23:09:02 | INFO | 
+====================================================================================================
+SPATIAL — CROMA
+====================================================================================================
+2026-08-09 23:09:02 | INFO | | Rank | Shots | lora         | fisher_dora  |
+2026-08-09 23:09:02 | INFO | |--------------------------------------------|
+2026-08-09 23:09:02 | INFO | |    4 |    20 | 0.8575 ±0.072 | 0.9047 ±0.043 |
+2026-08-09 23:09:02 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/peft_spatial_croma_20260809_230118.png
+2026-08-09 23:09:02 | INFO |   [checkpoint] results written to /home/priyanka/crop_ml_experiments/results/results_json/peft_comparison_buffer_0m_20260809_230118.json
+2026-08-09 23:09:02 | INFO | Saved markdown to /home/priyanka/crop_ml_experiments/results_tables/peft_comparison_buffer_0m_20260809_230118.md
+2026-08-09 23:09:02 | INFO | Total time 7.7 min
+===================== BUFFER 200 m =====================
+2026-08-09 23:09:06 | INFO | Run ID: 20260809_230906 | Log: /home/priyanka/crop_ml_experiments/results/logs/23_peft_comparison_buffer_200m_20260809_230906.log
+2026-08-09 23:09:06 | INFO | Dataset: dacia | device: cuda | embeddings: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_dacia
+2026-08-09 23:09:06 | INFO | Models: ['terramind', 'croma']
+2026-08-09 23:09:06 | INFO | Methods: ['lora', 'fisher_dora'] | ranks [4] | shots [20] | runs 3
+2026-08-09 23:09:06 | INFO | Scaler: fitted on the SOURCE split of each fold only | adapt_steps: 200 | source loss: unweighted | lambda_ewc: 1000.0
+2026-08-09 23:09:06 | WARNING | No unfrozen_* arm in --methods. Every fisher_* method differs from its plain counterpart in TWO ways (trainable base AND the EWC penalty), so any gap measured here cannot be attributed to Fisher alone. Add unfrozen_lora / unfrozen_dora / unfrozen_ia3 to separate the two.
+2026-08-09 23:09:06 | INFO |    lora         layer=lora  base_trainable=False ewc=False
+2026-08-09 23:09:06 | INFO |    fisher_dora  layer=dora  base_trainable=True ewc=True
+2026-08-09 23:09:06 | INFO | spatial key = KMeans blocks (k=20) over 116 field centroids
+2026-08-09 23:09:06 | INFO | Samples: 4950 | classes: 8 | ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-08-09 23:09:06 | INFO | Class distribution: [1640, 164, 70, 225, 231, 503, 1235, 882]
+2026-08-09 23:09:06 | INFO | 
+##############################################################################
+## MODEL: TERRAMIND
+##############################################################################
+2026-08-09 23:09:06 | INFO |   Fold_0: buffer 200.0 m dropped 532 of 3968 training rows -> 3436
+2026-08-09 23:09:06 | INFO |   Fold_1: buffer 200.0 m dropped 396 of 3955 training rows -> 3559
+2026-08-09 23:09:06 | INFO |   Fold_2: buffer 200.0 m dropped 349 of 3977 training rows -> 3628
+2026-08-09 23:09:06 | INFO |   Fold_3: buffer 200.0 m dropped 323 of 3946 training rows -> 3623
+2026-08-09 23:09:06 | INFO |   Fold_4: buffer 200.0 m dropped 430 of 3954 training rows -> 3524
+2026-08-09 23:09:06 | INFO | 
+================================================================
+Fold: terramind/temporal/Year_2020 | source 4149 | target 801
+================================================================
+2026-08-09 23:09:13 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:09:24 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:09:31 | INFO |   [rank 4] 20-shot lora         acc 0.8682
+2026-08-09 23:09:31 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9251
+2026-08-09 23:09:31 | INFO | 
+================================================================
+Fold: terramind/temporal/Year_2021 | source 3969 | target 981
+================================================================
+2026-08-09 23:09:35 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:09:43 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:09:50 | INFO |   [rank 4] 20-shot lora         acc 0.8932
+2026-08-09 23:09:50 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9244
+2026-08-09 23:09:50 | INFO | 
+================================================================
+Fold: terramind/temporal/Year_2022 | source 4215 | target 735
+================================================================
+2026-08-09 23:09:57 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:10:05 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:10:11 | INFO |   [rank 4] 20-shot lora         acc 0.9476
+2026-08-09 23:10:11 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9711
+2026-08-09 23:10:11 | INFO | 
+================================================================
+Fold: terramind/temporal/Year_2023 | source 3540 | target 1410
+================================================================
+2026-08-09 23:10:17 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:10:23 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:10:30 | INFO |   [rank 4] 20-shot lora         acc 0.9300
+2026-08-09 23:10:30 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9633
+2026-08-09 23:10:30 | INFO | 
+================================================================
+Fold: terramind/temporal/Year_2024 | source 3927 | target 1023
+================================================================
+2026-08-09 23:10:35 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:10:43 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:10:50 | INFO |   [rank 4] 20-shot lora         acc 0.8904
+2026-08-09 23:10:50 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9600
+2026-08-09 23:10:50 | INFO | 
+================================================================
+Fold: terramind/spatial/Fold_0 | source 3436 | target 982
+================================================================
+2026-08-09 23:10:54 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:11:00 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:11:06 | INFO |   [rank 4] 20-shot lora         acc 0.9194
+2026-08-09 23:11:06 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9505
+2026-08-09 23:11:06 | INFO | 
+================================================================
+Fold: terramind/spatial/Fold_1 | source 3559 | target 995
+================================================================
+2026-08-09 23:11:10 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:11:19 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:11:25 | INFO |   [rank 4] 20-shot lora         acc 0.9572
+2026-08-09 23:11:25 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9527
+2026-08-09 23:11:25 | INFO | 
+================================================================
+Fold: terramind/spatial/Fold_2 | source 3628 | target 973
+================================================================
+2026-08-09 23:11:31 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:11:42 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:11:49 | INFO |   [rank 4] 20-shot lora         acc 0.9383
+2026-08-09 23:11:49 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9312
+2026-08-09 23:11:49 | INFO | 
+================================================================
+Fold: terramind/spatial/Fold_3 | source 3623 | target 1004
+================================================================
+2026-08-09 23:11:53 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:12:00 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:12:06 | INFO |   [rank 4] 20-shot lora         acc 0.9091
+2026-08-09 23:12:06 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9300
+2026-08-09 23:12:06 | INFO | 
+================================================================
+Fold: terramind/spatial/Fold_4 | source 3524 | target 996
+================================================================
+2026-08-09 23:12:14 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:12:24 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:12:30 | INFO |   [rank 4] 20-shot lora         acc 0.8867
+2026-08-09 23:12:30 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9194
+2026-08-09 23:12:30 | INFO | 
+====================================================================================================
+TEMPORAL — TERRAMIND
+====================================================================================================
+2026-08-09 23:12:30 | INFO | | Rank | Shots | lora         | fisher_dora  |
+2026-08-09 23:12:30 | INFO | |--------------------------------------------|
+2026-08-09 23:12:30 | INFO | |    4 |    20 | 0.9059 ±0.031 | 0.9488 ±0.023 |
+2026-08-09 23:12:30 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/peft_temporal_terramind_20260809_230906.png
+2026-08-09 23:12:30 | INFO | 
+====================================================================================================
+SPATIAL — TERRAMIND
+====================================================================================================
+2026-08-09 23:12:30 | INFO | | Rank | Shots | lora         | fisher_dora  |
+2026-08-09 23:12:30 | INFO | |--------------------------------------------|
+2026-08-09 23:12:30 | INFO | |    4 |    20 | 0.9221 ±0.027 | 0.9368 ±0.018 |
+2026-08-09 23:12:31 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/peft_spatial_terramind_20260809_230906.png
+2026-08-09 23:12:31 | INFO |   [checkpoint] results written to /home/priyanka/crop_ml_experiments/results/results_json/peft_comparison_buffer_200m_20260809_230906.json
+2026-08-09 23:12:31 | INFO | 
+##############################################################################
+## MODEL: CROMA
+##############################################################################
+2026-08-09 23:12:31 | INFO |   Fold_0: buffer 200.0 m dropped 532 of 3968 training rows -> 3436
+2026-08-09 23:12:31 | INFO |   Fold_1: buffer 200.0 m dropped 396 of 3955 training rows -> 3559
+2026-08-09 23:12:31 | INFO |   Fold_2: buffer 200.0 m dropped 349 of 3977 training rows -> 3628
+2026-08-09 23:12:31 | INFO |   Fold_3: buffer 200.0 m dropped 323 of 3946 training rows -> 3623
+2026-08-09 23:12:31 | INFO |   Fold_4: buffer 200.0 m dropped 430 of 3954 training rows -> 3524
+2026-08-09 23:12:31 | INFO | 
+================================================================
+Fold: croma/temporal/Year_2020 | source 4149 | target 801
+================================================================
+2026-08-09 23:12:39 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:12:53 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:13:00 | INFO |   [rank 4] 20-shot lora         acc 0.7675
+2026-08-09 23:13:00 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.8784
+2026-08-09 23:13:00 | INFO | 
+================================================================
+Fold: croma/temporal/Year_2021 | source 3969 | target 981
+================================================================
+2026-08-09 23:13:08 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:13:20 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:13:24 | INFO |   [rank 4] 20-shot lora         acc 0.8138
+2026-08-09 23:13:24 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.8548
+2026-08-09 23:13:24 | INFO | 
+================================================================
+Fold: croma/temporal/Year_2022 | source 4215 | target 735
+================================================================
+2026-08-09 23:13:31 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:13:48 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:13:54 | INFO |   [rank 4] 20-shot lora         acc 0.8989
+2026-08-09 23:13:54 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9518
+2026-08-09 23:13:54 | INFO | 
+================================================================
+Fold: croma/temporal/Year_2023 | source 3540 | target 1410
+================================================================
+2026-08-09 23:14:02 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:14:16 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:14:23 | INFO |   [rank 4] 20-shot lora         acc 0.7965
+2026-08-09 23:14:23 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9225
+2026-08-09 23:14:23 | INFO | 
+================================================================
+Fold: croma/temporal/Year_2024 | source 3927 | target 1023
+================================================================
+2026-08-09 23:14:30 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:14:40 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:14:46 | INFO |   [rank 4] 20-shot lora         acc 0.8524
+2026-08-09 23:14:46 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9185
+2026-08-09 23:14:46 | INFO | 
+================================================================
+Fold: croma/spatial/Fold_0 | source 3436 | target 982
+================================================================
+2026-08-09 23:14:55 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:15:10 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:15:17 | INFO |   [rank 4] 20-shot lora         acc 0.8730
+2026-08-09 23:15:17 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9037
+2026-08-09 23:15:17 | INFO | 
+================================================================
+Fold: croma/spatial/Fold_1 | source 3559 | target 995
+================================================================
+2026-08-09 23:15:25 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:15:39 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:15:45 | INFO |   [rank 4] 20-shot lora         acc 0.9110
+2026-08-09 23:15:45 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9397
+2026-08-09 23:15:45 | INFO | 
+================================================================
+Fold: croma/spatial/Fold_2 | source 3628 | target 973
+================================================================
+2026-08-09 23:15:51 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:16:06 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:16:11 | INFO |   [rank 4] 20-shot lora         acc 0.9074
+2026-08-09 23:16:11 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9218
+2026-08-09 23:16:11 | INFO | 
+================================================================
+Fold: croma/spatial/Fold_3 | source 3623 | target 1004
+================================================================
+2026-08-09 23:16:14 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:16:25 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:16:32 | INFO |   [rank 4] 20-shot lora         acc 0.7538
+2026-08-09 23:16:32 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.8201
+2026-08-09 23:16:32 | INFO | 
+================================================================
+Fold: croma/spatial/Fold_4 | source 3524 | target 996
+================================================================
+2026-08-09 23:16:40 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:16:50 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:16:56 | INFO |   [rank 4] 20-shot lora         acc 0.7076
+2026-08-09 23:16:56 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.8314
+2026-08-09 23:16:56 | INFO | 
+====================================================================================================
+TEMPORAL — CROMA
+====================================================================================================
+2026-08-09 23:16:56 | INFO | | Rank | Shots | lora         | fisher_dora  |
+2026-08-09 23:16:56 | INFO | |--------------------------------------------|
+2026-08-09 23:16:56 | INFO | |    4 |    20 | 0.8258 ±0.050 | 0.9052 ±0.036 |
+2026-08-09 23:16:56 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/peft_temporal_croma_20260809_230906.png
+2026-08-09 23:16:56 | INFO | 
+====================================================================================================
+SPATIAL — CROMA
+====================================================================================================
+2026-08-09 23:16:56 | INFO | | Rank | Shots | lora         | fisher_dora  |
+2026-08-09 23:16:56 | INFO | |--------------------------------------------|
+2026-08-09 23:16:56 | INFO | |    4 |    20 | 0.8306 ±0.086 | 0.8833 ±0.050 |
+2026-08-09 23:16:56 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/peft_spatial_croma_20260809_230906.png
+2026-08-09 23:16:56 | INFO |   [checkpoint] results written to /home/priyanka/crop_ml_experiments/results/results_json/peft_comparison_buffer_200m_20260809_230906.json
+2026-08-09 23:16:56 | INFO | Saved markdown to /home/priyanka/crop_ml_experiments/results_tables/peft_comparison_buffer_200m_20260809_230906.md
+2026-08-09 23:16:56 | INFO | Total time 7.8 min
+===================== BUFFER 500 m =====================
+2026-08-09 23:17:00 | INFO | Run ID: 20260809_231700 | Log: /home/priyanka/crop_ml_experiments/results/logs/23_peft_comparison_buffer_500m_20260809_231700.log
+2026-08-09 23:17:00 | INFO | Dataset: dacia | device: cuda | embeddings: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_dacia
+2026-08-09 23:17:00 | INFO | Models: ['terramind', 'croma']
+2026-08-09 23:17:00 | INFO | Methods: ['lora', 'fisher_dora'] | ranks [4] | shots [20] | runs 3
+2026-08-09 23:17:00 | INFO | Scaler: fitted on the SOURCE split of each fold only | adapt_steps: 200 | source loss: unweighted | lambda_ewc: 1000.0
+2026-08-09 23:17:00 | WARNING | No unfrozen_* arm in --methods. Every fisher_* method differs from its plain counterpart in TWO ways (trainable base AND the EWC penalty), so any gap measured here cannot be attributed to Fisher alone. Add unfrozen_lora / unfrozen_dora / unfrozen_ia3 to separate the two.
+2026-08-09 23:17:00 | INFO |    lora         layer=lora  base_trainable=False ewc=False
+2026-08-09 23:17:00 | INFO |    fisher_dora  layer=dora  base_trainable=True ewc=True
+2026-08-09 23:17:00 | INFO | spatial key = KMeans blocks (k=20) over 116 field centroids
+2026-08-09 23:17:00 | INFO | Samples: 4950 | classes: 8 | ['Alfalfa', 'Beans', 'Clover', 'Corn', 'Pasture', 'Rapeseed', 'Soybean', 'Wheat']
+2026-08-09 23:17:00 | INFO | Class distribution: [1640, 164, 70, 225, 231, 503, 1235, 882]
+2026-08-09 23:17:00 | INFO | 
+##############################################################################
+## MODEL: TERRAMIND
+##############################################################################
+2026-08-09 23:17:00 | INFO |   Fold_0: buffer 500.0 m dropped 1654 of 3968 training rows -> 2314
+2026-08-09 23:17:00 | INFO |   Fold_1: buffer 500.0 m dropped 1067 of 3955 training rows -> 2888
+2026-08-09 23:17:00 | INFO |   Fold_2: buffer 500.0 m dropped 1602 of 3977 training rows -> 2375
+2026-08-09 23:17:00 | INFO |   Fold_3: buffer 500.0 m dropped 1425 of 3946 training rows -> 2521
+2026-08-09 23:17:00 | INFO |   Fold_4: buffer 500.0 m dropped 1338 of 3954 training rows -> 2616
+2026-08-09 23:17:00 | INFO | 
+================================================================
+Fold: terramind/temporal/Year_2020 | source 4149 | target 801
+================================================================
+2026-08-09 23:17:12 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:17:18 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:17:22 | INFO |   [rank 4] 20-shot lora         acc 0.8682
+2026-08-09 23:17:22 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9251
+2026-08-09 23:17:22 | INFO | 
+================================================================
+Fold: terramind/temporal/Year_2021 | source 3969 | target 981
+================================================================
+2026-08-09 23:17:30 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:17:34 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:17:41 | INFO |   [rank 4] 20-shot lora         acc 0.8932
+2026-08-09 23:17:41 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9244
+2026-08-09 23:17:41 | INFO | 
+================================================================
+Fold: terramind/temporal/Year_2022 | source 4215 | target 735
+================================================================
+2026-08-09 23:17:50 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:17:56 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:18:03 | INFO |   [rank 4] 20-shot lora         acc 0.9476
+2026-08-09 23:18:03 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9711
+2026-08-09 23:18:03 | INFO | 
+================================================================
+Fold: terramind/temporal/Year_2023 | source 3540 | target 1410
+================================================================
+2026-08-09 23:18:09 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:18:15 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:18:22 | INFO |   [rank 4] 20-shot lora         acc 0.9300
+2026-08-09 23:18:22 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9633
+2026-08-09 23:18:22 | INFO | 
+================================================================
+Fold: terramind/temporal/Year_2024 | source 3927 | target 1023
+================================================================
+2026-08-09 23:18:30 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:18:35 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:18:41 | INFO |   [rank 4] 20-shot lora         acc 0.8904
+2026-08-09 23:18:41 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9600
+2026-08-09 23:18:42 | INFO | 
+================================================================
+Fold: terramind/spatial/Fold_0 | source 2314 | target 982
+================================================================
+2026-08-09 23:18:48 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:18:50 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:18:57 | INFO |   [rank 4] 20-shot lora         acc 0.8838
+2026-08-09 23:18:57 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9359
+2026-08-09 23:18:57 | INFO | 
+================================================================
+Fold: terramind/spatial/Fold_1 | source 2888 | target 995
+================================================================
+2026-08-09 23:19:04 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:19:09 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:19:15 | INFO |   [rank 4] 20-shot lora         acc 0.8693
+2026-08-09 23:19:15 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9199
+2026-08-09 23:19:15 | INFO | 
+================================================================
+Fold: terramind/spatial/Fold_2 | source 2375 | target 973
+================================================================
+2026-08-09 23:19:20 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:19:23 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:19:30 | INFO |   [rank 4] 20-shot lora         acc 0.9105
+2026-08-09 23:19:30 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9144
+2026-08-09 23:19:30 | INFO | 
+================================================================
+Fold: terramind/spatial/Fold_3 | source 2521 | target 1004
+================================================================
+2026-08-09 23:19:35 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:19:37 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:19:44 | INFO |   [rank 4] 20-shot lora         acc 0.8388
+2026-08-09 23:19:44 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9024
+2026-08-09 23:19:44 | INFO | 
+================================================================
+Fold: terramind/spatial/Fold_4 | source 2616 | target 996
+================================================================
+2026-08-09 23:19:49 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:19:53 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:19:59 | INFO |   [rank 4] 20-shot lora         acc 0.7718
+2026-08-09 23:19:59 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.8840
+2026-08-09 23:19:59 | INFO | 
+====================================================================================================
+TEMPORAL — TERRAMIND
+====================================================================================================
+2026-08-09 23:19:59 | INFO | | Rank | Shots | lora         | fisher_dora  |
+2026-08-09 23:19:59 | INFO | |--------------------------------------------|
+2026-08-09 23:19:59 | INFO | |    4 |    20 | 0.9059 ±0.031 | 0.9488 ±0.023 |
+2026-08-09 23:20:00 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/peft_temporal_terramind_20260809_231700.png
+2026-08-09 23:20:00 | INFO | 
+====================================================================================================
+SPATIAL — TERRAMIND
+====================================================================================================
+2026-08-09 23:20:00 | INFO | | Rank | Shots | lora         | fisher_dora  |
+2026-08-09 23:20:00 | INFO | |--------------------------------------------|
+2026-08-09 23:20:00 | INFO | |    4 |    20 | 0.8548 ±0.051 | 0.9113 ±0.025 |
+2026-08-09 23:20:00 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/peft_spatial_terramind_20260809_231700.png
+2026-08-09 23:20:00 | INFO |   [checkpoint] results written to /home/priyanka/crop_ml_experiments/results/results_json/peft_comparison_buffer_500m_20260809_231700.json
+2026-08-09 23:20:00 | INFO | 
+##############################################################################
+## MODEL: CROMA
+##############################################################################
+2026-08-09 23:20:00 | INFO |   Fold_0: buffer 500.0 m dropped 1654 of 3968 training rows -> 2314
+2026-08-09 23:20:00 | INFO |   Fold_1: buffer 500.0 m dropped 1067 of 3955 training rows -> 2888
+2026-08-09 23:20:00 | INFO |   Fold_2: buffer 500.0 m dropped 1602 of 3977 training rows -> 2375
+2026-08-09 23:20:00 | INFO |   Fold_3: buffer 500.0 m dropped 1425 of 3946 training rows -> 2521
+2026-08-09 23:20:00 | INFO |   Fold_4: buffer 500.0 m dropped 1338 of 3954 training rows -> 2616
+2026-08-09 23:20:00 | INFO | 
+================================================================
+Fold: croma/temporal/Year_2020 | source 4149 | target 801
+================================================================
+2026-08-09 23:20:16 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:20:23 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:20:29 | INFO |   [rank 4] 20-shot lora         acc 0.7675
+2026-08-09 23:20:29 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.8784
+2026-08-09 23:20:29 | INFO | 
+================================================================
+Fold: croma/temporal/Year_2021 | source 3969 | target 981
+================================================================
+2026-08-09 23:20:42 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:20:50 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:20:57 | INFO |   [rank 4] 20-shot lora         acc 0.8138
+2026-08-09 23:20:57 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.8548
+2026-08-09 23:20:57 | INFO | 
+================================================================
+Fold: croma/temporal/Year_2022 | source 4215 | target 735
+================================================================
+2026-08-09 23:21:13 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:21:21 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:21:27 | INFO |   [rank 4] 20-shot lora         acc 0.8989
+2026-08-09 23:21:27 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9518
+2026-08-09 23:21:27 | INFO | 
+================================================================
+Fold: croma/temporal/Year_2023 | source 3540 | target 1410
+================================================================
+2026-08-09 23:21:41 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:21:48 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:21:55 | INFO |   [rank 4] 20-shot lora         acc 0.7965
+2026-08-09 23:21:55 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9225
+2026-08-09 23:21:55 | INFO | 
+================================================================
+Fold: croma/temporal/Year_2024 | source 3927 | target 1023
+================================================================
+2026-08-09 23:22:09 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:22:16 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:22:23 | INFO |   [rank 4] 20-shot lora         acc 0.8524
+2026-08-09 23:22:23 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.9185
+2026-08-09 23:22:23 | INFO | 
+================================================================
+Fold: croma/spatial/Fold_0 | source 2314 | target 982
+================================================================
+2026-08-09 23:22:30 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:22:35 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:22:42 | INFO |   [rank 4] 20-shot lora         acc 0.8071
+2026-08-09 23:22:42 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.8773
+2026-08-09 23:22:42 | INFO | 
+================================================================
+Fold: croma/spatial/Fold_1 | source 2888 | target 995
+================================================================
+2026-08-09 23:22:53 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:22:59 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:23:04 | INFO |   [rank 4] 20-shot lora         acc 0.8123
+2026-08-09 23:23:04 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.8976
+2026-08-09 23:23:04 | INFO | 
+================================================================
+Fold: croma/spatial/Fold_2 | source 2375 | target 973
+================================================================
+2026-08-09 23:23:12 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:23:17 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:23:24 | INFO |   [rank 4] 20-shot lora         acc 0.8589
+2026-08-09 23:23:24 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.8859
+2026-08-09 23:23:24 | INFO | 
+================================================================
+Fold: croma/spatial/Fold_3 | source 2521 | target 1004
+================================================================
+2026-08-09 23:23:33 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:23:38 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:23:44 | INFO |   [rank 4] 20-shot lora         acc 0.6805
+2026-08-09 23:23:44 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.7916
+2026-08-09 23:23:44 | INFO | 
+================================================================
+Fold: croma/spatial/Fold_4 | source 2616 | target 996
+================================================================
+2026-08-09 23:23:50 | INFO |   [rank 4] source model + Fisher ready (dora)
+2026-08-09 23:23:56 | INFO |   [rank 4] source model + Fisher ready (lora)
+2026-08-09 23:24:02 | INFO |   [rank 4] 20-shot lora         acc 0.6616
+2026-08-09 23:24:02 | INFO |   [rank 4] 20-shot fisher_dora  acc 0.8033
+2026-08-09 23:24:02 | INFO | 
+====================================================================================================
+TEMPORAL — CROMA
+====================================================================================================
+2026-08-09 23:24:02 | INFO | | Rank | Shots | lora         | fisher_dora  |
+2026-08-09 23:24:02 | INFO | |--------------------------------------------|
+2026-08-09 23:24:02 | INFO | |    4 |    20 | 0.8258 ±0.050 | 0.9052 ±0.036 |
+2026-08-09 23:24:02 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/peft_temporal_croma_20260809_231700.png
+2026-08-09 23:24:02 | INFO | 
+====================================================================================================
+SPATIAL — CROMA
+====================================================================================================
+2026-08-09 23:24:02 | INFO | | Rank | Shots | lora         | fisher_dora  |
+2026-08-09 23:24:02 | INFO | |--------------------------------------------|
+2026-08-09 23:24:02 | INFO | |    4 |    20 | 0.7641 ±0.083 | 0.8511 ±0.048 |
+2026-08-09 23:24:02 | INFO | Saved plot to /home/priyanka/crop_ml_experiments/results/plots/peft_spatial_croma_20260809_231700.png
+2026-08-09 23:24:02 | INFO |   [checkpoint] results written to /home/priyanka/crop_ml_experiments/results/results_json/peft_comparison_buffer_500m_20260809_231700.json
+2026-08-09 23:24:02 | INFO | Saved markdown to /home/priyanka/crop_ml_experiments/results_tables/peft_comparison_buffer_500m_20260809_231700.md
+2026-08-09 23:24:02 | INFO | Total time 7.0 min
+BUFFER DIAGNOSTIC COMPLETE

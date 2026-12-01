@@ -1,0 +1,20 @@
+2026-08-04 18:26:42,970 | INFO | Run ID: 20260804_182642 | Log: /home/priyanka/crop_ml_experiments/results/logs/17_dora_cv_multi_leakfix_20260804_182642_20260804_182642.log
+2026-08-04 18:26:42,991 | INFO | Starting DoRA Grid Search: multi_leakfix_20260804_182642
+2026-08-04 18:26:42,991 | INFO | Models: ['croma', 'prithvi', 'dofa'] | Ranks: [16] | Shots: [0, 20]
+2026-08-04 18:26:42,991 | INFO | 
+################################################################################
+## PROCESSING MODEL: CROMA
+################################################################################
+2026-08-04 18:26:43,133 | ERROR | Failed to load data for croma. Error: [Errno 2] No such file or directory: '/home/priyanka/nas/crop_ml_experiments_extension/embeddings_dacia/croma/croma_train_y.npy'
+2026-08-04 18:26:43,133 | INFO | 
+################################################################################
+## PROCESSING MODEL: PRITHVI
+################################################################################
+2026-08-04 18:26:43,218 | ERROR | Failed to load data for prithvi. Error: [Errno 2] No such file or directory: '/home/priyanka/nas/crop_ml_experiments_extension/embeddings_dacia/prithvi/prithvi_train_y.npy'
+2026-08-04 18:26:43,218 | INFO | 
+################################################################################
+## PROCESSING MODEL: DOFA
+################################################################################
+2026-08-04 18:26:43,319 | ERROR | Failed to load data for dofa. Error: [Errno 2] No such file or directory: '/home/priyanka/nas/crop_ml_experiments_extension/embeddings_dacia/dofa/dofa_train_y.npy'
+2026-08-04 18:26:43,319 | INFO | 
+Saved complete multi-model DoRA results to /home/priyanka/crop_ml_experiments/results/results_json/dora_grid_cv_results_multi_leakfix_20260804_182642.json

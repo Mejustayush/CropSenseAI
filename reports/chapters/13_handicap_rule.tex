@@ -1,0 +1,410 @@
+\chapter{The Competence Handicap: A Pre-Flight Test for Foundation-Model Fusion}
+\label{ch:handicap}
+
+\begin{quote}\itshape
+This chapter contains the principal research contribution of the internship. It began as a failed
+experiment. Chapter~\ref{ch:fusion} established that no fusion strategy beat the best single
+backbone on DACIA5; this chapter explains why, replaces the discredited decision criterion with a
+quantitative one, and tests that criterion on a second, independent dataset.
+\end{quote}
+
+%==============================================================================
+\section{The contradiction that motivated the chapter}
+%==============================================================================
+
+Two results from earlier chapters are, on their face, incompat.
+
+\begin{enumerate}[leftmargin=2em]
+\item \textbf{Chapter~\ref{ch:complementarity}} measured pairwise representational similarity for
+      every model pair on both datasets. Not one pair exceeded the conventional CKA redundancy
+      threshold of $0.70$ - maximum $0.674$ (Prithvi--CROMA) over $36$ DACIA5 pairs and $0.584$
+      (TerraFM--TerraMind) over $28$ Rabi pairs. Read literally, the audit script's own output
+      string recommends \texttt{STRONG FUSION candidate} for every pair.
+\item \textbf{Chapter~\ref{ch:fusion}} then fused those same models and found that Top-$K$
+      averaging and SVD early fusion lost \emph{every fold of every configuration} on DACIA5.
+\end{enumerate}
+
+Either the similarity audit is wrong, or the fusion implementation is wrong, or the two measure
+different quantities. Before investigating, the third possibility had to be earned rather than
+assumed: a negative result produced by broken code is worthless.
+
+\subsection{Ruling out an implementation defect first}
+\label{sec:positive-control}
+
+A synthetic positive control was built (\file{scratchpad/validate\_ensemble.py}) calling the
+\emph{same} \texttt{run\_cv\_fold()} used by the real experiment, on data with known ground truth.
+
+\begin{table}[h]
+\centering
+\caption{Positive control for the fusion machinery. The same code that fails on DACIA5 produces
+gains whenever the statistical preconditions for ensembling hold.}
+\label{tab:positive-control}
+\small
+\begin{tabular}{clllc}
+\toprule
+\# & Synthetic setup & Expected & Observed & Verdict \\
+\midrule
+1 & 3 equally strong views, independent errors & must win  & Top-$K$ $+8.50\%$, SVE $+9.00\%$ & PASS \\
+2 & 1 strong $+$ 2 weak (mirrors DACIA5)       & should lose & Top-$K$ $-1.67\%$              & PASS \\
+3 & class absent from a train split            & \texttt{argmax}$\,=\,$\texttt{predict} & exact match & PASS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Test~3 is worth noting separately: the pre-fix code mislabelled $180$ of $200$ rows in that
+condition, which is how the \texttt{\_full\_proba} defect of Section~\ref{sec:fusion-bugs-note} was
+caught. Tests~1 and~2 establish the substantive point - \textbf{the machinery produces ensemble
+gains when it should, and reproduces the DACIA5 failure from first principles.} The negative result
+is a property of the model roster, not of the code.
+
+\begin{lessonbox}
+For any negative experimental result, build the positive control \emph{first}. A synthetic case
+where the method must succeed costs minutes and converts ``it did not work'' into ``it cannot work
+here, and here is why''.
+\end{lessonbox}
+
+%==============================================================================
+\section{Mechanism 1: CKA measures representation similarity, not error similarity}
+%==============================================================================
+
+Ensembling works by cancelling errors. What therefore matters is not whether two models encode
+different features, but whether they get \emph{different samples wrong}. CKA never sees a label,
+so it is structurally incapable of measuring this.
+
+Error co-occurrence was measured directly over the pooled spatial folds
+(\file{scratchpad/why\_contradiction.py}). For an independent pair, the probability of both models
+failing on the same sample equals the product of their individual error rates; the ratio of
+observed to that product is reported as $\times$chance.
+
+\begin{table}[h]
+\centering
+\caption{Error co-occurrence on DACIA5, pooled over five spatial folds. Ensembling theory assumes
+$1.00\times$. Even the most representationally orthogonal pair fails together $1.45\times$ more
+often than chance.}
+\label{tab:error-cooccur}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Pair & CKA & Both wrong & Error corr. & $\times$chance \\
+\midrule
+croma\,+\,universat & 0.490 & \pct{5.4}  & 0.355 & \textbf{3.39} \\
+croma\,+\,terrafm   & 0.113 & \pct{6.0}  & 0.220 & \textbf{1.91} \\
+prithvi\,+\,terrafm & 0.096 & \pct{18.8} & 0.325 & \textbf{1.62} \\
+dofa\,+\,terrafm    & 0.061 & \pct{19.7} & 0.265 & \textbf{1.45} \\
+\midrule
+\multicolumn{4}{l}{\textit{mean over all 10 DACIA5 pairs}} & \textbf{2.15} \\
+\multicolumn{4}{l}{\textit{mean over all 21 Rabi pairs}}   & \textbf{1.65} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The reason is physical rather than statistical: every backbone fails on the same intrinsically hard
+fields - mixed pixels, parcel boundaries, cloud contamination, and spectrally similar crop pairs.
+Representational diversity does not buy independence from shared task difficulty.
+
+Across pairs, the correlation between CKA and error correlation is $+0.613$. That is real signal,
+and it is nowhere near strong enough to license using CKA as a proxy for fusion benefit.
+
+%==============================================================================
+\section{Mechanism 2: the competence handicap}
+%==============================================================================
+
+The second mechanism is not a measurement but an identity, and it is the reason the first
+mechanism alone is insufficient.
+
+\subsection{Derivation}
+
+The ambiguity decomposition of Krogh and Vedelsby (1995) states that for an ensemble formed by
+averaging member predictions,
+\begin{equation}
+E_{\text{ens}} \;=\; \bar{E} \;-\; \bar{A},
+\label{eq:ambiguity}
+\end{equation}
+where $\bar{E}$ is the mean individual member error and $\bar{A}$ is the ambiguity (diversity)
+term, which is non-negative. Equation~\ref{eq:ambiguity} guarantees that the ensemble beats the
+\emph{average} member - a fact that is often quoted as though it were the useful claim.
+
+It is not the useful claim. In deployment one does not field the average member; one fields the
+best one available. Beating the best member requires
+\begin{equation}
+\bar{E} - \bar{A} \;<\; E_{\text{best}}
+\qquad\Longleftrightarrow\qquad
+\boxed{\;\bar{A} \;>\; \underbrace{\bar{E} - E_{\text{best}}}_{\textstyle \text{handicap } H}\;}
+\label{eq:handicap}
+\end{equation}
+
+The quantity $H = \bar{E} - E_{\text{best}}$ is the \textbf{competence handicap}: the deficit that
+the roster's diversity must overcome purely to draw level with its strongest member. It is a
+property of the individual scores alone. Critically, \emph{it can be computed before any ensemble
+is constructed}, from a table every benchmark already produces.
+
+\subsection{Measurement on DACIA5}
+
+\begin{table}[h]
+\centering
+\caption{DACIA5 spatial CV, MLP probe. The handicap is computed from individual fold accuracies
+only; the observed column is the measured Top-$K$ delta against the honestly selected best single
+model. The relationship is perfectly monotonic and the sign flips between $9.6$ and $11.2$ points.}
+\label{tab:handicap-dacia}
+\small
+\begin{tabular}{lrrrrl}
+\toprule
+Fused set & $\bar{E}$ & $E_{\text{best}}$ & Handicap $H$ & Observed $\Delta$ & Outcome \\
+\midrule
+prithvi\,+\,dofa                        & \pct{30.0} & \pct{27.6} & \pt{2.4}  & $+8.50$ & WINS \\
+universat\,+\,prithvi\,+\,dofa          & \pct{27.1} & \pct{21.2} & \pt{5.9}  & $+13.21$ & WINS \\
+\quad$+$\,terrafm                       & \pct{30.8} & \pct{21.2} & \pt{9.6}  & $+13.21$ & WINS \\
+\midrule
+croma\,+\,universat\,+\,prithvi         & \pct{18.8} & \pct{7.6}  & \pt{11.2} & $-5.21$ & LOSES \\
+all five (incl.\ croma)                 & \pct{26.2} & \pct{7.6}  & \pt{18.6} & $-5.21$ & LOSES \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The sign of the effect is set purely by the quality gap. Same algorithm, same data, same protocol,
+same folds - only the roster composition changes. The usable diversity among these foundation
+models is worth approximately $10$ accuracy points, and no more.
+
+\subsection{Replication on an independent dataset}
+
+The obvious objection is that a threshold fitted on one dataset is a dataset-specific artefact.
+The Rabi dataset provides an independent test: a different continent, crop calendar, sensor
+pipeline, class set, spatial protocol (KMeans geographic blocks rather than field groups), and
+class balance.
+
+\begin{table}[h]
+\centering
+\caption{The handicap relationship across both datasets and eight rosters. Gain decays
+monotonically as the handicap rises. Rabi confirms the ``win'' side of the rule and the direction
+of the trend; its handicaps never reach the region where DACIA5's sign flips.}
+\label{tab:handicap-both}
+\small
+\begin{tabular}{llrrcl}
+\toprule
+Dataset & Roster & Handicap & Top-$K$ $\Delta$ & Folds won & Predicted \\
+\midrule
+Rabi   & agrifm\,+\,prithvi\,+\,terramind & \pt{1.59} & $+1.95$ & 5/5 & win \\
+DACIA5 & prithvi\,+\,dofa                 & \pt{2.40} & $+8.50$ & 5/5 & win \\
+Rabi   & 5 models                          & \pt{2.79} & $+1.95$ & 5/5 & win \\
+Rabi   & 7 models                          & \pt{3.41} & $+1.95$ & 5/5 & win \\
+Rabi   & 7 models (no AlphaEarth)          & \pt{3.61} & $+1.97$ & 4/5 & win \\
+Rabi   & 8 models (incl.\ AlphaEarth)      & \pt{4.28} & $+0.67$ & 4/5 & win \\
+DACIA5 & $+$\,universat                    & \pt{5.87} & $+13.21$ & 5/5 & win \\
+DACIA5 & $+$\,terrafm                      & \pt{9.59} & $+13.21$ & 5/5 & win \\
+\midrule
+DACIA5 & all five ($+$\,croma)             & \pt{18.60} & $\mathbf{-5.21}$ & \textbf{0/5} & \textbf{lose} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{findingbox}
+\textbf{The competence handicap predicts the sign of the fusion outcome in advance, from individual
+model scores alone, on two independent datasets and eight rosters, monotonically.} Where the
+handicap is small the ensemble wins every fold; where it is large the identical algorithm loses
+every fold. Representational similarity - the criterion the literature and our own audit script
+recommend - predicts neither.
+\end{findingbox}
+
+\subsection{What the replication does \emph{not} establish}
+
+Stated explicitly, because overclaiming here would be easy.
+
+Rabi's handicaps span only $1.59$--$4.28$ points, against DACIA5's $2.40$--$18.60$. Rabi therefore
+\textbf{confirms the win side of the rule and the direction of the decay, but never locates its own
+sign flip.} The numerical threshold ($\approx\!10$ points) is measured on DACIA5 only, and there is
+no evidence in this work that the threshold itself transfers. The \emph{mechanism} transfers; the
+\emph{constant} is not shown to.
+
+This was tested deliberately and failed for an interesting reason. The plan was for CROMA to
+dominate Rabi as it dominates DACIA5, pushing the Rabi handicap past its own threshold and flipping
+the sign \emph{within} a single dataset. CROMA turned out to rank seventh of eight on Rabi
+(Chapter~\ref{ch:frozen}), so the experiment could not be run. That failure is itself
+one of the report's findings.
+
+%==============================================================================
+\section{Why stacking does not rescue the situation}
+%==============================================================================
+
+A natural objection: fixed combination rules are naive, so use a learned one. A stacking
+meta-classifier over out-of-fold member probabilities \emph{can} in principle assign zero weight
+to weak members and recover the best single model as a special case.
+
+It does not. On the DACIA5 five-model roster, stacking loses $-2.69$ points spatially
+($0$ of $5$ folds) and $-6.15$ temporally. The learned meta-weight share tells us why: CROMA
+received approximately \textbf{\pct{30}} of the total influence, where an equal split would be
+\pct{20} and its competence justified nearer \pct{90}.
+
+The reason is structural rather than a tuning failure. The meta-learner is fitted on out-of-fold
+predictions drawn from the \emph{training} distribution, where all five backbones look
+respectable. It has no way to know that CROMA is the only member that survives a new field or a
+new year, because that information does not exist in the data it is shown.
+
+\begin{findingbox}
+\textbf{Under distribution shift, learned fusion weights do not transfer either.} The meta-learner
+is fitted on precisely the regime that is about to change. This closes the most obvious escape
+route from the handicap result.
+\end{findingbox}
+
+The Rabi result sharpens this into a metric-dependence that must be reported honestly. On the
+full eight-model roster, stacking loses $10.8$ accuracy points while achieving the \emph{best}
+macro-$F_1$ ($\pct{28.43}$) and \emph{best} $\kappa$ ($0.307$) of any method, beating the best
+single model on both. It spreads predictions across minority classes where Top-$K$ concentrates on
+Wheat. Ranked by $\kappa$, stacking wins; ranked by accuracy, it is second worst. This is recorded
+as an open decision (register~E1) rather than resolved by choosing the flattering metric.
+
+%==============================================================================
+\section{Early fusion fails independently of the handicap}
+%==============================================================================
+
+SVE (concatenate embeddings, \texttt{StandardScaler}, \texttt{TruncatedSVD}, classify) fails in a
+way the handicap does not explain, and fails more consistently than anything else measured in this
+project.
+
+\begin{table}[h]
+\centering
+\caption{SVE across every configuration tested on both datasets. Zero folds won, in all six
+rosters, despite retaining $\sim$\pct{89} of the explained variance.}
+\label{tab:sve-fails}
+\small
+\begin{tabular}{llrc}
+\toprule
+Dataset & Roster & $\Delta$ vs best single & Folds won \\
+\midrule
+DACIA5 & 5 models, MLP probe   & $-15.82$ & 0/5 \\
+DACIA5 & 7 models, LogReg      & $-17.34$ & 0/5 \\
+Rabi   & 5 models              & $-23.71$ & 0/5 \\
+Rabi   & 7 models              & $-22.99$ & 0/5 \\
+Rabi   & 7 models (no gse)     & $-19.31$ & 0/5 \\
+Rabi   & 8 models              & $-18.74$ & 0/5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two observations. SVE \emph{degrades further as models are added} on DACIA5
+($-13.3\rightarrow-17.3$ temporal): weak backbones inject noise into the shared singular subspace,
+and \texttt{TruncatedSVD} has no mechanism to down-weight a member. And the failure is not an
+information-loss artefact - $128$ of $5{,}760$ dimensions retain \pct{89.2}--\pct{89.4} of the
+variance. The problem is that SVD maximises \emph{variance}, which is not \emph{class separation};
+the directions it keeps are the ones along which the concatenated embedding varies most, and there
+is no reason those are the discriminative ones.
+
+This motivated \texttt{LDA\_SVE} (Chapter~\ref{ch:fusion}), which substitutes a supervised
+projection. On the two-model smoke test it also lost ($-11.51$ spatial, $-10.06$ temporal), so
+supervision of the projection is not the missing ingredient either.
+
+%==============================================================================
+\section{The one fusion configuration that did work}
+%==============================================================================
+\label{sec:fusion-success}
+
+Reported because it qualifies the chapter's negative headline, and because it was found by taking
+the CKA result seriously in a narrower way than originally intended.
+
+On Rabi, concatenating \textbf{AlphaEarth} ($64$-dim, annual \emph{time series}) with a single
+pixel-based backbone (single median composite) gives:
+
+\begin{table}[h]
+\centering
+\caption{Two-model complementary-modality fusion on Rabi, judged on the metrics that a
+majority-class guess cannot fake.}
+\label{tab:fusion-success}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Configuration & \OA & \mF & \kap \\
+\midrule
+\textbf{universat\,+\,AlphaEarth} (MLP)     & \pct{61.99} & \textbf{\pct{33.74}} & 0.333 \\
+universat\,+\,AlphaEarth (XGBoost)          & \pct{59.97} & \pct{31.97} & \textbf{0.336} \\
+croma\,+\,AlphaEarth (MLP)                  & \pct{61.05} & \pct{32.82} & 0.311 \\
+prithvi\,+\,AlphaEarth (LogReg balanced)    & \pct{52.89} & \pct{31.77} & 0.332 \\
+\midrule
+AlphaEarth alone (best single)              & \pct{62.16} & $\sim$\pct{26.4} & 0.330 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Macro-$F_1$ rises from \pct{26.39} to \pct{33.74} - \textbf{a $+7.3$ point gain at equal
+accuracy}. This is the opposite of the SVE result on the same dataset, and the difference is
+exactly what CKA flagged: AlphaEarth's CKA against the pixel backbones is near zero (agrifm
+$0.013$, universat $0.033$, croma $0.039$), whereas the five pixel models largely duplicate one
+another.
+
+\begin{findingbox}
+``Does fusion help?'' is too coarse a question. Fusing five \emph{same-modality} models fails on
+both datasets. Fusing two \emph{complementary-modality} models - temporal against single-frame - succeeds, provided the metric is $\kappa$ or macro-$F_1$ rather than accuracy. CKA did not
+predict \emph{ensemble benefit}, but it did correctly identify \emph{which pair} to concatenate.
+\end{findingbox}
+
+A caveat that must travel with this result: part of what is being credited to complementarity is an
+\emph{input} difference. AlphaEarth is the only model in the roster receiving a time series; every
+other model receives a single median composite of the season. Since crop types are separated mainly
+by phenology, AlphaEarth is the only model that sees the discriminative signal at all. A
+``model comparison'' in which one model has structurally different input is partly an input
+comparison, and should be described as such.
+
+%==============================================================================
+\section{Practical decision rule}
+%==============================================================================
+
+The chapter's contribution stated operationally:
+
+\begin{tcolorbox}[colback=accent!5,colframe=accent,title=\textbf{Pre-flight test for RSFM fusion}]
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+\item Probe every candidate backbone individually under the \emph{deployment} protocol - the one
+      with the shift you actually face, not an i.i.d.\ split.
+\item Compute the handicap $H=\bar{E}-E_{\text{best}}$ from those scores.
+\item If $H$ is small (empirically $\lesssim\!10$ points on these datasets), naive Top-$K$
+      averaging is likely to help. If $H$ is large, expect averaging to \emph{hurt}, and do not
+      expect stacking to rescue it.
+\item Do not substitute CKA or SVCCA for this test. They answer ``are these models different?''
+      Fusion additionally requires ``are their errors independent?'' and ``are they comparably
+      good?''
+\item If a genuinely different \emph{input modality} is available (temporal against single-frame),
+      pair it with one strong backbone and evaluate on $\kappa$ - that is where the measured
+      gain was.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{lessonbox}
+The audit script \file{16\_cka\_svcca\_audit.py} prints \texttt{STRONG FUSION candidate} on the
+basis of diversity alone. That recommendation string is misleading as written and should be
+amended to require a handicap check before it is emitted. Recorded in the register as B3.
+\end{lessonbox}
+
+%==============================================================================
+\section{Provenance of every number in this chapter}
+%==============================================================================
+
+\begin{table}[h]
+\centering
+\caption{Source files for the results reported above. Complete tables appear in
+Appendix~\ref{app:tables}.}
+\label{tab:handicap-provenance}
+\scriptsize
+\begin{tabular}{ll}
+\toprule
+Claim & Source \\
+\midrule
+DACIA5 handicap sweep, 5 rosters & \file{ensemble\_results\_\{peer2,peer3,nocroma,mlp\_*,top5mlp\}\_20260803\_*.json} \\
+DACIA5 all-five loss $-5.21$     & \file{ensemble\_results\_top5mlp\_20260803\_121555.json} \\
+Rabi handicap sweep, 4 rosters   & \file{ensemble\_results\_rabi\_\{trio,5model,all7,full8,gse8,nogse7\}\_20260804\_*.json} \\
+Handicap recomputation, both     & \file{18b\_ensemble\_handicap\_analysis.py}; \file{handicap\_analysis\_*.md} \\
+Error co-occurrence              & \file{scratchpad/why\_contradiction.py}; \file{ensemble\_preds\_*.npz} \\
+Positive control                 & \file{scratchpad/validate\_ensemble.py} \\
+Stacking meta-weight share       & \file{ensemble\_results\_top5mlp\_*.json}, key \texttt{stacking\_influence} \\
+Complementary-modality fusion    & \file{probe\_sweep\_gsefusion\_20260804\_170000.md} \\
+CKA / SVCCA                      & \file{cka\_svcca\_audit\_latest.json}; \file{cka\_svcca\_audit\_20260804\_085537.json} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{btpbox}
+Three extensions follow directly from this chapter and are proposed as B.Tech project work.
+\textbf{(i)} Locate the handicap threshold on a third dataset with a genuinely dominant backbone,
+which is the experiment CROMA's non-transfer prevented here. \textbf{(ii)} Test whether an
+explicit diversity-encouraging training objective can raise $\bar{A}$ above a large handicap,
+which is the only route by which fusion could beat a dominant member. \textbf{(iii)} Extend the
+complementary-modality result of Section~\ref{sec:fusion-success} by re-extracting the pixel
+backbones multi-temporally, removing the input confound and testing whether the $\kappa$ gain
+survives when every model sees a time series.
+\end{btpbox}

@@ -1,0 +1,33 @@
+# Dependencies for the Vercel serverless function.
+#
+# Deliberately a subset of backend/requirements.txt. Omitted on purpose:
+#   psycopg / psycopg-pool / qdrant-client  - PostGIS and Qdrant are not reachable
+#       from a serverless function and are optional by design; the pipeline
+#       reports them as unconfigured and still returns a prediction.
+#   pytest / httpx  - test-only.
+#   uvicorn         - Vercel provides the server.
+#
+# scikit-learn and scipy are deliberately ABSENT. Measured on this machine they
+# are 46 MB and 127 MB, and the remaining stack is ~70 MB, so including them put
+# the function at 243 MB against Vercel's 250 MB unzipped limit - with
+# google-auth and httplib2 still to come.
+#
+# They existed only to run a matrix multiply and a softmax. Bundles now ship
+# linear_head.npz (coefficients, intercept, scaler mean and scale) written by
+# tools/export_linear_head.py, which refuses to write unless the weights
+# reproduce sklearn's own predict_proba exactly. registry.py prefers that file
+# and falls back to joblib when it is absent, so training and local development
+# are unaffected.
+#
+# joblib stays: 2.5 MB, and it is the fallback path for any bundle deployed
+# without exported weights.
+fastapi>=0.111.0
+pydantic>=2.7.1
+pydantic-settings>=2.2.0
+shapely>=2.0.4
+pyproj>=3.6.1
+numpy>=1.26.4
+joblib>=1.4.0
+earthengine-api>=1.1.0
+python-dotenv>=1.0.1
+requests>=2.32.3

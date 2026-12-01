@@ -1,0 +1,430 @@
+{
+  "experiment": "nnPU_Realignment",
+  "results": {
+    "prithvi": {
+      "model_id": "prithvi",
+      "anchor_class": "Corn",
+      "anchor_orig_idx": 4,
+      "prior_p": 0.1696,
+      "pre_adaptation": {
+        "accuracy": 0.3939,
+        "f1_macro": 0.3041,
+        "kappa": 0.2811,
+        "per_class": {
+          "Alfalfa": {
+            "f1": 0.3345,
+            "support": 72
+          },
+          "Beans": {
+            "f1": 0.2517,
+            "support": 48
+          },
+          "Clover": {
+            "f1": 0.0,
+            "support": 52
+          },
+          "Corn": {
+            "f1": 0.0,
+            "support": 16
+          },
+          "Pasture": {
+            "f1": 0.6829,
+            "support": 71
+          },
+          "Rapeseed": {
+            "f1": 0.0675,
+            "support": 303
+          },
+          "Soybean": {
+            "f1": 0.6164,
+            "support": 329
+          },
+          "Wheat": {
+            "f1": 0.4796,
+            "support": 132
+          }
+        }
+      },
+      "post_adaptation": {
+        "accuracy": 0.3783,
+        "f1_macro": 0.2939,
+        "kappa": 0.2581,
+        "per_class": {
+          "Alfalfa": {
+            "f1": 0.3322,
+            "support": 72
+          },
+          "Beans": {
+            "f1": 0.2484,
+            "support": 48
+          },
+          "Clover": {
+            "f1": 0.0,
+            "support": 52
+          },
+          "Corn": {
+            "f1": 0.0,
+            "support": 16
+          },
+          "Pasture": {
+            "f1": 0.6891,
+            "support": 71
+          },
+          "Rapeseed": {
+            "f1": 0.0564,
+            "support": 303
+          },
+          "Soybean": {
+            "f1": 0.5842,
+            "support": 329
+          },
+          "Wheat": {
+            "f1": 0.4411,
+            "support": 132
+          }
+        }
+      },
+      "delta_accuracy": -0.0156
+    },
+    "dofa": {
+      "model_id": "dofa",
+      "anchor_class": "Corn",
+      "anchor_orig_idx": 4,
+      "prior_p": 0.1696,
+      "pre_adaptation": {
+        "accuracy": 0.2434,
+        "f1_macro": 0.2191,
+        "kappa": 0.1335,
+        "per_class": {
+          "Alfalfa": {
+            "f1": 0.1523,
+            "support": 72
+          },
+          "Beans": {
+            "f1": 0.1771,
+            "support": 48
+          },
+          "Clover": {
+            "f1": 0.0,
+            "support": 52
+          },
+          "Corn": {
+            "f1": 0.0968,
+            "support": 16
+          },
+          "Pasture": {
+            "f1": 0.6259,
+            "support": 71
+          },
+          "Rapeseed": {
+            "f1": 0.0322,
+            "support": 303
+          },
+          "Soybean": {
+            "f1": 0.3301,
+            "support": 329
+          },
+          "Wheat": {
+            "f1": 0.3388,
+            "support": 132
+          }
+        }
+      },
+      "post_adaptation": {
+        "accuracy": 0.2473,
+        "f1_macro": 0.2263,
+        "kappa": 0.1367,
+        "per_class": {
+          "Alfalfa": {
+            "f1": 0.1566,
+            "support": 72
+          },
+          "Beans": {
+            "f1": 0.2,
+            "support": 48
+          },
+          "Clover": {
+            "f1": 0.0,
+            "support": 52
+          },
+          "Corn": {
+            "f1": 0.1176,
+            "support": 16
+          },
+          "Pasture": {
+            "f1": 0.6389,
+            "support": 71
+          },
+          "Rapeseed": {
+            "f1": 0.026,
+            "support": 303
+          },
+          "Soybean": {
+            "f1": 0.3226,
+            "support": 329
+          },
+          "Wheat": {
+            "f1": 0.3488,
+            "support": 132
+          }
+        }
+      },
+      "delta_accuracy": 0.0039
+    },
+    "satmae": {
+      "model_id": "satmae",
+      "anchor_class": "Corn",
+      "anchor_orig_idx": 4,
+      "prior_p": 0.1696,
+      "pre_adaptation": {
+        "accuracy": 0.1075,
+        "f1_macro": 0.0527,
+        "kappa": -0.0029,
+        "per_class": {
+          "Alfalfa": {
+            "f1": 0.1229,
+            "support": 72
+          },
+          "Beans": {
+            "f1": 0.0,
+            "support": 48
+          },
+          "Clover": {
+            "f1": 0.0,
+            "support": 52
+          },
+          "Corn": {
+            "f1": 0.0,
+            "support": 16
+          },
+          "Pasture": {
+            "f1": 0.0,
+            "support": 71
+          },
+          "Rapeseed": {
+            "f1": 0.0,
+            "support": 303
+          },
+          "Soybean": {
+            "f1": 0.1895,
+            "support": 329
+          },
+          "Wheat": {
+            "f1": 0.1095,
+            "support": 132
+          }
+        }
+      },
+      "post_adaptation": {
+        "accuracy": 0.1584,
+        "f1_macro": 0.0814,
+        "kappa": -0.0035,
+        "per_class": {
+          "Alfalfa": {
+            "f1": 0.1311,
+            "support": 72
+          },
+          "Beans": {
+            "f1": 0.0,
+            "support": 48
+          },
+          "Clover": {
+            "f1": 0.0,
+            "support": 52
+          },
+          "Corn": {
+            "f1": 0.1053,
+            "support": 16
+          },
+          "Pasture": {
+            "f1": 0.0,
+            "support": 71
+          },
+          "Rapeseed": {
+            "f1": 0.0,
+            "support": 303
+          },
+          "Soybean": {
+            "f1": 0.3124,
+            "support": 329
+          },
+          "Wheat": {
+            "f1": 0.102,
+            "support": 132
+          }
+        }
+      },
+      "delta_accuracy": 0.0509
+    },
+    "scalemae": {
+      "model_id": "scalemae",
+      "anchor_class": "Corn",
+      "anchor_orig_idx": 4,
+      "prior_p": 0.1696,
+      "pre_adaptation": {
+        "accuracy": 0.0704,
+        "f1_macro": 0.0164,
+        "kappa": 0.0,
+        "per_class": {
+          "Alfalfa": {
+            "f1": 0.1315,
+            "support": 72
+          },
+          "Beans": {
+            "f1": 0.0,
+            "support": 48
+          },
+          "Clover": {
+            "f1": 0.0,
+            "support": 52
+          },
+          "Corn": {
+            "f1": 0.0,
+            "support": 16
+          },
+          "Pasture": {
+            "f1": 0.0,
+            "support": 71
+          },
+          "Rapeseed": {
+            "f1": 0.0,
+            "support": 303
+          },
+          "Soybean": {
+            "f1": 0.0,
+            "support": 329
+          },
+          "Wheat": {
+            "f1": 0.0,
+            "support": 132
+          }
+        }
+      },
+      "post_adaptation": {
+        "accuracy": 0.0704,
+        "f1_macro": 0.0164,
+        "kappa": 0.0,
+        "per_class": {
+          "Alfalfa": {
+            "f1": 0.1315,
+            "support": 72
+          },
+          "Beans": {
+            "f1": 0.0,
+            "support": 48
+          },
+          "Clover": {
+            "f1": 0.0,
+            "support": 52
+          },
+          "Corn": {
+            "f1": 0.0,
+            "support": 16
+          },
+          "Pasture": {
+            "f1": 0.0,
+            "support": 71
+          },
+          "Rapeseed": {
+            "f1": 0.0,
+            "support": 303
+          },
+          "Soybean": {
+            "f1": 0.0,
+            "support": 329
+          },
+          "Wheat": {
+            "f1": 0.0,
+            "support": 132
+          }
+        }
+      },
+      "delta_accuracy": 0.0
+    },
+    "croma": {
+      "model_id": "croma",
+      "anchor_class": "Corn",
+      "anchor_orig_idx": 4,
+      "prior_p": 0.1696,
+      "pre_adaptation": {
+        "accuracy": 0.4497,
+        "f1_macro": 0.3463,
+        "kappa": 0.3534,
+        "per_class": {
+          "Alfalfa": {
+            "f1": 0.4812,
+            "support": 72
+          },
+          "Beans": {
+            "f1": 0.3627,
+            "support": 48
+          },
+          "Clover": {
+            "f1": 0.0,
+            "support": 52
+          },
+          "Corn": {
+            "f1": 0.0235,
+            "support": 16
+          },
+          "Pasture": {
+            "f1": 0.5581,
+            "support": 71
+          },
+          "Rapeseed": {
+            "f1": 0.219,
+            "support": 303
+          },
+          "Soybean": {
+            "f1": 0.6979,
+            "support": 329
+          },
+          "Wheat": {
+            "f1": 0.4282,
+            "support": 132
+          }
+        }
+      },
+      "post_adaptation": {
+        "accuracy": 0.4409,
+        "f1_macro": 0.3505,
+        "kappa": 0.3475,
+        "per_class": {
+          "Alfalfa": {
+            "f1": 0.4523,
+            "support": 72
+          },
+          "Beans": {
+            "f1": 0.4074,
+            "support": 48
+          },
+          "Clover": {
+            "f1": 0.0,
+            "support": 52
+          },
+          "Corn": {
+            "f1": 0.0156,
+            "support": 16
+          },
+          "Pasture": {
+            "f1": 0.6032,
+            "support": 71
+          },
+          "Rapeseed": {
+            "f1": 0.2,
+            "support": 303
+          },
+          "Soybean": {
+            "f1": 0.7007,
+            "support": 329
+          },
+          "Wheat": {
+            "f1": 0.4249,
+            "support": 132
+          }
+        }
+      },
+      "delta_accuracy": -0.0088
+    }
+  }
+}

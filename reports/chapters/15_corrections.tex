@@ -1,0 +1,297 @@
+\chapter{Corrections and Methodological Audit}
+\label{ch:corrections}
+
+Eight quantitative conclusions drawn during this internship were later withdrawn. This chapter lists
+each one, the defect that invalidated it, how the defect was found, and - where it is transferable - the lesson.
+
+The chapter exists for two reasons. It is the accurate account of the work; and several of these
+retractions turned out to carry more usable content than the positive results they replaced. Two of
+them were corrected \emph{twice}, both times confidently, which is itself the most useful data point in
+the chapter.
+
+The full register, including items too minor for narrative treatment, is
+Appendix~\ref{app:register}.
+
+%==============================================================================
+\section{The eight withdrawn conclusions}
+%==============================================================================
+
+\begin{table}[h]
+\centering
+\caption{Withdrawn conclusions, ordered by the size of the claim they invalidated. \emph{Found by} is
+the mechanism that caught it, which is the column most worth reading.}
+\label{tab:corrections-summary}
+\small
+\begin{tabular}{p{4.1cm}p{4.3cm}p{4.6cm}}
+\toprule
+Withdrawn claim & Defect & Found by \\
+\midrule
+``Fisher adds $+7.97$ / $+9.57$'' & confounded comparison: penalty \emph{and} trainable base changed together & \textbf{purpose-built ablation} \\
+\addlinespace
+``DoRA is the champion: \pct{75.32} / \pct{86.21}'' & test-set checkpoint selection, $+1.47$ pt & controlled re-run with selection moved \\
+\addlinespace
+``Fisher-LoRA beats LoRA by $0.41$--$0.65$'' & the EWC penalty was \textbf{exactly $0.0$} & code reading, prompted by suspicion of the effect size \\
+\addlinespace
+``AlphaEarth is incapable of crop classification'' & $330$ distinct vectors for $5{,}431$ patches & \textbf{distinct-row audit} \\
+\addlinespace
+``Tessera memorises GPS coordinates'' & $373$ distinct vectors; overlap measured at $0/1023$ & distinct-row audit $+$ direct overlap test \\
+\addlinespace
+``The \texttt{patch\_id} leak inflated DACIA spatial accuracy'' & inference never tested; measured effect $\le\!0.66$ pt & \textbf{comparing two runs that already existed} \\
+\addlinespace
+``Prithvi is uniquely orthogonal'' & holds on DACIA5, not on Rabi & \textbf{second dataset} \\
+\addlinespace
+``Shift dominates architecture'' & holds under mixed probes, fails under a uniform probe & re-running the benchmark with one probe \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==============================================================================
+\section{The four discovery mechanisms, and their relative value}
+%==============================================================================
+
+Grouping the table above by \emph{how} the error surfaced is more instructive than grouping by what it
+affected, because the mechanisms are reusable and the specific errors are not.
+
+\subsection{Purpose-built ablation - the most valuable}
+
+The Fisher retraction came from adding \texttt{unfrozen\_lora} and \texttt{unfrozen\_dora}: trainable
+base, no penalty. Nothing else could have separated the two changes, because
+\texttt{fisher\_lora} differs from \texttt{lora} in both at once. The result overturned the project's
+largest claimed methodological contribution and \textbf{replaced it with a sharper one} - Fisher as
+damage limitation, negative under strong shift, worth $+4.9$ to $+5.9$ points in the low-shot no-shift
+regime where nobody had looked.
+
+\begin{lessonbox}
+\textbf{When a method differs from its baseline in two ways, the comparison measures neither.} This is
+obvious stated abstractly and was invisible in practice for two weeks, because the table showing
+$+7.97$ looked like a result rather than a confound. The habit adopted afterwards: before quoting a
+delta, list every way the two configurations differ, and if the list has more than one entry, build the
+intermediate.
+\end{lessonbox}
+
+\subsection{Controlled re-run - quantify the bias rather than assume it}
+
+The test-selection leak was real. The instinct was to discard everything produced under it. Instead the
+same experiment was re-run with selection moved to a held-out source split, giving a measured inflation
+of $+1.47$ macro-$F_1$ points (worst case $+3.04$).
+
+That number does the work. It is fatal to the Fisher-vs-DoRA comparison, whose claimed edges were
+$+0.41$ and $+0.65$ - both below the leak. It is irrelevant to DoRA's $+21$ to $+30$ point temporal
+gain. \textbf{Measuring the bias preserved the large-effect conclusions and correctly killed the
+small-effect ones}; discarding everything would have been as unscientific as ignoring it.
+
+There is a second, subtler consequence that the magnitude alone does not capture:
+\file{12\_fisher\_lora.py} never had the bug, so \textbf{the DoRA-vs-LoRA comparison was unfair in one
+direction} - DoRA was tuned on test and LoRA was not. A leak that affects only one arm of a comparison
+is worse than one affecting both.
+
+\subsection{The distinct-row audit - the cheapest, and it caught two}
+
+Counting unique embedding rows per model is three lines of code. It caught the two most embarrassing
+errors in the project, both of which had been ``explained'' with confident architectural reasoning.
+
+\begin{retiredbox}
+\textbf{``AlphaEarth is mathematically incapable of 8-class crop classification.''} The stated mechanism
+was that Google's 64-dimensional annual compression destroys phenological information. The actual cause:
+AlphaEarth received \textbf{330 distinct input vectors for 5{,}431 patches} (\pct{6.1}), because DACIA5
+has $\sim\!108$ distinct fields and AlphaEarth is coordinate-keyed. On Rabi, where all 24{,}582
+centroids are distinct, AlphaEarth is the \textbf{best of eight models on accuracy, macro-$F_1$ and
+$\kappa$ simultaneously} - on 64 dimensions, against 768- and 1024-dimensional backbones.
+
+\textbf{``Tessera memorises absolute GPS coordinates.''} Measured train/test embedding overlap:
+$0/1023$, exactly \pct{0.0}. No coordinate memorisation. Actual cause: 373 distinct vectors
+($=$ the centroid $\times$ year count) in label-pure duplicate groups, so bit-identical rows land in
+both folds. Under 20-shot PEFT the support set contains rows bit-identical to test rows, producing a
+clean \pct{100.00} - lookup, not classification.
+\end{retiredbox}
+
+Both were corrected \emph{twice}. The first correction replaced one architectural story with another
+architectural story. Only the third attempt counted the data.
+
+\begin{lessonbox}
+\textbf{Before concluding ``model X cannot do task Y'', count how many distinct input vectors X actually
+received.} Every model added to the roster after July is now subjected to a distinct-row and
+effective-rank check \emph{before} its accuracy is looked at. Had that been standing practice in June,
+two retractions and roughly a week of misdirected reasoning would not have happened.
+
+The deeper failure was one of preference: an architectural explanation is satisfying and a data-quality
+explanation is not, so the satisfying one was reached for first. Both times.
+\end{lessonbox}
+
+\subsection{A second dataset, and re-running with one probe}
+
+Two claims died simply by being tested somewhere else.
+
+\textbf{``Prithvi is uniquely orthogonal''} - SVCCA $0.011$--$0.057$ against all eight other models on
+DACIA5, described as the audit's standout finding. On Rabi, $0.404$--$0.662$: unremarkable. The
+alternative explanation (differing retained-component counts) had been tested and disproved on DACIA5,
+so the DACIA5 measurement is not an artefact. It simply is not a property of the model.
+
+\textbf{``Shift dominates architecture''} - the claim that changing the protocol costs more than
+changing the backbone. It held under the earlier mixed-probe numbers (a 38-point temporal collapse
+against a 14-point roster spread). Under the uniform MLP probe the roster spread grows: the
+CROMA--Prithvi spatial gap is $37.6$ points and CROMA's temporal drop is $29.2$. \textbf{The spread now
+exceeds the collapse}, and the claim inverts.
+
+\begin{lessonbox}
+The second claim is a warning about narrative momentum. ``Shift dominates architecture'' was an
+appealing headline, it was true of the numbers when it was written, and \emph{the very fix that made the
+benchmark honest} - one probe for every backbone (Section~\ref{sec:probe-matters}) - destroyed it. A
+methodological improvement can invalidate a conclusion, and a conclusion that survives only under the
+weaker methodology must go.
+\end{lessonbox}
+
+%==============================================================================
+\section{The correction made while writing this report}
+%==============================================================================
+
+One item in Table~\ref{tab:corrections-summary} was discovered during the writing of this document, and
+it corrects the project's own changelog rather than a published number.
+
+The changelog entry of 4~August states that because \texttt{metadata\_patch\_ids.npy} is not a
+geographic key, ``the absolute spatial accuracies (CROMA \pct{92.4}) are inflated and the reported
+28--40 point spatial-to-temporal drop is correspondingly exaggerated''.
+
+The group-key defect is real: 52 distinct \texttt{patch\_id} values against 116 distinct centroids, with
+\pct{77}--\pct{92} of test rows sharing a centroid with their training fold. But the quoted consequence
+was an \textbf{inference, not a measurement} - and the measurement already existed on disk, in a run
+that had never been compared against its predecessor.
+
+\begin{table}[h]
+\centering
+\caption{The comparison that was available and unused. Identical models, probe, seed and fold count;
+group key confirmed from the run logs.}
+\label{tab:corrections-groupkey}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Model & \texttt{patch\_id} (52 groups) & \texttt{centroid} (116 groups) & $\Delta$ \\
+\midrule
+croma     & \pct{92.44} & \pct{92.49} & $\mathbf{+0.05}$ \\
+universat & \pct{78.78} & \pct{78.40} & $-0.38$ \\
+prithvi   & \pct{72.38} & \pct{72.00} & $-0.38$ \\
+dofa      & \pct{67.57} & \pct{67.76} & $+0.19$ \\
+terrafm   & \pct{58.03} & \pct{58.69} & $+0.66$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Correcting the group key moves DACIA5 spatial accuracy by at most $0.66$ points and moves the headline
+model by $0.05$. The inflation claim is therefore \textbf{not supported}, and register entry~A6 was
+rewritten and downgraded from critical to medium.
+
+\begin{lessonbox}
+\textbf{A measured defect does not automatically imply the consequence one expects from it.} The overlap
+statistic is alarming and correct. The inference from it was wrong. Both the original claim and its
+refutation were available from data already on the server; what was missing was the comparison.
+
+\textbf{The question remains open}, and this report flags it rather than claiming a resolution: why is a
+protocol with \pct{77}--\pct{92} field overlap indistinguishable from one with none? Either the overlap
+metric or the grouping fix is measuring something other than what it claims. Until that is settled,
+neither the inflation claim nor its refutation should be cited as decided.
+\end{lessonbox}
+
+%==============================================================================
+\section{The pattern across all eight}
+%==============================================================================
+
+\begin{findingbox}
+\textbf{Not one of the eight defects produced an error message.} Every one of them produced a plausible
+number, in a plausible range, in a correctly formatted table. That is not a coincidence about this
+project - it is a structural property of frozen-embedding pipelines, where every stage accepts
+whatever shape it is handed:
+
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item a backbone fed the wrong band count still returns embeddings;
+\item an EWC target set that is empty still trains, with the penalty silently zero;
+\item a scaler fitted across the domain gap still normalises;
+\item a group key that is not geographic still partitions;
+\item a coordinate-keyed model on 108 fields still returns one vector per row;
+\item a fallback returning synthetic data still returns data.
+\end{itemize}
+
+\textbf{In such a pipeline, the absence of a crash carries almost no information.} Correctness has to be
+established by construction - controls, audits, ablations and permutation tests - and never by the
+program having run.
+\end{findingbox}
+
+\subsection{What was adopted as standing practice}
+
+Each of these is a direct response to one of the eight, and each is now in the code rather than in
+somebody's memory:
+
+\begin{table}[h]
+\centering
+\caption{Practices adopted, and the failure each prevents recurring.}
+\label{tab:corrections-practices}
+\small
+\begin{tabular}{p{6.0cm}p{7.4cm}}
+\toprule
+Practice & Prevents \\
+\midrule
+\textbf{Make the bug inexpressible.} \texttt{finetune()} has no \texttt{X\_eval} parameter at all. & Test-set selection. Cannot be reintroduced by forgetting. \\
+\addlinespace
+\textbf{Raise, do not warn.} \texttt{finetune()} raises if a Fisher method's EWC set is empty or $\lambda\le0$. & The zero-penalty failure, whose only symptom was a plausible number. \\
+\addlinespace
+\textbf{Record provenance in the output.} Every JSON echoes the resolved embeddings directory, dataset, group key and \texttt{scaler\_fit}. & The two-CROMA-extraction confusion and the scaler leak. \\
+\addlinespace
+\textbf{Audit the data before reading the metric.} Distinct rows, effective rank, constant dimensions, non-finite rows. & The AlphaEarth, Tessera, ScaleMAE and AgriFM misdiagnoses. \\
+\addlinespace
+\textbf{Both controls, always.} Label permutation (must fail) and a synthetic complementary pair (must succeed). & Concluding ``the method does not work'' from broken code, or ``it works'' from a leak. \\
+\addlinespace
+\textbf{Report four metrics.} Accuracy, balanced accuracy, macro-$F_1$, $\kappa$ - and treat a sign disagreement as a non-result. & Reporting majority-class collapse as a fusion win. \\
+\addlinespace
+\textbf{One factor per comparison.} If two configurations differ in two ways, build the intermediate. & The Fisher attribution error. \\
+\addlinespace
+\textbf{Guard legacy behaviour explicitly.} \texttt{step\_wise\_lr = adapt\_steps is not None}. & Silently shifting every historical number while claiming exact reproduction. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{An observation on the ordering of effort}
+
+The corrections cluster in the last two weeks of a nine-week project, and that is not because the errors
+were made late - most were made in June. It is because the tools that find them (the ablation, the
+audit, the second dataset, the controls) were built late.
+
+\begin{lessonbox}
+\textbf{The verification infrastructure was worth more than the experiments it checked, and it was built
+last.} The distinct-row audit is three lines and retired two conclusions. The
+\texttt{unfrozen\_*} ablation is two \texttt{METHOD\_SPECS} entries and retired the largest one. The
+label-permutation control is one line and is the only reason the Rabi results can be defended at all.
+
+If this project were restarted, the ordering would invert: build the controls first, then the
+experiments. The cost of doing so is a day. The cost of not doing so was eight retractions and a
+substantial fraction of nine weeks spent reasoning carefully about numbers that were not measuring what
+they appeared to measure.
+\end{lessonbox}
+
+%==============================================================================
+\section{What survives}
+%==============================================================================
+
+Stated here so the chapter is not read as ``nothing works''. Each of the following is defended in its
+own chapter and appears in register section~H.
+
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item Neither CKA nor SVCCA predicts ensemble benefit; errors co-occur $1.65$--$2.15\times$ more than
+      chance. Two datasets, 64 pairs.
+\item The competence handicap predicts the \emph{sign} of the fusion outcome in advance, from individual
+      scores alone, on two datasets and eight rosters, monotonically.
+\item SVE (SVD early fusion) reliably fails: $0/5$ folds in every configuration on both datasets.
+\item Stacking's learned weights do not transfer under shift - CROMA received $\sim$\pct{30} of the
+      meta-weight where it deserved $\sim$\pct{90}.
+\item Backbone dominance does not transfer across datasets: CROMA first of five, then seventh of eight.
+\item Few-shot PEFT helps only under genuine shift, and harms without one - with the deciding
+      variables measurable in advance.
+\item The temporal collapse of $28$--$40$ points, uniform across five architecturally unrelated
+      backbones.
+\item Covariate shift, not label shift, established by MLLS; and the collapse of uncertainty's
+      discriminative power, which explains the pseudo-label failures structurally.
+\item The Rabi pipeline is leak-free, established by label permutation rather than by assertion.
+\item PEFT cannot rescue degenerate embeddings - a clean negative control.
+\end{itemize}
+
+Every one of these is either a negative result with an identified mechanism, or a rule that predicts an
+outcome in advance. None of them is an accuracy record. That is the honest shape of the project's
+contribution.

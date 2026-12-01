@@ -1,0 +1,142 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="KRq_ywRY74kOYFURpbsS" name="Page-1">
+    <mxGraphModel dx="858" dy="439" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="2100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t0" parent="1" style="text;html=1;strokeColor=#666666;fillColor=#f5f5f5;fontColor=#333333;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;" value="&lt;b&gt;&lt;font style=&quot;font-size:14px;&quot;&gt;Foundation Model Adaptation for Crop Mapping — Full Project Flowchart&lt;/font&gt;&lt;/b&gt;&lt;br&gt;DACIA5 Dataset | Brasov Romania | Train 2020–2023 → Test 2024&amp;nbsp;" vertex="1">
+          <mxGeometry height="45" width="960" x="120" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="wk1" parent="1" style="text;html=1;strokeColor=#cccccc;fillColor=#f5f5f5;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=10;fontColor=#666666;" value="&lt;b&gt;Week 1&lt;/b&gt;&lt;br&gt;Jun 4–11&lt;br&gt;Data + Baselines" vertex="1">
+          <mxGeometry height="60" width="90" x="10" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="wk2" parent="1" style="text;html=1;strokeColor=#cccccc;fillColor=#f5f5f5;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=10;fontColor=#666666;" value="&lt;b&gt;Week 2&lt;/b&gt;&lt;br&gt;Jun 12–20&lt;br&gt;Diagnosis + Failed Attempts" vertex="1">
+          <mxGeometry height="70" width="90" x="10" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="wk3" parent="1" style="text;html=1;strokeColor=#cccccc;fillColor=#f5f5f5;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=10;fontColor=#666666;" value="&lt;b&gt;Week 3&lt;/b&gt;&lt;br&gt;Jun 21–24&lt;br&gt;Fisher-LoRA + CV" vertex="1">
+          <mxGeometry height="70" width="90" x="10" y="1430" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;verticalAlign=middle;arcSize=8;fontSize=11;" value="&lt;b&gt;AI4AGRI DACIA5 Dataset&lt;/b&gt;&lt;br&gt;32×32 Sentinel-2 GeoTIFF patches | 12 spectral bands | 10m resolution | Romania (Brasov)&lt;br&gt;&lt;b&gt;Train:&lt;/b&gt; 2020–2023 (3,927 samples after 8-class filter) | &lt;b&gt;Test:&lt;/b&gt; 2024 only (1,023 samples)&lt;br&gt;8 classes in test: Alfalfa · Beans · Clover · Corn · Pasture · Rapeseed · Soybean · Wheat | 4 absent in 2024: Barley · Grass Mix · Fallow" vertex="1">
+          <mxGeometry height="95" width="960" x="120" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a01" edge="1" parent="1" source="b1" style="edgeStyle=orthogonalEdgeStyle;" target="b2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;verticalAlign=middle;arcSize=8;fontSize=11;" value="&lt;b&gt;Foundation Model Selection + Critical Band Fixes&lt;/b&gt;&lt;br&gt;Prithvi-100M (IBM/NASA): 6 bands [B02,B03,B04,B8A,B11,B12] → 768-dim ✓ | DOFA (NASA): 12 optical + 2 SAR, bypass rs-embed → 768-dim ✓&lt;br&gt;CROMA: 12-band multimodal, bypass rs-embed wrapper → 768-dim ✓ | SatMAE / ScaleMAE: RGB only, internal F1≈0.07 → &lt;b&gt;DROPPED ✗&lt;/b&gt;&lt;br&gt;&lt;b&gt;Critical Bug Fixed:&lt;/b&gt; Wrong Prithvi band indices (0-indexed vs 1-indexed confusion) → corrected to [1,2,3,8,10,11] from 12-band DACIA5 stack&lt;br&gt;Pooling tested: global average (pooled) vs masked-grid (crop-pixels-only) — CROMA masked best internally (95.5%) but brittle on 2024 data" vertex="1">
+          <mxGeometry height="125" width="960" x="120" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="a12" edge="1" parent="1" source="b2" style="edgeStyle=orthogonalEdgeStyle;" target="b3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;verticalAlign=middle;arcSize=8;fontSize=11;" value="&lt;b&gt;Frozen Embedding Extraction — 01_generate_embeddings_v3.py&lt;/b&gt;&lt;br&gt;Load .tif patches → select model-specific bands → pass through FROZEN FM (no gradient) → save 768-dim vectors per sample&lt;br&gt;Output: {model}_train_X.npy · {model}_test_X.npy · train/test_labels_y.npy · class_names.json · metadata_years.npy · metadata_patch_ids.npy&lt;br&gt;&lt;b&gt;Temporal PE Fix:&lt;/b&gt; hardcode date &#39;2022-07-15&#39; for all patches — neutralizes date bias in Prithvi temporal positional encoding" vertex="1">
+          <mxGeometry height="100" width="960" x="120" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="a23" edge="1" parent="1" source="b3" style="edgeStyle=orthogonalEdgeStyle;" target="b4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;verticalAlign=middle;arcSize=8;fontSize=11;" value="&lt;b&gt;Baseline: Frozen Embeddings + Linear Probes — 02_run_baselines_v3.py&lt;/b&gt;&lt;br&gt;Classifiers: LogisticRegression · XGBoost · KNN(k=20) · CropMLP (2-layer PyTorch) | HPO: RandomizedSearchCV&lt;br&gt;Internal 2020–23: Prithvi XGBoost 93.0% OA / F1=0.915 | DOFA LogReg 92.1% OA / F1=0.896 | CROMA masked MLP 95.5% OA / F1=0.910&lt;br&gt;2024 Test: Prithvi 42% OA | DOFA 28% OA | CROMA masked 47% OA&lt;br&gt;&lt;b&gt;Result: ~50 percentage-point gap confirmed → severe temporal distribution shift — core problem of this project&lt;/b&gt;" vertex="1">
+          <mxGeometry height="130" width="960" x="120" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="a4dh" edge="1" parent="1" source="b4" style="edgeStyle=orthogonalEdgeStyle;" target="dh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dh" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=center;verticalAlign=middle;arcSize=8;fontSize=12;" value="&lt;b&gt;DIAGNOSIS PHASE: Why does 2024 performance collapse?&lt;/b&gt;" vertex="1">
+          <mxGeometry height="40" width="960" x="120" y="625" as="geometry" />
+        </mxCell>
+        <mxCell id="adh5" edge="1" parent="1" source="dh" style="edgeStyle=orthogonalEdgeStyle;exitX=0.25;exitY=1;exitDx=0;exitDy=0;" target="b5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="adh6" edge="1" parent="1" source="dh" style="edgeStyle=orthogonalEdgeStyle;exitX=0.75;exitY=1;exitDx=0;exitDy=0;" target="b6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=center;verticalAlign=middle;arcSize=8;fontSize=11;" value="&lt;b&gt;DIAGNOSIS 1: MLLS Label Shift Test&lt;/b&gt;&lt;br&gt;Q: Is 2024 failure = Label Shift or Covariate Shift?&lt;br&gt;Method: BBSE re-weights class priors P(Y)&lt;br&gt;If accuracy recovers → Label Shift&lt;br&gt;Results:&lt;br&gt;Prithvi: delta = +0.69%&lt;br&gt;DOFA: delta = -0.19%&lt;br&gt;CROMA: delta = -1.17%&lt;br&gt;All delta below 1% → Correction FAILED&lt;br&gt;&lt;b&gt;Verdict: COVARIATE SHIFT&lt;/b&gt;&lt;br&gt;P(X|Y) failure — crop spectra changed in 2024" vertex="1">
+          <mxGeometry height="185" width="450" x="120" y="695" as="geometry" />
+        </mxCell>
+        <mxCell id="b6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=center;verticalAlign=middle;arcSize=8;fontSize=11;" value="&lt;b&gt;DIAGNOSIS 2: Evidential Deep Learning (EDL)&lt;/b&gt;&lt;br&gt;Q: Does model know it is wrong, or confidently wrong?&lt;br&gt;Method: Dirichlet head (Sensoy 2018) → epistemic uncertainty u&lt;br&gt;&lt;b&gt;Bug fixed:&lt;/b&gt; shallow head → 3-layer MLP [512,256,128] for Prithvi&lt;br&gt;Results (u-ratio = 2024u / internal u):&lt;br&gt;Prithvi: 1.30x | DOFA: 1.18x | CROMA: 1.48x&lt;br&gt;All ratios above 1.0 → elevated OOD signal&lt;br&gt;&lt;b&gt;Verdict: OOD CONFUSED&lt;/b&gt;&lt;br&gt;Models know 2024 data is out-of-distribution" vertex="1">
+          <mxGeometry height="185" width="450" x="630" y="695" as="geometry" />
+        </mxCell>
+        <mxCell id="a5d1" edge="1" parent="1" source="b5" style="edgeStyle=orthogonalEdgeStyle;" target="d1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a6d1" edge="1" parent="1" source="b6" style="edgeStyle=orthogonalEdgeStyle;" target="d1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=center;verticalAlign=middle;arcSize=8;fontSize=12;" value="&lt;b&gt;CONCLUSION: Covariate Shift Confirmed — P(X|Y) failure — Simple statistical re-weighting cannot fix this — Model adaptation required&lt;/b&gt;" vertex="1">
+          <mxGeometry height="50" width="960" x="120" y="905" as="geometry" />
+        </mxCell>
+        <mxCell id="ad1fh" edge="1" parent="1" source="d1" style="edgeStyle=orthogonalEdgeStyle;" target="fh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fh" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;align=center;verticalAlign=middle;arcSize=8;fontSize=12;" value="&lt;b&gt;Attempted: Unsupervised Adaptation Methods (no 2024 labels used)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="38" width="960" x="120" y="985" as="geometry" />
+        </mxCell>
+        <mxCell id="afh7" edge="1" parent="1" source="fh" style="edgeStyle=orthogonalEdgeStyle;exitX=0.17;exitY=1;exitDx=0;exitDy=0;" target="b7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="afh8" edge="1" parent="1" source="fh" style="edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="b8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="afh9" edge="1" parent="1" source="fh" style="edgeStyle=orthogonalEdgeStyle;exitX=0.83;exitY=1;exitDx=0;exitDy=0;" target="b9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;align=center;verticalAlign=middle;arcSize=8;fontSize=11;" value="&lt;b&gt;FAILED: GTCR Node Laplacian&lt;/b&gt;&lt;br&gt;Script 09&lt;br&gt;Build k-NN graph on 2024 embeddings. Laplacian smoothing forces nearby patches to same prediction.&lt;br&gt;&lt;b&gt;Why failed:&lt;/b&gt; Propagates wrong predictions. If a whole cluster is misclassified as Wheat, smoothing makes ALL patches confidently Wheat. No mechanism to correct the underlying spectral mismatch." vertex="1">
+          <mxGeometry height="155" width="300" x="120" y="1053" as="geometry" />
+        </mxCell>
+        <mxCell id="b8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;align=center;verticalAlign=middle;arcSize=8;fontSize=11;" value="&lt;b&gt;FAILED: Group Sparse Projection (L2,1 norm)&lt;/b&gt;&lt;br&gt;Script 10&lt;br&gt;Zero out shift-sensitive feature dimensions. Retain only shift-stable dims for transfer.&lt;br&gt;&lt;b&gt;Why failed:&lt;/b&gt; FM features are entangled across all 768 dims. Cannot cleanly separate stable from sensitive. Zeroing those dims also destroys crop-discriminative signal. Accuracy DROPPED below frozen baseline." vertex="1">
+          <mxGeometry height="155" width="300" x="450" y="1053" as="geometry" />
+        </mxCell>
+        <mxCell id="b9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;align=center;verticalAlign=middle;arcSize=8;fontSize=11;" value="&lt;b&gt;FAILED: nnPU Loss Realignment&lt;/b&gt;&lt;br&gt;Script 11&lt;br&gt;Treat 2024 as Unlabeled (U) data. PU learning aligns decision boundary toward 2024.&lt;br&gt;&lt;b&gt;Why failed:&lt;/b&gt; PU learning corrects label shift, NOT covariate shift. MLLS proved our problem is covariate shift — the exact opposite. PU assumptions violated → nnPU loss goes negative → unstable training. Wrong tool." vertex="1">
+          <mxGeometry height="155" width="300" x="780" y="1053" as="geometry" />
+        </mxCell>
+        <mxCell id="a7d2" edge="1" parent="1" source="b7" style="edgeStyle=orthogonalEdgeStyle;" target="d2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a8d2" edge="1" parent="1" source="b8" style="edgeStyle=orthogonalEdgeStyle;" target="d2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a9d2" edge="1" parent="1" source="b9" style="edgeStyle=orthogonalEdgeStyle;" target="d2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=center;verticalAlign=middle;arcSize=8;fontSize=12;" value="&lt;b&gt;PIVOT: Unsupervised methods cannot bridge covariate shift → Switch to Few-Shot Supervised Adaptation (1–20 labeled 2024 samples per class)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="50" width="960" x="120" y="1238" as="geometry" />
+        </mxCell>
+        <mxCell id="ad2b10" edge="1" parent="1" source="d2" style="edgeStyle=orthogonalEdgeStyle;" target="b10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;verticalAlign=middle;arcSize=8;fontSize=11;" value="&lt;b&gt;Fisher-Regularized LoRA Adaptation — 12_fisher_lora.py — WORKING&lt;/b&gt;&lt;br&gt;Loss = L_CE + (lambda/2) · sum( F_i · (theta_i - theta_i*)^2 ) where F_i = Diagonal Fisher Info Matrix computed on source data&lt;br&gt;LoRA: W_eff = W_base + (alpha/r) · A @ B | A ~ N(0, 0.02), B = zeros init | rank r in {4, 8, 16}&lt;br&gt;&lt;b&gt;Critical Bug Fixed (EWC-on-Adapter):&lt;/b&gt; Source-trained adapters had HIGH Fisher importance → EWC blocked them from adapting (circular). Fix: reset A,B to initialization BEFORE setting EWC anchor; exclude LoRA params from ewc_names set.&lt;br&gt;Protocol: Source train 100 epochs → compute FIM → freeze base weights → reset LoRA adapters → few-shot adapt 50 epochs (lr=5e-4, lambda=1000)&lt;br&gt;&lt;b&gt;Results (5-shot):&lt;/b&gt; Prithvi 57.9% OA | DOFA 45.4% OA | CROMA ~60% OA — all +15 to +25 points above Frozen baseline ✓" vertex="1">
+          <mxGeometry height="165" width="960" x="120" y="1315" as="geometry" />
+        </mxCell>
+        <mxCell id="ab10b11" edge="1" parent="1" source="b10" style="edgeStyle=orthogonalEdgeStyle;" target="b11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;verticalAlign=middle;arcSize=8;fontSize=11;" value="&lt;b&gt;Rigorous Cross-Validation Framework — Scripts 13, 14, 15&lt;/b&gt;&lt;br&gt;Temporal CV: Leave-one-year-out (folds: 2020, 2021, 2022, 2023, 2024) — validates year-to-year generalization&lt;br&gt;Spatial CV: GroupKFold(n=5) on patch_ids — ZERO geographic data leakage guaranteed between train and test patches&lt;br&gt;Grid: Shots {0, 1, 5, 10, 15, 20} × LoRA Ranks {4, 8, 16} × Methods: Frozen · NaiveFT · FisherLoRA · IA3 · ProtoNet&lt;br&gt;&lt;b&gt;Bugs Fixed:&lt;/b&gt; (1) Removed Optuna — was tuning lambda on source-to-source domain (too conservative for target). (2) Source epochs 50→100. (3) EWC-on-adapter fix applied per fold." vertex="1">
+          <mxGeometry height="135" width="960" x="120" y="1510" as="geometry" />
+        </mxCell>
+        <mxCell id="ab11b12" edge="1" parent="1" source="b11" style="edgeStyle=orthogonalEdgeStyle;exitX=0.25;exitY=1;exitDx=0;exitDy=0;" target="b12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ab11b13" edge="1" parent="1" source="b11" style="edgeStyle=orthogonalEdgeStyle;exitX=0.75;exitY=1;exitDx=0;exitDy=0;" target="b13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;verticalAlign=middle;arcSize=8;fontSize=11;" value="&lt;b&gt;IA3 Grid CV — 15_ia3_cv.py&lt;/b&gt;&lt;br&gt;Scale params l initialized to 1.0 (identity). Fewer params than LoRA — one scalar per channel.&lt;br&gt;After source training, l deviates from 1.0 → HIGH Fisher importance on source-trained l.&lt;br&gt;&lt;b&gt;Bug Fixed:&lt;/b&gt; Reset l=1.0 before adaptation → EWC anchor=1.0 (neutral) → adapters free&lt;br&gt;Shots: {0,1,5,10,15,20} | Temporal + Spatial CV" vertex="1">
+          <mxGeometry height="135" width="450" x="120" y="1675" as="geometry" />
+        </mxCell>
+        <mxCell id="b13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;verticalAlign=middle;arcSize=8;fontSize=11;" value="&lt;b&gt;ProtoNet Meta-Learning CV — 14_protonet_cv.py&lt;/b&gt;&lt;br&gt;Projection MLP: 768 → 256 → 128 (L2-normalized output space)&lt;br&gt;Episodic training: N-way 10-shot episodes on 2020–2023 source domain&lt;br&gt;Prototypes = mean of k-shot support embeddings per class&lt;br&gt;Classify by nearest prototype (Euclidean distance)&lt;br&gt;Shots: {1,5,10,15,20} | Temporal + Spatial CV" vertex="1">
+          <mxGeometry height="135" width="450" x="630" y="1675" as="geometry" />
+        </mxCell>
+        <mxCell id="ab12b14" edge="1" parent="1" source="b12" style="edgeStyle=orthogonalEdgeStyle;" target="b14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ab13b14" edge="1" parent="1" source="b13" style="edgeStyle=orthogonalEdgeStyle;" target="b14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=center;verticalAlign=middle;arcSize=8;fontSize=11;" value="&lt;b&gt;Final Comparison Matrix → Remote Sensing Letter Paper&lt;/b&gt;&lt;br&gt;Methods: Frozen · NaiveFT · FisherLoRA (r=4/8/16) · IA3 · ProtoNet | Models: Prithvi · DOFA · CROMA&lt;br&gt;Shots: {0,1,5,10,15,20} | CV: Temporal mean±std + Spatial mean±std | Metrics: OA · Macro F1 · Kappa" vertex="1">
+          <mxGeometry height="90" width="960" x="120" y="1840" as="geometry" />
+        </mxCell>
+        <mxCell id="leg" parent="1" style="text;html=1;strokeColor=#999999;fillColor=#f5f5f5;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=10;fontColor=#555555;" value="Legend: Blue = Data/Input | Green = Working methods | Red = Failed | Yellow = Analysis/Output | Orange = Decision/Pivot" vertex="1">
+          <mxGeometry height="35" width="960" x="120" y="1950" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

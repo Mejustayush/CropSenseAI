@@ -1,0 +1,25 @@
+=== XGBoost | model=dofa ===
+Params: {'subsample': 0.7, 'n_estimators': 100, 'max_depth': 7, 'learning_rate': 0.2, 'colsample_bytree': 1.0}
+
+Accuracy : 0.1955
+F1 macro : 0.1294
+Kappa    : 0.0739
+
+                precision    recall  f1-score   support
+
+       Alfalfa       0.08      0.36      0.13        72
+        Barley       0.00      0.00      0.00         0
+         Beans       0.08      0.19      0.11        48
+        Clover       0.00      0.00      0.00        52
+          Corn       0.02      0.06      0.03        16
+        Fallow       0.00      0.00      0.00         0
+Grass_mixtures       0.00      0.00      0.00         0
+       Pasture       0.89      0.59      0.71        71
+      Rapeseed       0.67      0.03      0.05       303
+       Soybean       0.32      0.23      0.27       329
+     Sunflower       0.00      0.00      0.00         0
+         Wheat       0.21      0.29      0.25       132
+
+      accuracy                           0.20      1023
+     macro avg       0.19      0.15      0.13      1023
+  weighted avg       0.40      0.20      0.20      1023

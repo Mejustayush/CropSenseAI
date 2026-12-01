@@ -1,0 +1,24 @@
+{
+  "model_id": "rabi_gse_v2",
+  "backbone": "alphaearth",
+  "embed_dim": 64,
+  "n_classes": 13,
+  "version": "1.0.0",
+  "placeholder": false,
+  "trained_on": "20567 AlphaEarth embeddings from rabi_site",
+  "protocol": "spatial GroupKFold, 5 folds, 0.1 deg cells",
+  "cv_scores": {
+    "accuracy": 0.6301,
+    "accuracy_std": 0.0074,
+    "kappa": 0.3345,
+    "macro_f1": 0.2918
+  },
+  "region_name": "Uttar Pradesh, India (Rabi)",
+  "region_bbox": [
+    77.12750788886841,
+    24.164332849072842,
+    83.63376466680597,
+    30.190465666557326
+  ],
+  "priority": 12
+}

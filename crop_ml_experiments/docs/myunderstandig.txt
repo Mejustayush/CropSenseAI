@@ -1,0 +1,526 @@
+My Understanding of the Complete CropSense AI ML Pipeline
+==========================================================
+
+This file explains every single script in the project, step by step, phase by phase,
+with theoretical background and code-level explanation. If I read this file completely,
+I should be able to explain the entire project to anyone.
+
+
+==================================================================================================
+THE BIG PICTURE: What This Project Is Doing
+==================================================================================================
+
+We are building a system that looks at satellite images and tells you what crop is growing
+in a field. The core challenge is called Domain Shift. A model trained on 2020-2023 satellite
+data from Europe (Romania) fails when tested on 2024 data because the weather, lighting, soil
+moisture, and crop proportions are different every year. Our job is to fix this shift.
+
+The pipeline has these major phases:
+  Phase A: Generate Embeddings (convert satellite images into numerical features)
+  Phase B: Run Baselines (test simple classifiers on the embeddings)
+  Phase C: Domain Adaptation (fix the temporal/spatial shift using advanced techniques)
+  Phase D: Cross-Validation (rigorously test adaptation on unseen years and locations)
+
+
+==================================================================================================
+PHASE A: THE CONFIGURATION FILE (config_v4.py)
+==================================================================================================
+
+The config file is the brain of the project. Every single script imports it. It defines:
+  - File paths: where the satellite patches are stored, where to save embeddings, results, logs
+  - Dataset settings: patch size (32x32), number of bands (12 for S2), scale factor (10000)
+  - Model configurations: for each foundation model (Prithvi, DOFA, CROMA, etc.), it stores
+    which bands to use, the expected embedding dimension, the pooling strategy, and the
+    wavelengths needed
+  - Crop legend: a dictionary mapping numeric codes (101, 108, ...) to crop names (Wheat, Alfalfa, ...)
+  - 8-class filter: the 2024 test set only contains 8 of the 12 training classes. The config
+    has FILTER_TO_PRESENT_CLASSES=True and PRESENT_CLASS_INDICES=[0,2,3,4,7,8,9,11] to filter
+    out the 4 absent classes (Barley, Grass_mixtures, Sunflower, Fallow)
+  - Training hyperparameters: learning rate (1e-3), batch size (128), epochs (100), patience (20)
+  - ProtoNet settings: hidden_dim=256, output_dim=128, shots=[1,5,10], episodes=1000
+  - Continual Learning settings: EWC lambda=1000, DER++ alpha=0.5, buffer_size=500
+  - XAI settings: IntegratedGradients with 50 steps
+  - RUN_ID: a timestamp string so every run creates unique log/result filenames
+
+Key thing to remember: config_v4 generates a RUN_ID using datetime.now().strftime("%Y%m%d_%H%M%S").
+This is used everywhere to prevent overwriting old results.
+
+
+==================================================================================================
+PHASE A1: EMBEDDING GENERATION (01_generate_embeddings_v5.py)
+==================================================================================================
+
+What it does:
+This is the master embedding script. It takes raw 32x32 satellite .tif image patches and passes
+them through Foundation Models (like Prithvi, DOFA, CROMA etc.) to extract numerical feature
+vectors called embeddings.
+
+Step by step how it works:
+
+1. Load Patches (load_patches function):
+   - It reads the CSV file (train.csv or test.csv) which contains the filename and crop label
+     for each patch
+   - It uses glob to find all .tif files in the patches directory
+   - It filters the .tif files to only include those that appear in the CSV
+   - For each .tif file, it uses rasterio.open() to read the pixel data as a numpy array
+     with shape (Channels, Height, Width)
+   - If the model needs specific bands (e.g., Prithvi needs bands [1,2,3,8,10,11] out of 12),
+     it slices the array: patch = patch[band_indices]
+   - It normalizes the pixel values by dividing by S2_SCALE_FACTOR (10000) and clipping to [0, 1]
+   - If the patch is smaller than 32x32, it pads it with zeros
+
+2. Load Fused Patches (load_fused_patches function):
+   - Special path for UniverSat which needs both S1 (SAR radar) and S2 (optical) data
+   - Loads S2 patch (12 bands) and S1 patch (2 bands: VV, VH)
+   - Normalizes S1 using a special log-scale normalization (because SAR values are in power scale)
+   - Concatenates S1 first, then S2 to get a 14-band fused patch
+
+3. Generate Embeddings (per model route):
+   - Standard rs-embed path: Uses the rs-embed library to load the model and extract embeddings
+     with OutputSpec.pooled() which gives a single 768-dim vector per patch
+   - DOFA direct path: Loads the DOFA model directly from HuggingFace, passes in the 12 S2 bands
+     along with their wavelengths in micrometers
+   - Cloud path (GSE/Tessera): Extracts lat/lon from the .tif file's CRS, then fetches
+     precomputed embeddings from Google Earth Engine
+   - UniverSat torch.hub path: Loads the model via PyTorch Hub and passes 14-band fused patches
+
+4. Save Outputs:
+   - Embeddings are saved as .npy files: {model_id}_train_X.npy, {model_id}_test_X.npy
+   - Labels are saved as: train_labels_y.npy, test_labels_y.npy
+   - Class names are saved as: class_names.json
+   - Metadata (timing, shapes, run_id) as: {model_id}_metadata.json
+
+Important: The script also saves metadata_years.npy and metadata_patch_ids.npy which store
+the year and geographic location of each patch. These are essential for the Cross-Validation
+scripts later.
+
+
+==================================================================================================
+PHASE A2: EXTRACTING PATCH STATISTICS (01b_extract_patch_stats.py)
+==================================================================================================
+
+What it does:
+Before the DISC model can work, it needs a "fingerprint" of each patch's environmental conditions.
+This script extracts that fingerprint.
+
+Step by step:
+
+1. It reads the same CSV and .tif files as the embedding script (same order is crucial!)
+2. For each .tif file, it opens it with rasterio, reads all bands, normalizes by dividing by
+   S2_SCALE_FACTOR (10000) and clipping to [0, 1]
+3. It flattens each band from a 2D grid (32x32 = 1024 pixels) into a 1D array
+4. It calculates the Mean and Standard Deviation for each band across all 1024 pixels
+5. The output is a vector of 24 numbers (12 means + 12 standard deviations for 12 S2 bands)
+   Note: in practice it may be 24 or 28 depending on whether S1 bands are also included.
+6. These statistics are saved as train_patch_stats.npy and test_patch_stats.npy
+
+Why this matters:
+These 24 numbers implicitly capture the weather, haze, cloud cover, and soil moisture of each
+patch without ever feeding explicit weather data. If it is a cloudy day, the blue band (B01)
+will have a very high mean because water vapor scatters blue light. The DISC model uses these
+numbers to dynamically adjust its predictions.
+
+
+==================================================================================================
+PHASE B: BASELINE CLASSIFIERS (02_run_baselines_v4.py)
+==================================================================================================
+
+What it does:
+This script takes the precomputed frozen embeddings and trains simple "linear probe" classifiers
+on top of them. These baselines tell us how well the raw embeddings can separate crop classes
+without any fancy adaptation.
+
+The classifiers tested:
+
+1. Logistic Regression (sklearn):
+   - A linear classifier that draws straight lines between crop classes
+   - Uses RandomizedSearchCV to find the best regularization parameter C
+   - Uses class_weight="balanced" to handle imbalanced crop distributions
+   - Trains with warm_start to log convergence over iterations
+
+2. XGBoost:
+   - A powerful gradient boosting classifier (uses decision trees, not neural networks)
+   - Uses RandomizedSearchCV for hyperparameter tuning
+   - Has a custom callback (_XGBMetricsCallback) that logs Accuracy, F1, and Kappa after
+     every training round
+
+3. KNN (K-Nearest Neighbors):
+   - The simplest classifier: finds the K most similar patches in training data
+   - Does a k-sweep across k = [1, 3, 5, 10, 20, 30] to find the best k value
+   - Uses weights="distance" so closer neighbors have more influence
+
+4. CropMLP (PyTorch Neural Network):
+   - Architecture: Linear(768, 256) -> LayerNorm -> GELU -> Dropout(0.3) -> Linear(256, n_classes)
+   - Uses AdamW optimizer with cosine annealing learning rate scheduler
+   - Early stopping based on validation F1 score
+   - Saves training curves (loss, accuracy, F1 per epoch) to CSV
+
+After training each classifier:
+   - Logs Accuracy, Macro F1, Weighted F1, Cohen's Kappa
+   - Saves a classification report (per-class precision, recall, F1)
+   - Saves a confusion matrix heatmap as a PNG plot
+   - Saves the trained model as a .pkl (sklearn) or .pt (PyTorch) checkpoint
+
+v4 special feature: EVAL_ON_TRAIN_SPLIT
+   If config.EVAL_ON_TRAIN_SPLIT is True, the script also does an 80/20 split WITHIN the
+   2020-2023 training data to verify the embeddings are discriminative. If the model gets
+   80%+ on this internal split but only 30% on 2024, we know the problem is temporal shift
+   (not bad embeddings).
+
+
+==================================================================================================
+PHASE C1: META-LEARNING - PROTONET (03_run_protonet.py)
+==================================================================================================
+
+What it does:
+ProtoNet (Prototypical Networks) is a few-shot learning technique. Instead of training on thousands
+of labeled examples, it learns to classify using just 1, 5, or 10 examples per class.
+
+How ProtoNet works:
+
+1. Projection Head:
+   - A 2-layer MLP: Linear(768, 256) -> ReLU -> Dropout(0.1) -> Linear(256, 128)
+   - The output is L2-normalized (unit length) so distances are meaningful
+   - Only ~230K parameters are trained. The Foundation Model is FROZEN.
+
+2. Episodic Training:
+   - Instead of standard batches, ProtoNet trains using "episodes"
+   - Each episode randomly picks N classes and K support examples per class
+   - Support set: K examples per class (used to compute prototypes)
+   - Query set: 15 examples per class (used to compute loss)
+   - A "prototype" is just the mean embedding of all support examples for a class
+   - Classification: find which prototype is closest to the query (Euclidean distance)
+   - Loss: CrossEntropyLoss on the negative distances
+
+3. Evaluation:
+   - Runs 600 test episodes and reports mean accuracy with 95% confidence interval
+   - Tests at K = 1, 5, and 10 shots
+
+Why it matters:
+If a new region has only 5 labeled samples of Mustard, ProtoNet can still classify it.
+Traditional classifiers need hundreds or thousands of examples.
+
+
+==================================================================================================
+PHASE C2: CONTINUAL LEARNING (04_run_continual.py)
+==================================================================================================
+
+What it does:
+Tests whether the model can learn new crop classes over time without forgetting old ones.
+This simulates a real scenario where we first deploy the model in Romania, then add data from
+India, then add data from Brazil.
+
+The experiment:
+   - Split 12 crop classes into 3 sequential tasks (4 classes each)
+   - Train an MLP classifier on Task 1, then Task 2, then Task 3
+   - After each task, test on ALL previous tasks to check for forgetting
+
+Three strategies compared:
+
+1. Naive Fine-Tuning (NaiveFT):
+   - Just trains on the new task data, no protection
+   - Result: massive forgetting (accuracy on old tasks drops to near zero)
+
+2. EWC (Elastic Weight Consolidation):
+   - After each task, computes the Fisher Information Matrix on the current task data
+   - The Fisher diagonal tells us which weights were most important for this task
+   - When training on the next task, a penalty prevents these important weights from changing
+   - Loss = CrossEntropy + (lambda/2) * sum(Fisher * (theta - theta_star)^2)
+
+3. DER++ (Dark Experience Replay):
+   - Maintains a fixed-size replay buffer (500 samples)
+   - When training on Task 2, it also replays samples from Task 1
+   - Uses knowledge distillation (MSE on old logits) + cross-entropy on old labels
+   - Loss = CE(current) + alpha * MSE(replay_logits) + beta * CE(replay_labels)
+
+Key Metric: BWT (Backward Transfer)
+   BWT = average accuracy drop on old tasks after learning new ones
+   Negative BWT = forgetting. DER++ should have BWT closest to 0.
+
+
+==================================================================================================
+PHASE C3: TEMPORAL XAI (05_temporal_xai.py)
+==================================================================================================
+
+What it does:
+Explains WHICH months or time periods contribute most to the crop classification decision.
+
+How it works:
+   - Splits the 768-dim embedding into 12 "temporal chunks" (simulating 12 monthly timesteps)
+   - Trains a 1D-CNN with learned attention pooling on the temporal sequence
+   - Uses Captum's IntegratedGradients to attribute importance to each timestep
+   - Produces heatmaps showing which months matter most for each crop class
+   For example: Rapeseed is best identified in March (flowering season = bright yellow fields)
+
+
+==================================================================================================
+PHASE C4: FISHER-LORA DOMAIN ADAPTATION (12_fisher_lora.py)
+==================================================================================================
+
+What it does:
+This is the core domain adaptation script. It uses LoRA (Low-Rank Adaptation) to adapt the
+classifier head to the 2024 target domain using only a few labeled shots.
+
+Architecture: ProjectionMLP with LoRA
+   - The base MLP has a standard Linear layer with weight W_base
+   - LoRA injects two small matrices: A (input_dim, rank) and B (rank, hidden_dim)
+   - The effective weight becomes: W = W_base + A @ B
+   - W_base is FROZEN. Only A and B are trained.
+   - This means we train (input_dim * rank + rank * hidden_dim) parameters instead of
+     the full (input_dim * hidden_dim)
+
+Training pipeline:
+   Phase 1: Pre-train full MLP on source data (2020-2023). Save weights as theta_star.
+   Phase 2: Compute diagonal Fisher Information Matrix on source data.
+   Phase 3: Few-shot fine-tune LoRA weights on n_shot 2024 samples with EWC penalty:
+     Loss = CE + (lambda_ewc / 2) * sum(F_i * (theta_i - theta_star_i)^2)
+
+Historical Note: A bug was discovered where applying EWC to the LoRA adapters locked them and
+prevented adaptation. The fix was to set reset_lora=True which bypasses the EWC penalty.
+So despite the "FisherLoRA" name, the final results are actually Standard LoRA.
+
+Three variants compared:
+   - Frozen: No fine-tuning (source model applied directly to 2024)
+   - NaiveFT: Fine-tune LoRA without EWC penalty
+   - FisherLoRA: Fine-tune LoRA with Fisher EWC penalty (but effectively bypassed)
+
+
+==================================================================================================
+PHASE C5: DISC - DOMAIN SHIFT COMPENSATION (10_disc_domain_adapt_cv.py)
+==================================================================================================
+
+(This is the most detailed explanation because DISC is our newest approach)
+
+What it does:
+DISC uses the raw pixel statistics (mean and std of each spectral band) to dynamically
+adjust the model's predictions based on the environmental conditions of each image patch.
+
+The DISCCropMLP Architecture (class DISCCropMLP):
+
+Step A: Shift Encoder (self.shift_encoder)
+   Input: The 24-number stats fingerprint (stats_dim)
+   Process: Small MLP: Linear(stats_dim, 64) -> GELU -> Linear(64, z_dim)
+   Output: A 64-dim latent vector Z representing the domain characteristics
+   Why: Raw means and stds are "dumb" numbers. The Shift Encoder learns to extract
+   intelligent patterns from them (e.g., "this patch is from a cloudy winter day")
+
+Step B: Decoupling (torch.chunk)
+   Input: The 64-dim Z vector
+   Process: torch.chunk(Z, 2, dim=1) splits it exactly in half
+   Output: Z_cov (32 numbers for weather fixing) and Z_lab (32 numbers for crop proportion fixing)
+   Why: Fixing weather and crop distributions are two independent problems. If we mix them
+   in the same vector, the model gets confused. Splitting ensures no interference.
+
+Step C: Covariate Branch (self.covariate_branch) - FiLM Modulation
+   Input: Z_cov (32 numbers)
+   Process: Linear(32, 128) -> GELU -> Linear(128, embed_dim * 2)
+   The output is split into Gamma (multiplier) and Beta (adder)
+   The embedding is modulated: cleaned_embedding = (embedding * gamma) + beta
+   Initialization: Gamma is initialized to 1.0 and Beta to 0.0 so the model starts
+   by doing nothing (identity transformation) and gradually learns the correction
+   Why: If 2024 is hazier than 2023, the embedding values will be shifted. FiLM modulation
+   stretches (Gamma = contrast) and shifts (Beta = brightness) the data back into place.
+
+Step D: Base Classifier (self.base_classifier)
+   Input: The cleaned 768-dim embedding
+   Process: Linear(768, 256) -> LayerNorm -> GELU -> Dropout(0.3) -> Linear(256, n_classes)
+   Output: Raw logits (initial crop guesses)
+   Why: This is the standard classification step using the corrected features
+
+Step E: Label Branch (self.label_branch)
+   Input: Z_lab (32 numbers)
+   Process: Linear(32, n_classes)
+   Output: Delta adjustments for each class
+   Initialization: Weights and bias set to 0 so it starts doing nothing
+   Final output: final_logits = base_logits + delta
+   Why: If the training data had 90% Wheat but the test region is mostly Mustard,
+   the model is biased. Delta penalizes Wheat and boosts Mustard.
+
+Training (train_disc function):
+   - Splits training data 80/20 internally using train_test_split with stratify
+   - Uses TWO learning rates: lr_shift (small, for adaptation branches) and lr_base (larger, for classifier)
+   - Uses AdamW optimizer with CosineAnnealingLR scheduler
+   - Early stopping based on validation Macro F1 with patience=20
+
+Evaluation (evaluate_disc function):
+   - Computes Accuracy, Macro F1, and Cohen's Kappa on the test set
+
+Baseline comparison (StandardMLP class):
+   - Identical to the base_classifier but ignores the stats completely
+   - Used to measure how much the DISC adaptation actually helps
+
+
+==================================================================================================
+PHASE C6: DoRA (17_dora_cv.py)
+==================================================================================================
+
+What it does:
+DoRA (Weight-Decomposed Low-Rank Adaptation) is an improvement over standard LoRA.
+
+How it differs from LoRA:
+   - Standard LoRA: W_new = W_base + A @ B
+   - DoRA: W_new = m * (W_base + A @ B) / norm(W_base + A @ B)
+   Where m is a learned magnitude vector (one scalar per output neuron)
+
+The key insight: DoRA separates the DIRECTION of the weight update (handled by LoRA)
+from the MAGNITUDE (handled by m). This gives finer geometric control over the crop
+class decision boundaries.
+
+Why it helps for temporal shift:
+The 2024 domain shift is primarily an affine translation of embeddings. DoRA can adjust
+both the direction (via LoRA) AND the magnitude independently, giving more precise
+control than standard LoRA.
+
+
+==================================================================================================
+PHASE C7: IA3 (15_ia3_cv.py)
+==================================================================================================
+
+What it does:
+IA3 (Infused Adapter by Inhibiting and Amplifying Inner Activations) is the lightest
+possible adapter. Instead of adding matrices like LoRA, it just multiplies each feature
+by a learned scaling factor.
+
+Architecture: x_out = x * scale_vector
+   - scale_vector is a single vector of size (hidden_dim,)
+   - This is extremely parameter-efficient (just one vector per layer)
+
+Why it matters: IA3 answers the question "what is the absolute minimum change needed
+to adapt to a new domain?" If IA3 works well, it means the shift is just a simple
+scaling problem.
+
+
+==================================================================================================
+PHASE C8: AdaLoRA (16_adalora_cv.py)
+==================================================================================================
+
+What it does:
+AdaLoRA (Adaptive LoRA) automatically determines the optimal rank for each layer using
+Singular Value Decomposition (SVD).
+
+How it works:
+   - Standard LoRA uses a fixed rank (e.g., r=8) for all layers
+   - AdaLoRA decomposes the weight update as: delta_W = U * diag(S) * V_T
+   - It then prunes small singular values (S entries close to zero)
+   - This automatically gives different ranks to different layers based on importance
+
+
+==================================================================================================
+PHASE C9: Mega-Pipeline (DISC + EDL + nnPU) (19_disc_edl_nnpu_cv.py)
+==================================================================================================
+
+What it does:
+This script chains three powerful mathematical concepts into a single pipeline to perform uncertainty-aware pseudo-labeling.
+
+How it works:
+1. Feature Extraction: Modulates features using DISC Shift and Covariate branches.
+2. EDL (Evidential Deep Learning): Replaces standard Cross-Entropy with Dirichlet MSE + KL Divergence. 
+   Instead of just guessing a class, it outputs "Evidence" (via a strict ReLU activation) which translates into an Epistemic Uncertainty score (how unsure the model is about its guess).
+3. Target Pseudo-labeling: Runs the 2024 target data through the model. It finds samples with VERY LOW uncertainty and confidently pseudo-labels them.
+4. nnPU Realignment: Treats the highly confident target samples (for an anchor class) as the "Positive" set and all uncertain target samples as the "Unlabeled" set. It fine-tunes the decision boundary strictly using the Kiryo et al. non-negative PU risk estimator (dropping Cross-Entropy entirely).
+
+Why it helps:
+It stops the model from blindly trusting its own bad predictions on Out-Of-Distribution data. By selectively learning only from what it is absolutely certain about, it safely anchors the decision boundary for the rest of the target domain.
+
+==================================================================================================
+PHASE C10: Optimal Transport Domain Adaptation (20_optimal_transport_cv.py)
+==================================================================================================
+
+What it does:
+Uses pure mathematics to directly align the Probability Density Functions (PDF) of the Source (2020-2023) and Target (2024) distributions before training even starts.
+
+How it works:
+- It computes a "Sinkhorn Optimal Transport matrix" between the geometric embeddings of the Source and Target data using the POT library.
+- It then projects the Source embeddings forward in space so their distribution geometrically matches the Target distribution.
+- A standard MLP is then trained on these newly aligned Source embeddings.
+- Zero Data Leakage: It only uses the raw features (X) of the Target data to build the matrix, never looking at the labels (Y).
+
+Why it helps:
+It directly solves the "affine translation shift" (the crop clusters shifting in geometric space between years) by dragging the training data to where the test data lives, completely unsupervised.
+
+
+==================================================================================================
+PHASE D: CROSS-VALIDATION (CV) SCRIPTS (13, 14, 15, 16, 17)
+==================================================================================================
+
+All CV scripts follow the same structure:
+
+1. Load embeddings and metadata (years, patch_ids) for all years
+2. Concatenate train + test into one big dataset
+3. Run TWO types of Cross-Validation:
+
+   Temporal CV (Leave-One-Year-Out):
+   - Loop over each unique year in the dataset
+   - Set that year as the Test set, all other years as the Train set
+   - This tests: "Can the model predict crops in a year it has never seen?"
+   - Example: train on 2020+2021+2022+2023, test on 2024
+
+   Spatial CV (GroupKFold with 5 folds):
+   - Group all patches by their patch_id (geographic location)
+   - Use sklearn's GroupKFold to create 5 folds
+   - GroupKFold guarantees that patches from the same farm are NEVER in both train and test
+   - This tests: "Can the model predict crops in a location it has never seen?"
+
+4. For each fold:
+   - Standardize embeddings and stats using StandardScaler (fit on train, transform on test)
+   - Optionally run Optuna hyperparameter tuning
+   - Train the model N times (default 3) to account for random initialization variance
+   - Evaluate on the test set: Accuracy, Macro F1, Cohen's Kappa
+
+5. Aggregate results across all folds and print a master comparison table
+
+6. Save everything to a JSON file with a timestamp
+
+
+==================================================================================================
+PHASE E: OTHER IMPORTANT SCRIPTS
+==================================================================================================
+
+12b_extract_metadata.py:
+   Extracts the year and patch_id from each .tif filename and saves them as
+   metadata_years.npy and metadata_patch_ids.npy. These arrays are critical for
+   Temporal CV and Spatial CV.
+
+16_cka_svcca_audit.py:
+   Computes CKA (Centered Kernel Alignment) and SVCCA (Singular Vector Canonical Correlation
+   Analysis) between different foundation model embeddings to measure how similar or different
+   the representations are across models.
+
+18_benchmark_speed.py:
+   Benchmarks the inference speed (samples per second) of each foundation model.
+   Reports how long it takes to generate embeddings for the entire dataset.
+
+concat_chunks.py:
+   When embedding generation is interrupted, this script concatenates partial .npy chunk files
+   back into a single complete embedding file.
+
+
+==================================================================================================
+KEY CONCEPTS I MUST ALWAYS REMEMBER
+==================================================================================================
+
+1. The Foundation Model is FROZEN. We NEVER train Prithvi, DOFA, CROMA etc. We only train
+   small heads on top of their embeddings (except in the LoRA experiment).
+
+2. Domain Shift is our main enemy. The model works great on 2020-2023 but fails on 2024.
+   Every script from 09 onwards is trying to fix this problem.
+
+3. The 8-class filter is critical. The 2024 test set only has 8 of the 12 classes.
+   If we evaluate on all 12 classes, the absent classes get F1=0 and destroy our Macro F1.
+
+4. StandardScaler must always be fit on TRAIN and transform on BOTH train and test.
+   Never fit on the test data (that would be data leakage).
+
+5. stratify=y in train_test_split ensures proportional class distribution in both splits.
+
+6. GroupKFold for spatial splits ensures no geographic data leakage.
+
+7. RUN_ID with timestamp prevents overwriting old logs, results, and checkpoints.
+
+8. Early Stopping with patience prevents overfitting and saves training time.
+
+9. Multiple runs (n_runs=3) account for random initialization variance in neural networks.
+
+10. Cohen's Kappa measures how much better the model is than random guessing, taking into
+    account the class distribution. A model that always guesses the most common class will
+    have low Kappa even if it has decent accuracy.

@@ -1,0 +1,41 @@
+{
+  "experiment": "EDL_UncertaintyDiagnosis",
+  "results": {
+    "prithvi": {
+      "model_id": "prithvi",
+      "n_classes": 8,
+      "class_names": [
+        "Alfalfa",
+        "Beans",
+        "Clover",
+        "Corn",
+        "Pasture",
+        "Rapeseed",
+        "Soybean",
+        "Wheat"
+      ],
+      "internal": {
+        "accuracy": 0.8486,
+        "f1_macro": 0.6991,
+        "kappa": 0.7906,
+        "mean_uncertainty": 0.5378,
+        "std_uncertainty": 0.2746,
+        "uncertainty_correct": 0.4706,
+        "uncertainty_wrong": 0.9143
+      },
+      "test2024": {
+        "accuracy": 0.4428,
+        "f1_macro": 0.3134,
+        "kappa": 0.345,
+        "mean_uncertainty": 0.6985,
+        "std_uncertainty": 0.2186,
+        "uncertainty_correct": 0.6187,
+        "uncertainty_wrong": 0.7619
+      },
+      "uncertainty_ratio": 1.299,
+      "uncertainty_delta": 0.1607,
+      "verdict": "OOD_CONFUSED",
+      "verdict_msg": "VERDICT: Genuine OOD. 2024 uncertainty (0.699) is 1.3x higher than internal (0.538). Model knows it doesn't know. Proceed to Fisher-LoRA adaptation (script 09)."
+    }
+  }
+}

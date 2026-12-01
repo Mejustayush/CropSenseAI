@@ -1,0 +1,456 @@
+{
+  "run_id": "20260804_162717",
+  "cv_type": "spatial",
+  "runs": [
+    {
+      "file": "results/results_json/ensemble_results_rabi_trio_20260804_093907.json",
+      "run_id": "20260804_093907",
+      "dataset": "rabi",
+      "models": [
+        "agrifm",
+        "prithvi",
+        "terramind"
+      ],
+      "probe": "mlp",
+      "spatial_group_key": "kmeans_blocks",
+      "n_samples": 23910,
+      "cv_type": "spatial",
+      "folds": [
+        {
+          "fold": "Fold_0",
+          "handicap": 0.01798665506237307,
+          "n_models": 3,
+          "best_model_acc": 0.7177980852915579,
+          "mean_model_acc": 0.6998114302291848,
+          "best_single_acc": 0.7177980852915579,
+          "deltas": {
+            "TopK": 0.019364664926022623,
+            "Weighted": 0.01544821583986078,
+            "SVE": -0.16253263707571797,
+            "Stacking": -0.06570931244560485
+          }
+        },
+        {
+          "fold": "Fold_1",
+          "handicap": 0.015959964833975826,
+          "n_models": 3,
+          "best_model_acc": 0.5954554676404951,
+          "mean_model_acc": 0.5794955028065193,
+          "best_single_acc": 0.5905863258267398,
+          "deltas": {
+            "TopK": 0.032460945425035415,
+            "Weighted": 0.03043213633597075,
+            "SVE": -0.2633394197606006,
+            "Stacking": -0.1006289308176101
+          }
+        },
+        {
+          "fold": "Fold_2",
+          "handicap": 0.0020063650200637384,
+          "n_models": 3,
+          "best_model_acc": 0.5751349107513491,
+          "mean_model_acc": 0.5731285457312855,
+          "best_single_acc": 0.5751349107513491,
+          "deltas": {
+            "TopK": 0.019510170195101706,
+            "Weighted": 0.021793275217932728,
+            "SVE": -0.28870900788709014,
+            "Stacking": -0.10253217102532175
+          }
+        },
+        {
+          "fold": "Fold_3",
+          "handicap": 0.02727209318546414,
+          "n_models": 3,
+          "best_model_acc": 0.5672734881774429,
+          "mean_model_acc": 0.5400013949919787,
+          "best_single_acc": 0.5672734881774429,
+          "deltas": {
+            "TopK": 0.002720234358652429,
+            "Weighted": 0.007114459091860259,
+            "SVE": -0.2665829671479389,
+            "Stacking": -0.08579200669596149
+          }
+        },
+        {
+          "fold": "Fold_4",
+          "handicap": 0.016221108326371525,
+          "n_models": 3,
+          "best_model_acc": 0.5599415204678363,
+          "mean_model_acc": 0.5437204121414648,
+          "best_single_acc": 0.5511695906432749,
+          "deltas": {
+            "TopK": 0.023391812865497075,
+            "Weighted": 0.021094402673350054,
+            "SVE": -0.14202172096908938,
+            "Stacking": -0.07518796992481203
+          }
+        }
+      ],
+      "mean_handicap": 0.01588923728564966,
+      "mean_deltas": {
+        "TopK": 0.01948956555406185,
+        "Weighted": 0.019176497831794915,
+        "SVE": -0.2246371505680874,
+        "Stacking": -0.08597007818186204
+      },
+      "wins": {
+        "TopK": 5,
+        "Weighted": 5,
+        "SVE": 0,
+        "Stacking": 0
+      },
+      "n_folds": 5
+    },
+    {
+      "file": "results/results_json/ensemble_results_rabi_5model_20260804_131629.json",
+      "run_id": "20260804_131629",
+      "dataset": "rabi",
+      "models": [
+        "agrifm",
+        "dofa",
+        "prithvi",
+        "terrafm",
+        "terramind"
+      ],
+      "probe": "mlp",
+      "spatial_group_key": "kmeans_blocks",
+      "n_samples": 23910,
+      "cv_type": "spatial",
+      "folds": [
+        {
+          "fold": "Fold_0",
+          "handicap": 0.03624891209747605,
+          "n_models": 5,
+          "best_model_acc": 0.7177980852915579,
+          "mean_model_acc": 0.6815491731940818,
+          "best_single_acc": 0.7177980852915579,
+          "deltas": {
+            "TopK": 0.019364664926022623,
+            "Weighted": 0.013054830287206332,
+            "SVE": -0.21562228024369012,
+            "Stacking": -0.07397737162750218
+          }
+        },
+        {
+          "fold": "Fold_1",
+          "handicap": 0.02876851288293769,
+          "n_models": 5,
+          "best_model_acc": 0.5954554676404951,
+          "mean_model_acc": 0.5666869547575574,
+          "best_single_acc": 0.5905863258267398,
+          "deltas": {
+            "TopK": 0.032460945425035415,
+            "Weighted": 0.035098397240819534,
+            "SVE": -0.2633394197606006,
+            "Stacking": -0.10651247717589779
+          }
+        },
+        {
+          "fold": "Fold_2",
+          "handicap": 0.009173931091739362,
+          "n_models": 5,
+          "best_model_acc": 0.5751349107513491,
+          "mean_model_acc": 0.5659609796596098,
+          "best_single_acc": 0.5751349107513491,
+          "deltas": {
+            "TopK": 0.019510170195101706,
+            "Weighted": 0.02407638024076375,
+            "SVE": -0.29099211290992116,
+            "Stacking": -0.14113740141137404
+          }
+        },
+        {
+          "fold": "Fold_3",
+          "handicap": 0.0422682569575224,
+          "n_models": 5,
+          "best_model_acc": 0.5672734881774429,
+          "mean_model_acc": 0.5250052312199205,
+          "best_single_acc": 0.5672734881774429,
+          "deltas": {
+            "TopK": 0.002720234358652429,
+            "Weighted": -0.0037664783427494575,
+            "SVE": -0.26553672316384175,
+            "Stacking": -0.08893073864825274
+          }
+        },
+        {
+          "fold": "Fold_4",
+          "handicap": 0.022848788638262285,
+          "n_models": 5,
+          "best_model_acc": 0.5599415204678363,
+          "mean_model_acc": 0.537092731829574,
+          "best_single_acc": 0.5511695906432749,
+          "deltas": {
+            "TopK": 0.023391812865497075,
+            "Weighted": 0.02589807852965742,
+            "SVE": -0.14995822890559735,
+            "Stacking": -0.07832080200501257
+          }
+        }
+      ],
+      "mean_handicap": 0.027861680333587557,
+      "mean_deltas": {
+        "TopK": 0.01948956555406185,
+        "Weighted": 0.018872241591139517,
+        "SVE": -0.23708975299673019,
+        "Stacking": -0.09777575817360787
+      },
+      "wins": {
+        "TopK": 5,
+        "Weighted": 4,
+        "SVE": 0,
+        "Stacking": 0
+      },
+      "n_folds": 5
+    },
+    {
+      "file": "results/results_json/ensemble_results_rabi_nogse7_20260804_153533.json",
+      "run_id": "20260804_153533",
+      "dataset": "rabi",
+      "models": [
+        "agrifm",
+        "dofa",
+        "prithvi",
+        "terrafm",
+        "terramind",
+        "croma",
+        "universat"
+      ],
+      "probe": "mlp",
+      "spatial_group_key": "kmeans_blocks",
+      "n_samples": 23908,
+      "cv_type": "spatial",
+      "folds": [
+        {
+          "fold": "Fold_0",
+          "handicap": 0.032788388082505726,
+          "n_models": 7,
+          "best_model_acc": 0.6357219251336899,
+          "mean_model_acc": 0.6029335370511841,
+          "best_single_acc": 0.6357219251336899,
+          "deltas": {
+            "TopK": 0.011978609625668435,
+            "Weighted": 0.013689839572192497,
+            "SVE": -0.16342245989304816,
+            "Stacking": -0.12941176470588234
+          }
+        },
+        {
+          "fold": "Fold_1",
+          "handicap": 0.046482227383647434,
+          "n_models": 7,
+          "best_model_acc": 0.6404610002058037,
+          "mean_model_acc": 0.5939787728221563,
+          "best_single_acc": 0.6095904507100226,
+          "deltas": {
+            "TopK": 0.045482609590450696,
+            "Weighted": 0.05186252315291218,
+            "SVE": -0.21609384647046714,
+            "Stacking": -0.1158674624408314
+          }
+        },
+        {
+          "fold": "Fold_2",
+          "handicap": 0.03666536860078473,
+          "n_models": 7,
+          "best_model_acc": 0.604529251415391,
+          "mean_model_acc": 0.5678638828146063,
+          "best_single_acc": 0.604529251415391,
+          "deltas": {
+            "TopK": 0.007129377227930389,
+            "Weighted": 0.007339064793457806,
+            "SVE": -0.2442860138393793,
+            "Stacking": -0.10442440763262739
+          }
+        },
+        {
+          "fold": "Fold_3",
+          "handicap": 0.02864281252788431,
+          "n_models": 7,
+          "best_model_acc": 0.576931084738705,
+          "mean_model_acc": 0.5482882722108205,
+          "best_single_acc": 0.5573599833437435,
+          "deltas": {
+            "TopK": 0.03810118675827612,
+            "Weighted": 0.03706017072662915,
+            "SVE": -0.21215906724963562,
+            "Stacking": -0.1265875494482615
+          }
+        },
+        {
+          "fold": "Fold_4",
+          "handicap": 0.03596715654191701,
+          "n_models": 7,
+          "best_model_acc": 0.5941274468971262,
+          "mean_model_acc": 0.5581602903552091,
+          "best_single_acc": 0.5941274468971262,
+          "deltas": {
+            "TopK": -0.004164931278633821,
+            "Weighted": -0.008538109121199455,
+            "SVE": -0.12932111620158265,
+            "Stacking": -0.06497292794668885
+          }
+        }
+      ],
+      "mean_handicap": 0.03610919062734784,
+      "mean_deltas": {
+        "TopK": 0.019705370384738363,
+        "Weighted": 0.020282697824798433,
+        "SVE": -0.19305650073082256,
+        "Stacking": -0.1082528224348583
+      },
+      "wins": {
+        "TopK": 4,
+        "Weighted": 4,
+        "SVE": 0,
+        "Stacking": 0
+      },
+      "n_folds": 5
+    },
+    {
+      "file": "results/results_json/ensemble_results_rabi_full8_20260804_153534.json",
+      "run_id": "20260804_153534",
+      "dataset": "rabi",
+      "models": [
+        "agrifm",
+        "dofa",
+        "prithvi",
+        "terrafm",
+        "terramind",
+        "gse",
+        "croma",
+        "universat"
+      ],
+      "probe": "mlp",
+      "spatial_group_key": "kmeans_blocks",
+      "n_samples": 20316,
+      "cv_type": "spatial",
+      "folds": [
+        {
+          "fold": "Fold_0",
+          "handicap": 0.05341463414634151,
+          "n_models": 8,
+          "best_model_acc": 0.6380487804878049,
+          "mean_model_acc": 0.5846341463414634,
+          "best_single_acc": 0.6380487804878049,
+          "deltas": {
+            "TopK": 0.0014634146341463428,
+            "Weighted": 0.015365853658536599,
+            "SVE": -0.1797560975609756,
+            "Stacking": -0.12170731707317073
+          }
+        },
+        {
+          "fold": "Fold_1",
+          "handicap": 0.024267060852426692,
+          "n_models": 8,
+          "best_model_acc": 0.6440009854644001,
+          "mean_model_acc": 0.6197339246119733,
+          "best_single_acc": 0.6297117516629712,
+          "deltas": {
+            "TopK": 0.028085735402808565,
+            "Weighted": 0.030303030303030276,
+            "SVE": -0.18058635131805867,
+            "Stacking": -0.08795269770879532
+          }
+        },
+        {
+          "fold": "Fold_2",
+          "handicap": 0.05995809711609562,
+          "n_models": 8,
+          "best_model_acc": 0.616958343603648,
+          "mean_model_acc": 0.5570002464875523,
+          "best_single_acc": 0.616958343603648,
+          "deltas": {
+            "TopK": -0.0071481390189794825,
+            "Weighted": -0.005915701257086514,
+            "SVE": -0.25511461671185603,
+            "Stacking": -0.1572590584175499
+          }
+        },
+        {
+          "fold": "Fold_3",
+          "handicap": 0.03404346758349702,
+          "n_models": 8,
+          "best_model_acc": 0.6596267190569745,
+          "mean_model_acc": 0.6255832514734774,
+          "best_single_acc": 0.6596267190569745,
+          "deltas": {
+            "TopK": 0.006630648330058997,
+            "Weighted": 0.007858546168958758,
+            "SVE": -0.1674852652259332,
+            "Stacking": -0.08055009823182713
+          }
+        },
+        {
+          "fold": "Fold_4",
+          "handicap": 0.04211146971201585,
+          "n_models": 8,
+          "best_model_acc": 0.5563555114200596,
+          "mean_model_acc": 0.5142440417080436,
+          "best_single_acc": 0.5563555114200596,
+          "deltas": {
+            "TopK": 0.004468718967229446,
+            "Weighted": 0.0086891757696127,
+            "SVE": -0.15392254220456802,
+            "Stacking": -0.09433962264150941
+          }
+        }
+      ],
+      "mean_handicap": 0.042758945882075336,
+      "mean_deltas": {
+        "TopK": 0.006700075663052774,
+        "Weighted": 0.011260180928610364,
+        "SVE": -0.18737297460427832,
+        "Stacking": -0.10836175881457048
+      },
+      "wins": {
+        "TopK": 4,
+        "Weighted": 4,
+        "SVE": 0,
+        "Stacking": 0
+      },
+      "n_folds": 5
+    }
+  ],
+  "cooccurrence": {
+    "pairs": [
+      {
+        "a": "agrifm",
+        "b": "prithvi",
+        "p_a_wrong": 0.40062735257214555,
+        "p_b_wrong": 0.4147218736930155,
+        "p_both_wrong": 0.28406524466750316,
+        "expected_if_independent": 0.16614892631139253,
+        "ratio": 1.709702560070202
+      },
+      {
+        "a": "agrifm",
+        "b": "terramind",
+        "p_a_wrong": 0.40062735257214555,
+        "p_b_wrong": 0.4258051024675868,
+        "p_both_wrong": 0.2910079464659138,
+        "expected_if_independent": 0.17058917091330045,
+        "ratio": 1.7058992954119845
+      },
+      {
+        "a": "prithvi",
+        "b": "terramind",
+        "p_a_wrong": 0.4147218736930155,
+        "p_b_wrong": 0.4258051024675868,
+        "p_both_wrong": 0.2914261815140109,
+        "expected_if_independent": 0.17659068992340404,
+        "ratio": 1.6502918791495553
+      }
+    ],
+    "summary": {
+      "n_pairs": 3,
+      "mean_ratio": 1.6886312448772474,
+      "min_ratio": 1.6502918791495553,
+      "max_ratio": 1.709702560070202,
+      "n_samples": 23910
+    },
+    "source": "results/results_json/ensemble_preds_rabi_trio_20260804_093907.npz"
+  }
+}

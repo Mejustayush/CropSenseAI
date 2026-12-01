@@ -1,0 +1,773 @@
+{
+ "source": "https://agrovoc.fao.org/sparql",
+ "retrieved": "2026-09-16",
+ "class_concepts": {
+  "Wheat": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_8373",
+   "concept_label": "wheat",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_25512",
+   "crop_type_label": "cereal crops",
+   "note": ""
+  },
+  "Winter Wheat": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_8412",
+   "concept_label": "winter wheat",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_25512",
+   "crop_type_label": "cereal crops",
+   "note": ""
+  },
+  "Maize": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_12332",
+   "concept_label": "maize",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_25512",
+   "crop_type_label": "cereal crops",
+   "note": ""
+  },
+  "Corn": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_12332",
+   "concept_label": "maize",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_25512",
+   "crop_type_label": "cereal crops",
+   "note": "USDA Corn is maize"
+  },
+  "Rice": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_6599",
+   "concept_label": "rice",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_25512",
+   "crop_type_label": "cereal crops",
+   "note": ""
+  },
+  "Oats": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_5287",
+   "concept_label": "oats",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_25512",
+   "crop_type_label": "cereal crops",
+   "note": ""
+  },
+  "Triticale": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_7949",
+   "concept_label": "triticales (product)",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_25512",
+   "crop_type_label": "cereal crops",
+   "note": ""
+  },
+  "Sorghum": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_435824c5",
+   "concept_label": "sorghum",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_25512",
+   "crop_type_label": "cereal crops",
+   "note": "AGROVOC files sorghum under feed crops; USDA Sorghum is mostly grain sorghum"
+  },
+  "Dbl Crop WinWht/Corn": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_8412",
+   "concept_label": "winter wheat",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_25512",
+   "crop_type_label": "cereal crops",
+   "note": "double crop, both components cereals"
+  },
+  "Dbl Crop Triticale/Corn": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_7949",
+   "concept_label": "triticales (product)",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_25512",
+   "crop_type_label": "cereal crops",
+   "note": "double crop, both components cereals"
+  },
+  "Dbl Crop WinWht/Sorghum": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_8412",
+   "concept_label": "winter wheat",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_25512",
+   "crop_type_label": "cereal crops",
+   "note": "double crop, both components cereals"
+  },
+  "Dbl Crop WinWht/Soybeans": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_8412",
+   "concept_label": "winter wheat",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_25512",
+   "crop_type_label": "cereal crops",
+   "note": "double crop, typed by its winter wheat component"
+  },
+  "Chickpea/Lentil": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_3351",
+   "concept_label": "grain legumes",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_3351",
+   "crop_type_label": "grain legumes",
+   "note": "merged class, so the parent of both"
+  },
+  "Gram": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_9785",
+   "concept_label": "chickpeas",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_3351",
+   "crop_type_label": "grain legumes",
+   "note": "gram is chickpea; AGROVOC's product branch files it under vegetables"
+  },
+  "Lentil": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_12140",
+   "concept_label": "lentils",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_3351",
+   "crop_type_label": "grain legumes",
+   "note": "product branch files it under vegetables"
+  },
+  "Pea": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_13177",
+   "concept_label": "peas",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_3351",
+   "crop_type_label": "grain legumes",
+   "note": "Uttar Pradesh Rabi pea is largely a pulse; product branch files peas under vegetables"
+  },
+  "Green pea": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_13177",
+   "concept_label": "peas",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_3351",
+   "crop_type_label": "grain legumes",
+   "note": "AgriFieldNet name for the same crop as Pea, kept on the same concept so the two label sets agree"
+  },
+  "Pigeon pea": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_13356",
+   "concept_label": "pigeon peas",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_3351",
+   "crop_type_label": "grain legumes",
+   "note": ""
+  },
+  "Mustard": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_fd07a050",
+   "concept_label": "mustard seed",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_5328",
+   "crop_type_label": "oil crops",
+   "note": "mustard seed, under oilseeds; the plain 'mustard' concept is the condiment"
+  },
+  "Soybeans": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_14477",
+   "concept_label": "soybeans",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_5328",
+   "crop_type_label": "oil crops",
+   "note": "oil crop as in FAOSTAT; product branch files soybeans under vegetables"
+  },
+  "Vegetable": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_8165",
+   "concept_label": "vegetable crops",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_8165",
+   "crop_type_label": "vegetable crops",
+   "note": "generic class"
+  },
+  "Cauliflower": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_1394",
+   "concept_label": "cauliflowers",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_8165",
+   "crop_type_label": "vegetable crops",
+   "note": ""
+  },
+  "Potato": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_13551",
+   "concept_label": "potatoes",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_8165",
+   "crop_type_label": "vegetable crops",
+   "note": "AGROVOC: root vegetables > vegetables"
+  },
+  "Garlic": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_11091",
+   "concept_label": "garlic",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_8165",
+   "crop_type_label": "vegetable crops",
+   "note": ""
+  },
+  "Tomatoes": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_7805",
+   "concept_label": "tomatoes",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_8165",
+   "crop_type_label": "vegetable crops",
+   "note": ""
+  },
+  "Sugarcane": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_7501",
+   "concept_label": "sugar cane",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_7503",
+   "crop_type_label": "sugar crops",
+   "note": ""
+  },
+  "Cotton": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_1926",
+   "concept_label": "cotton",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_2876",
+   "crop_type_label": "fibre crops",
+   "note": ""
+  },
+  "Barseem_Fodder": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_7911",
+   "concept_label": "Trifolium alexandrinum",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_2829",
+   "crop_type_label": "feed crops",
+   "note": "berseem, Trifolium alexandrinum"
+  },
+  "Alfalfa": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_4693",
+   "concept_label": "Medicago sativa",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_2829",
+   "crop_type_label": "feed crops",
+   "note": "Medicago sativa"
+  },
+  "Other Hay/Non Alfalfa": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_3508",
+   "concept_label": "hay",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_2829",
+   "crop_type_label": "feed crops",
+   "note": ""
+  },
+  "Mango Orchard": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_12367",
+   "concept_label": "mangoes",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_3120",
+   "crop_type_label": "fruit crops",
+   "note": ""
+  },
+  "Grapes": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_3359",
+   "concept_label": "grapes",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_3120",
+   "crop_type_label": "fruit crops",
+   "note": ""
+  },
+  "Olives": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_12926",
+   "concept_label": "olives",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_3120",
+   "crop_type_label": "fruit crops",
+   "note": ""
+  },
+  "Pomegranates": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_13505",
+   "concept_label": "pomegranates",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_3120",
+   "crop_type_label": "fruit crops",
+   "note": ""
+  },
+  "Cherries": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_1534",
+   "concept_label": "cherries",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_3120",
+   "crop_type_label": "fruit crops",
+   "note": ""
+  },
+  "Citrus": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_1641",
+   "concept_label": "citrus fruits",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_3120",
+   "crop_type_label": "fruit crops",
+   "note": ""
+  },
+  "Almonds": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_8734",
+   "concept_label": "almonds",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_5266",
+   "crop_type_label": "nut crops",
+   "note": ""
+  },
+  "Walnuts": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_15254",
+   "concept_label": "walnuts",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_5266",
+   "crop_type_label": "nut crops",
+   "note": ""
+  },
+  "Pecans": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_13178",
+   "concept_label": "pecans",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_5266",
+   "crop_type_label": "nut crops",
+   "note": ""
+  },
+  "Pistachios": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_13413",
+   "concept_label": "pistachios",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_5266",
+   "crop_type_label": "nut crops",
+   "note": ""
+  },
+  "Other Tree Crops": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_34134",
+   "concept_label": "tree crops",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_34134",
+   "crop_type_label": "tree crops",
+   "note": ""
+  },
+  "Fallow": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_34007",
+   "concept_label": "fallow",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_34007",
+   "crop_type_label": "fallow",
+   "note": "a land resource in AGROVOC, not a crop"
+  },
+  "Scrub": {
+   "concept": "http://aims.fao.org/aos/agrovoc/c_6887",
+   "concept_label": "scrublands",
+   "crop_type": "http://aims.fao.org/aos/agrovoc/c_6887",
+   "crop_type_label": "scrublands",
+   "note": "a land resource in AGROVOC, not a crop"
+  }
+ },
+ "extra_concepts": {
+  "opium poppy (taxon)": "http://aims.fao.org/aos/agrovoc/c_5546",
+  "poppy seed": "http://aims.fao.org/aos/agrovoc/c_25498"
+ },
+ "nodes": {
+  "http://aims.fao.org/aos/agrovoc/c_11091": "garlic",
+  "http://aims.fao.org/aos/agrovoc/c_1143": "bulbous vegetables",
+  "http://aims.fao.org/aos/agrovoc/c_8174": "vegetables",
+  "http://aims.fao.org/aos/agrovoc/c_8171": "plant products",
+  "http://aims.fao.org/aos/agrovoc/c_6211": "products",
+  "http://aims.fao.org/aos/agrovoc/c_12140": "lentils",
+  "http://aims.fao.org/aos/agrovoc/c_12332": "maize",
+  "http://aims.fao.org/aos/agrovoc/c_1474": "cereals",
+  "http://aims.fao.org/aos/agrovoc/c_3346": "grain",
+  "http://aims.fao.org/aos/agrovoc/c_12367": "mangoes",
+  "http://aims.fao.org/aos/agrovoc/c_3131": "fruits",
+  "http://aims.fao.org/aos/agrovoc/c_12926": "olives",
+  "http://aims.fao.org/aos/agrovoc/c_25461": "stone fruits",
+  "http://aims.fao.org/aos/agrovoc/c_13177": "peas",
+  "http://aims.fao.org/aos/agrovoc/c_13178": "pecans",
+  "http://aims.fao.org/aos/agrovoc/c_12873": "nuts",
+  "http://aims.fao.org/aos/agrovoc/c_13356": "pigeon peas",
+  "http://aims.fao.org/aos/agrovoc/c_3351": "grain legumes",
+  "http://aims.fao.org/aos/agrovoc/c_4255": "legumes",
+  "http://aims.fao.org/aos/agrovoc/c_1972": "crops",
+  "http://aims.fao.org/aos/agrovoc/c_5993": "plants",
+  "http://aims.fao.org/aos/agrovoc/c_49904": "organisms",
+  "http://aims.fao.org/aos/agrovoc/c_13413": "pistachios",
+  "http://aims.fao.org/aos/agrovoc/c_13505": "pomegranates",
+  "http://aims.fao.org/aos/agrovoc/c_13551": "potatoes",
+  "http://aims.fao.org/aos/agrovoc/c_6647": "root vegetables",
+  "http://aims.fao.org/aos/agrovoc/c_1394": "cauliflowers",
+  "http://aims.fao.org/aos/agrovoc/c_11766": "inflorescence vegetables",
+  "http://aims.fao.org/aos/agrovoc/c_14477": "soybeans",
+  "http://aims.fao.org/aos/agrovoc/c_15254": "walnuts",
+  "http://aims.fao.org/aos/agrovoc/c_1534": "cherries",
+  "http://aims.fao.org/aos/agrovoc/c_1641": "citrus fruits",
+  "http://aims.fao.org/aos/agrovoc/c_1926": "cotton",
+  "http://aims.fao.org/aos/agrovoc/c_7150": "soft fibres",
+  "http://aims.fao.org/aos/agrovoc/c_5966": "plant fibres",
+  "http://aims.fao.org/aos/agrovoc/c_1358246728522": "natural fibres",
+  "http://aims.fao.org/aos/agrovoc/c_2879": "fibres",
+  "http://aims.fao.org/aos/agrovoc/c_330705": "substances",
+  "http://aims.fao.org/aos/agrovoc/c_25498": "poppy seed",
+  "http://aims.fao.org/aos/agrovoc/c_25490": "oilseeds",
+  "http://aims.fao.org/aos/agrovoc/c_25512": "cereal crops",
+  "http://aims.fao.org/aos/agrovoc/c_3348": "grain crops",
+  "http://aims.fao.org/aos/agrovoc/c_2829": "feed crops",
+  "http://aims.fao.org/aos/agrovoc/c_2876": "fibre crops",
+  "http://aims.fao.org/aos/agrovoc/c_3845": "industrial crops",
+  "http://aims.fao.org/aos/agrovoc/c_3120": "fruit crops",
+  "http://aims.fao.org/aos/agrovoc/c_3017": "food crops",
+  "http://aims.fao.org/aos/agrovoc/c_3359": "grapes",
+  "http://aims.fao.org/aos/agrovoc/c_7151": "soft fruits",
+  "http://aims.fao.org/aos/agrovoc/c_34007": "fallow",
+  "http://aims.fao.org/aos/agrovoc/c_2808": "farmland",
+  "http://aims.fao.org/aos/agrovoc/c_4179": "land resources",
+  "http://aims.fao.org/aos/agrovoc/c_24056": "non-renewable resources",
+  "http://aims.fao.org/aos/agrovoc/c_5091": "natural resources",
+  "http://aims.fao.org/aos/agrovoc/c_9001017": "resources",
+  "http://aims.fao.org/aos/agrovoc/c_34134": "tree crops",
+  "http://aims.fao.org/aos/agrovoc/c_3508": "hay",
+  "http://aims.fao.org/aos/agrovoc/c_6670": "roughage",
+  "http://aims.fao.org/aos/agrovoc/c_2843": "feeds",
+  "http://aims.fao.org/aos/agrovoc/c_435824c5": "sorghum",
+  "http://aims.fao.org/aos/agrovoc/c_4693": "Medicago sativa",
+  "http://aims.fao.org/aos/agrovoc/c_4687": "Medicago",
+  "http://aims.fao.org/aos/agrovoc/c_4256": "Fabaceae",
+  "http://aims.fao.org/aos/agrovoc/c_330209": "Fabales",
+  "http://aims.fao.org/aos/agrovoc/c_330071": "Magnoliopsida",
+  "http://aims.fao.org/aos/agrovoc/c_330268": "Magnoliophyta",
+  "http://aims.fao.org/aos/agrovoc/c_7286": "Spermatophyta",
+  "http://aims.fao.org/aos/agrovoc/c_7838": "Tracheophyta",
+  "http://aims.fao.org/aos/agrovoc/c_330288": "Embryophyta",
+  "http://aims.fao.org/aos/agrovoc/c_330074": "Plantae",
+  "http://aims.fao.org/aos/agrovoc/c_330944": "Eukaryota",
+  "http://aims.fao.org/aos/agrovoc/c_5266": "nut crops",
+  "http://aims.fao.org/aos/agrovoc/c_5287": "oats",
+  "http://aims.fao.org/aos/agrovoc/c_5328": "oil crops",
+  "http://aims.fao.org/aos/agrovoc/c_5546": "Papaver somniferum",
+  "http://aims.fao.org/aos/agrovoc/c_5545": "Papaver",
+  "http://aims.fao.org/aos/agrovoc/c_5547": "Papaveraceae",
+  "http://aims.fao.org/aos/agrovoc/c_331076": "Ranunculales",
+  "http://aims.fao.org/aos/agrovoc/c_6599": "rice",
+  "http://aims.fao.org/aos/agrovoc/c_6887": "scrublands",
+  "http://aims.fao.org/aos/agrovoc/c_7501": "sugar cane",
+  "http://aims.fao.org/aos/agrovoc/c_7503": "sugar crops",
+  "http://aims.fao.org/aos/agrovoc/c_7805": "tomatoes",
+  "http://aims.fao.org/aos/agrovoc/c_3129": "fruit vegetables",
+  "http://aims.fao.org/aos/agrovoc/c_7911": "Trifolium alexandrinum",
+  "http://aims.fao.org/aos/agrovoc/c_7910": "Trifolium",
+  "http://aims.fao.org/aos/agrovoc/c_7949": "triticales (product)",
+  "http://aims.fao.org/aos/agrovoc/c_8165": "vegetable crops",
+  "http://aims.fao.org/aos/agrovoc/c_8373": "wheat",
+  "http://aims.fao.org/aos/agrovoc/c_8412": "winter wheat",
+  "http://aims.fao.org/aos/agrovoc/c_8734": "almonds",
+  "http://aims.fao.org/aos/agrovoc/c_9785": "chickpeas",
+  "http://aims.fao.org/aos/agrovoc/c_fd07a050": "mustard seed",
+  "http://aims.fao.org/aos/agrovoc/c_15685": "spices"
+ },
+ "edges": [
+  [
+   "http://aims.fao.org/aos/agrovoc/c_11091",
+   "http://aims.fao.org/aos/agrovoc/c_1143"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_1143",
+   "http://aims.fao.org/aos/agrovoc/c_8174"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_11766",
+   "http://aims.fao.org/aos/agrovoc/c_8174"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_12140",
+   "http://aims.fao.org/aos/agrovoc/c_8174"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_12332",
+   "http://aims.fao.org/aos/agrovoc/c_1474"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_12367",
+   "http://aims.fao.org/aos/agrovoc/c_3131"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_12873",
+   "http://aims.fao.org/aos/agrovoc/c_8171"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_12926",
+   "http://aims.fao.org/aos/agrovoc/c_25461"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_13177",
+   "http://aims.fao.org/aos/agrovoc/c_8174"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_13178",
+   "http://aims.fao.org/aos/agrovoc/c_12873"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_13356",
+   "http://aims.fao.org/aos/agrovoc/c_3351"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_13413",
+   "http://aims.fao.org/aos/agrovoc/c_12873"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_13505",
+   "http://aims.fao.org/aos/agrovoc/c_3131"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_13551",
+   "http://aims.fao.org/aos/agrovoc/c_6647"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_1358246728522",
+   "http://aims.fao.org/aos/agrovoc/c_2879"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_1394",
+   "http://aims.fao.org/aos/agrovoc/c_11766"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_14477",
+   "http://aims.fao.org/aos/agrovoc/c_8174"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_1474",
+   "http://aims.fao.org/aos/agrovoc/c_3346"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_15254",
+   "http://aims.fao.org/aos/agrovoc/c_12873"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_1534",
+   "http://aims.fao.org/aos/agrovoc/c_25461"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_15685",
+   "http://aims.fao.org/aos/agrovoc/c_8171"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_1641",
+   "http://aims.fao.org/aos/agrovoc/c_3131"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_1926",
+   "http://aims.fao.org/aos/agrovoc/c_7150"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_1972",
+   "http://aims.fao.org/aos/agrovoc/c_5993"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_24056",
+   "http://aims.fao.org/aos/agrovoc/c_5091"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_25461",
+   "http://aims.fao.org/aos/agrovoc/c_3131"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_25490",
+   "http://aims.fao.org/aos/agrovoc/c_8171"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_25498",
+   "http://aims.fao.org/aos/agrovoc/c_25490"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_25512",
+   "http://aims.fao.org/aos/agrovoc/c_3348"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_2808",
+   "http://aims.fao.org/aos/agrovoc/c_4179"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_2829",
+   "http://aims.fao.org/aos/agrovoc/c_1972"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_2843",
+   "http://aims.fao.org/aos/agrovoc/c_6211"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_2876",
+   "http://aims.fao.org/aos/agrovoc/c_3845"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_2879",
+   "http://aims.fao.org/aos/agrovoc/c_330705"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_3017",
+   "http://aims.fao.org/aos/agrovoc/c_1972"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_3120",
+   "http://aims.fao.org/aos/agrovoc/c_3017"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_3129",
+   "http://aims.fao.org/aos/agrovoc/c_8174"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_3131",
+   "http://aims.fao.org/aos/agrovoc/c_8171"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_330071",
+   "http://aims.fao.org/aos/agrovoc/c_330268"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_330074",
+   "http://aims.fao.org/aos/agrovoc/c_330944"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_330209",
+   "http://aims.fao.org/aos/agrovoc/c_330071"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_330268",
+   "http://aims.fao.org/aos/agrovoc/c_7286"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_330288",
+   "http://aims.fao.org/aos/agrovoc/c_330074"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_330944",
+   "http://aims.fao.org/aos/agrovoc/c_49904"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_331076",
+   "http://aims.fao.org/aos/agrovoc/c_330071"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_3346",
+   "http://aims.fao.org/aos/agrovoc/c_8171"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_3348",
+   "http://aims.fao.org/aos/agrovoc/c_1972"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_3351",
+   "http://aims.fao.org/aos/agrovoc/c_4255"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_3359",
+   "http://aims.fao.org/aos/agrovoc/c_7151"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_34007",
+   "http://aims.fao.org/aos/agrovoc/c_2808"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_34134",
+   "http://aims.fao.org/aos/agrovoc/c_1972"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_3508",
+   "http://aims.fao.org/aos/agrovoc/c_6670"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_3845",
+   "http://aims.fao.org/aos/agrovoc/c_1972"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_4179",
+   "http://aims.fao.org/aos/agrovoc/c_24056"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_4255",
+   "http://aims.fao.org/aos/agrovoc/c_1972"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_4256",
+   "http://aims.fao.org/aos/agrovoc/c_330209"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_435824c5",
+   "http://aims.fao.org/aos/agrovoc/c_2829"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_4687",
+   "http://aims.fao.org/aos/agrovoc/c_4256"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_4693",
+   "http://aims.fao.org/aos/agrovoc/c_4687"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_5091",
+   "http://aims.fao.org/aos/agrovoc/c_9001017"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_5266",
+   "http://aims.fao.org/aos/agrovoc/c_1972"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_5287",
+   "http://aims.fao.org/aos/agrovoc/c_1474"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_5328",
+   "http://aims.fao.org/aos/agrovoc/c_3845"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_5545",
+   "http://aims.fao.org/aos/agrovoc/c_5547"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_5546",
+   "http://aims.fao.org/aos/agrovoc/c_5545"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_5547",
+   "http://aims.fao.org/aos/agrovoc/c_331076"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_5966",
+   "http://aims.fao.org/aos/agrovoc/c_1358246728522"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_5993",
+   "http://aims.fao.org/aos/agrovoc/c_49904"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_6599",
+   "http://aims.fao.org/aos/agrovoc/c_1474"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_6647",
+   "http://aims.fao.org/aos/agrovoc/c_8174"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_6670",
+   "http://aims.fao.org/aos/agrovoc/c_2843"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_6887",
+   "http://aims.fao.org/aos/agrovoc/c_4179"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_7150",
+   "http://aims.fao.org/aos/agrovoc/c_5966"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_7151",
+   "http://aims.fao.org/aos/agrovoc/c_3131"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_7286",
+   "http://aims.fao.org/aos/agrovoc/c_7838"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_7501",
+   "http://aims.fao.org/aos/agrovoc/c_8171"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_7503",
+   "http://aims.fao.org/aos/agrovoc/c_3017"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_7805",
+   "http://aims.fao.org/aos/agrovoc/c_3129"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_7838",
+   "http://aims.fao.org/aos/agrovoc/c_330288"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_7910",
+   "http://aims.fao.org/aos/agrovoc/c_4256"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_7911",
+   "http://aims.fao.org/aos/agrovoc/c_7910"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_7949",
+   "http://aims.fao.org/aos/agrovoc/c_1474"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_8165",
+   "http://aims.fao.org/aos/agrovoc/c_3017"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_8171",
+   "http://aims.fao.org/aos/agrovoc/c_6211"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_8174",
+   "http://aims.fao.org/aos/agrovoc/c_8171"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_8373",
+   "http://aims.fao.org/aos/agrovoc/c_1474"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_8412",
+   "http://aims.fao.org/aos/agrovoc/c_25512"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_8734",
+   "http://aims.fao.org/aos/agrovoc/c_12873"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_9785",
+   "http://aims.fao.org/aos/agrovoc/c_8174"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_fd07a050",
+   "http://aims.fao.org/aos/agrovoc/c_15685"
+  ],
+  [
+   "http://aims.fao.org/aos/agrovoc/c_fd07a050",
+   "http://aims.fao.org/aos/agrovoc/c_25490"
+  ]
+ ]
+}

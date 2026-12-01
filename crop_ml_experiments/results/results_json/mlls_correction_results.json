@@ -1,0 +1,432 @@
+{
+  "experiment": "MLLS_LabelShiftCorrection",
+  "results": {
+    "prithvi": {
+      "model_id": "prithvi",
+      "n_train": 3927,
+      "n_test": 1023,
+      "n_classes": 8,
+      "class_names": [
+        "Alfalfa",
+        "Beans",
+        "Clover",
+        "Corn",
+        "Pasture",
+        "Rapeseed",
+        "Soybean",
+        "Wheat"
+      ],
+      "cv_folds": 5,
+      "raw": {
+        "accuracy": 0.3646,
+        "f1_macro": 0.2942,
+        "kappa": 0.2597
+      },
+      "corrected": {
+        "accuracy": 0.3666,
+        "f1_macro": 0.281,
+        "kappa": 0.254
+      },
+      "delta_accuracy": 0.002,
+      "importance_weights": {
+        "Alfalfa": 0.1855,
+        "Beans": 0.1934,
+        "Clover": 0.005,
+        "Corn": 0.1283,
+        "Pasture": 0.0676,
+        "Rapeseed": 0.0041,
+        "Soybean": 0.2768,
+        "Wheat": 0.1392
+      },
+      "source_priors": {
+        "Alfalfa": 0.3993,
+        "Beans": 0.0295,
+        "Clover": 0.0046,
+        "Corn": 0.0532,
+        "Pasture": 0.0407,
+        "Rapeseed": 0.0509,
+        "Soybean": 0.2307,
+        "Wheat": 0.191
+      },
+      "target_priors_estimated": {
+        "Alfalfa": 0.4114,
+        "Beans": 0.0317,
+        "Clover": 0.0001,
+        "Corn": 0.0379,
+        "Pasture": 0.0153,
+        "Rapeseed": 0.0011,
+        "Soybean": 0.3547,
+        "Wheat": 0.1477
+      },
+      "nnls_residual": 0.0,
+      "verdict": "COVARIATE_SHIFT",
+      "verdict_msg": "VERDICT: P(X|Y) failure. MLLS barely helps (36.7%). 2024 spectral phenology is OOD. Proceed to EDL uncertainty head to characterize the OOD regions, then use Fisher-LoRA adaptation."
+    },
+    "croma": {
+      "model_id": "croma",
+      "n_train": 3927,
+      "n_test": 1023,
+      "n_classes": 8,
+      "class_names": [
+        "Alfalfa",
+        "Beans",
+        "Clover",
+        "Corn",
+        "Pasture",
+        "Rapeseed",
+        "Soybean",
+        "Wheat"
+      ],
+      "cv_folds": 5,
+      "raw": {
+        "accuracy": 0.6373,
+        "f1_macro": 0.5092,
+        "kappa": 0.5557
+      },
+      "corrected": {
+        "accuracy": 0.65,
+        "f1_macro": 0.4923,
+        "kappa": 0.5677
+      },
+      "delta_accuracy": 0.0127,
+      "importance_weights": {
+        "Alfalfa": 0.1528,
+        "Beans": 0.1042,
+        "Clover": 0.0051,
+        "Corn": 0.0297,
+        "Pasture": 0.0631,
+        "Rapeseed": 0.1577,
+        "Soybean": 0.2742,
+        "Wheat": 0.2133
+      },
+      "source_priors": {
+        "Alfalfa": 0.3993,
+        "Beans": 0.0295,
+        "Clover": 0.0046,
+        "Corn": 0.0532,
+        "Pasture": 0.0407,
+        "Rapeseed": 0.0509,
+        "Soybean": 0.2307,
+        "Wheat": 0.191
+      },
+      "target_priors_estimated": {
+        "Alfalfa": 0.3383,
+        "Beans": 0.0171,
+        "Clover": 0.0001,
+        "Corn": 0.0088,
+        "Pasture": 0.0143,
+        "Rapeseed": 0.0445,
+        "Soybean": 0.3509,
+        "Wheat": 0.226
+      },
+      "nnls_residual": 0.0,
+      "verdict": "PARTIAL_SHIFT",
+      "verdict_msg": "VERDICT: Mixed shift. MLLS correction improves from 63.7% to 65.0%. Both P(Y) and P(X|Y) contribute. Proceed to EDL uncertainty head to quantify P(X|Y) shift component."
+    },
+    "dofa": {
+      "model_id": "dofa",
+      "n_train": 3927,
+      "n_test": 1023,
+      "n_classes": 8,
+      "class_names": [
+        "Alfalfa",
+        "Beans",
+        "Clover",
+        "Corn",
+        "Pasture",
+        "Rapeseed",
+        "Soybean",
+        "Wheat"
+      ],
+      "cv_folds": 5,
+      "raw": {
+        "accuracy": 0.2766,
+        "f1_macro": 0.2205,
+        "kappa": 0.1726
+      },
+      "corrected": {
+        "accuracy": 0.2786,
+        "f1_macro": 0.2244,
+        "kappa": 0.1758
+      },
+      "delta_accuracy": 0.002,
+      "importance_weights": {
+        "Alfalfa": 0.2227,
+        "Beans": 0.1513,
+        "Clover": 0.006,
+        "Corn": 0.0892,
+        "Pasture": 0.1291,
+        "Rapeseed": 0.0071,
+        "Soybean": 0.1739,
+        "Wheat": 0.2208
+      },
+      "source_priors": {
+        "Alfalfa": 0.3993,
+        "Beans": 0.0295,
+        "Clover": 0.0046,
+        "Corn": 0.0532,
+        "Pasture": 0.0407,
+        "Rapeseed": 0.0509,
+        "Soybean": 0.2307,
+        "Wheat": 0.191
+      },
+      "target_priors_estimated": {
+        "Alfalfa": 0.4779,
+        "Beans": 0.024,
+        "Clover": 0.0001,
+        "Corn": 0.0255,
+        "Pasture": 0.0283,
+        "Rapeseed": 0.0019,
+        "Soybean": 0.2156,
+        "Wheat": 0.2267
+      },
+      "nnls_residual": 0.0,
+      "verdict": "COVARIATE_SHIFT",
+      "verdict_msg": "VERDICT: P(X|Y) failure. MLLS barely helps (27.9%). 2024 spectral phenology is OOD. Proceed to EDL uncertainty head to characterize the OOD regions, then use Fisher-LoRA adaptation."
+    },
+    "terrafm": {
+      "model_id": "terrafm",
+      "n_train": 3927,
+      "n_test": 1023,
+      "n_classes": 8,
+      "class_names": [
+        "Alfalfa",
+        "Beans",
+        "Clover",
+        "Corn",
+        "Pasture",
+        "Rapeseed",
+        "Soybean",
+        "Wheat"
+      ],
+      "cv_folds": 5,
+      "raw": {
+        "accuracy": 0.2678,
+        "f1_macro": 0.2234,
+        "kappa": 0.1397
+      },
+      "corrected": {
+        "accuracy": 0.2698,
+        "f1_macro": 0.2126,
+        "kappa": 0.1398
+      },
+      "delta_accuracy": 0.002,
+      "importance_weights": {
+        "Alfalfa": 0.2277,
+        "Beans": 0.1575,
+        "Clover": 0.0118,
+        "Corn": 0.0533,
+        "Pasture": 0.0915,
+        "Rapeseed": 0.075,
+        "Soybean": 0.2032,
+        "Wheat": 0.18
+      },
+      "source_priors": {
+        "Alfalfa": 0.3993,
+        "Beans": 0.0295,
+        "Clover": 0.0046,
+        "Corn": 0.0532,
+        "Pasture": 0.0407,
+        "Rapeseed": 0.0509,
+        "Soybean": 0.2307,
+        "Wheat": 0.191
+      },
+      "target_priors_estimated": {
+        "Alfalfa": 0.4855,
+        "Beans": 0.0248,
+        "Clover": 0.0003,
+        "Corn": 0.0151,
+        "Pasture": 0.0199,
+        "Rapeseed": 0.0204,
+        "Soybean": 0.2503,
+        "Wheat": 0.1836
+      },
+      "nnls_residual": 0.0,
+      "verdict": "COVARIATE_SHIFT",
+      "verdict_msg": "VERDICT: P(X|Y) failure. MLLS barely helps (27.0%). 2024 spectral phenology is OOD. Proceed to EDL uncertainty head to characterize the OOD regions, then use Fisher-LoRA adaptation."
+    },
+    "terramind": {
+      "model_id": "terramind",
+      "n_train": 3927,
+      "n_test": 1023,
+      "n_classes": 8,
+      "class_names": [
+        "Alfalfa",
+        "Beans",
+        "Clover",
+        "Corn",
+        "Pasture",
+        "Rapeseed",
+        "Soybean",
+        "Wheat"
+      ],
+      "cv_folds": 5,
+      "raw": {
+        "accuracy": 0.6931,
+        "f1_macro": 0.5309,
+        "kappa": 0.6214
+      },
+      "corrected": {
+        "accuracy": 0.7253,
+        "f1_macro": 0.5539,
+        "kappa": 0.6567
+      },
+      "delta_accuracy": 0.0322,
+      "importance_weights": {
+        "Alfalfa": 0.139,
+        "Beans": 0.1129,
+        "Clover": 0.0376,
+        "Corn": 0.0171,
+        "Pasture": 0.0451,
+        "Rapeseed": 0.1661,
+        "Soybean": 0.275,
+        "Wheat": 0.2072
+      },
+      "source_priors": {
+        "Alfalfa": 0.3993,
+        "Beans": 0.0295,
+        "Clover": 0.0046,
+        "Corn": 0.0532,
+        "Pasture": 0.0407,
+        "Rapeseed": 0.0509,
+        "Soybean": 0.2307,
+        "Wheat": 0.191
+      },
+      "target_priors_estimated": {
+        "Alfalfa": 0.3204,
+        "Beans": 0.0192,
+        "Clover": 0.001,
+        "Corn": 0.0052,
+        "Pasture": 0.0106,
+        "Rapeseed": 0.0488,
+        "Soybean": 0.3662,
+        "Wheat": 0.2285
+      },
+      "nnls_residual": 0.0,
+      "verdict": "PURE_LABEL_SHIFT",
+      "verdict_msg": "VERDICT: Pure P(Y) shift. MLLS correction recovers 72.5% accuracy. Crop planting mix changed in 2024, but spectral signatures are stable. Document this as a key finding: label shift explains the 2024 accuracy gap."
+    },
+    "agrifm": {
+      "model_id": "agrifm",
+      "n_train": 3927,
+      "n_test": 1023,
+      "n_classes": 8,
+      "class_names": [
+        "Alfalfa",
+        "Beans",
+        "Clover",
+        "Corn",
+        "Pasture",
+        "Rapeseed",
+        "Soybean",
+        "Wheat"
+      ],
+      "cv_folds": 5,
+      "raw": {
+        "accuracy": 0.4995,
+        "f1_macro": 0.4482,
+        "kappa": 0.4014
+      },
+      "corrected": {
+        "accuracy": 0.5112,
+        "f1_macro": 0.4347,
+        "kappa": 0.4088
+      },
+      "delta_accuracy": 0.0117,
+      "importance_weights": {
+        "Alfalfa": 0.2542,
+        "Beans": 0.0615,
+        "Clover": 0.0463,
+        "Corn": 0.0154,
+        "Pasture": 0.049,
+        "Rapeseed": 0.1344,
+        "Soybean": 0.2177,
+        "Wheat": 0.2216
+      },
+      "source_priors": {
+        "Alfalfa": 0.3993,
+        "Beans": 0.0295,
+        "Clover": 0.0046,
+        "Corn": 0.0532,
+        "Pasture": 0.0407,
+        "Rapeseed": 0.0509,
+        "Soybean": 0.2307,
+        "Wheat": 0.191
+      },
+      "target_priors_estimated": {
+        "Alfalfa": 0.4933,
+        "Beans": 0.0088,
+        "Clover": 0.001,
+        "Corn": 0.004,
+        "Pasture": 0.0097,
+        "Rapeseed": 0.0333,
+        "Soybean": 0.2442,
+        "Wheat": 0.2057
+      },
+      "nnls_residual": 0.0,
+      "verdict": "PARTIAL_SHIFT",
+      "verdict_msg": "VERDICT: Mixed shift. MLLS correction improves from 50.0% to 51.1%. Both P(Y) and P(X|Y) contribute. Proceed to EDL uncertainty head to quantify P(X|Y) shift component."
+    },
+    "universat": {
+      "model_id": "universat",
+      "n_train": 3927,
+      "n_test": 1023,
+      "n_classes": 8,
+      "class_names": [
+        "Alfalfa",
+        "Beans",
+        "Clover",
+        "Corn",
+        "Pasture",
+        "Rapeseed",
+        "Soybean",
+        "Wheat"
+      ],
+      "cv_folds": 5,
+      "raw": {
+        "accuracy": 0.4741,
+        "f1_macro": 0.3896,
+        "kappa": 0.3657
+      },
+      "corrected": {
+        "accuracy": 0.5064,
+        "f1_macro": 0.4058,
+        "kappa": 0.3864
+      },
+      "delta_accuracy": 0.0323,
+      "importance_weights": {
+        "Alfalfa": 0.1133,
+        "Beans": 0.1069,
+        "Clover": 0.0294,
+        "Corn": 0.1177,
+        "Pasture": 0.0856,
+        "Rapeseed": 0.0389,
+        "Soybean": 0.3328,
+        "Wheat": 0.1754
+      },
+      "source_priors": {
+        "Alfalfa": 0.3993,
+        "Beans": 0.0295,
+        "Clover": 0.0046,
+        "Corn": 0.0532,
+        "Pasture": 0.0407,
+        "Rapeseed": 0.0509,
+        "Soybean": 0.2307,
+        "Wheat": 0.191
+      },
+      "target_priors_estimated": {
+        "Alfalfa": 0.2652,
+        "Beans": 0.0185,
+        "Clover": 0.0008,
+        "Corn": 0.0367,
+        "Pasture": 0.0205,
+        "Rapeseed": 0.0116,
+        "Soybean": 0.4502,
+        "Wheat": 0.1964
+      },
+      "nnls_residual": 0.0,
+      "verdict": "PARTIAL_SHIFT",
+      "verdict_msg": "VERDICT: Mixed shift. MLLS correction improves from 47.4% to 50.6%. Both P(Y) and P(X|Y) contribute. Proceed to EDL uncertainty head to quantify P(X|Y) shift component."
+    }
+  }
+}

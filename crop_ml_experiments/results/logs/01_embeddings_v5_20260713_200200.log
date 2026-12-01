@@ -1,0 +1,32 @@
+2026-07-13 20:02:00,929 | INFO | Run ID: 20260713_200200 | Log: /home/priyanka/crop_ml_experiments/results/logs/01_embeddings_v5_20260713_200200.log
+2026-07-13 20:02:00,930 | INFO | ============================================================
+2026-07-13 20:02:00,930 | INFO | DACIA5 FM Embedding Generation v5 | Run ID: 20260713_200200
+2026-07-13 20:02:00,930 | INFO | Models : ['gse']
+2026-07-13 20:02:00,930 | INFO | Resume : False
+2026-07-13 20:02:00,930 | INFO | NAS dir: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_dacia
+2026-07-13 20:02:00,931 | INFO | ============================================================
+2026-07-13 20:02:00,931 | INFO |   OK Train S2: /home/priyanka/crop_ml_experiments/data/DACIA5/Dataset_DACIA5/32x32_patches/32x32_SAR+MSI_patches/problem1/training_2020-2023/sentinel2_patches_tiff
+2026-07-13 20:02:00,931 | INFO |   OK Test S2: /home/priyanka/crop_ml_experiments/data/DACIA5/Dataset_DACIA5/32x32_patches/32x32_SAR+MSI_patches/problem1/test_2024/sentinel2_patches_tiff
+2026-07-13 20:02:00,931 | INFO |   OK Train CSV: /home/priyanka/crop_ml_experiments/data/DACIA5/Dataset_DACIA5/32x32_patches/32x32_SAR+MSI_patches/problem1/training_2020-2023/train.csv
+2026-07-13 20:02:00,931 | INFO |   OK Test CSV: /home/priyanka/crop_ml_experiments/data/DACIA5/Dataset_DACIA5/32x32_patches/32x32_SAR+MSI_patches/problem1/test_2024/test.csv
+2026-07-13 20:02:01,046 | INFO | Device : cuda
+2026-07-13 20:02:01,047 | INFO | Building global class name list from CSVs...
+2026-07-13 20:02:01,275 | INFO | Global class names (12): ['Alfalfa', 'Barley', 'Beans', 'Clover', 'Corn', 'Fallow', 'Grass_mixtures', 'Pasture', 'Rapeseed', 'Soybean', 'Sunflower', 'Wheat']
+2026-07-13 20:02:01,275 | INFO | 
+=======================================================
+2026-07-13 20:02:01,275 | INFO |   [1/1] GSE | route=rs_embed_cloud | dim=64
+2026-07-13 20:02:01,276 | INFO | =======================================================
+2026-07-13 20:02:01,299 | INFO | Cloud fetch: gse → canonical ID: gse
+2026-07-13 20:02:42,131 | WARNING | gse failed (25.5383,45.6978) year=2020: type object 'OutputSpec' has no attribute 'dense'
+2026-07-13 20:02:42,132 | WARNING | gse failed (25.5305,45.6833) year=2020: type object 'OutputSpec' has no attribute 'dense'
+2026-07-13 20:02:42,132 | WARNING | gse failed (25.5325,45.6834) year=2020: type object 'OutputSpec' has no attribute 'dense'
+2026-07-13 20:02:42,132 | WARNING | gse failed (25.5346,45.6834) year=2020: type object 'OutputSpec' has no attribute 'dense'
+2026-07-13 20:02:42,132 | WARNING | gse failed (25.5366,45.6834) year=2020: type object 'OutputSpec' has no attribute 'dense'
+2026-07-13 20:02:42,132 | ERROR | ❌ FAILED gse: No embeddings fetched for gse! Check GEE auth.
+2026-07-13 20:02:42,177 | INFO | 
+============================================================
+2026-07-13 20:02:42,178 | INFO | Done. Total time: 41.2s
+2026-07-13 20:02:42,178 | INFO | Embeddings: /home/priyanka/nas/crop_ml_experiments_extension/embeddings_dacia
+2026-07-13 20:02:42,178 | INFO | Models summary:
+2026-07-13 20:02:42,178 | INFO |   ❌ gse              No embeddings fetched for gse! Check GEE auth.
+2026-07-13 20:02:42,178 | INFO | ============================================================

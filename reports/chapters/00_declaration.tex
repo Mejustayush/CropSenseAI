@@ -1,0 +1,98 @@
+\chapter*{Declaration and Scope}
+\addcontentsline{toc}{chapter}{Declaration and Scope}
+\markboth{Declaration and Scope}{Declaration and Scope}
+
+\section*{Declaration}
+
+The work described in this report was carried out between June and August 2026 as a summer
+internship at the Department of Artificial Intelligence, IIT Kharagpur, under the
+supervision of Prof.~Adway Mitra and the co-supervision of Dr.~Priyanka. All experiments were
+executed on the group's \texttt{amgpus} server. All code referenced here was written during the
+internship except where a third-party library is explicitly named.
+
+\section*{On the honesty conventions used in this report}
+
+This report is unusual in one respect that should be stated at the outset rather than discovered
+in Chapter~\ref{ch:corrections}. A substantial fraction of the measurements taken during this
+internship were later found to be wrong, and are reported here \emph{together with} the defect
+that invalidated them, rather than quietly omitted.
+
+There are two reasons for this choice.
+
+The first is that it is the accurate account. Twelve unsupervised adaptation methods were
+implemented and eleven failed; eight quantitative conclusions were drawn and later withdrawn. A
+report presenting only the surviving results would describe a project that did not happen, and
+would give a misleading impression of how much of research time is spent establishing that a
+number is trustworthy rather than producing it.
+
+The second is that the retractions turned out to carry more transferable content than several of
+the positive results. The discovery that a $+1.47$ point selection leak is irrelevant to a
+$25$-point effect but fatal to a $0.5$-point one; that a model declared ``mathematically
+incapable'' was in fact receiving $330$ distinct input vectors for $5{,}431$ samples; that a
+regularisation gain of $+7.97$ points belonged to trainable capacity rather than to the
+regulariser - these are the parts of the work most likely to be useful to somebody else.
+
+Accordingly:
+
+\begin{itemize}[leftmargin=2em]
+\item Numbers that must not be quoted appear inside a \textcolor{badln}{\textbf{RETIRED}} box,
+      always naming the specific defect and, where it was measured, its magnitude.
+\item Work whose code is complete but whose final numbers do not yet exist appears inside an
+      \textcolor{warnln}{\textbf{IN PROGRESS}} box. No conclusion in this report depends on any
+      such run completing.
+\item Results the author is prepared to defend appear inside a \textcolor{goodln}{\textbf{FINDING}}
+      box.
+\item Identified continuation work appears inside a \textcolor{btpln}{\textbf{FUTURE WORK (BTP)}}
+      box, since this project continues as the author's B.Tech project under the same supervision.
+\item Every quantitative claim names the results file that produced it. Where two runs of the same
+      experiment exist, the later and methodologically cleaner run is used, and the superseded one
+      is listed in Appendix~\ref{app:register}.
+\end{itemize}
+
+A companion document, \file{SUSPICIOUS\_FINDINGS\_REGISTER.md}, reproduced as
+Appendix~\ref{app:register}, lists every result in the project that is known-wrong, superseded,
+unexplained, or resting on an assumption that has not been checked. It includes items discovered
+while writing this report, one of which corrects a claim made in the project's own changelog.
+
+\section*{Scope and honest statement of maturity}
+
+The project has three strands, at deliberately different levels of maturity.
+
+\begin{table}[h]
+\centering
+\small
+\caption*{}
+\begin{tabular}{p{4.2cm}p{3.2cm}p{6.5cm}}
+\toprule
+\textbf{Strand} & \textbf{Maturity} & \textbf{What exists} \\
+\midrule
+Frozen-embedding benchmark, complementarity, and ensemble fusion
+& \textbf{Complete} on two datasets
+& Full CV results, a positive control, a mechanism, and a decision rule replicated across datasets.
+  This is the strand ready for publication. \\
+\addlinespace
+Few-shot parameter-efficient adaptation
+& \textbf{Substantially complete}, corrected grids executing
+& Nine methods under one protocol; the validated rank-8 ablation is reported and the full grids
+  are marked pending. \\
+\addlinespace
+Unsupervised domain adaptation
+& \textbf{Complete as a negative-result survey}
+& Twelve methods with identified failure mechanisms. One (OpenMatch SOCR) gives consistent
+  positive transfer. \\
+\addlinespace
+Web application (CropSense~AI)
+& \textbf{Early prototype}
+& A working page on which a user can draw a polygon, with Dynamic World crop screening and an
+  end-to-end request path. The classification head is a research artefact, not a deployed model,
+  and the retrieval, uncertainty-map and agent features described in the design are
+  \emph{not implemented}. Chapter~\ref{ch:webapp} states precisely what runs and what does not. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The web application is described at the level of detail its actual state warrants. The original
+design documents envisage a considerably larger system - vector retrieval over Qdrant, PostGIS
+spatial storage, uncertainty maps, boundary subdivision, and LLM-based explanation agents. Those
+are recorded in Chapter~\ref{ch:future} as planned work with the design reasoning intact, and are
+not presented as delivered.

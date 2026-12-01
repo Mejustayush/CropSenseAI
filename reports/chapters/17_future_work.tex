@@ -1,0 +1,287 @@
+\chapter{Pending Work and BTP Continuation Roadmap}
+\label{ch:future}
+
+This project continues as the author's B.Tech project under the same supervision. This chapter separates
+three things that are usually conflated: runs that are \emph{executing}, fixes that are \emph{coded but
+unrun}, and research directions that are \emph{identified but not started}.
+
+Nothing in the first two categories affects any conclusion in this report; that is stated explicitly per
+item.
+
+%==============================================================================
+\section{In flight}
+%==============================================================================
+
+\begin{pendingbox}
+\textbf{The corrected PEFT grids, both datasets.} All backbones $\times$ ranks $\{4,8,16\}$ $\times$
+shots $\{0,1,5,10,15,20\}$ $\times$ 3 runs $\times$ 5 folds per protocol, under the corrected harness:
+source-only scaler, fixed \texttt{--adapt-steps} budget, no test-set selection, non-zero Fisher penalty.
+Launched in separate \texttt{screen} sessions on \texttt{amgpus}.
+
+\emph{Effect on this report:} the numbers in Tables~\ref{tab:peft-dacia-temporal}
+and~\ref{tab:peft-rabi} carry the A4 scaler caveat and will be replaced. \textbf{The argument does
+not depend on them} - it rests on the rank-8 ablation (Table~\ref{tab:peft-ablation}), which is
+complete and already uses the corrected harness. The grids will sharpen magnitudes, not directions.
+\end{pendingbox}
+
+\begin{pendingbox}
+\textbf{The v2 fusion methods on Rabi.} ConfGated, CalibratedTopK, Stacking\_L1 and LDA\_SVE have been
+verified to execute correctly on a 2-model DACIA5 smoke run, where the handicap is $28.2$ points and no
+method could possibly succeed. The informative run is on the Rabi rosters
+($H = 1.59$--$4.28$), where Top-$K$ already shows a small positive effect.
+
+\emph{Prediction from Chapter~\ref{ch:handicap}:} ConfGated and Stacking\_L1 should show their value
+there if anywhere. Not launched.
+\end{pendingbox}
+
+%==============================================================================
+\section{Coded, not run - ordered by value}
+%==============================================================================
+
+Each of these is a command away, and each closes a stated caveat in this report.
+
+\begin{table}[h]
+\centering
+\caption{Fixes and experiments already implemented but not executed, with the register item each
+closes.}
+\label{tab:future-coded}
+\small
+\begin{tabular}{p{4.4cm}p{6.6cm}p{2.2cm}}
+\toprule
+Item & Why it matters & Register \\
+\midrule
+\textbf{$\lambda$ sweep for the EWC penalty} (\texttt{--lambda-ewc} exists)
+& The Fisher penalty is negative on temporal and positive on spatial at the single untuned
+  $\lambda = 1000$. That sign split \emph{is} the signature of a mis-set regularisation strength, so the
+  headline Fisher finding is stated at one arbitrary point of a curve. \textbf{Highest-value remaining
+  experiment in the report.}
+& E3 \\
+\addlinespace
+\textbf{Prior-matched support sampling on Rabi}
+& The $-20$ point Rabi collapse currently measures balanced-support-against-skewed-test as much as it
+  measures a method. Either sample support to the estimated target prior or correct the posterior after
+  adaptation. Until then the Rabi PEFT absolutes are not method numbers.
+& A5 \\
+\addlinespace
+\textbf{IA\textsuperscript{3} under the corrected harness}
+& \texttt{ia3}, \texttt{unfrozen\_ia3} and \texttt{fisher\_ia3} are in \texttt{METHOD\_SPECS} and pass
+  the 43-assertion property test. The reported IA\textsuperscript{3} numbers predate three fixes.
+& F \\
+\addlinespace
+\textbf{Propagate \texttt{--spatial-group centroid} to scripts 13--17, 19--22}
+& The flag exists only in \file{18\_ensemble\_fusion\_cv.py}, and the default is still
+  \texttt{patch\_id} for reproducibility. Every other spatial result uses the defective key - which
+  the measurement says costs $\le\!0.66$ points, but that should not be assumed for the PEFT and UDA
+  scripts.
+& A6 \\
+\addlinespace
+\textbf{Re-anchor all UDA methods to one baseline definition}
+& ``Baseline'' currently means three different things across the UDA scripts, so absolute cross-method
+  comparison in Chapter~\ref{ch:uda} rests on a single manual anchor.
+& D1 \\
+\addlinespace
+\textbf{Re-run CKA/SVCCA without AlphaEarth and Tessera}
+& ``No pair above $0.70$'' partly rests on embeddings with $\sim$\pct{6} distinct rows. The headline
+  maximum ($0.674$, Prithvi--CROMA) is between two clean models and stands regardless.
+& G \\
+\addlinespace
+\textbf{SVE truncated to $K-1$ components}
+& LDA\_SVE lost to SVD-based SVE, but LDA yields at most 7 components against SVE's 128. The comparison
+  is confounded by dimensionality and cannot currently be read as ``discriminative projection does not
+  help''.
+& E3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==============================================================================
+\section{Open questions this report deliberately leaves open}
+%==============================================================================
+
+\begin{btpbox}
+\textbf{1. Why is a protocol with \pct{77}--\pct{92} field overlap indistinguishable from one with
+none?} (Register~A6.) The \texttt{patch\_id} group key is genuinely not geographic and the overlap
+statistic is genuinely alarming, yet correcting the key moves DACIA5 spatial accuracy by at most $0.66$
+points. Either the overlap metric or the grouping fix is measuring something other than what it claims.
+One experiment - an artificially leak-free split at the field level with matched fold sizes - would
+settle it. Until then this report cites neither the inflation claim nor its refutation as decided.
+\end{btpbox}
+
+\begin{btpbox}
+\textbf{2. Why does ScaleMAE return one distinct vector for 5{,}431 patches?} (Register~C1.) Unlike the
+coordinate-keyed models this is not dataset geometry - a pixel model must return 5{,}431 distinct
+vectors. The model was dropped rather than diagnosed. Worth one hour, because the same silent failure
+mode could be affecting a model still in the roster.
+\end{btpbox}
+
+\begin{btpbox}
+\textbf{3. Why does AgriFM have \pct{13.2} distinct rows on DACIA5 and \pct{100} on Rabi?}
+(Register~C2.) It is 1024-dimensional, is not coordinate-keyed, showed \pct{92.3} of its variance on a
+single direction with effective rank 2 out of 1024 on DACIA5, and is the best of seven non-AlphaEarth
+models on Rabi. Interacts with question 2 and with the $7.09 \rightarrow 32.89$ linear-to-non-linear gap.
+\end{btpbox}
+
+%==============================================================================
+\section{Research directions - ranked by expected value}
+%==============================================================================
+
+\subsection{1. Multi-temporal input for the raster backbones}
+
+\begin{btpbox}
+\textbf{The largest known headroom in the project.} AlphaEarth wins Rabi on all three metrics with 64
+dimensions, and it is the only roster member receiving a fused Sentinel-1/2 $+$ Landsat \emph{time
+series}; every other model receives a single seasonal median composite. Crops separate primarily by
+phenology.
+
+Part of what this report is forced to call ``model quality'' is therefore an \emph{input} difference, and
+the report says so wherever the Rabi ranking is quoted. Re-extracting the raster models on a monthly
+composite stack over the Rabi window would (a) remove the confound, (b) plausibly lift every backbone,
+and (c) be the single change most likely to move Rabi meaningfully above its \pct{56.8} majority floor.
+
+It is also the most expensive item here - a full re-extraction of eight models over 24{,}582 polygons - and requires resolving the disk constraint first (register~D5: \texttt{/home/priyanka/nas} is a plain
+directory on the \pct{100}-full \texttt{/dev/sda5}, not a separate mount).
+\end{btpbox}
+
+\subsection{2. Joint temporal-and-spatial shift}
+
+\begin{btpbox}
+No experiment in this project tests both shifts together. DACIA5's temporal protocol deliberately holds
+the fields fixed and varies the year; the spatial protocol holds the year and varies the fields. The
+deployment question - \emph{a new season in a new district} - is the conjunction, and it is untested.
+
+A leave-one-year-out-and-one-region-out protocol on DACIA5 is straightforward given
+\file{metadata\_centroid\_ids.npy} and \file{metadata\_years.npy}, both of which already exist. The
+expectation from Chapter~\ref{ch:frozen} is that the costs are not additive, and either outcome is
+informative.
+\end{btpbox}
+
+\subsection{3. OpenMatch SOCR on Rabi, and combined with PEFT}
+
+\begin{btpbox}
+OpenMatch is the only unsupervised method with consistent positive transfer, and its status as ``the
+recommended unsupervised baseline'' rests on one dataset. Rabi is purely spatial, which is a better
+match for it than DACIA5's headline problem ever was.
+
+More interesting: \textbf{OpenMatch and few-shot PEFT should be complementary}, because one consumes
+unlabelled target data through a label-free consistency objective and the other consumes a handful of
+labels through a weight update. Neither interferes with the other's mechanism. The combination has not
+been tried and is cheap - both components are implemented.
+\end{btpbox}
+
+\subsection{4. Class-regularised optimal transport}
+
+\begin{btpbox}
+Unsupervised Sinkhorn OT failed catastrophically ($-42.98$ on DACIA5 spatial) for an identified reason:
+it aligns marginals with no term preserving class structure. \texttt{sinkhorn\_l1l2} with label-informed
+groups on the \emph{source} side adds exactly that term, and it is the one variant whose failure the
+Chapter~\ref{ch:ood} diagnosis does not immediately predict. Low cost, genuine uncertainty about the
+outcome - which makes it a good experiment.
+\end{btpbox}
+
+\subsection{5. Metric learning on top of an adapted backbone}
+
+\begin{btpbox}
+ProtoNet fails temporally because it recomputes class centres while leaving the metric fixed
+(Chapter~\ref{ch:meta}). Two variants would test that explanation rather than assume it: a learned
+Mahalanobis metric or a support-fitted linear projection before prototype computation; and ProtoNet on
+top of a PEFT-adapted backbone. The second is nearly free, since both components exist, and the two
+mechanisms are orthogonal - one changes the space, the other the decision rule.
+\end{btpbox}
+
+\subsection{6. Third dataset, to locate the handicap threshold}
+
+\begin{btpbox}
+The handicap rule's \emph{direction} replicates on two datasets across eight rosters. Its
+$\approx\!10$-point threshold is located on DACIA5 only, because Rabi's handicaps span $1.59$--$4.28$
+points and never cross their own sign flip. The experiment most wanted - CROMA dominating Rabi and
+pushing the handicap past the threshold \emph{within} one dataset - did not happen, because CROMA
+ranks seventh of eight there.
+
+A third dataset with one dominant backbone and a wide spread would locate a second threshold and
+establish whether the constant is transferable or dataset-specific. Until then the report claims the
+direction and not the number.
+\end{btpbox}
+
+%==============================================================================
+\section{Engineering and hygiene}
+%==============================================================================
+
+\begin{table}[h]
+\centering
+\caption{Known defects and documentation errors, none of which affects a reported number, all of which
+are traps for the next person.}
+\label{tab:future-hygiene}
+\small
+\begin{tabular}{p{4.0cm}p{7.2cm}p{1.6cm}}
+\toprule
+Item & Detail & Register \\
+\midrule
+\texttt{reset\_dora} nested inside \texttt{if freeze\_base:}
+& Silently ignored whenever \texttt{freeze\_base=False} - which is exactly the configuration true
+  Fisher-DoRA requires. Harmless at current call sites; noted 4~August, still not fixed.
+& D1 \\
+\addlinespace
+\file{01d} resume logic loses data after a partial chunk
+& \texttt{start\_idx = (max(chunk)+1) * CHUNK\_SIZE} is correct only if every chunk is full. A
+  \texttt{--limit 20} smoke test would have caused the next run to start at polygon 500, silently
+  skipping 20--499. The smoke chunks were deleted in time; the trap remains.
+& D2 \\
+\addlinespace
+\texttt{sys.path} double-insert not propagated
+& Works in scripts 17 and siblings only because Python happens to put the script's own directory first.
+& D3 \\
+\addlinespace
+\texttt{RABI\_PENDING\_MODELS} is stale
+& Lists \texttt{croma}, \texttt{tessera}, \texttt{universat} as unextracted; CROMA and UniverSat were
+  extracted 4~August and appear in the results tables. Actively misleading - this list caused
+  incorrect advice during the writing of this report.
+& D4 \\
+\addlinespace
+The ``NAS mount'' comment is false
+& \texttt{/home/priyanka/nas} is a plain directory on the same \texttt{/dev/sda5} as \texttt{/home}
+  (both device 2053; only \texttt{/tmp} on \texttt{/dev/sda4} is separate). Writing embeddings there is
+  exactly as dangerous as writing to \texttt{/home}, and this assumption caused a mid-run
+  \texttt{[Errno 28]}.
+& D5 \\
+\addlinespace
+Connect a trained head to the web application
+& \texttt{pipeline.\_classify()} is a fixed random projection. Requires resolving three mismatches:
+  patch size ($64$ vs $32$), band set (6-band Prithvi contract vs CROMA's S1$+$S2), and class set (7 vs
+  the Rabi 10).
+& - \\
+\addlinespace
+Report honest confidence in the UI
+& A \pct{60}-accurate 10-class model displaying ``\pct{94} confident'' is misleading. Show lift over the
+  majority baseline and $\kappa$.
+& E2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==============================================================================
+\section{If the project were restarted}
+%==============================================================================
+
+\begin{lessonbox}
+\textbf{Build the verification infrastructure first.} The tools that found this project's eight
+retractions are individually trivial - a distinct-row count is three lines, a label-permutation control
+is one, the \texttt{unfrozen\_*} ablation is two dictionary entries - and they were all built in the
+last two weeks of nine. The errors were made in June.
+
+The ordering that would have saved the most time, in order:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item \textbf{Audit the data before reading any metric}: distinct rows, effective rank, constant
+      dimensions, non-finite rows. This alone prevents two of the eight.
+\item \textbf{Both controls before any method}: label permutation, which must fail, and a synthetic
+      positive control, which must succeed. Without the second, ``ensembling does not work'' is not a
+      defensible statement.
+\item \textbf{Make leaks inexpressible rather than forbidden.} \texttt{finetune()} having no
+      \texttt{X\_eval} parameter is a stronger guarantee than any amount of care.
+\item \textbf{Fix the group key and the probe before generating tables}, since both changed reported
+      numbers and one changed the roster ordering.
+\item \textbf{One factor per comparison}, enforced by building the intermediate configuration whenever
+      two configurations differ in two ways.
+\end{enumerate}
+
+The cost of all five is about a day. The cost of not doing them was eight retractions.
+\end{lessonbox}

@@ -1,0 +1,130 @@
+2026-06-22 11:30:14,244 | INFO | ============================================================
+2026-06-22 11:30:14,244 | INFO | Step 10: DISC Domain-Invariant Adaptation
+2026-06-22 11:30:14,244 | INFO |   Methods: ['lda', 'centroid', 'dann']
+2026-06-22 11:30:14,244 | INFO |   Question: How much accuracy recovers when domain shift is removed?
+2026-06-22 11:30:14,245 | INFO | ============================================================
+2026-06-22 11:30:14,245 | INFO | 
+============================================================
+2026-06-22 11:30:14,245 | INFO | DISC Domain Adaptation -- PRITHVI
+2026-06-22 11:30:14,245 | INFO | ============================================================
+2026-06-22 11:30:14,434 | INFO |   Baseline (no adaptation)...
+2026-06-22 11:30:16,608 | INFO |   Baseline:         Acc=0.3636  F1=0.2932
+2026-06-22 11:30:16,609 | INFO | 
+  Method 1: LDA Null-Out...
+2026-06-22 11:30:16,609 | INFO |   LDA Null-Out: finding 1 domain direction(s)...
+2026-06-22 11:30:17,558 | INFO |   Domain separability: 0.9396 -> 0.9289 (lower is better)
+2026-06-22 11:30:19,879 | INFO |   LDA-NullOut (k=1): Acc=0.3627  F1=0.2927
+2026-06-22 11:30:19,879 | INFO | 
+  Method 2: Centroid Alignment...
+2026-06-22 11:30:19,879 | INFO |   Centroid Alignment...
+2026-06-22 11:30:19,882 | INFO |     Alfalfa        : shift norm = 7.4720
+2026-06-22 11:30:19,882 | INFO |     Beans          : shift norm = 14.2013
+2026-06-22 11:30:19,883 | INFO |     Clover         : shift norm = 13.1062
+2026-06-22 11:30:19,883 | INFO |     Corn           : shift norm = 24.5600
+2026-06-22 11:30:19,884 | INFO |     Pasture        : shift norm = 12.7028
+2026-06-22 11:30:19,885 | INFO |     Rapeseed       : shift norm = 40.4897
+2026-06-22 11:30:19,886 | INFO |     Soybean        : shift norm = 15.0545
+2026-06-22 11:30:19,887 | INFO |     Wheat          : shift norm = 13.0356
+2026-06-22 11:30:19,888 | INFO |   Aligned 8/8 classes
+2026-06-22 11:30:22,453 | INFO |   Centroid-Align: Acc=0.6940  F1=0.6952
+2026-06-22 11:30:23,287 | INFO |   Embedding shift plot: /home/priyanka/crop_ml_experiments/results/plots/disc_embedding_shift_prithvi.png
+2026-06-22 11:30:23,287 | INFO | 
+  Method 3: DANN (Domain Adversarial)...
+2026-06-22 11:30:24,638 | INFO |     [DANN] ep 001 | cls=1.0534 dom=0.5628 alpha=0.062
+2026-06-22 11:30:28,825 | INFO |     [DANN] ep 020 | cls=0.3820 dom=0.6510 alpha=0.848
+2026-06-22 11:30:33,242 | INFO |     [DANN] ep 040 | cls=0.1886 dom=0.6549 alpha=0.987
+2026-06-22 11:30:37,601 | INFO |     [DANN] ep 060 | cls=0.2351 dom=0.6726 alpha=0.999
+2026-06-22 11:30:41,956 | INFO |     [DANN] ep 080 | cls=0.1215 dom=0.6632 alpha=1.000
+2026-06-22 11:30:41,972 | INFO |   DANN:           Acc=0.2893  F1=0.2695
+2026-06-22 11:30:42,197 | INFO |   Method comparison plot: /home/priyanka/crop_ml_experiments/results/plots/disc_methods_prithvi.png
+2026-06-22 11:30:42,197 | INFO | 
+  Best method: Centroid-Align -> Acc=0.6940 (++0.3304 over baseline)
+2026-06-22 11:30:42,197 | INFO |   VERDICT: DOMAIN_SIGNAL_SEPARABLE
+2026-06-22 11:30:42,197 | INFO |   Domain adaptation improved accuracy by 33.0%. The FM embeddings contain a separable temporal domain signal. This is a publishable finding: explicit domain alignment recovers 33.0% of the lost accuracy.
+2026-06-22 11:30:42,197 | INFO | 
+============================================================
+2026-06-22 11:30:42,198 | INFO | DISC Domain Adaptation -- DOFA
+2026-06-22 11:30:42,198 | INFO | ============================================================
+2026-06-22 11:30:42,232 | INFO |   Baseline (no adaptation)...
+2026-06-22 11:30:43,345 | INFO |   Baseline:         Acc=0.2805  F1=0.2239
+2026-06-22 11:30:43,345 | INFO | 
+  Method 1: LDA Null-Out...
+2026-06-22 11:30:43,346 | INFO |   LDA Null-Out: finding 1 domain direction(s)...
+2026-06-22 11:30:44,286 | INFO |   Domain separability: 0.9549 -> 0.9301 (lower is better)
+2026-06-22 11:30:45,212 | INFO |   LDA-NullOut (k=1): Acc=0.2737  F1=0.2187
+2026-06-22 11:30:45,212 | INFO | 
+  Method 2: Centroid Alignment...
+2026-06-22 11:30:45,213 | INFO |   Centroid Alignment...
+2026-06-22 11:30:45,214 | INFO |     Alfalfa        : shift norm = 13.4638
+2026-06-22 11:30:45,215 | INFO |     Beans          : shift norm = 17.7975
+2026-06-22 11:30:45,216 | INFO |     Clover         : shift norm = 22.8926
+2026-06-22 11:30:45,216 | INFO |     Corn           : shift norm = 14.4021
+2026-06-22 11:30:45,217 | INFO |     Pasture        : shift norm = 7.1899
+2026-06-22 11:30:45,218 | INFO |     Rapeseed       : shift norm = 32.1676
+2026-06-22 11:30:45,219 | INFO |     Soybean        : shift norm = 9.3455
+2026-06-22 11:30:45,220 | INFO |     Wheat          : shift norm = 8.7483
+2026-06-22 11:30:45,220 | INFO |   Aligned 8/8 classes
+2026-06-22 11:30:46,199 | INFO |   Centroid-Align: Acc=0.8045  F1=0.7777
+2026-06-22 11:30:46,924 | INFO |   Embedding shift plot: /home/priyanka/crop_ml_experiments/results/plots/disc_embedding_shift_dofa.png
+2026-06-22 11:30:46,925 | INFO | 
+  Method 3: DANN (Domain Adversarial)...
+2026-06-22 11:30:47,125 | INFO |     [DANN] ep 001 | cls=1.1805 dom=0.6062 alpha=0.062
+2026-06-22 11:30:51,296 | INFO |     [DANN] ep 020 | cls=0.2091 dom=0.7028 alpha=0.848
+2026-06-22 11:30:55,730 | INFO |     [DANN] ep 040 | cls=0.0811 dom=0.6921 alpha=0.987
+2026-06-22 11:31:00,083 | INFO |     [DANN] ep 060 | cls=0.0423 dom=0.6968 alpha=0.999
+2026-06-22 11:31:04,499 | INFO |     [DANN] ep 080 | cls=0.1258 dom=0.7199 alpha=1.000
+2026-06-22 11:31:04,514 | INFO |   DANN:           Acc=0.2747  F1=0.2399
+2026-06-22 11:31:04,739 | INFO |   Method comparison plot: /home/priyanka/crop_ml_experiments/results/plots/disc_methods_dofa.png
+2026-06-22 11:31:04,739 | INFO | 
+  Best method: Centroid-Align -> Acc=0.8045 (++0.5240 over baseline)
+2026-06-22 11:31:04,739 | INFO |   VERDICT: DOMAIN_SIGNAL_SEPARABLE
+2026-06-22 11:31:04,739 | INFO |   Domain adaptation improved accuracy by 52.4%. The FM embeddings contain a separable temporal domain signal. This is a publishable finding: explicit domain alignment recovers 52.4% of the lost accuracy.
+2026-06-22 11:31:04,740 | INFO | 
+============================================================
+2026-06-22 11:31:04,740 | INFO | DISC Domain Adaptation -- CROMA
+2026-06-22 11:31:04,740 | INFO | ============================================================
+2026-06-22 11:31:04,776 | INFO |   Baseline (no adaptation)...
+2026-06-22 11:31:05,298 | INFO |   Baseline:         Acc=0.4643  F1=0.3745
+2026-06-22 11:31:05,298 | INFO | 
+  Method 1: LDA Null-Out...
+2026-06-22 11:31:05,298 | INFO |   LDA Null-Out: finding 1 domain direction(s)...
+2026-06-22 11:31:06,277 | INFO |   Domain separability: 0.9721 -> 0.9721 (lower is better)
+2026-06-22 11:31:06,794 | INFO |   LDA-NullOut (k=1): Acc=0.4643  F1=0.3734
+2026-06-22 11:31:06,794 | INFO | 
+  Method 2: Centroid Alignment...
+2026-06-22 11:31:06,794 | INFO |   Centroid Alignment...
+2026-06-22 11:31:06,797 | INFO |     Alfalfa        : shift norm = 10.3308
+2026-06-22 11:31:06,798 | INFO |     Beans          : shift norm = 22.5531
+2026-06-22 11:31:06,798 | INFO |     Clover         : shift norm = 14.1264
+2026-06-22 11:31:06,799 | INFO |     Corn           : shift norm = 16.4645
+2026-06-22 11:31:06,799 | INFO |     Pasture        : shift norm = 13.8084
+2026-06-22 11:31:06,801 | INFO |     Rapeseed       : shift norm = 15.0937
+2026-06-22 11:31:06,802 | INFO |     Soybean        : shift norm = 12.8527
+2026-06-22 11:31:06,803 | INFO |     Wheat          : shift norm = 16.8498
+2026-06-22 11:31:06,803 | INFO |   Aligned 8/8 classes
+2026-06-22 11:31:07,257 | INFO |   Centroid-Align: Acc=0.8553  F1=0.8007
+2026-06-22 11:31:08,142 | INFO |   Embedding shift plot: /home/priyanka/crop_ml_experiments/results/plots/disc_embedding_shift_croma.png
+2026-06-22 11:31:08,142 | INFO | 
+  Method 3: DANN (Domain Adversarial)...
+2026-06-22 11:31:08,350 | INFO |     [DANN] ep 001 | cls=0.9271 dom=0.5625 alpha=0.062
+2026-06-22 11:31:12,525 | INFO |     [DANN] ep 020 | cls=0.0514 dom=0.7079 alpha=0.848
+2026-06-22 11:31:16,997 | INFO |     [DANN] ep 040 | cls=0.0191 dom=0.6911 alpha=0.987
+2026-06-22 11:31:21,456 | INFO |     [DANN] ep 060 | cls=0.0158 dom=0.7003 alpha=0.999
+2026-06-22 11:31:25,906 | INFO |     [DANN] ep 080 | cls=0.0353 dom=0.6607 alpha=1.000
+2026-06-22 11:31:25,921 | INFO |   DANN:           Acc=0.4330  F1=0.3421
+2026-06-22 11:31:26,143 | INFO |   Method comparison plot: /home/priyanka/crop_ml_experiments/results/plots/disc_methods_croma.png
+2026-06-22 11:31:26,143 | INFO | 
+  Best method: Centroid-Align -> Acc=0.8553 (++0.3910 over baseline)
+2026-06-22 11:31:26,143 | INFO |   VERDICT: DOMAIN_SIGNAL_SEPARABLE
+2026-06-22 11:31:26,143 | INFO |   Domain adaptation improved accuracy by 39.1%. The FM embeddings contain a separable temporal domain signal. This is a publishable finding: explicit domain alignment recovers 39.1% of the lost accuracy.
+2026-06-22 11:31:26,144 | INFO | Results saved: /home/priyanka/crop_ml_experiments/results/disc_domain_adapt_results.json
+================================================================================
+DISC DOMAIN ADAPTATION SUMMARY (2024 Test Accuracy)
+================================================================================
+Model       Baseline   LDA (k=1)   Centroid     DANN  Best Improv
+--------------------------------------------------------------------------------
+prithvi       0.3636      0.3627     0.6940   0.2893      +0.3304
+dofa          0.2805      0.2737     0.8045   0.2747      +0.5240
+croma         0.4643      0.4643     0.8553   0.4330      +0.3910
+================================================================================
+(web_ui) priyanka@amgpus:~/crop_ml_experiments$ 

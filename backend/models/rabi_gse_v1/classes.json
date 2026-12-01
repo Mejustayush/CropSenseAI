@@ -1,0 +1,54 @@
+{
+  "classes": [
+    {
+      "index": 0,
+      "name": "Wheat",
+      "train_count": 13590
+    },
+    {
+      "index": 1,
+      "name": "Mustard",
+      "train_count": 5381
+    },
+    {
+      "index": 2,
+      "name": "Sugarcane",
+      "train_count": 2326
+    },
+    {
+      "index": 3,
+      "name": "Potato",
+      "train_count": 1151
+    },
+    {
+      "index": 4,
+      "name": "Pea",
+      "train_count": 480
+    },
+    {
+      "index": 5,
+      "name": "Pigeon pea",
+      "train_count": 381
+    },
+    {
+      "index": 6,
+      "name": "Chickpea/Lentil",
+      "train_count": 231
+    },
+    {
+      "index": 7,
+      "name": "Vegetable",
+      "train_count": 137
+    },
+    {
+      "index": 8,
+      "name": "Mango Orchard",
+      "train_count": 129
+    },
+    {
+      "index": 9,
+      "name": "Fallow",
+      "train_count": 104
+    }
+  ]
+}

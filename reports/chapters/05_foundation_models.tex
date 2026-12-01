@@ -1,0 +1,228 @@
+\chapter{Foundation Models and Their Input Contracts}
+\label{ch:fm}
+
+Twelve remote-sensing foundation models were integrated. This chapter records what each expects as
+input, because \textbf{the integration contract, not the architecture, was where essentially all of
+the engineering effort and all of the silent failures went}. A backbone fed the wrong band order
+does not crash; it returns embeddings, and those embeddings produce a plausible accuracy that is
+simply wrong.
+
+%==============================================================================
+\section{The roster}
+%==============================================================================
+
+\begin{table}[h]
+\centering
+\caption{Backbones integrated, with the input contract each imposes. \emph{Composite} means the
+model consumes a single median image of the season; \emph{trajectory} means it consumes a time
+series. That column turns out to explain the Rabi ranking better than any notion of model quality.}
+\label{tab:backbones}
+\small
+\begin{tabular}{p{2.0cm}rp{3.5cm}p{2.0cm}p{3.2cm}}
+\toprule
+Model & Dim & Input contract & Temporal form & Route \\
+\midrule
+Prithvi-100M & 768 & \textbf{exactly 6} S2 bands, indices $[1,2,3,8,10,11]$ & composite & \texttt{rs\_embed} \\
+CROMA        & 768 & S1$+$S2 & composite & \texttt{rs\_embed} \\
+DOFA         & 768 & any bands $+$ explicit wavelengths in $\mu$m & composite & \texttt{rs\_embed} \\
+TerraFM      & 768 & S1$+$S2, internal normalisation & composite & \texttt{rs\_embed} \\
+TerraMind    & 384 & multi-modal & composite & \texttt{rs\_embed} \\
+AgriFM       & 1024 & agriculture-specialised & composite & \texttt{rs\_embed} \\
+UniverSat    & 768 & \textbf{14-band fused, S1 first} then 12 S2 & composite & \texttt{torch.hub} \\
+SatMAE       & 1024 & S2 & composite & \texttt{rs\_embed} \\
+ScaleMAE     & 768 & RGB $+$ ground sample distance & composite & \texttt{rs\_embed} \\
+AlphaEarth (GSE) & \textbf{64} & lon/lat $+$ year, no raster & \textbf{trajectory} & GEE asset \\
+Tessera      & 128 & lon/lat $+$ year, no raster & \textbf{trajectory} & cloud \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three properties of this table drive most of the report.
+
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Dimensionality spans $64$ to $1024$.} AlphaEarth is $12\times$ smaller than AgriFM and
+      outperforms it on Rabi. Embedding width is not capacity in any useful sense here.
+\item \textbf{Two models are coordinate-keyed rather than pixel-keyed.} AlphaEarth and Tessera take
+      (lon, lat, year) and return a vector; they never see the raster. On a dataset with
+      $\sim\!108$ distinct fields this makes them structurally degenerate through no fault of their
+      own (Section~\ref{sec:dacia-geometry}).
+\item \textbf{Only the coordinate-keyed models see time.} Every raster model in this project
+      receives one median composite per sample. Crops separate primarily by phenology, so on Rabi
+      the single model that sees a trajectory wins - and calling that ``model quality'' would be
+      a misattribution.
+\end{enumerate}
+
+\begin{findingbox}
+\textbf{Input form is confounded with model identity in the Rabi ranking, and the report says so
+wherever the ranking is quoted.} AlphaEarth's first place (\pct{62.01}, $\kappa=0.301$, 64 dims)
+is at least partly an \emph{input-modality} result - fused Sentinel-1/2 $+$ Landsat time series
+against a single seasonal composite - not a demonstration that Google's encoder is architecturally
+superior. Removing the confound requires giving the raster models a time series, which is
+Chapter~\ref{ch:future} work.
+\end{findingbox}
+
+%==============================================================================
+\section{The extraction pipeline}
+%==============================================================================
+
+Two extraction routes exist, and which one a model uses is a property of the model, not a choice.
+
+\paragraph{Local raster route (DACIA5).} $32\times32$ GeoTIFF patches are read with
+\texttt{rasterio}, reflectance is scaled by $10^4$ to $[0,1]$, bands are selected per the model's
+contract, and the tensor is passed to the frozen encoder. Output is written as
+\texttt{\{model\}\_X.npy} alongside a shared \texttt{labels\_y.npy} and metadata arrays for year,
+patch id and centroid id.
+
+\paragraph{GEE route (Rabi).} There are no local rasters. For each polygon centroid the embedder is
+called through \texttt{rs-embed}, which composites imagery server-side inside Earth Engine. The API
+form below is recorded because arriving at it took a full debugging session - several plausible
+variants are accepted by the type checker and fail at runtime or, worse, silently return the wrong
+temporal window:
+
+\begin{lstlisting}[language=Python]
+emb_obj = embedder.get_embedding(
+    spatial =PointBuffer(lon=lon, lat=lat, buffer_m=160),
+    temporal=TemporalSpec.year(2024),   # annual models; .range() for composites
+    output  =OutputSpec.grid(),         # no scale_m, no FetchSpec
+    backend ="gee",
+    sensor  =None,
+)
+\end{lstlisting}
+
+\texttt{buffer\_m=160} gives a $320\times320$~m footprint, matching DACIA5's $32\times32$ pixels at
+10~m so that the two datasets are at least comparable in spatial support.
+
+\subsection{Pooling: two strategies, one deliberate choice}
+
+\texttt{OutputSpec.grid()} returns a spatial token grid, not a vector - for Prithvi on a
+$32\times32$ input that is $14\times14\times768 = 150{,}528$ raw dimensions. Two reductions to
+768 were implemented:
+
+\begin{description}[leftmargin=2em,itemsep=1pt]
+\item[\texttt{pooled}] global average over all tokens.
+\item[\texttt{masked\_grid}] mask-weighted mean over tokens overlapping the crop mask.
+\end{description}
+
+\texttt{masked\_grid} is the more principled option - it excludes background tokens - but
+\texttt{pooled} is the default used for every reported number, because it is the only strategy
+available for models that do not expose a token grid, and mixing pooling strategies across
+backbones would confound the comparison. \textbf{The comparison is held constant at the cost of
+using the weaker reduction.} A masked-pooling sweep is listed as continuation work.
+
+%==============================================================================
+\section{Integration failures, catalogued}
+%==============================================================================
+
+This section exists because it is the part of the work most likely to save somebody else a week.
+Every entry below cost at least half a day and none of them produced an error message.
+
+\subsection{Prithvi: the 6-band contract}
+
+Prithvi-100M accepts \emph{exactly} six Sentinel-2 bands, in a fixed order, corresponding to
+indices $[1,2,3,8,10,11]$ of the 12-band DACIA5 stack (Blue, Green, Red, NIR, SWIR1, SWIR2).
+Passing all 12 bands does not raise - the patch-embedding convolution accepts the channel count
+and produces output. The embeddings are meaningless. This was found by accuracy inspection, not by
+an exception.
+
+\subsection{UniverSat: band order is S1-first}
+
+UniverSat consumes a 14-band fused tensor, and the order must be $[\text{VV}, \text{VH},
+\text{B01}\ldots\text{B12}]$ - SAR first. The natural implementation concatenates
+\texttt{[patch\_s2, patch\_s1]} because Sentinel-2 is the primary modality in every other model.
+That ordering silently mismatches \texttt{FUSED\_WAVELENGTHS\_UM} and degrades the result without
+any diagnostic. The configuration file now carries an uppercase \texttt{CRITICAL ORDER} comment on
+the wavelength list.
+
+The model is also loaded via \texttt{torch.hub} rather than \texttt{rs-embed}, and the entry point
+changed upstream from \texttt{universat\_b} to \texttt{from\_pretrained} during the project - a
+reminder that \texttt{torch.hub} pins nothing by default.
+
+\subsection{DOFA: wavelengths are an input}
+
+DOFA is wavelength-conditioned: it accepts arbitrary band sets provided the central wavelength of
+each is supplied in micrometres. This is a genuine architectural strength and an easy source of
+error, since supplying the default 12-band S2 list while passing a fused 14-band tensor produces a
+consistent-looking but wrong conditioning. Both lists are therefore defined in one place:
+\texttt{S2\_WAVELENGTHS\_UM} (12 entries) and \texttt{FUSED\_WAVELENGTHS\_UM} (14, S1 first, SAR
+C-band entered as $0.056\,\mu$m).
+
+\subsection{Sentinel-1 normalisation}
+
+SAR backscatter arrives in linear power and must be converted to decibels before it is
+distributionally comparable to scaled reflectance:
+$x_{\text{dB}} = 10\log_{10}(\max(x,10^{-9}))$, then centred per polarisation
+(VV at $-18$~dB, VH at $-25$~dB, both scaled by $12$) and clipped to $[-3,3]$. Feeding linear power
+directly gives a feature whose dynamic range is three orders of magnitude away from the optical
+bands, which a frozen encoder has no opportunity to correct. TerraFM normalises internally and must
+\emph{not} be pre-normalised - an asymmetry that has to be handled per model rather than globally.
+
+\subsection{ScaleMAE: a genuine extraction failure}
+\label{sec:fm-scalemae}
+
+ScaleMAE returns \textbf{one distinct embedding row for 5{,}431 DACIA5 patches}
+(Table~\ref{tab:distinct-rows}). Unlike AlphaEarth and Tessera this is not explicable by dataset
+geometry - a coordinate-keyed model would still return $\sim\!373$ distinct vectors. A single
+constant vector means the forward pass is not seeing the input at all, most plausibly an RGB/GSD
+contract mismatch. \textbf{ScaleMAE is excluded from every result in this report}, and the cause is
+recorded as unresolved (register~C1) rather than guessed at.
+
+\subsection{AgriFM: unexplained partial degeneracy}
+
+AgriFM returns 715 distinct rows for 5{,}431 patches (\pct{13.2}) - worse than the $\sim\!373$
+geometric floor would predict for a coordinate-keyed model, but far from ScaleMAE's total collapse,
+and AgriFM is not coordinate-keyed. A separate diagnostic found \pct{92.3} of its variance on a
+single direction and an effective rank of 2 out of 1024.
+
+This is why AgriFM was excluded from the DACIA5 analysis. \textbf{On Rabi it is the best of the
+seven non-AlphaEarth models} (\pct{60.03}, $\kappa=0.231$), with \pct{100} distinct rows. The
+degeneracy is therefore specific to the DACIA5 extraction and not a property of the model. The
+mechanism remains unidentified (register~C2), and until it is, the Rabi AgriFM numbers are reported
+with that caveat attached.
+
+\subsection{CROMA: two extractions, one of them wrong}
+
+Two CROMA embedding sets exist on disk, produced weeks apart, and they differ. Only the later one - resolved from the path printed by the configuration module at run time - is used. The earlier
+set is superseded, listed in Appendix~\ref{app:register}, and retained only so that a stale number
+appearing in an old table can be traced to its source rather than treated as a discrepancy.
+
+\begin{lessonbox}
+Six of the seven failures above returned numbers rather than errors. That asymmetry is the practical
+argument for the distinct-row audit, the label-permutation control and the positive control: in a
+frozen-embedding pipeline, \textbf{the absence of a crash carries almost no information}. Every
+model added to the roster after July is subjected to a distinct-row and effective-rank check before
+its accuracy is looked at.
+\end{lessonbox}
+
+%==============================================================================
+\section{Inference cost}
+%==============================================================================
+
+Measured per patch on the A40, batch size 32:
+
+\begin{table}[h]
+\centering
+\caption{Per-patch embedding latency. All are within the interactive budget, so latency did not
+constrain model choice - worth recording, since it means the deployment argument in
+Chapter~\ref{ch:webapp} rests on adaptation cost rather than forward cost.}
+\label{tab:latency}
+\small
+\begin{tabular}{lr}
+\toprule
+Model & ms / patch \\
+\midrule
+TerraMind (384) & $7.1$ \\
+Prithvi (768)   & $8.4$ \\
+CROMA (768)     & $9.2$ \\
+DOFA (768)      & $9.6$ \\
+TerraFM (768)   & $10.3$ \\
+AgriFM (1024)   & $11.0$ \\
+\midrule
+AlphaEarth / Tessera & \multicolumn{1}{r}{network-bound (GEE fetch)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The coordinate-keyed models are the operationally awkward ones despite being the cheapest to
+compute, because their latency is a network round trip to Earth Engine and their availability is
+subject to quota. AlphaEarth's \pct{15.1} all-NaN rate on Rabi is a coverage property of Google's
+published annual layer, not a failure of the extraction.
